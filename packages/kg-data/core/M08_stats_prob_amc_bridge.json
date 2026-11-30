@@ -1,0 +1,485 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M08_stats_prob_amc_bridge",
+  "domain": "STAT",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "统计数据科学（CA 2023 框架）与概率/计数/AMC 8 拓展桥",
+    "zh-Hant-HK": "統計、概率與排列組合／競賽數學橋接",
+    "en-US": "Statistics, Probability & Bay Area AMC 8/10 Enrichment Bridge",
+    "en-HK": "Statistics, Probability, Combinatorics & Competition Bridge"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.stat.center_spread_iqr_boxplot",
+      "domain": "STAT",
+      "subdomain": "descriptive_stats",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G8 S2 / G10", "HK": "S4-S5 (HKDSE)", "US_STD": "G6 / G9", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "平均数、中位数、四分位距 IQR 与箱线图", "summary": "计算五数概括（Min, Q1, Med, Q3, Max）与 IQR = Q3 - Q1，利用 1.5×IQR 识别异常值并分析偏态分布下中心与离散度选择。", "key_terms": ["中位数", "四分位距 IQR", "箱线图", "异常值"] },
+        "zh-Hant-HK": { "title": "平均數、中位數、四分位數間距 (IQR) 與框線圖", "summary": "計算五數概括與四分位數間距 IQR = Q3 - Q1，解讀框線圖分佈及異常值對平均數與中位數的影響。", "key_terms": ["中位數", "四分位數間距", "框線圖"] },
+        "en-US": { "title": "Mean, Median, IQR, Outliers & Box Plots", "summary": "Construct five-number summaries and box plots, compute IQR = Q3 - Q1, flag 1.5×IQR outliers, and choose resistant measures for skewed data.", "key_terms": ["IQR", "box plot", "five-number summary", "outlier", "skewness"] },
+        "en-HK": { "title": "Central Tendency, Interquartile Range & Box-and-Whisker Diagrams", "summary": "Interpret box-and-whisker diagrams, calculate IQR = Q3 - Q1, and compare dispersion across distributions.", "key_terms": ["interquartile range", "box-and-whisker diagram", "median"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.2, "rationale": { "zh-Hans": "数据排序与均值/极差计算依赖有理数运算", "en-US": "Sorting and computing means/ranges uses basic arithmetic." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-STATBOX-01",
+          "i18n_label": {
+            "zh-Hans": "误以为箱线图中较长的那一段包含更多数据点（实际每段各占约 25% 数据）",
+            "zh-Hant-HK": "誤以為框線圖較長區段代表數據個數較多（每段其實同佔約 25%）",
+            "en-US": "Thinking a wider section of a box plot contains MORE data values rather than more SPREAD-OUT values",
+            "en-HK": "Confusing wider quartile interval length with higher frequency of data points"
+          },
+          "wrong_example": "Right whisker is twice as long as left whisker => twice as many data points are in the top quarter",
+          "right_example": "Each of the 4 sections holds ~25% of the data; a longer whisker means those 25% are more spread out",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "四分位数把全部数据按人数均分成 4 份，每份占百分之多少？那更长的那段说明数据更密集还是更分散？",
+            "en-US": "What percentage of the data sits inside each quartile section of a box plot?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-STATBOX-02",
+          "i18n_label": {
+            "zh-Hans": "求中位数或四分位数前忘记先将原始数据从小到大排序",
+            "zh-Hant-HK": "求中位數或四分位數前忘記先把數據由小至大排列",
+            "en-US": "Finding the median of an unsorted list without ordering values first",
+            "en-HK": "Taking the middle element of raw unordered data as the median"
+          },
+          "wrong_example": "Median of [10, 2, 9, 4, 5] is 9",
+          "right_example": "Sort first: [2, 4, 5, 9, 10] => Median = 5",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "这组数据 [10, 2, 9, 4, 5] 按大小排好序了吗？",
+            "en-US": "Have you ordered the data set from least to greatest before picking the middle value?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSS-ID.A.1" },
+        { "region": "US", "framework": "US-CA-CMF-2023", "code": "CA-DATA-G7" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-STAT-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-DS2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.stat.variance_standard_deviation",
+      "domain": "STAT",
+      "subdomain": "descriptive_stats",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S2 / G10", "HK": "S5 (HKDSE)", "US_STD": "G9 / G11", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "方差、标准差与线性变换对均值/标准差的影响", "summary": "理解方差与标准差度量数据偏离均值的波动程度，掌握数据同加常数 c（标准差不变）与同乘 k（标准差乘 |k|）规律。", "key_terms": ["方差", "标准差", "数据线性变换"] },
+        "zh-Hant-HK": { "title": "方差、標準差及數據變換對離差的影響", "summary": "理解標準差衡量離差程度，並掌握全組數據加常數（標準差不變）及乘常數 k（標準差乘 |k|）之規律。", "key_terms": ["方差", "標準差", "離差"] },
+        "en-US": { "title": "Variance, Standard Deviation & Effect of Linear Transformations", "summary": "Interpret standard deviation as typical distance from the mean and predict how adding c or scaling by k changes mean and SD.", "key_terms": ["variance", "standard deviation", "dispersion", "linear transformation"] },
+        "en-HK": { "title": "Variance, Standard Deviation & Effect of Data Change", "summary": "Compute variance and standard deviation and analyze effects of adding a constant or multiplying by k.", "key_terms": ["variance", "standard deviation", "dispersion"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.center_spread_iqr_boxplot", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "对比 IQR 与标准差两种离散度指标", "en-US": "Complements IQR as a spread metric for symmetric data." } },
+        { "target_guid": "core.math.alg.square_cube_roots", "strength": "hard", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "标准差是方差的算术平方根", "en-US": "Standard deviation is the square root of variance." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SD-01",
+          "i18n_label": {
+            "zh-Hans": "误以为全班分数同时加 5 分后，标准差也会增加 5",
+            "zh-Hant-HK": "誤以為全組數據同時加 5 後，標準差亦會增加 5",
+            "en-US": "Thinking adding a constant +5 to every data point increases standard deviation by 5",
+            "en-HK": "Assuming adding a constant shifts dispersion measures like SD and IQR"
+          },
+          "wrong_example": "Mean=70, SD=8 -> add 5 to all scores => new Mean=75, new SD=13",
+          "right_example": "Shifting all points equally preserves gaps between points => new Mean=75, new SD stays 8!",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果全班每个人都同时加 5 分，最高分和最低分之间的差距变大了吗？",
+            "en-US": "If everyone in class gets +5 bonus points, did the gap between any two students change?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SD-02",
+          "i18n_label": {
+            "zh-Hans": "把方差与标准差混淆，或数据乘以 k 后误把方差也只乘 k 而非 k^2",
+            "zh-Hant-HK": "混淆方差與標準差，或數據乘 k 後忘記方差須乘 k^2",
+            "en-US": "Multiplying variance by k instead of k^2 when scaling data by k",
+            "en-HK": "Forgetting that variance scales by k^2 while standard deviation scales by |k|"
+          },
+          "wrong_example": "Multiply all data by 3 => variance multiplies by 3",
+          "right_example": "SD multiplies by 3; Variance = SD^2 multiplies by 3^2 = 9",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "方差是离差“平方”的均值，每个离差放大 3 倍后，平方放大几倍？",
+            "en-US": "Since variance averages SQUARED deviations, when every deviation triples, what happens to its square?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSS-ID.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-STAT-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-DS2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.stat.scatter_linear_regression_residuals",
+      "domain": "STAT",
+      "subdomain": "bivariate_data",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "G11", "HK": "S5-S6 (M1)", "US_STD": "G8-G9", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "散点图、线性回归方程、相关系数 r 与残差分析", "summary": "在散点图中解读回归线斜率/截距、相关系数 r 强度与方向，用残差 (实际 - 预测) 检验线性拟合优度，区分相关与因果。", "key_terms": ["散点图", "线性回归", "残差", "相关非因果"] },
+        "zh-Hant-HK": { "title": "散點圖、最佳擬合直線、相關係數與殘差", "summary": "解讀散點圖與線性回歸斜率、相關係數 r 及殘差（實測減預測），區分相關性與因果關係。", "key_terms": ["散點圖", "線性回歸", "殘差", "相關係數"] },
+        "en-US": { "title": "Scatter Plots, Linear Regression, Correlation r & Residuals", "summary": "Interpret slope/intercept of least-squares lines, correlation r, and residual plots (actual - predicted), distinguishing correlation from causation.", "key_terms": ["scatter plot", "line of best fit", "residual", "correlation vs causation"] },
+        "en-HK": { "title": "Scatter Diagrams, Linear Regression & Residuals", "summary": "Interpret lines of best fit, correlation strength, and residuals while avoiding causation fallacies.", "key_terms": ["scatter diagram", "correlation", "residual"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.slope_intercept_form", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "回归方程斜率与截距的语境解读直接依赖一次函数", "en-US": "Interpreting regression lines builds directly on slope and y-intercept." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-REG-01",
+          "i18n_label": {
+            "zh-Hans": "把强相关性（如 |r| = 0.92）直接等同于因果关系，或混淆 r 符号与关联强弱",
+            "zh-Hant-HK": "把高相關係數誤當因果關係，或以為 r = -0.9 比 r = +0.5 相關性更弱",
+            "en-US": "Concluding correlation implies causation, or thinking r = -0.9 is weaker than r = +0.5",
+            "en-HK": "Confusing negative correlation strength with weak correlation"
+          },
+          "wrong_example": "r = -0.92 is weaker than r = +0.60 because -0.92 < 0.60",
+          "right_example": "Strength depends on |r|: |-0.92| = 0.92 is MUCH stronger (tighter linear fit) than 0.60",
+          "root_prereq_guid": "core.math.num.absolute_value_number_line",
+          "socratic_probe": {
+            "zh-Hans": "相关系数 r 的正负号表示倾斜方向，还是表示点贴合直线的紧密程度？",
+            "en-US": "What does the negative sign in r = -0.92 tell us about the scatter plot versus the number 0.92?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-REG-02",
+          "i18n_label": {
+            "zh-Hans": "计算残差时写成“预测值 - 实际值”（符号写反）",
+            "zh-Hant-HK": "計算殘差時寫反成「預測值減實測值」",
+            "en-US": "Computing residual as (predicted - actual) instead of (actual - predicted)",
+            "en-HK": "Reversing the sign of residuals"
+          },
+          "wrong_example": "Actual y = 12, Predicted ŷ = 10 => residual = 10 - 12 = -2",
+          "right_example": "Residual = Actual - Predicted = 12 - 10 = +2 (point lies ABOVE the line)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "实际点 (12) 在回归预测直线 (10) 的上方还是下方？在上方时残差应该是正还是负？",
+            "en-US": "Is the actual data point (12) above or below the predicted line (10)? Should its residual be positive or negative?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSS-ID.B.6" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSS-ID.C.9" },
+        { "region": "US", "framework": "US-CA-CMF-2023", "code": "CA-DATA-ALG1" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-STAT-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.stat.basic_compound_probability",
+      "domain": "STAT",
+      "subdomain": "probability",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9 S1 / G10", "HK": "S3 / S5 (HKDSE)", "US_STD": "G7 / G10", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "古典概型、对立事件、独立事件与条件概率入门", "summary": "熟练运用补集思想 P(A') = 1 - P(A)、放回/不放回抽样树状图与条件概率 P(A|B) = P(A∩B)/P(B)。", "key_terms": ["古典概型", "对立事件", "独立事件", "条件概率"] },
+        "zh-Hant-HK": { "title": "古典概率、互補事件、獨立事件與條件概率", "summary": "運用互補事件 P(A') = 1 - P(A)、樹形圖（放回與不放回）及條件概率求解複合概率。", "key_terms": ["概率", "互補事件", "獨立事件", "條件概率"] },
+        "en-US": { "title": "Basic, Complementary, Compound & Conditional Probability", "summary": "Compute probabilities using complements (at least one), with/without replacement trees, independence, and conditional probability P(A|B).", "key_terms": ["complement", "independent events", "conditional probability", "without replacement"] },
+        "en-HK": { "title": "Probability, Complementary, Independent & Conditional Events", "summary": "Solve compound probability problems using complements, tree diagrams, and conditional probability.", "key_terms": ["complementary event", "independent events", "conditional probability"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.fraction_operations", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "复合概率计算依赖分数乘加约分", "en-US": "Compound probability relies on multiplying and adding fractions." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PROB-01",
+          "i18n_label": {
+            "zh-Hans": "计算“至少发生一次”时直接把两次概率相加（甚至超过 1），未用对立事件 1 - P(都不发生)",
+            "zh-Hant-HK": "計算「至少出現一次」時把每次概率直接相加而非用 1 減去全部不發生的概率",
+            "en-US": "Adding probabilities for 'at least one' across independent trials (e.g., 1/2 + 1/2 = 1 for two coin flips)",
+            "en-HK": "Adding individual probabilities for 'at least one' instead of using 1 - P(none)"
+          },
+          "wrong_example": "Flipping 2 coins: P(at least one head) = 1/2 + 1/2 = 1",
+          "right_example": "1 - P(TT) = 1 - (1/2)(1/2) = 3/4 (double-counted HH!)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "连抛两次硬币有没有可能两次都是反面（TT）？既然有可能，至少一次正面的概率可能是 100% 吗？",
+            "en-US": "Is it possible to get Tails both times (TT)? If so, can P(at least one Head) equal 1?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PROB-02",
+          "i18n_label": {
+            "zh-Hans": "不放回抽样时忘记将第二次抽样的分子和分母减 1",
+            "zh-Hant-HK": "不放回抽樣時忘記將第二次抽樣的分母（及分子）減 1",
+            "en-US": "Treating sampling WITHOUT replacement as independent (not reducing denominator on the second draw)",
+            "en-HK": "Forgetting to decrement remaining items when drawing without replacement"
+          },
+          "wrong_example": "3 red, 7 blue, draw 2 red without replacement => (3/10) × (3/10)",
+          "right_example": "(3/10) × (2/9) = 1/15",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "第一次已经抽走 1 个红球且不放回，袋子里现在还剩几个红球？总共还剩几个球？",
+            "en-US": "After drawing 1 red ball and NOT putting it back, how many red balls and total balls remain?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSS-CP.A.2" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSS-CP.B.6" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-PROB-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-DS3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.disc.counting_principles_inclusion_exclusion",
+      "domain": "DISC",
+      "subdomain": "combinatorics",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G11 / 竞赛", "HK": "S5 (HKDSE)", "US_STD": "G11 / AMC 8", "US_ACC": "G7 (AoPS/AMC 8)" },
+      "i18n": {
+        "zh-Hans": { "title": "分类加法/分步乘法计数原理与容斥原理", "summary": "准确辨别分类相加与分步相乘，运用补集计数与二/三集合容斥原理 |A∪B| = |A| + |B| - |A∩B| 杜绝重复计数。", "key_terms": ["加法原理", "乘法原理", "容斥原理", "补集计数"] },
+        "zh-Hant-HK": { "title": "加法與乘法計數原理及容斥原理", "summary": "分辨分類相加與分步相乘，並運用互補計數與容斥原理避免重複或遺漏。", "key_terms": ["計數原理", "容斥原理", "溫氏圖"] },
+        "en-US": { "title": "Fundamental Counting Principles & Inclusion-Exclusion", "summary": "Distinguish casework (addition) from sequential choices (multiplication) and apply complementary counting and Inclusion-Exclusion |A ∪ B| = |A| + |B| - |A ∩ B|.", "key_terms": ["counting principle", "casework", "inclusion-exclusion", "complementary counting"] },
+        "en-HK": { "title": "Addition/Multiplication Rules & Inclusion-Exclusion", "summary": "Apply addition/multiplication principles, complementary counting, and Venn-diagram inclusion-exclusion.", "key_terms": ["counting rules", "inclusion-exclusion", "Venn diagram"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.2, "rationale": { "zh-Hans": "离散计数基于整数加减乘运算", "en-US": "Builds directly on integer arithmetic and set logic." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-COUNT-01",
+          "i18n_label": {
+            "zh-Hans": "对有重叠的两个集合直接相加而忘记减去交集重复部分",
+            "zh-Hant-HK": "對重疊集合直接相加而忘記減去重複計算的交集",
+            "en-US": "Overcounting overlapping sets by adding |A| + |B| without subtracting |A ∩ B|",
+            "en-HK": "Forgetting to subtract the intersection in inclusion-exclusion"
+          },
+          "wrong_example": "Multiples of 2 or 3 up to 12: 6 + 4 = 10",
+          "right_example": "Multiples of 6 (6, 12) were counted TWICE => 6 + 4 - 2 = 8",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "数字 6 和 12 既是 2 的倍数又是 3 的倍数，在 6 + 4 里它们被数了几次？",
+            "en-US": "How many times were the numbers 6 and 12 counted in 6 + 4?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-COUNT-02",
+          "i18n_label": {
+            "zh-Hans": "混淆“分步完成一件事（乘法）”与“分类独立完成（加法）”",
+            "zh-Hant-HK": "混淆分步相乘與分類相加計數原理",
+            "en-US": "Adding instead of multiplying sequential independent choices (or multiplying mutually exclusive cases)",
+            "en-HK": "Mixing up the addition rule and multiplication rule of counting"
+          },
+          "wrong_example": "3 shirts and 4 pants => 3 + 4 = 7 outfits",
+          "right_example": "Choosing a shirt AND pants is two sequential steps => 3 × 4 = 12 outfits",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "每选 1 件上衣都能配 4 条裤子，3 件上衣一共能配出多少套？",
+            "en-US": "For EACH of the 3 shirts, how many pant choices pair with it?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AOPS-AMC", "code": "AMC8-COUNT-1" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-COUNT-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-DS3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.disc.permutations_combinations",
+      "domain": "DISC",
+      "subdomain": "combinatorics",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (AoPS/AMC 8)" },
+      "i18n": {
+        "zh-Hans": { "title": "排列 P(n,r) 与组合 C(n,r) 及消序除法", "summary": "精准辨别顺序是否重要（排列 vs 组合），理解 C(n,r) = P(n,r)/r! 的消序本质，处理相邻捆绑与不相邻插空问题。", "key_terms": ["排列", "组合", "顺序敏感", "消序"] },
+        "zh-Hant-HK": { "title": "排列 (nPr) 與組合 (nCr)", "summary": "辨別次序是否影響結果，熟練運用 nPr 及 nCr 解決排隊、分組及限制位置問題。", "key_terms": ["排列", "組合", "階乘"] },
+        "en-US": { "title": "Permutations (nPr) & Combinations (nCr)", "summary": "Distinguish order-sensitive permutations from order-insensitive combinations, understanding division by r! to remove overcounting.", "key_terms": ["permutation", "combination", "factorial", "overcounting"] },
+        "en-HK": { "title": "Permutations & Combinations", "summary": "Apply nPr and nCr accurately to ordered arrangements and unordered selections.", "key_terms": ["permutation", "combination", "factorial"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.disc.counting_principles_inclusion_exclusion", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "排列组合均由分步乘法与消序除法导出", "en-US": "Derived directly from the multiplication principle and dividing out symmetry." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PERM-01",
+          "i18n_label": {
+            "zh-Hans": "选无区分身份的委员会/握手问题错用排列（未除以 r! 消序）",
+            "zh-Hant-HK": "無次序之分的選組問題錯用排列 nPr 而忘除以 r!",
+            "en-US": "Using permutations instead of combinations when order does not matter (committees, handshakes)",
+            "en-HK": "Applying nPr to unordered committee selection problems"
+          },
+          "wrong_example": "Choose a 3-person committee from 8 students => 8 × 7 × 6 = 336",
+          "right_example": "{Alice, Bob, Cara} is the SAME committee in any order => 336 / 3! = C(8,3) = 56",
+          "root_prereq_guid": "core.math.disc.counting_principles_inclusion_exclusion",
+          "socratic_probe": {
+            "zh-Hans": "选出“小明、小红、小刚”组成委员会，和选出“小刚、小明、小红”是不是同一个委员会？",
+            "en-US": "Is the committee {Alice, Bob, Cara} different from {Cara, Alice, Bob}?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PERM-02",
+          "i18n_label": {
+            "zh-Hans": "带重复字母排列（如 MISSISSIPPI）未除以各重复字母的阶乘",
+            "zh-Hant-HK": "含相同物件排列忘記除以相同物件個數的階乘",
+            "en-US": "Forgetting to divide by identical-item factorials in arrangements with repeated objects",
+            "en-HK": "Overcounting permutations of words containing identical letters"
+          },
+          "wrong_example": "Arrangements of 'BOOK' = 4! = 24",
+          "right_example": "The two O's are identical => 4! / 2! = 12",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把 BOOK 里的两个 O 互换位置，得到的单词看起来有任何区别吗？",
+            "en-US": "If you swap the two O's in BOOK, do you get a different word?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSS-CP.B.9" },
+        { "region": "US", "framework": "US-AOPS-AMC", "code": "AMC8-COUNT-2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-COUNT-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-DS3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.disc.divisibility_modular_arithmetic",
+      "domain": "DISC",
+      "subdomain": "number_theory",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G6-G8 (竞赛)", "HK": "S1-S3 (竞赛)", "US_STD": "Enrichment", "US_ACC": "G7 (AoPS/AMC 8)" },
+      "i18n": {
+        "zh-Hans": { "title": "整除特征、因数个数公式与同余算术入门", "summary": "掌握 2/3/4/5/8/9/11 整除判别、由质因数分解求正因数总数 ∏(e_i + 1)，及同余加乘幂求个位/余数。", "key_terms": ["整除性", "因数个数公式", "同余 mod", "周期余数"] },
+        "zh-Hant-HK": { "title": "整除性、因數個數與同餘算術入門", "summary": "掌握常見整除判別、由質因數分解計正因數數目，並運用同餘 (mod) 求高次冪餘數與末位數。", "key_terms": ["整除性", "因數個數", "同餘"] },
+        "en-US": { "title": "Divisibility Rules, Divisor Counting & Modular Arithmetic Basics", "summary": "Apply divisibility tests (3, 4, 8, 9, 11), count positive divisors via ∏(e_i + 1), and use modular arithmetic to find remainders and units digits.", "key_terms": ["divisibility", "number of divisors", "modular arithmetic", "units digit"] },
+        "en-HK": { "title": "Divisibility, Counting Divisors & Modular Arithmetic", "summary": "Use prime factorization to count divisors and apply modular congruence to compute remainders of large powers.", "key_terms": ["divisibility", "divisor count", "modular arithmetic"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.prime_factorization_gcf_lcm", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "正因数个数与合数整除拆分完全依赖质因数分解", "en-US": "Divisor counting and composite divisibility rules rely on prime factorization." } },
+        { "target_guid": "core.math.disc.counting_principles_inclusion_exclusion", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "∏(e_i+1) 本质是对每个质因子指数选择的分步乘法计数", "en-US": "∏(e_i + 1) applies the multiplication counting principle to prime exponent choices." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-MOD-01",
+          "i18n_label": {
+            "zh-Hans": "求正因数个数忘记把每个质因子的指数加 1（漏算指数取 0 的情况）",
+            "zh-Hant-HK": "計算正因數數目時忘記把每個質因數的指數加 1",
+            "en-US": "Multiplying exponents directly instead of (e_i + 1) when counting positive divisors",
+            "en-HK": "Forgetting the +1 (for exponent 0) in the divisor-counting formula"
+          },
+          "wrong_example": "12 = 2^2 · 3^1 => number of divisors = 2 × 1 = 2",
+          "right_example": "Exponents of 2 can be {0,1,2} (3 choices), of 3 can be {0,1} (2 choices) => (2+1)(1+1) = 6 divisors",
+          "root_prereq_guid": "core.math.num.prime_factorization_gcf_lcm",
+          "socratic_probe": {
+            "zh-Hans": "12 的因数中，因子 2 的次方可以取 0（即不含 2，如 1 和 3）吗？所以 2^2 共有几种选法？",
+            "en-US": "Can a divisor of 12 have zero factors of 2 (like 1 or 3)? How many exponent choices exist from 0 up to 2?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-MOD-02",
+          "i18n_label": {
+            "zh-Hans": "把“能被 6 整除”错当成“能被 2 或 3 整除”，或把不互质因数（如 4 和 6）当作整除 24 的充分条件",
+            "zh-Hant-HK": "誤以為能同時被 4 及 6 整除的數必能被 24 整除（忽略 4 與 6 不互質）",
+            "en-US": "Assuming divisibility by 4 and 6 guarantees divisibility by 24 (ignoring gcd(4,6) ≠ 1)",
+            "en-HK": "Multiplying non-coprime divisors when testing divisibility"
+          },
+          "wrong_example": "Divisible by 4 and 6 => divisible by 24",
+          "right_example": "Counterexample: 12! Must split into COPRIME factors (e.g., 24 = 3 × 8 with gcd(3,8)=1)",
+          "root_prereq_guid": "core.math.num.prime_factorization_gcf_lcm",
+          "socratic_probe": {
+            "zh-Hans": "12 能同时被 4 和 6 整除，但 12 能被 24 整除吗？应该把 24 拆成哪两个互质的数？",
+            "en-US": "Test 12: it is divisible by both 4 and 6, yet is it divisible by 24? What coprime pair multiplies to 24?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AOPS-AMC", "code": "AMC8-NT-1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G6-NT-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.disc.diophantine_amc_problem_solving",
+      "domain": "DISC",
+      "subdomain": "number_theory",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "create",
+      "typical_grade_span": { "CN": "G7-G9 (拔高)", "HK": "S3-S4 (竞赛)", "US_STD": "Enrichment", "US_ACC": "G7-G8 (AoPS/AMC 8-10)" },
+      "i18n": {
+        "zh-Hans": { "title": "整数不定方程（Simon's Favorite Factoring Trick 等）与竞赛策略", "summary": "综合运用同余缩小范围、配凑因式分解 xy + ax + by = c ⇒ (x+b)(y+a) = c + ab 及极端原理求解整数解问题。", "key_terms": ["不定方程", "因式配凑 SFFT", "整数约束"] },
+        "zh-Hant-HK": { "title": "整數不定方程與競賽綜合策略", "summary": "運用同餘限制與配湊因式分解 (x + b)(y + a) = k 求解正整數不定方程及 AMC 綜合題。", "key_terms": ["不定方程", "配湊因式", "整數解"] },
+        "en-US": { "title": "Diophantine Equations (SFFT) & AMC Problem-Solving Strategies", "summary": "Solve integer equations using modular bounds and Simon's Favorite Factoring Trick (xy + ax + by + ab = (x + b)(y + a)) plus systematic casework.", "key_terms": ["Diophantine equation", "Simon's Favorite Factoring Trick", "integer solutions"] },
+        "en-HK": { "title": "Integer Diophantine Equations & Competition Strategies", "summary": "Solve integer equations via factoring tricks, parity/modular constraints, and divisor enumeration.", "key_terms": ["Diophantine equation", "factorization trick", "integer solutions"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.factoring_by_grouping", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "SFFT 配凑因式分解直接基于四项分组分解", "en-US": "Simon's Favorite Factoring Trick adds ab to enable 2+2 grouping." } },
+        { "target_guid": "core.math.disc.divisibility_modular_arithmetic", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "通过枚举常数因式对及奇偶/模筛选求解整数解", "en-US": "Enumerates integer factor pairs and filters by parity/mod." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-DIOPH-01",
+          "i18n_label": {
+            "zh-Hans": "看到 1 个方程 2 个未知数就断定“缺少条件无解”（忽略正整数约束可产生有限解）",
+            "zh-Hant-HK": "見一條方程兩個未知數便斷言條件不足，忽略整數約束可鎖定有限解",
+            "en-US": "Assuming 1 equation in 2 variables cannot be solved even when restricted to positive integers",
+            "en-HK": "Ignoring integrality constraints that collapse infinitely many real solutions to finitely many integer solutions"
+          },
+          "wrong_example": "3x + 5y = 22 (positive integers) => 'not enough information'",
+          "right_example": "Testing y = 1, 2, 3, 4 shows unique positive integer solution (x, y) = (4, 2)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "实数解确实有无穷多个，但如果题目限定 x 和 y 必须是正整数，5y 最大能到多少？",
+            "en-US": "Over the reals there are infinitely many solutions — but if x and y must be POSITIVE INTEGERS, how many values can y take?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-DIOPH-02",
+          "i18n_label": {
+            "zh-Hans": "枚举 (x + a)(y + b) = k 的因数对时漏掉负因数对（当题目问整数而非正整数时）或漏掉对称颠倒解",
+            "zh-Hant-HK": "枚舉因數對時漏計負因數對（當題目容許任意整數）或漏計交換次序之有序解",
+            "en-US": "Missing negative factor pairs (for integer solutions) or forgetting ordered swap (d, k/d) vs (k/d, d)",
+            "en-HK": "Omitting negative divisor pairs or ordered pairs when solving factored Diophantine equations"
+          },
+          "wrong_example": "(x - 1)(y - 1) = 6 (integers) => listing only (1,6) and (2,3)",
+          "right_example": "Include reversed pairs (6,1), (3,2) AND negative pairs (-1,-6), (-6,-1), (-2,-3), (-3,-2) when all integers allowed",
+          "root_prereq_guid": "core.math.disc.divisibility_modular_arithmetic",
+          "socratic_probe": {
+            "zh-Hans": "题目问的是有序整数对 (x, y) 还是正整数对？(-2)×(-3) 也等于 +6，它给出的 x, y 满足条件吗？",
+            "en-US": "Does (-2)(-3) = 6 produce valid integer solutions for x and y?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AOPS-AMC", "code": "AMC10-NT-2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-NT-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    }
+  ]
+}

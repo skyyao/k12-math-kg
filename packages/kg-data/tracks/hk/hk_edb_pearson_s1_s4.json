@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "hk-edb-pearson-s1-s4",
+  "version": "0.1.0",
+  "region": "HK",
+  "subject": "math",
+  "publisher": "Pearson Longman Hong Kong",
+  "series_name": "Mathematics in Action (S1–S4 Compulsory, EDB / HKDSE Aligned)",
+  "edition_year": 2024,
+  "default_locale": "zh-Hant-HK",
+  "supported_locales": ["zh-Hant-HK", "en-HK", "zh-Hans", "en-US"],
+  "grade_band": ["S1", "S2", "S3", "S4"],
+  "pacing_tier": "standard",
+  "i18n_name": {
+    "zh-Hans": "中国香港 EDB / 培生《数学与生活》(S1–S4 HKDSE 必修)",
+    "zh-Hant-HK": "香港 EDB / 培生《數學與生活》(中一至中四 HKDSE 必修部分)",
+    "en-US": "Hong Kong EDB / Pearson Mathematics in Action (S1–S4 HKDSE Compulsory)",
+    "en-HK": "Hong Kong EDB / Pearson Mathematics in Action (S1–S4 HKDSE Compulsory)"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "hk_dse_math_compulsory",
+      "i18n_label": {
+        "zh-Hans": "香港中学文凭试（HKDSE 数学必修）",
+        "zh-Hant-HK": "香港中學文憑試（HKDSE 數學必修部分）",
+        "en-US": "HKDSE Mathematics (Compulsory Part)",
+        "en-HK": "HKDSE Mathematics (Compulsory Part)"
+      },
+      "typical_month": 4,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "HK-S1-S2",
+      "grade_label": "S1–S2 (中一至中二)",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "中一至中二：有向数、方程、恒等式与因式分解、联立方程、公式主项、毕氏定理与根式",
+        "zh-Hant-HK": "中一至中二：有向數、線性方程、恆等式與因式分解、聯立方程、公式主項變換與畢氏定理",
+        "en-US": "S1–S2: Directed Numbers, Equations, Identities, Factoring, Systems, Literal Eqs & Pythagorean",
+        "en-HK": "S1–S2: Directed Numbers, Linear Equations, Identities, Factorization, Simultaneous Eqs & Pythagoras' Theorem"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.num.integer_operations", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "S1A Ch.1" },
+        { "concept_guid": "core.math.alg.multistep_linear_eq", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "S1A Ch.3" },
+        { "concept_guid": "core.math.geo.parallel_lines_transversals", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "S1B Ch.11" },
+        { "concept_guid": "core.math.alg.special_products", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "S2A Ch.2" },
+        { "concept_guid": "core.math.alg.factoring_gcf", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "S2A Ch.2" },
+        { "concept_guid": "core.math.alg.literal_equations", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "S2A Ch.3" },
+        { "concept_guid": "core.math.alg.systems_elimination", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "S2A Ch.4" },
+        { "concept_guid": "core.math.geo.pythagorean_theorem", "target_depth": "standard", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "S2B Ch.10" },
+        { "concept_guid": "core.math.alg.simplifying_radicals", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "S2B Ch.10" }
+      ]
+    },
+    {
+      "unit_code": "HK-S3",
+      "grade_label": "S3 (中三)",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "中三：一元一次不等式、指数律、十字相乘分解、四边形演绎、坐标斜率与三角比",
+        "zh-Hant-HK": "中三：一元一次不等式、指數定律、二次多項式因式分解、四邊形證明、斜率與三角比",
+        "en-US": "S3: Linear Inequalities, Exponent Laws, Trinomial Factoring, Quadrilaterals, Slope & Trig",
+        "en-HK": "S3: Linear Inequalities, Laws of Indices, Cross-Method Factorization, Quadrilaterals, Slope & Trig Ratios"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.linear_inequalities_sign_flip", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "S3A Ch.1" },
+        { "concept_guid": "core.math.alg.zero_negative_exponents", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "S3A Ch.3" },
+        { "concept_guid": "core.math.alg.factoring_trinomials_general", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "S3A Ch.4" },
+        { "concept_guid": "core.math.geo.quadrilateral_properties", "target_depth": "standard", "required_styles": ["two_column_proof", "diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "S3A Ch.5" },
+        { "concept_guid": "core.math.alg.parallel_perpendicular_lines", "target_depth": "standard", "required_styles": ["procedural", "graphing"], "calculator_policy": "scientific", "textbook_ref": "S3B Ch.8" },
+        { "concept_guid": "core.math.geo.right_triangle_trig", "target_depth": "honors", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "S3B Ch.9-10" },
+        { "concept_guid": "core.math.stat.basic_compound_probability", "target_depth": "standard", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "S3B Ch.12" }
+      ]
+    },
+    {
+      "unit_code": "HK-S4-DSE",
+      "grade_label": "S4 (中四 HKDSE 核心)",
+      "sequence_order": 3,
+      "i18n_title": {
+        "zh-Hans": "中四 HKDSE：一元二次方程与复数、函数与二次极值、余式/因式定理、有理指数、对数与圆性质",
+        "zh-Hant-HK": "中四 HKDSE：一元二次方程與複數、二次函數配方法、餘式與因式定理、指數對數與圓基本性質",
+        "en-US": "S4 HKDSE: Quadratics & Complex Numbers, Functions, Remainder/Factor Theorems, Logs & Circles",
+        "en-HK": "S4 HKDSE: Quadratic Equations, Complex Numbers, Polynomials (Remainder/Factor), Logs & Circles"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.quad_formula", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "4A Ch.1" },
+        { "concept_guid": "core.math.alg.quad_discriminant_roots", "target_depth": "ap_dse_extended", "required_styles": ["parametric_discussion"], "calculator_policy": "scientific", "textbook_ref": "4A Ch.1" },
+        { "concept_guid": "core.math.alg.complex_numbers_operations", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "4A Ch.1 (NF)" },
+        { "concept_guid": "core.math.alg.quad_completing_the_square", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "4A Ch.2" },
+        { "concept_guid": "core.math.alg.function_definition_notation", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "graphing"], "calculator_policy": "scientific", "textbook_ref": "4A Ch.3" },
+        { "concept_guid": "core.math.alg.polynomial_long_synthetic_division", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "4A Ch.4" },
+        { "concept_guid": "core.math.alg.remainder_factor_theorems", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "4A Ch.4" },
+        { "concept_guid": "core.math.alg.rational_exponents", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "4B Ch.6" },
+        { "concept_guid": "core.math.alg.logarithm_definition_conversion", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "4B Ch.7" },
+        { "concept_guid": "core.math.alg.logarithm_properties", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "4B Ch.7" },
+        { "concept_guid": "core.math.alg.exp_log_equations", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "4B Ch.7" },
+        { "concept_guid": "core.math.alg.linear_quadratic_systems", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "scientific", "textbook_ref": "4B Ch.8" },
+        { "concept_guid": "core.math.geo.circle_angles_chords_tangents", "target_depth": "ap_dse_extended", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "4B Ch.10-11" }
+      ]
+    }
+  ]
+}

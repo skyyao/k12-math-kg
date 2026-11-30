@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "description": "Canonical 4-locale mathematical terminology bridge across Mainland China (zh-Hans), Hong Kong Traditional Chinese (zh-Hant-HK), US English (en-US), and Hong Kong EMI English (en-HK).",
+  "entries": [
+    { "id": "pythagorean_theorem", "zh-Hans": "勾股定理", "zh-Hant-HK": "畢氏定理", "en-US": "Pythagorean Theorem", "en-HK": "Pythagoras' Theorem" },
+    { "id": "factoring", "zh-Hans": "因式分解", "zh-Hant-HK": "因式分解", "en-US": "Factoring", "en-HK": "Factorization" },
+    { "id": "gcf", "zh-Hans": "最大公因数", "zh-Hant-HK": "最大公因數 (HCF)", "en-US": "Greatest Common Factor (GCF)", "en-HK": "Highest Common Factor (HCF)" },
+    { "id": "linear_function", "zh-Hans": "一次函数", "zh-Hant-HK": "線性函數", "en-US": "Linear Function", "en-HK": "Linear Function" },
+    { "id": "linear_systems", "zh-Hans": "二元一次方程组", "zh-Hant-HK": "聯立二元一次方程", "en-US": "Systems of Linear Equations", "en-HK": "Simultaneous Linear Equations" },
+    { "id": "literal_equation", "zh-Hans": "字母方程 / 公式变形", "zh-Hant-HK": "公式主項變換", "en-US": "Literal Equations", "en-HK": "Change of Subject of a Formula" },
+    { "id": "right_triangle_trig", "zh-Hans": "锐角三角函数", "zh-Hant-HK": "三角比", "en-US": "Right Triangle Trigonometry", "en-HK": "Trigonometric Ratios" },
+    { "id": "discriminant", "zh-Hans": "根的判别式", "zh-Hant-HK": "判別式", "en-US": "Discriminant", "en-HK": "Discriminant" },
+    { "id": "extraneous_solution", "zh-Hans": "增根", "zh-Hant-HK": "增根", "en-US": "Extraneous Solution", "en-HK": "Extraneous Root" },
+    { "id": "trapezoid", "zh-Hans": "梯形", "zh-Hant-HK": "梯形", "en-US": "Trapezoid", "en-HK": "Trapezium" },
+    { "id": "box_plot", "zh-Hans": "箱线图", "zh-Hant-HK": "框線圖", "en-US": "Box Plot (Box-and-Whisker)", "en-HK": "Box-and-Whisker Diagram" },
+    { "id": "iqr", "zh-Hans": "四分位距", "zh-Hant-HK": "四分位數間距", "en-US": "Interquartile Range (IQR)", "en-HK": "Interquartile Range (IQR)" },
+    { "id": "vieta", "zh-Hans": "根与系数的关系（韦达定理）", "zh-Hant-HK": "根與係數的關係", "en-US": "Sum & Product of Roots (Vieta's Formulas)", "en-HK": "Sum and Product of Roots" },
+    { "id": "remainder_theorem", "zh-Hans": "余式定理", "zh-Hant-HK": "餘式定理", "en-US": "Polynomial Remainder Theorem", "en-HK": "Remainder Theorem" },
+    { "id": "logarithm", "zh-Hans": "对数", "zh-Hant-HK": "對數", "en-US": "Logarithm", "en-HK": "Logarithm" }
+  ]
+}

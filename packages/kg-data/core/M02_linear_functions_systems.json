@@ -1,0 +1,663 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M02_linear_functions_systems",
+  "domain": "ALG",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "平面坐标系、一次函数与二元一次方程组",
+    "zh-Hant-HK": "直角坐標系、線性函數與聯立二元一次方程",
+    "en-US": "Coordinate Plane, Linear Functions & Systems of Equations",
+    "en-HK": "Coordinate Geometry, Linear Functions & Simultaneous Equations"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.alg.cartesian_plane_distance_midpoint",
+      "domain": "ALG",
+      "subdomain": "coordinate_geometry",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S2 / G8 S2", "HK": "S1-S3", "US_STD": "G8-G9", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "平面直角坐标系、中点与两点距离", "summary": "在四象限中读写点坐标，运用中点公式与两点间距离公式解决坐标平面几何度量问题。", "key_terms": ["平面直角坐标系", "象限", "中点公式", "距离公式"] },
+        "zh-Hant-HK": { "title": "直角坐標系、中點公式與兩點距離公式", "summary": "在四象限中表示點坐標，運用中點公式及兩點間距離公式進行坐標幾何計算。", "key_terms": ["直角坐標系", "象限", "中點公式", "距離公式"] },
+        "en-US": { "title": "Cartesian Plane, Midpoint & Distance Formula", "summary": "Plot ordered pairs across all four quadrants and calculate midpoints and Euclidean distances between coordinate points.", "key_terms": ["ordered pair", "quadrant", "midpoint formula", "distance formula"] },
+        "en-HK": { "title": "Rectangular Coordinates, Mid-Point & Distance Formula", "summary": "Locate points in four quadrants and apply the distance and mid-point formulas.", "key_terms": ["rectangular coordinates", "mid-point formula", "distance formula"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "坐标差与均值依赖正负数运算", "en-US": "Coordinate differences and averages require signed arithmetic." } },
+        { "target_guid": "core.math.alg.square_cube_roots", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "距离公式涉及平方和开方", "en-US": "The distance formula involves taking a square root." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-COORD-01",
+          "i18n_label": {
+            "zh-Hans": "混淆中点公式（相加除2）与距离公式（相减平方）的加减号",
+            "zh-Hant-HK": "混淆中點公式（相加除2）與距離公式（相減平方）的符號",
+            "en-US": "Subtracting coordinates in the midpoint formula or adding them in the distance formula",
+            "en-HK": "Swapping addition and subtraction between the mid-point and distance formulas"
+          },
+          "wrong_example": "Midpoint of (2, 4) and (8, 10) = ((8-2)/2, (10-4)/2) = (3, 3)",
+          "right_example": "Midpoint = ((2+8)/2, (4+10)/2) = (5, 7)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "2 和 8 的正中间（平均值）是 3 还是 5？求平均应该相加还是相减？",
+            "en-US": "What number is halfway between 2 and 8? Do we average two numbers by adding or subtracting?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-COORD-02",
+          "i18n_label": {
+            "zh-Hans": "描点时颠倒 (x, y) 顺序（先竖后横）",
+            "zh-Hant-HK": "標點時顛倒 (x, y) 次序",
+            "en-US": "Plotting (x, y) as (vertical, horizontal)",
+            "en-HK": "Reversing x- and y-coordinates when plotting points"
+          },
+          "wrong_example": "Plotting (3, -2) at 3 up and 2 left",
+          "right_example": "(3, -2) is 3 right along x-axis, then 2 down along y-axis",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "有序数对 (x, y) 的第一个数沿哪条坐标轴移动？",
+            "en-US": "Which axis does the first number in (x, y) move along?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.G.B.8" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-COORD-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS11" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.function_definition_notation",
+      "domain": "ALG",
+      "subdomain": "functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G8 S2 / G10", "HK": "S4 (HKDSE)", "US_STD": "G8-G9", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "函数概念、定义域、值域与 f(x) 记号", "summary": "理解每个输入恰好对应唯一输出的函数本质，掌握垂直线检验、定义域/值域与 f(a) 代入求值。", "key_terms": ["函数", "定义域", "值域", "函数记号"] },
+        "zh-Hant-HK": { "title": "函數概念、定義域、值域與 f(x) 記法", "summary": "理解每個輸入對應唯一輸出的函數定義，掌握垂線檢驗法、定義域、值域及 f(a) 求值。", "key_terms": ["函數", "定義域", "值域", "f(x) 記法"] },
+        "en-US": { "title": "Functions, Domain, Range & Function Notation", "summary": "Distinguish functions from general relations (vertical line test), determine domain/range, and evaluate f(x) for numeric and algebraic inputs.", "key_terms": ["function", "domain", "range", "function notation", "vertical line test"] },
+        "en-HK": { "title": "Concept of Functions, Domain, Range & Notation", "summary": "Understand functions as unique input-output mappings, identify domain and range, and evaluate f(a).", "key_terms": ["function", "domain", "range", "function notation"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.cartesian_plane_distance_midpoint", "strength": "soft", "encompassing_weight": 0.2, "rationale": { "zh-Hans": "函数图像在坐标系中以有序数对呈现", "en-US": "Function graphs are sets of ordered pairs (x, f(x))." } },
+        { "target_guid": "core.math.alg.combining_like_terms", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "求 f(x+h) 需熟练代入与化简代数式", "en-US": "Evaluating f(x + h) requires algebraic substitution and simplification." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FUNC-01",
+          "i18n_label": {
+            "zh-Hans": "误将 f(x) 理解为字母 f 乘以 x",
+            "zh-Hant-HK": "誤將 f(x) 當作 f 乘以 x",
+            "en-US": "Interpreting f(x) as multiplication f times x",
+            "en-HK": "Treating function notation f(x) as f × x"
+          },
+          "wrong_example": "f(3) = 12 => divide by 3 => f = 4",
+          "right_example": "f(3) = 12 means when input x = 3, the output of rule f is 12",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "f 是一个数字变量，还是一个接收输入 x 并给出输出的运算规则名字？",
+            "en-US": "Is f a number being multiplied by 3, or the name of a rule applied to the input 3?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FUNC-02",
+          "i18n_label": {
+            "zh-Hans": "误认为不同输入对应相同输出（多对一）就不是函数",
+            "zh-Hant-HK": "誤以為多對一關係不是函數",
+            "en-US": "Thinking two different x-values sharing the same y-value violates the definition of a function",
+            "en-HK": "Confusing many-to-one functions with one-to-many non-functions"
+          },
+          "wrong_example": "y = x^2 is not a function because (-2, 4) and (2, 4) share y = 4",
+          "right_example": "y = x^2 IS a function: each input x has exactly ONE output y",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "在 y = x^2 中，当你输入 x = 2 时，会不会同时冒出两个不同的 y 值？",
+            "en-US": "When you plug in x = 2 into y = x^2, how many outputs do you get?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.A.1" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FUNC-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.slope_rate_of_change",
+      "domain": "ALG",
+      "subdomain": "linear_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S2 / G10", "HK": "S3", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "直线斜率与平均变化率", "summary": "用 m = (y2 - y1)/(x2 - x1) 计算斜率，理解正/负/零/不存在（铅垂线）斜率的几何与实际意义。", "key_terms": ["斜率", "变化率", "零斜率", "斜率不存在"] },
+        "zh-Hant-HK": { "title": "直線斜率與變化率", "summary": "運用斜率公式 m = (y2 - y1)/(x2 - x1)，分辨正斜率、負斜率、零斜率及鉛垂線無定義斜率。", "key_terms": ["斜率", "變化率", "鉛垂線"] },
+        "en-US": { "title": "Slope & Average Rate of Change", "summary": "Compute slope as rise over run (Δy/Δx) from points, tables, or graphs, distinguishing zero slope from undefined vertical slope.", "key_terms": ["slope", "rate of change", "rise over run", "undefined slope"] },
+        "en-HK": { "title": "Slope of a Straight Line & Rate of Change", "summary": "Calculate the slope of a line passing through two points and interpret horizontal (0) and vertical (undefined) slopes.", "key_terms": ["slope", "gradient", "undefined slope"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.cartesian_plane_distance_midpoint", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "从坐标点提取 (x1, y1), (x2, y2)", "en-US": "Requires reading coordinate pairs accurately." } },
+        { "target_guid": "core.math.num.fraction_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "斜率常为分数并需约分", "en-US": "Slopes are ratios requiring sign and fraction simplification." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SLOPE-01",
+          "i18n_label": {
+            "zh-Hans": "斜率分子分母颠倒写成 Δx / Δy",
+            "zh-Hant-HK": "斜率公式分子分母顛倒寫成 Δx / Δy",
+            "en-US": "Computing run over rise (Δx/Δy) instead of rise over run (Δy/Δx)",
+            "en-HK": "Inverting the slope formula as (x2 - x1)/(y2 - y1)"
+          },
+          "wrong_example": "Through (1, 2) and (4, 8): m = (4-1)/(8-2) = 1/2",
+          "right_example": "m = (8-2)/(4-1) = 6/3 = 2",
+          "root_prereq_guid": "core.math.num.ratios_proportions",
+          "socratic_probe": {
+            "zh-Hans": "x 增加 3 个单位时 y 猛增了 6 个单位，这条线比较陡（斜率 2）还是比较缓（斜率 1/2）？",
+            "en-US": "When x increases by 3 and y rises by 6, is the line steep (2) or gentle (1/2)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SLOPE-02",
+          "i18n_label": {
+            "zh-Hans": "混淆水平线（斜率=0）与铅垂线（斜率不存在），或两点相减顺序不一致",
+            "zh-Hant-HK": "混淆水平線（斜率=0）與鉛垂線（斜率無定義），或兩點相減次序不一致",
+            "en-US": "Confusing zero slope with undefined slope, or subtracting points in opposite order in numerator vs denominator",
+            "en-HK": "Mixing up zero slope and undefined slope, or reversing subtraction order"
+          },
+          "wrong_example": "m = (y2 - y1)/(x1 - x2); slope of x = 4 is 0",
+          "right_example": "Keep order consistent: (y2 - y1)/(x2 - x1); x = 4 has undefined slope (division by 0)",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "在铅垂线 x = 4 上任取两点 (4, 1) 和 (4, 5)，斜率分母 Δx 等于多少？0 能做分母吗？",
+            "en-US": "For two points (4, 1) and (4, 5) on x = 4, what is the denominator Δx?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.B.6" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-LIN-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS11" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.slope_intercept_form",
+      "domain": "ALG",
+      "subdomain": "linear_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S2", "HK": "S3-S4", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "一次函数与斜截式 y = kx + b", "summary": "理解一次函数中斜率 k/m 与 y 轴截距 b 的图像与现实意义，能在解析式与直线图像间双向互化。", "key_terms": ["一次函数", "斜截式", "y轴截距"] },
+        "zh-Hant-HK": { "title": "線性函數與斜截式 y = mx + c", "summary": "理解線性函數的斜率 m 與 y 截距 c 之幾何意義，能從圖像寫出方程及由方程繪圖。", "key_terms": ["線性函數", "斜截式", "y 截距"] },
+        "en-US": { "title": "Slope-Intercept Form (y = mx + b) & Graphing Lines", "summary": "Graph linear functions using slope m and y-intercept b, and write equations from graphs or verbal rate-and-initial-value descriptions.", "key_terms": ["slope-intercept form", "y-intercept", "linear function"] },
+        "en-HK": { "title": "Slope-Intercept Form (y = mx + c) & Linear Graphs", "summary": "Identify slope and y-intercept from y = mx + c and sketch straight-line graphs.", "key_terms": ["slope-intercept form", "y-intercept", "straight line"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.slope_rate_of_change", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "系数 k/m 即直线斜率", "en-US": "Directly builds on interpreting and computing slope." } },
+        { "target_guid": "core.math.alg.function_definition_notation", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "一次函数 f(x)=mx+b 是最核心基础函数族", "en-US": "Connects linear equations to linear function notation f(x) = mx + b." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SLINT-01",
+          "i18n_label": {
+            "zh-Hans": "把方程中靠前的常数项误认为斜率，或带入 x 写进斜率里",
+            "zh-Hant-HK": "把方程排在前面的常數誤當斜率，或把 x 寫進斜率值中",
+            "en-US": "Assuming the first number is always the slope (in y = 5 - 2x) or including x in the slope",
+            "en-HK": "Identifying the constant term as slope when terms are reordered or writing slope as '-2x'"
+          },
+          "wrong_example": "In y = 5 - 2x: slope = 5, or slope = -2x",
+          "right_example": "In y = 5 - 2x = -2x + 5: slope m = -2 (a pure number), y-intercept b = 5",
+          "root_prereq_guid": "core.math.alg.slope_rate_of_change",
+          "socratic_probe": {
+            "zh-Hans": "在 y = 5 - 2x 中，x 每增加 1，y 变化多少？斜率是常数还是含 x 的式子？",
+            "en-US": "In y = 5 - 2x, by how much does y change when x increases by 1?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SLINT-02",
+          "i18n_label": {
+            "zh-Hans": "未先将方程化为 y = mx + b 就直接把 x 的系数当斜率",
+            "zh-Hant-HK": "未先化為斜截式便把一般式中 x 的係數當作斜率",
+            "en-US": "Reading the coefficient of x as slope directly from Ax + By = C without isolating y",
+            "en-HK": "Taking A as the slope in Ax + By + C = 0 instead of -A/B"
+          },
+          "wrong_example": "3x + 2y = 6 => slope = 3, y-intercept = 6",
+          "right_example": "y = (-3/2)x + 3 => slope = -3/2, y-intercept = 3",
+          "root_prereq_guid": "core.math.alg.literal_equations",
+          "socratic_probe": {
+            "zh-Hans": "在 3x + 2y = 6 中，y 被单独放在等号一边了吗？先解出 y 看看！",
+            "en-US": "Is y isolated yet in 3x + 2y = 6? Try solving for y first."
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.C.7a" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-LIN-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.point_slope_standard_forms",
+      "domain": "ALG",
+      "subdomain": "linear_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S4 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "直线方程的点斜式、一般式与截距求法", "summary": "熟练使用点斜式 y - y1 = m(x - x1) 与一般式 Ax + By = C，快速求 x/y 截距并在三种直线形式间灵活转换。", "key_terms": ["点斜式", "一般式", "x截距与y截距"] },
+        "zh-Hant-HK": { "title": "直線方程的點斜式、一般式與截距", "summary": "熟練運用點斜式 y - y1 = m(x - x1) 及一般式 Ax + By + C = 0，並快速求 x 截距與 y 截距。", "key_terms": ["點斜式", "一般式", "截距"] },
+        "en-US": { "title": "Point-Slope Form, Standard Form & Intercepts", "summary": "Write linear equations in point-slope and standard form, convert between all three forms, and find x- and y-intercepts.", "key_terms": ["point-slope form", "standard form", "x-intercept", "y-intercept"] },
+        "en-HK": { "title": "Point-Slope Form, General Form & Intercepts", "summary": "Form equations of straight lines using point-slope and general forms and determine x- and y-intercepts.", "key_terms": ["point-slope form", "general form", "x-intercept", "y-intercept"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.slope_intercept_form", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "三种直线方程形式相互等价转换", "en-US": "Extends slope-intercept form into general algebraic representations." } },
+        { "target_guid": "core.math.alg.literal_equations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "形式互化依赖等式整理与分配律", "en-US": "Converting forms requires rearranging literal linear equations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PSFORM-01",
+          "i18n_label": {
+            "zh-Hans": "代入负坐标到点斜式 y - y1 = m(x - x1) 时符号写反",
+            "zh-Hant-HK": "代入負坐標至點斜式 y - y1 = m(x - x1) 時正負號出錯",
+            "en-US": "Sign errors substituting negative coordinates into y - y1 = m(x - x1)",
+            "en-HK": "Forgetting double-negative becomes plus in point-slope form"
+          },
+          "wrong_example": "Point (-3, 2), m = 4 => y - 2 = 4(x - 3)",
+          "right_example": "y - 2 = 4(x - (-3)) => y - 2 = 4(x + 3)",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "把点 (-3, 2) 代入你写的方程，等式左右两边都等于 0 吗？",
+            "en-US": "Plug (-3, 2) into your equation: do both sides equal 0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PSFORM-02",
+          "i18n_label": {
+            "zh-Hans": "求 x 截距时误令 x = 0（混淆 x 截距与 y 截距）",
+            "zh-Hant-HK": "求 x 截距時誤設 x = 0（混淆 x 截距與 y 截距）",
+            "en-US": "Setting x = 0 instead of y = 0 when finding the x-intercept",
+            "en-HK": "Confusing the conditions y = 0 (x-intercept) and x = 0 (y-intercept)"
+          },
+          "wrong_example": "For 2x + 3y = 12: x-intercept is found by setting x = 0 => 4",
+          "right_example": "On the x-axis, y = 0 => 2x = 12 => x-intercept is 6, point (6, 0)",
+          "root_prereq_guid": "core.math.alg.cartesian_plane_distance_midpoint",
+          "socratic_probe": {
+            "zh-Hans": "x 轴上任意一点的纵坐标 y 恒等于多少？",
+            "en-US": "For any point lying on the x-axis, what is its y-coordinate?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-LE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-LINE-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.parallel_perpendicular_lines",
+      "domain": "ALG",
+      "subdomain": "linear_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S2 / G10", "HK": "S3-S4", "US_STD": "G9 (Alg 1/Geo)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "平行与垂直直线的斜率判定与求方程", "summary": "掌握平行线斜率相等（m1 = m2）与垂直线斜率互为负倒数（m1·m2 = -1），写出过定点平行/垂直直线方程。", "key_terms": ["平行斜率", "垂直斜率", "负倒数"] },
+        "zh-Hant-HK": { "title": "平行線與垂直線的斜率關係", "summary": "掌握平行線 m1 = m2 及垂直線 m1 × m2 = -1 條件，並求過定點之平行或垂直直線方程。", "key_terms": ["平行線", "垂直線", "斜率積為 -1"] },
+        "en-US": { "title": "Parallel & Perpendicular Line Slopes and Equations", "summary": "Use equal slopes for parallel lines and opposite reciprocals (m1·m2 = -1) for perpendicular lines to classify and write line equations.", "key_terms": ["parallel lines", "perpendicular lines", "opposite reciprocal"] },
+        "en-HK": { "title": "Slopes of Parallel & Perpendicular Lines", "summary": "Apply m1 = m2 for parallel lines and m1·m2 = -1 for perpendicular lines to construct equations.", "key_terms": ["parallel lines", "perpendicular lines", "negative reciprocal"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.point_slope_standard_forms", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "已知新斜率与定点需用点斜式或斜截式求直线方程", "en-US": "Requires writing a line equation given a point and derived slope." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PERP-01",
+          "i18n_label": {
+            "zh-Hans": "求垂直斜率时只取倒数忘变号，或只变号忘取倒数",
+            "zh-Hant-HK": "求垂直斜率時只取倒數忘變號，或只變號忘取倒數",
+            "en-US": "Taking only the reciprocal or only the negative (forgetting opposite reciprocal) for perpendicular slope",
+            "en-HK": "Using 1/m or -m instead of -1/m for perpendicular lines"
+          },
+          "wrong_example": "Perpendicular to m = 2/3 is m = 3/2 (or m = -2/3)",
+          "right_example": "Perpendicular to m = 2/3 is m = -3/2 (check: (2/3)(-3/2) = -1)",
+          "root_prereq_guid": "core.math.num.fraction_operations",
+          "socratic_probe": {
+            "zh-Hans": "把两条垂直直线的斜率相乘，乘积必须等于多少？",
+            "en-US": "Multiply your two slopes together: do they equal -1?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PERP-02",
+          "i18n_label": {
+            "zh-Hans": "写平行线方程时直接照抄原直线的 y 截距 b",
+            "zh-Hant-HK": "寫平行線方程時直接沿用原直線的 y 截距",
+            "en-US": "Reusing the original y-intercept instead of solving for the new line's intercept through the given point",
+            "en-HK": "Keeping the same y-intercept for a parallel line passing through a new point"
+          },
+          "wrong_example": "Parallel to y = 3x + 5 through (1, 1) => y = 3x + 5",
+          "right_example": "y - 1 = 3(x - 1) => y = 3x - 2",
+          "root_prereq_guid": "core.math.alg.point_slope_standard_forms",
+          "socratic_probe": {
+            "zh-Hans": "点 (1, 1) 在你写的直线上吗？平行线共享的是斜率还是截距？",
+            "en-US": "Does (1, 1) lie on y = 3x + 5? What property do parallel lines share, and what changes?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-GPE.B.5" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-LINE-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS11" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.systems_graphing_meaning",
+      "domain": "ALG",
+      "subdomain": "linear_systems",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G8 S2", "HK": "S2", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "二元一次方程组的图像交点与解的判定", "summary": "理解方程组的解即两直线交点，通过比较斜率与截距区分相交（唯一解）、平行（无解）与重合（无穷多解）。", "key_terms": ["直线交点", "相交", "平行无解", "重合"] },
+        "zh-Hant-HK": { "title": "聯立二元一次方程的圖像解法與解的數目", "summary": "理解聯立方程的解對應兩直線交點，並由斜率及截距分辨唯一解、無解（平行）及無窮多解（重合）。", "key_terms": ["圖像解法", "交點", "平行無解"] },
+        "en-US": { "title": "Graphical Meaning of Linear Systems & Solution Classification", "summary": "Interpret solutions of a 2×2 linear system as line intersections: intersecting (1 solution), parallel (0), and coinciding (∞).", "key_terms": ["system of equations", "intersection", "consistent", "inconsistent"] },
+        "en-HK": { "title": "Graphical Method for Simultaneous Linear Equations", "summary": "Solve simultaneous equations graphically and determine the number of solutions from slopes and intercepts.", "key_terms": ["simultaneous equations", "intersection", "number of solutions"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.parallel_perpendicular_lines", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "无解对应两直线平行但截距不同", "en-US": "Distinguishing no solution vs infinite solutions uses parallel line slope/intercept criteria." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SYSG-01",
+          "i18n_label": {
+            "zh-Hans": "认为两条直线斜率相等就一定无解（忽略重合情形）",
+            "zh-Hant-HK": "認為兩直線斜率相同必定無解（忽略重合情況）",
+            "en-US": "Assuming equal slopes always mean 'no solution' without checking y-intercepts",
+            "en-HK": "Confusing coinciding lines (infinitely many solutions) with parallel lines (no solution)"
+          },
+          "wrong_example": "y = 2x + 3 and 2y = 4x + 6 have same slope => no solution",
+          "right_example": "Both have m = 2 AND b = 3 => identical lines => infinitely many solutions",
+          "root_prereq_guid": "core.math.alg.slope_intercept_form",
+          "socratic_probe": {
+            "zh-Hans": "把 2y = 4x + 6 两边同除以 2，它和第一条直线除了斜率，截距一样吗？",
+            "en-US": "Divide 2y = 4x + 6 by 2: are the two lines separated, or literally the exact same line?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SYSG-02",
+          "i18n_label": {
+            "zh-Hans": "把方程组的解错写成单个数字而非有序数对 (x, y)",
+            "zh-Hant-HK": "把聯立方程的解錯寫成單一數值而非有序數對 (x, y)",
+            "en-US": "Giving only x (or confusing x and y intercepts) as the solution of a 2-variable system",
+            "en-HK": "Reporting only one coordinate instead of the complete intersection (x, y)"
+          },
+          "wrong_example": "Solution of system is x = 2",
+          "right_example": "Solution is the ordered pair (2, 5) satisfying BOTH equations",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "平面上的一个交点需要几个坐标来唯一确定？",
+            "en-US": "How many coordinates define a point of intersection on the xy-plane?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.C.8a" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-LIN-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA9" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.alg.systems_substitution",
+      "domain": "ALG",
+      "subdomain": "linear_systems",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S2", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "代入消元法解二元一次方程组", "summary": "将某方程中系数为 ±1 的未知数用另一未知数表示，整体带括号代入另一方程消元求解并回代。", "key_terms": ["代入消元法", "整体代入", "回代"] },
+        "zh-Hant-HK": { "title": "代入法解聯立二元一次方程", "summary": "把一條方程中某一未知數作主項，加括號代入另一條方程消元求解，再回代求另一未知數。", "key_terms": ["代入法", "聯立二元一次方程", "消元"] },
+        "en-US": { "title": "Solving Linear Systems by Substitution", "summary": "Isolate one variable in one equation and substitute the expression (in parentheses) into the other equation to solve.", "key_terms": ["substitution method", "linear system", "back-substitution"] },
+        "en-HK": { "title": "Method of Substitution for Simultaneous Equations", "summary": "Solve simultaneous linear equations by expressing one unknown in terms of the other and substituting.", "key_terms": ["method of substitution", "simultaneous equations"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.multistep_linear_eq", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "代入后需解一元一次方程", "en-US": "Substitution produces a multi-step linear equation in one variable." } },
+        { "target_guid": "core.math.alg.literal_equations", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "第一步需先用含一个字母的式子表示另一个字母", "en-US": "Isolating y in terms of x uses literal-equation skills." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SYSSUB-01",
+          "i18n_label": {
+            "zh-Hans": "把整理后的式子代回同一条原方程导致得出 0 = 0",
+            "zh-Hant-HK": "把變換後的式子代回同一條原方程導致得出 0 = 0",
+            "en-US": "Substituting an expression back into the SAME equation it came from",
+            "en-HK": "Substituting into the same equation instead of the second equation"
+          },
+          "wrong_example": "From x + y = 5 => y = 5 - x, plugged back into x + (5 - x) = 5 => 5 = 5",
+          "right_example": "Substitute y = 5 - x into the OTHER equation (e.g., 2x - y = 4)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "你用到了方程组的第二条方程吗？把一条信息代回它自己能提供新约束吗？",
+            "en-US": "Did you use the second equation yet? Substituting an equation into itself always creates an identity."
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SYSSUB-02",
+          "i18n_label": {
+            "zh-Hans": "代入多项式时未加括号导致漏乘系数或符号出错",
+            "zh-Hant-HK": "代入多項式時未加括號導致漏乘或變號錯",
+            "en-US": "Omitting parentheses around the substituted expression",
+            "en-HK": "Forgetting brackets when substituting a binomial expression"
+          },
+          "wrong_example": "y = 2x + 1 into 3x - y = 5 => 3x - 2x + 1 = 5",
+          "right_example": "3x - (2x + 1) = 5 => 3x - 2x - 1 = 5 => x = 6",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "减去的是整个 y = (2x + 1)，展开后 +1 前面应该是什么符号？",
+            "en-US": "We are subtracting ALL of y = (2x + 1): what sign should the 1 have after distributing the minus?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.C.8b" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-SYS-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.systems_elimination",
+      "domain": "ALG",
+      "subdomain": "linear_systems",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S2", "US_STD": "G8-G9", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "加减消元法解二元一次方程组", "summary": "通过方程整体乘常数使同一未知数系数相等或相反，两式相加减消去一元，高效求解标准型方程组。", "key_terms": ["加减消元法", "系数量级配平", "二元一次方程组"] },
+        "zh-Hant-HK": { "title": "消元法解聯立二元一次方程", "summary": "將方程乘以適當常數使其中一個未知數係數相等或相反，兩式加減消去未知數求解。", "key_terms": ["消元法", "加減消元", "聯立方程"] },
+        "en-US": { "title": "Solving Linear Systems by Elimination", "summary": "Scale equations to align coefficients and add or subtract equations to eliminate one variable cleanly.", "key_terms": ["elimination method", "linear combination", "scaling equations"] },
+        "en-HK": { "title": "Method of Elimination for Simultaneous Equations", "summary": "Multiply equations by suitable constants and add or subtract to eliminate one unknown.", "key_terms": ["method of elimination", "simultaneous equations"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.systems_substitution", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "理解消元与回代的核心思想", "en-US": "Shares the eliminate-and-back-substitute structure." } },
+        { "target_guid": "core.math.num.prime_factorization_gcf_lcm", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "配平系数依赖最小公倍数 LCM", "en-US": "Choosing multipliers relies on the LCM of coefficients." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SYSELIM-01",
+          "i18n_label": {
+            "zh-Hans": "两式相减时只减了第一项，后面项变成相加（符号错乱）",
+            "zh-Hant-HK": "兩式相減時後面各項忘記變號",
+            "en-US": "Subtracting the first column of terms but accidentally adding the remaining columns",
+            "en-HK": "Sign errors when subtracting a negative term in the second equation"
+          },
+          "wrong_example": "(3x + 2y = 10) - (3x - 5y = 3) => -3y = 7",
+          "right_example": "2y - (-5y) = 7y => 7y = 7 => y = 1",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "2y 减去 (-5y) 等于多少？为了避免减法出错，把第二式先乘 -1 再相加是不是更稳妥？",
+            "en-US": "What is 2y minus (-5y)? Would multiplying the second equation by -1 and adding help avoid sign slips?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SYSELIM-02",
+          "i18n_label": {
+            "zh-Hans": "方程乘常数配平时忘记乘等号右边的常数项",
+            "zh-Hant-HK": "方程乘以常數時忘記乘等號右方的常數項",
+            "en-US": "Scaling the left side of an equation while forgetting to scale the right-hand constant",
+            "en-HK": "Omitting the RHS constant when scaling an equation"
+          },
+          "wrong_example": "2x + y = 7 (×3) => 6x + 3y = 7",
+          "right_example": "2x + y = 7 (×3) => 6x + 3y = 21",
+          "root_prereq_guid": "core.math.alg.one_two_step_linear_eq",
+          "socratic_probe": {
+            "zh-Hans": "天平左边扩大为原来的 3 倍，右边保持不变还能平衡吗？",
+            "en-US": "If you triple the left side of an equation, what must you do to the right side to keep it equal?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.C.5" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.C.6" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-SYS-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.systems_word_problems",
+      "domain": "ALG",
+      "subdomain": "linear_systems",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S2", "US_STD": "G8-G9", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "二元一次方程组应用建模（双约束问题）", "summary": "在双变量情境（票价数量、溶液配比、顺水逆水、鸡兔同笼）中设双元、列双约束方程并求解验算。", "key_terms": ["双变量建模", "数量关系", "总额关系"] },
+        "zh-Hant-HK": { "title": "聯立二元一次方程應用題建模", "summary": "於雙未知數情境（票價、濃度、順逆流等）設立雙未知數並建立兩條約束方程求解。", "key_terms": ["雙未知數", "聯立方程應用題"] },
+        "en-US": { "title": "Modeling Word Problems with Linear Systems", "summary": "Model dual-constraint contexts (tickets, mixtures, wind/current, break-even) using two variables and two linear equations.", "key_terms": ["system modeling", "mixture problem", "break-even"] },
+        "en-HK": { "title": "Applications of Simultaneous Linear Equations", "summary": "Formulate and solve simultaneous equations from real-world two-unknown problems.", "key_terms": ["simultaneous equations", "word problems"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.systems_elimination", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "列式后需灵活选用代入或加减消元求解", "en-US": "Requires solving the formulated system reliably." } },
+        { "target_guid": "core.math.alg.linear_word_problems", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "延续单变量文字翻译与量纲对齐能力", "en-US": "Builds directly on translating verbal relationships into equations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SYSWP-01",
+          "i18n_label": {
+            "zh-Hans": "混合/顺逆流问题中只写速度差而忘乘时间，导致单位量纲不一致",
+            "zh-Hant-HK": "行程或濃度問題中混淆總量與單位量導致量綱不一致",
+            "en-US": "Mixing units (e.g., setting count equal to dollar value or forgetting to multiply rate by time)",
+            "en-HK": "Equating quantities with inconsistent units in mixture or motion equations"
+          },
+          "wrong_example": "Boat goes 24 km in 2 hr downstream => b + c = 24",
+          "right_example": "2(b + c) = 24 => b + c = 12 km/h",
+          "root_prereq_guid": "core.math.alg.linear_word_problems",
+          "socratic_probe": {
+            "zh-Hans": "b + c 的单位是 km/h（速度），而 24 的单位是 km（路程），少了什么因子？",
+            "en-US": "What are the units of (b + c) versus 24 km? How do speed, time, and distance relate?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SYSWP-02",
+          "i18n_label": {
+            "zh-Hans": "将同一条约束变形写成两条等价方程导致无法唯一求解",
+            "zh-Hant-HK": "誤把同一約束改寫成兩條等價方程",
+            "en-US": "Writing two restatements of the same constraint instead of two independent equations",
+            "en-HK": "Failing to identify two independent conditions for two unknowns"
+          },
+          "wrong_example": "x + y = 20 and y = 20 - x",
+          "right_example": "Equation 1 (count): x + y = 20; Equation 2 (value): 5x + 12y = 170",
+          "root_prereq_guid": "core.math.alg.systems_graphing_meaning",
+          "socratic_probe": {
+            "zh-Hans": "题目给了“总张数”和“总金额”两条独立信息，你的第二条方程用到了总金额吗？",
+            "en-US": "Does your second equation capture a genuinely different fact from the problem (like total cost vs. total count)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-CED.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-SYS-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.systems_linear_inequalities",
+      "domain": "ALG",
+      "subdomain": "linear_systems",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "二元一次不等式组与可行域（线性规划初步）", "summary": "在同一坐标系中绘制多条不等式半平面，求公共交集可行域及顶点，为线性规划与约束优化奠基。", "key_terms": ["二元一次不等式组", "可行域", "线性规划"] },
+        "zh-Hant-HK": { "title": "聯立二元一次不等式與線性規劃初步", "summary": "在坐標平面求多條二元一次不等式的公共可行區域及頂點，並求目標函數極值。", "key_terms": ["聯立線性不等式", "可行區域", "線性規劃"] },
+        "en-US": { "title": "Systems of Linear Inequalities & Feasible Regions", "summary": "Graph overlapping half-planes to identify feasible solution regions and corner vertices for constraint optimization.", "key_terms": ["system of inequalities", "feasible region", "constraints", "linear programming"] },
+        "en-HK": { "title": "Systems of Linear Inequalities & Linear Programming Intro", "summary": "Identify feasible regions defined by linear constraints and test vertices for optimal values.", "key_terms": ["feasible region", "linear programming", "constraints"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.linear_inequalities_two_var", "strength": "hard", "encompassing_weight": 0.55, "rationale": { "zh-Hans": "可行域由多个单条二元不等式半平面取交集得到", "en-US": "Feasible regions are intersections of individual half-planes." } },
+        { "target_guid": "core.math.alg.systems_elimination", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "精确求可行域顶点需解边界直线方程组", "en-US": "Finding exact corner vertices solves boundary line systems." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SYSINEQ-01",
+          "i18n_label": {
+            "zh-Hans": "将两个阴影区域的并集（任意一层阴影）误作解集，而非重叠交集",
+            "zh-Hant-HK": "把兩個陰影區的聯集誤當可行區域，而非重疊交集",
+            "en-US": "Treating any shaded region (union) as the solution rather than the double-shaded overlap (intersection)",
+            "en-HK": "Selecting the union instead of the overlapping feasible region"
+          },
+          "wrong_example": "Picking a point inside only the first inequality's shaded area",
+          "right_example": "A solution must satisfy ALL inequalities simultaneously (overlapping region)",
+          "root_prereq_guid": "core.math.alg.compound_inequalities",
+          "socratic_probe": {
+            "zh-Hans": "不等式组要求点满足“其中一条”还是“所有约束同时成立”？",
+            "en-US": "Must a point in the solution of a system satisfy just one inequality, or ALL of them at once?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SYSINEQ-02",
+          "i18n_label": {
+            "zh-Hans": "把落在虚线与实线交点处的顶点误认为包含在解集内",
+            "zh-Hant-HK": "把位於虛線與實線交點的頂點誤認屬於可行區域",
+            "en-US": "Including a boundary vertex that lies on a dashed (strict) boundary line",
+            "en-HK": "Counting a corner point on a dotted boundary line as a feasible solution"
+          },
+          "wrong_example": "Vertex (2, 3) on y > x + 1 and y ≤ -x + 5 is included",
+          "right_example": "(2, 3) fails y > x + 1 (3 > 3 is false), so it is an open vertex (excluded)",
+          "root_prereq_guid": "core.math.alg.linear_inequalities_two_var",
+          "socratic_probe": {
+            "zh-Hans": "交点 (2, 3) 满足那条虚线对应的严格不等式 y > x + 1 吗？",
+            "en-US": "Does (2, 3) make the strict inequality y > x + 1 true?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.D.12" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-INEQ-3" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "coordinate_graph" }
+    }
+  ]
+}

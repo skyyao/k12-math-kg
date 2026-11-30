@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://k12.kai.sarl/schemas/track.schema.json",
+  "title": "TextbookTrackProjection",
+  "description": "Projects canonical math concepts onto a specific regional curriculum, textbook edition, or school acceleration track without storing copyrighted textbook prose.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "track_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "region": { "$ref": "common.schema.json#/$defs/Region" },
+    "subject": { "const": "math" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "series_name": { "type": "string", "minLength": 1 },
+    "edition_year": { "type": "integer", "minimum": 2015, "maximum": 2035 },
+    "default_locale": { "$ref": "common.schema.json#/$defs/Locale" },
+    "supported_locales": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/Locale" }
+    },
+    "grade_band": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "pacing_tier": {
+      "type": "string",
+      "enum": ["standard", "accelerated", "honors_integrated", "competition"]
+    },
+    "i18n_name": { "$ref": "common.schema.json#/$defs/LocaleText" },
+    "exam_milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "milestone_id": { "type": "string", "minLength": 1 },
+          "i18n_label": { "$ref": "common.schema.json#/$defs/LocaleText" },
+          "typical_month": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "cumulative": { "type": "boolean" }
+        },
+        "required": ["milestone_id", "i18n_label", "typical_month", "cumulative"],
+        "additionalProperties": false
+      }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/TrackUnit" }
+    }
+  },
+  "required": [
+    "track_id",
+    "version",
+    "region",
+    "subject",
+    "publisher",
+    "series_name",
+    "edition_year",
+    "default_locale",
+    "supported_locales",
+    "grade_band",
+    "pacing_tier",
+    "i18n_name",
+    "exam_milestones",
+    "units"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "TrackUnit": {
+      "type": "object",
+      "properties": {
+        "unit_code": { "type": "string", "minLength": 1 },
+        "grade_label": { "type": "string", "minLength": 1 },
+        "sequence_order": { "type": "integer", "minimum": 1 },
+        "i18n_title": { "$ref": "common.schema.json#/$defs/LocaleText" },
+        "concept_mappings": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ConceptMapping" }
+        }
+      },
+      "required": ["unit_code", "grade_label", "sequence_order", "i18n_title", "concept_mappings"],
+      "additionalProperties": false
+    },
+    "ConceptMapping": {
+      "type": "object",
+      "properties": {
+        "concept_guid": { "$ref": "common.schema.json#/$defs/ConceptGuid" },
+        "target_depth": {
+          "type": "string",
+          "enum": ["foundation", "standard", "honors", "ap_dse_extended", "competition"]
+        },
+        "required_styles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "procedural",
+              "word_problem",
+              "graphing",
+              "two_column_proof",
+              "diagram_reasoning",
+              "parametric_discussion",
+              "visual_inquiry",
+              "competition_problem"
+            ]
+          }
+        },
+        "calculator_policy": {
+          "type": "string",
+          "enum": ["none", "scientific", "graphing"]
+        },
+        "textbook_ref": { "type": "string", "minLength": 1 }
+      },
+      "required": ["concept_guid", "target_depth", "required_styles", "calculator_policy"],
+      "additionalProperties": false
+    }
+  }
+}

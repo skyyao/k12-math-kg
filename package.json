@@ -1,0 +1,13 @@
+{
+  "name": "k12-math-kg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tri-Region (CN / HK / US-CA) Four-Locale K-12 Math Knowledge Graph & Schema",
+  "scripts": {
+    "validate": "python3 packages/kg-pipeline/validate.py",
+    "analyze": "python3 packages/kg-pipeline/analyze.py",
+    "test": "python3 -m unittest discover -s packages/kg-pipeline/tests -v",
+    "check:all": "npm run validate && npm run test && npm run analyze"
+  },
+  "license": "MIT"
+}

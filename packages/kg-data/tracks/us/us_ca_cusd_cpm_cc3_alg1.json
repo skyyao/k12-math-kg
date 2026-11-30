@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "us-ca-cusd-cpm-cc3-alg1",
+  "version": "0.1.0",
+  "region": "US",
+  "subject": "math",
+  "publisher": "CPM Educational Program",
+  "series_name": "Core Connections Course 3 & Core Connections Algebra (CUSD Silicon Valley)",
+  "edition_year": 2023,
+  "default_locale": "en-US",
+  "supported_locales": ["en-US", "zh-Hans"],
+  "grade_band": ["G7", "G8"],
+  "pacing_tier": "accelerated",
+  "i18n_name": {
+    "zh-Hans": "美国库比蒂诺 CUSD 标志教材：CPM Core Connections 3 & Algebra",
+    "zh-Hant-HK": "美國庫比蒂諾 CUSD 教材：CPM Core Connections 3 & Algebra",
+    "en-US": "Cupertino (CUSD) CPM Core Connections Course 3 & Algebra",
+    "en-HK": "Cupertino (CUSD) CPM Core Connections 3 & Algebra"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "cusd_placement",
+      "i18n_label": {
+        "zh-Hans": "CUSD/FUHSD 高中数学分班评估",
+        "zh-Hant-HK": "CUSD/FUHSD 高中數學分班評估",
+        "en-US": "CUSD / FUHSD High School Math Placement Benchmark",
+        "en-HK": "CUSD / FUHSD High School Math Placement"
+      },
+      "typical_month": 5,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "CPM-CC3",
+      "grade_label": "G7 (Acc) / G8 (Std)",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "CC3：多表征线性关系、方程组、相似与勾股定理、指数律",
+        "zh-Hant-HK": "CC3：多表徵線性關係、聯立方程、相似與畢氏定理、指數定律",
+        "en-US": "CC3: Multiple Representations of Linear Relations, Systems, Similarity, Pythagorean & Exponents",
+        "en-HK": "CC3: Linear Relations, Systems, Similarity, Pythagoras' Theorem & Indices"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.multistep_linear_eq", "target_depth": "standard", "required_styles": ["visual_inquiry", "procedural"], "calculator_policy": "scientific", "textbook_ref": "CC3 Ch.3 & Ch.5" },
+        { "concept_guid": "core.math.alg.slope_intercept_form", "target_depth": "standard", "required_styles": ["visual_inquiry", "graphing"], "calculator_policy": "scientific", "textbook_ref": "CC3 Ch.4 & Ch.7" },
+        { "concept_guid": "core.math.alg.systems_substitution", "target_depth": "standard", "required_styles": ["visual_inquiry", "procedural"], "calculator_policy": "scientific", "textbook_ref": "CC3 Ch.5" },
+        { "concept_guid": "core.math.geo.similarity_triangles_ratios", "target_depth": "standard", "required_styles": ["visual_inquiry", "diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "CC3 Ch.6" },
+        { "concept_guid": "core.math.alg.integer_exponent_laws", "target_depth": "standard", "required_styles": ["visual_inquiry", "procedural"], "calculator_policy": "none", "textbook_ref": "CC3 Ch.8" },
+        { "concept_guid": "core.math.geo.pythagorean_theorem", "target_depth": "standard", "required_styles": ["visual_inquiry", "diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "CC3 Ch.9" }
+      ]
+    },
+    {
+      "unit_code": "CPM-CCA",
+      "grade_label": "G8 (Acc) / G9 (Std)",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "CCA：函数、序列、线性回归、方程组、指数函数、因式分解与二次函数",
+        "zh-Hant-HK": "CCA：函數、數列、線性回歸、聯立方程、指數函數、因式分解與二次函數",
+        "en-US": "CCA: Functions, Sequences, Residuals, Systems, Exponentials, Factoring & Quadratics",
+        "en-HK": "CCA: Functions, Sequences, Regression, Systems, Exponentials & Quadratics"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.function_definition_notation", "target_depth": "standard", "required_styles": ["visual_inquiry", "graphing"], "calculator_policy": "scientific", "textbook_ref": "CCA Ch.1" },
+        { "concept_guid": "core.math.alg.arithmetic_geometric_sequences", "target_depth": "standard", "required_styles": ["visual_inquiry", "procedural"], "calculator_policy": "scientific", "textbook_ref": "CCA Ch.5" },
+        { "concept_guid": "core.math.stat.scatter_linear_regression_residuals", "target_depth": "standard", "required_styles": ["visual_inquiry", "graphing"], "calculator_policy": "graphing", "textbook_ref": "CCA Ch.6" },
+        { "concept_guid": "core.math.alg.exponential_growth_decay", "target_depth": "standard", "required_styles": ["visual_inquiry", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "CCA Ch.7" },
+        { "concept_guid": "core.math.alg.factoring_trinomials_general", "target_depth": "standard", "required_styles": ["visual_inquiry", "procedural"], "calculator_policy": "none", "textbook_ref": "CCA Ch.8" },
+        { "concept_guid": "core.math.alg.quad_formula", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "CCA Ch.9" },
+        { "concept_guid": "core.math.alg.systems_linear_inequalities", "target_depth": "standard", "required_styles": ["graphing", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "CCA Ch.9" }
+      ]
+    }
+  ]
+}

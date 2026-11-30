@@ -1,0 +1,547 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M03_exponents_radicals",
+  "domain": "ALG",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "幂运算、根式与指数函数入门",
+    "zh-Hant-HK": "指數定律、根式與指數函數入門",
+    "en-US": "Exponents, Radicals & Exponential Functions Intro",
+    "en-HK": "Laws of Indices, Surds & Exponential Functions Intro"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.alg.integer_exponent_laws",
+      "domain": "ALG",
+      "subdomain": "exponents",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "正整数幂的运算法则（同底乘除、幂的乘方、积的乘方）", "summary": "熟练运用 a^m·a^n = a^(m+n)、a^m/a^n = a^(m-n)、(a^m)^n = a^(mn) 与 (ab)^n = a^n b^n 化简单项式幂。", "key_terms": ["同底数幂", "幂的乘方", "积的乘方"] },
+        "zh-Hant-HK": { "title": "正整數指數定律", "summary": "熟練運用同底數冪乘除、冪的乘方與積的乘方四條基本指數定律化簡代數式。", "key_terms": ["指數定律", "底數", "指數"] },
+        "en-US": { "title": "Positive Integer Exponent Laws", "summary": "Apply product, quotient, power-of-a-power, and power-of-a-product rules accurately to simplify monomials.", "key_terms": ["exponent rules", "product rule", "power of a power"] },
+        "en-HK": { "title": "Laws of Positive Integral Indices", "summary": "Apply the four laws of positive integral indices to simplify monomial expressions.", "key_terms": ["laws of indices", "base", "index"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.order_of_operations", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "准确识别乘方作用的底数与括号边界", "en-US": "Requires clear understanding of base scope and parentheses." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-EXP-01",
+          "i18n_label": {
+            "zh-Hans": "混淆 a^m·a^n（指数相加）与 (a^m)^n（指数相乘）",
+            "zh-Hant-HK": "混淆 a^m·a^n（指數相加）與 (a^m)^n（指數相乘）",
+            "en-US": "Multiplying exponents in a^m·a^n or adding exponents in (a^m)^n",
+            "en-HK": "Confusing the multiplication rule and power-of-a-power rule of indices"
+          },
+          "wrong_example": "x^3 · x^4 = x^12; (x^3)^4 = x^7",
+          "right_example": "x^3 · x^4 = x^(3+4) = x^7; (x^3)^4 = x^(3×4) = x^12",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把 x^3·x^4 展开成 (x·x·x)(x·x·x·x)，数一数一共有几个 x 相乘？",
+            "en-US": "Expand x^3 · x^4 as (x·x·x)(x·x·x·x): how many factors of x are multiplied in total?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-EXP-02",
+          "i18n_label": {
+            "zh-Hans": "积的乘方忘记对数字系数同时乘方，或误将指数分配到加法 (a+b)^n",
+            "zh-Hant-HK": "積的乘方忘記對數字係數同時乘方，或誤將指數分配至加法 (a+b)^n",
+            "en-US": "Forgetting to raise numerical coefficients in (2x^3)^2 or distributing exponents over addition",
+            "en-HK": "Omitting the coefficient power in (2x^3)^2 or falsely expanding (a+b)^2 as a^2+b^2"
+          },
+          "wrong_example": "(3x^2)^2 = 3x^4; (x + 2)^3 = x^3 + 8",
+          "right_example": "(3x^2)^2 = 9x^4; exponent distributes over multiplication, NEVER addition",
+          "root_prereq_guid": "core.math.num.order_of_operations",
+          "socratic_probe": {
+            "zh-Hans": "(3x^2)^2 就是 (3x^2)(3x^2)，其中 3×3 等于多少？",
+            "en-US": "Write (3x^2)^2 as (3x^2)(3x^2): what happens to the coefficient 3?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-EXP-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.zero_negative_exponents",
+      "domain": "ALG",
+      "subdomain": "exponents",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S3", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "零指数与负整数指数幂", "summary": "理解 a^0 = 1 (a≠0) 与 a^(-n) = 1/a^n 的倒数本质，熟练化简含负指数的乘除分式为正指数形式。", "key_terms": ["零指数", "负整数指数", "倒数"] },
+        "zh-Hant-HK": { "title": "零指數與負整數指數", "summary": "理解 a^0 = 1 (a≠0) 及 a^(-n) = 1/a^n，熟練將含負指數的表達式化為正指數表示。", "key_terms": ["零指數", "負整數指數", "倒數"] },
+        "en-US": { "title": "Zero & Negative Integer Exponents", "summary": "Apply a^0 = 1 (a ≠ 0) and a^(-n) = 1/a^n to rewrite and simplify expressions using only positive exponents.", "key_terms": ["zero exponent", "negative exponent", "reciprocal"] },
+        "en-HK": { "title": "Zero & Negative Integral Indices", "summary": "Understand a^0 = 1 and a^(-n) = 1/a^n and simplify expressions into positive indices.", "key_terms": ["zero index", "negative index", "positive indices"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.integer_exponent_laws", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "零指数与负指数由同底数幂除法法则自然延拓而来", "en-US": "Derived directly from keeping the quotient rule consistent: a^n/a^n = a^0 = 1." } },
+        { "target_guid": "core.math.num.fraction_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "负指数本质是取底数倒数", "en-US": "Negative exponents correspond to reciprocals." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-NEGEXP-01",
+          "i18n_label": {
+            "zh-Hans": "误以为负指数会让数值本身变成负数",
+            "zh-Hant-HK": "誤以為負指數會使數值變成負數",
+            "en-US": "Thinking a negative exponent produces a negative number instead of a reciprocal",
+            "en-HK": "Treating a negative index as multiplying by -1"
+          },
+          "wrong_example": "2^(-3) = -8 (or -6)",
+          "right_example": "2^(-3) = 1 / 2^3 = 1/8 (positive!)",
+          "root_prereq_guid": "core.math.alg.integer_exponent_laws",
+          "socratic_probe": {
+            "zh-Hans": "观察数列 2^3=8, 2^2=4, 2^1=2, 2^0=1：每降一次幂就除以 2，那么 2^(-1) 和 2^(-3) 应该是多少？",
+            "en-US": "Follow the pattern: 2^2=4, 2^1=2, 2^0=1 (divide by 2 each step). What comes next for 2^(-1) and 2^(-3)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-NEGEXP-02",
+          "i18n_label": {
+            "zh-Hans": "误认为 a^0 = 0，或将 3x^(-2) 错写为 1/(3x^2)",
+            "zh-Hant-HK": "誤以為 a^0 = 0，或把 3x^(-2) 錯寫成 1/(3x^2)",
+            "en-US": "Evaluating a^0 = 0 or moving the coefficient 3 into the denominator in 3x^(-2)",
+            "en-HK": "Applying the negative index in 3x^(-2) to the coefficient 3 as well"
+          },
+          "wrong_example": "5^0 = 0; 3x^(-2) = 1/(3x^2)",
+          "right_example": "5^0 = 1; 3x^(-2) = 3/x^2 (exponent -2 applies only to x)",
+          "root_prereq_guid": "core.math.num.order_of_operations",
+          "socratic_probe": {
+            "zh-Hans": "在 3x^(-2) 中，3 外面有括号把 3 和 x 括在一起吗？指数 -2 只管谁？",
+            "en-US": "In 3x^(-2), is the 3 inside parentheses with x, or does -2 apply solely to x?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-EXP-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.num.scientific_notation",
+      "domain": "NUM",
+      "subdomain": "scientific_notation",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7-G8", "HK": "S3", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "科学记数法与数量级乘除运算", "summary": "将极大或极小数规范写作 a × 10^n (1 ≤ |a| < 10)，并运用指数律进行科学记数法乘除与规范化调整。", "key_terms": ["科学记数法", "数量级", "尾数范围"] },
+        "zh-Hant-HK": { "title": "科學記數法與運算", "summary": "將極大或極小數寫作 a × 10^n (1 ≤ |a| < 10)，並運用指數定律作科學記數法乘除運算。", "key_terms": ["科學記數法", "數量級"] },
+        "en-US": { "title": "Scientific Notation & Operations", "summary": "Represent very large and small numbers as a × 10^n (1 ≤ |a| < 10) and multiply, divide, or add quantities in scientific notation.", "key_terms": ["scientific notation", "order of magnitude", "normalization"] },
+        "en-HK": { "title": "Scientific Notation", "summary": "Express numbers in standard scientific notation a × 10^n and perform operations with renormalization.", "key_terms": ["scientific notation", "standard form", "index"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.zero_negative_exponents", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "极小数使用 10 的负整数次幂", "en-US": "Small decimals rely on negative powers of 10." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SCI-01",
+          "i18n_label": {
+            "zh-Hans": "乘积尾数超过 10 后重新规范化时把 10 的指数调反方向",
+            "zh-Hant-HK": "結果尾數大於或等於 10 調整時把 10 的指數加減方向弄反",
+            "en-US": "Adjusting the exponent in the wrong direction when normalizing mantissa (e.g., 12 × 10^5 -> 1.2 × 10^4)",
+            "en-HK": "Decreasing instead of increasing the index when shifting decimal left in normalization"
+          },
+          "wrong_example": "24 × 10^5 = 2.4 × 10^4",
+          "right_example": "24 × 10^5 = (2.4 × 10^1) × 10^5 = 2.4 × 10^6",
+          "root_prereq_guid": "core.math.alg.integer_exponent_laws",
+          "socratic_probe": {
+            "zh-Hans": "24 缩小了 10 倍变成 2.4，为了保持总值不变，10^5 应该扩大 10 倍还是缩小 10 倍？",
+            "en-US": "Since 24 shrank by a factor of 10 to become 2.4, what must happen to 10^5 to keep the product equal?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SCI-02",
+          "i18n_label": {
+            "zh-Hans": "把小数点前 0 的个数误当作负指数绝对值（或把 0.005 写成 5 × 10^3）",
+            "zh-Hant-HK": "把小數點後零的個數直接當成負指數而漏計首位有效數字位移",
+            "en-US": "Counting only zeros after the decimal point instead of total decimal shifts",
+            "en-HK": "Miscounting decimal shifts for numbers between 0 and 1"
+          },
+          "wrong_example": "0.004 = 4 × 10^(-2)",
+          "right_example": "0.004 = 4 × 10^(-3)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "从 4.0 把小数点向左移动几位才能得到 0.004？",
+            "en-US": "How many places to the left must the decimal move from 4.0 to reach 0.004?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.A.3" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.A.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-EXP-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.square_cube_roots",
+      "domain": "ALG",
+      "subdomain": "radicals",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S2", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "平方根、算术平方根与立方根", "summary": "严格区分方程 x^2 = a 的两个平方根 (±√a) 与算术平方根符号 √a（恒非负），掌握实数范围内立方根的唯一性。", "key_terms": ["平方根", "算术平方根", "立方根", "双重非负性"] },
+        "zh-Hant-HK": { "title": "平方根、主平方根與立方根", "summary": "嚴格分辨 x^2 = a 的兩個平方根 (±√a) 與非負根號 √a，並掌握實數立方根的性質。", "key_terms": ["平方根", "立方根", "非負根"] },
+        "en-US": { "title": "Square Roots, Principal Roots & Cube Roots", "summary": "Distinguish the principal (non-negative) square root √a from solving x^2 = a (±√a), and evaluate cube roots of positive and negative numbers.", "key_terms": ["principal square root", "cube root", "perfect square"] },
+        "en-HK": { "title": "Square Roots & Cube Roots", "summary": "Understand the principal square root notation √a versus ±√a and evaluate cube roots.", "key_terms": ["square root", "principal root", "cube root"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.rational_irrational_numbers", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "非完全平方数的平方根引入无理数", "en-US": "Non-perfect-square roots connect directly to irrational numbers." } },
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "理解负数的偶次幂为正、奇次幂为负", "en-US": "Requires sign behavior of squares and cubes." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ROOT-01",
+          "i18n_label": {
+            "zh-Hans": "混淆算术平方根 √16 = 4 与方程 x^2 = 16 的解 x = ±4",
+            "zh-Hant-HK": "混淆根號值 √16 = 4 與方程 x^2 = 16 的兩個解 x = ±4",
+            "en-US": "Writing √16 = ±4 instead of +4 (principal root), or forgetting ± when solving x^2 = 16",
+            "en-HK": "Confusing the principal square root √16 = 4 with the two solutions of x^2 = 16"
+          },
+          "wrong_example": "√25 = ±5",
+          "right_example": "√25 = 5 (principal root is ALWAYS non-negative); x^2 = 25 => x = ±5",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "根号符号 √a 默认规定返回正负两个数，还是唯一非负的那个算术平方根？",
+            "en-US": "By mathematical convention, does the symbol √25 represent one non-negative number or two numbers?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ROOT-02",
+          "i18n_label": {
+            "zh-Hans": "误认为 √(x^2) 恒等于 x（忽略 x < 0 时应为 |x|）或负数无立方根",
+            "zh-Hant-HK": "誤以為 √(x^2) = x（忽略 x < 0 須為 |x|）或誤認負數無立方根",
+            "en-US": "Simplifying √(x^2) = x without absolute value, or claiming ∛(-8) is undefined",
+            "en-HK": "Forgetting √(x^2) = |x| or thinking negative numbers have no real cube root"
+          },
+          "wrong_example": "√((-5)^2) = -5; ∛(-27) is undefined",
+          "right_example": "√((-5)^2) = √25 = 5 = |-5|; ∛(-27) = -3",
+          "root_prereq_guid": "core.math.num.absolute_value_number_line",
+          "socratic_probe": {
+            "zh-Hans": "先算里面：(-5)^2 等于 25，再算 √25 等于 5 还是 -5？",
+            "en-US": "Evaluate inside first: (-5)^2 = 25, so what is √25?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-REAL-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.simplifying_radicals",
+      "domain": "ALG",
+      "subdomain": "radicals",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S2", "HK": "S2", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "最简二次根式化简", "summary": "提取被开方数中的最大完全平方因子（及变量的偶次幂）化简 √(ab) = √a·√b (a,b ≥ 0)。", "key_terms": ["最简二次根式", "完全平方因子", "被开方数"] },
+        "zh-Hant-HK": { "title": "二次根式（不盡根）化簡", "summary": "利用質因數分解抽出完全平方因數，把 √(ab) 化簡至最簡根式。", "key_terms": ["最簡根式", "不盡根", "完全平方數"] },
+        "en-US": { "title": "Simplifying Radical Expressions", "summary": "Factor out the largest perfect square (and even variable powers) to express radicals in simplest form.", "key_terms": ["simplifying radicals", "radicand", "perfect square factor"] },
+        "en-HK": { "title": "Simplifying Surds", "summary": "Simplify square-root surds by extracting perfect square factors.", "key_terms": ["surds", "simplest form", "perfect square"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.square_cube_roots", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "依赖平方根定义与非负性质", "en-US": "Relies on principal square roots." } },
+        { "target_guid": "core.math.num.prime_factorization_gcf_lcm", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "通过质因数分解寻找成对平方因子", "en-US": "Prime factorization systematically reveals squared factors." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SRAD-01",
+          "i18n_label": {
+            "zh-Hans": "误把根号分配到加法：√(a^2 + b^2) = a + b",
+            "zh-Hant-HK": "誤把根號分配至加法：√(a^2 + b^2) = a + b",
+            "en-US": "Distributing a square root across addition: √(a + b) = √a + √b",
+            "en-HK": "Falsely splitting √(a^2 + b^2) into a + b"
+          },
+          "wrong_example": "√(9 + 16) = √9 + √16 = 3 + 4 = 7",
+          "right_example": "√(9 + 16) = √25 = 5 ≠ 7 (radicals split over products, NOT sums)",
+          "root_prereq_guid": "core.math.alg.integer_exponent_laws",
+          "socratic_probe": {
+            "zh-Hans": "算一下 √(9 + 16) = √25 等于 5，而 √9 + √16 = 3 + 4 = 7，为什么不相等？",
+            "en-US": "Compute √(9 + 16) = √25 versus √9 + √16: do they match?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SRAD-02",
+          "i18n_label": {
+            "zh-Hans": "未提取最大平方因子导致化简不彻底，或提出后忘记开方",
+            "zh-Hant-HK": "未抽出最大平方因數導致化簡未徹底，或抽出後忘記開方",
+            "en-US": "Leaving a square factor inside (e.g., √72 = 2√18) or forgetting to take the square root of the extracted factor",
+            "en-HK": "Incomplete simplification of surds or extracting 36 instead of 6 from √72"
+          },
+          "wrong_example": "√72 = 36√2 or √72 = 2√18",
+          "right_example": "√72 = √(36 × 2) = 6√2",
+          "root_prereq_guid": "core.math.num.prime_factorization_gcf_lcm",
+          "socratic_probe": {
+            "zh-Hans": "2√18 里的 18 还能再分解出哪个完全平方数？36 开根号移出根号外后变成几？",
+            "en-US": "Does 18 still contain a perfect square factor greater than 1?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-RN.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-RAD-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.radical_operations_rationalizing",
+      "domain": "ALG",
+      "subdomain": "radicals",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S2", "HK": "S2 / S4", "US_STD": "G9-G11", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "二次根式四则运算与分母有理化（含共轭根式）", "summary": "先化简再合并同类二次根式，利用单根式乘除及共轭因子 (a - √b) 完成分母有理化。", "key_terms": ["同类二次根式", "分母有理化", "共轭因式"] },
+        "zh-Hant-HK": { "title": "根式四則運算與分母有理化", "summary": "化簡並合併同類不盡根，並運用共軛根式作分母有理化。", "key_terms": ["同類根式", "分母有理化", "共軛根式"] },
+        "en-US": { "title": "Operations with Radicals & Rationalizing Denominators", "summary": "Combine like radicals after simplifying, multiply radical expressions, and rationalize monomial and binomial denominators via conjugates.", "key_terms": ["like radicals", "rationalize denominator", "conjugate"] },
+        "en-HK": { "title": "Operations on Surds & Rationalization of Denominators", "summary": "Add, subtract, multiply, and rationalize surd expressions including binomial denominators using conjugates.", "key_terms": ["like surds", "rationalization", "conjugate surd"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.simplifying_radicals", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "合并同类根式前必须先化简", "en-US": "Like radicals only appear after simplifying each term." } },
+        { "target_guid": "core.math.alg.special_products", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "双项分母有理化依赖平方差公式 (a+b)(a-b)=a^2-b^2", "en-US": "Binomial rationalization uses the difference-of-squares identity." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RADOP-01",
+          "i18n_label": {
+            "zh-Hans": "不同类根式相加时误把被开方数直接相加",
+            "zh-Hant-HK": "不同類根式相加時誤將被開方數直接相加",
+            "en-US": "Adding radicands directly when adding radicals (√2 + √3 = √5)",
+            "en-HK": "Combining unlike surds by adding numbers inside the radical"
+          },
+          "wrong_example": "√2 + √3 = √5",
+          "right_example": "√2 + √3 cannot be combined (approx 1.41 + 1.73 = 3.14 ≠ √5 ≈ 2.24)",
+          "root_prereq_guid": "core.math.alg.combining_like_terms",
+          "socratic_probe": {
+            "zh-Hans": "估算一下：√2 ≈ 1.4，√3 ≈ 1.7，相加超过 3 了，而 √5 连 3 都不到，它们能相等吗？",
+            "en-US": "Estimate √2 ≈ 1.4 and √3 ≈ 1.7 (sum > 3), whereas √5 < 3: can they be equal?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RADOP-02",
+          "i18n_label": {
+            "zh-Hans": "对 1/(2 + √3) 分母有理化时只乘 √3 而非共轭因式 (2 - √3)",
+            "zh-Hant-HK": "將 1/(2 + √3) 有理化時只乘 √3 而非共軛根式 (2 - √3)",
+            "en-US": "Multiplying top and bottom of 1/(2 + √3) by √3 instead of its conjugate (2 - √3)",
+            "en-HK": "Failing to use the conjugate surd for a binomial denominator"
+          },
+          "wrong_example": "1/(2 + √3) × (√3/√3) = √3/(2 + 3)",
+          "right_example": "1/(2 + √3) × (2 - √3)/(2 - √3) = (2 - √3)/(4 - 3) = 2 - √3",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "如果用 √3 去乘 (2 + √3)，分配律展开后分母变成 2√3 + 3，根号真的消掉了吗？",
+            "en-US": "If you multiply (2 + √3) by √3, you get 2√3 + 3 — did the square root actually disappear?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-RN.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-RAD-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.rational_exponents",
+      "domain": "ALG",
+      "subdomain": "exponents",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "分数指数幂与 n 次方根互化", "summary": "理解 a^(m/n) = (n√a)^m = n√(a^m)（a > 0），将全部整数指数律统一延拓至有理数指数。", "key_terms": ["分数指数幂", "n次方根", "根式与指数互化"] },
+        "zh-Hant-HK": { "title": "有理數指數與 n 次根互化", "summary": "理解 a^(m/n) = (n√a)^m 的定義，並將指數定律推廣至有理數指數化簡計算。", "key_terms": ["有理數指數", "n 次根", "指數定律"] },
+        "en-US": { "title": "Rational Exponents & nth Roots", "summary": "Convert seamlessly between radical notation n√(a^m) and rational exponent notation a^(m/n) and simplify using exponent laws.", "key_terms": ["rational exponent", "nth root", "index of a radical"] },
+        "en-HK": { "title": "Rational Indices & nth Roots", "summary": "Define a^(m/n) in terms of nth roots and apply laws of rational indices.", "key_terms": ["rational indices", "nth root", "laws of indices"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.zero_negative_exponents", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "有理数指数直接继承全部整数指数法则", "en-US": "Extends integer exponent rules directly to fractional powers." } },
+        { "target_guid": "core.math.alg.simplifying_radicals", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "需熟练理解根式与开方运算", "en-US": "Bridges radical expressions with fractional exponents." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RATEXP-01",
+          "i18n_label": {
+            "zh-Hans": "颠倒分数指数的分子（乘方）与分母（开方根指数）",
+            "zh-Hant-HK": "顛倒分數指數的分子（次方）與分母（根指數）",
+            "en-US": "Swapping numerator (power) and denominator (root index) in a^(m/n)",
+            "en-HK": "Confusing a^(2/3) with √(a^3) instead of ∛(a^2)"
+          },
+          "wrong_example": "8^(2/3) = √(8^3)",
+          "right_example": "8^(2/3) = (∛8)^2 = 2^2 = 4 (denominator = root, numerator = power)",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "记住“树根在地下（分母是根指数）”：在 8^(2/3) 里，分母 3 代表开几次方？",
+            "en-US": "In 8^(2/3), which part of the fraction (numerator or denominator) gives the root index?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RATEXP-02",
+          "i18n_label": {
+            "zh-Hans": "误将 9^(1/2) 算成 9 × (1/2) = 4.5",
+            "zh-Hant-HK": "誤把 9^(1/2) 計成 9 × (1/2) = 4.5",
+            "en-US": "Multiplying the base by the fractional exponent instead of taking a root",
+            "en-HK": "Treating fractional index 1/2 as multiplying by 1/2"
+          },
+          "wrong_example": "16^(1/2) = 8",
+          "right_example": "16^(1/2) = √16 = 4",
+          "root_prereq_guid": "core.math.alg.integer_exponent_laws",
+          "socratic_probe": {
+            "zh-Hans": "由幂的乘方，(16^(1/2))^2 = 16^1 = 16；哪一个正数的平方等于 16？",
+            "en-US": "Since (16^(1/2))^2 = 16^1 = 16, what positive number squared equals 16?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-RN.A.1" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-RN.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-EXP-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.radical_equations_extraneous",
+      "domain": "ALG",
+      "subdomain": "radicals",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9-G10", "HK": "S4", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "无理方程（根式方程）求解与增根检验", "summary": "先孤立根式再两边乘方化为有理方程求解，并强制代回原方程检验并舍去因平方引入的增根。", "key_terms": ["根式方程", "两边平方", "增根检验"] },
+        "zh-Hant-HK": { "title": "根式方程求解與增根檢驗", "summary": "先孤立根式再兩邊平方化簡求解，並必須代回原方程剔除增根。", "key_terms": ["根式方程", "增根", "驗根"] },
+        "en-US": { "title": "Solving Radical Equations & Checking Extraneous Solutions", "summary": "Isolate the radical, raise both sides to the root's power, solve the resulting polynomial equation, and verify all candidates in the original equation.", "key_terms": ["radical equation", "extraneous solution", "isolating radical"] },
+        "en-HK": { "title": "Radical Equations & Extraneous Roots", "summary": "Solve equations involving radicals by squaring both sides and rejecting extraneous roots.", "key_terms": ["radical equation", "extraneous root"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.rational_exponents", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "支持推广到任意 n 次根式方程", "en-US": "Generalizes to rational exponent equations." } },
+        { "target_guid": "core.math.alg.quad_zero_product_factoring", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "两边平方后常得到一元二次方程", "en-US": "Squaring both sides commonly yields a quadratic equation." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RADEQ-01",
+          "i18n_label": {
+            "zh-Hans": "两边平方后忘记代回原方程检验，保留了使根号等于负数的增根",
+            "zh-Hant-HK": "兩邊平方後忘記代回原方程驗根，誤留使主平方根為負的增根",
+            "en-US": "Accepting extraneous solutions without checking them in the original equation",
+            "en-HK": "Forgetting to reject extraneous roots introduced by squaring both sides"
+          },
+          "wrong_example": "√(x + 2) = x => x = 2 or x = -1 (keeping x = -1)",
+          "right_example": "Check x = -1: √1 = 1 ≠ -1 (extraneous!); only valid root is x = 2",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "把 x = -1 代回原方程 √(x + 2) = x，左边 √1 等于 +1 还是 -1？",
+            "en-US": "Substitute x = -1 back into √(x + 2) = x: does the principal root √1 equal -1?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RADEQ-02",
+          "i18n_label": {
+            "zh-Hans": "未孤立根式就逐项平方，漏掉交叉项 2ab",
+            "zh-Hant-HK": "未孤立根式便逐項平方，遺漏中間交叉項 2ab",
+            "en-US": "Squaring term-by-term (√x + 3)^2 = x + 9 instead of isolating √x first",
+            "en-HK": "Falsely squaring each term separately without isolating the radical"
+          },
+          "wrong_example": "√x + 2 = 5 => x + 4 = 25 => x = 21",
+          "right_example": "Isolate first: √x = 3 => x = 9",
+          "root_prereq_guid": "core.math.alg.special_products",
+          "socratic_probe": {
+            "zh-Hans": "先在平方之前把 +2 移到右边，方程会简单多少？",
+            "en-US": "What happens if you subtract 2 from both sides BEFORE squaring?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-EQ-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.exponential_growth_decay",
+      "domain": "ALG",
+      "subdomain": "exponential_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S4 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "指数函数图像、水平渐近线与指数增长/衰减模型", "summary": "建立 y = a·b^x（及复利/半衰期模型 y = a(1±r)^t），对比线性恒定增量与指数恒定倍增，识别水平渐近线。", "key_terms": ["指数函数", "增长因子", "衰减因子", "水平渐近线"] },
+        "zh-Hant-HK": { "title": "指數函數圖像與指數增長／衰減模型", "summary": "建立 y = a·b^x 與複利模型，分辨線性與指數增長差異並識別水平漸近線。", "key_terms": ["指數函數", "複利", "增長因子", "漸近線"] },
+        "en-US": { "title": "Exponential Functions, Growth & Decay Modeling", "summary": "Model compound interest, half-life, and population growth via y = a·b^x = a(1 ± r)^t, distinguishing linear vs. exponential change and horizontal asymptotes.", "key_terms": ["exponential growth", "decay factor", "horizontal asymptote", "compound interest"] },
+        "en-HK": { "title": "Exponential Functions & Growth/Decay Models", "summary": "Sketch exponential functions y = a·b^x, identify horizontal asymptotes, and model growth/decay.", "key_terms": ["exponential function", "growth factor", "asymptote"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.zero_negative_exponents", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "理解 x=0 时 y=a 以及负 x 趋近渐近线 y=0", "en-US": "Explains y-intercept a·b^0 = a and decay as x -> -∞." } },
+        { "target_guid": "core.math.num.percent_change", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "增长/衰减因子 b = 1 ± r 源于连续百分比乘法因子", "en-US": "Growth/decay factors b = 1 ± r generalize successive percent change." } },
+        { "target_guid": "core.math.alg.function_definition_notation", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "分析指数函数的定义域、值域与单调性", "en-US": "Requires domain/range analysis (y > 0 for a > 0)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-EXPFN-01",
+          "i18n_label": {
+            "zh-Hans": "把衰减率 r（如每年降 15%）直接当底数 b = 0.15 而非 1 - 0.15 = 0.85",
+            "zh-Hant-HK": "把衰減率 r（如 15%）直接當成底數 b = 0.15 而非 1 - 0.15 = 0.85",
+            "en-US": "Using decay rate r = 0.15 as the base instead of decay factor b = 1 - r = 0.85",
+            "en-HK": "Confusing percentage decrease rate r with the retention factor (1 - r)"
+          },
+          "wrong_example": "Decreases by 15% per year => y = 1000(0.15)^t",
+          "right_example": "Retains 85% per year => y = 1000(0.85)^t",
+          "root_prereq_guid": "core.math.num.percent_change",
+          "socratic_probe": {
+            "zh-Hans": "如果第一年跌了 15%，那么还剩下原来的百分之多少？",
+            "en-US": "If a car loses 15% of its value in year 1, what percentage of its value REMAINS?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-EXPFN-02",
+          "i18n_label": {
+            "zh-Hans": "把 y = a·b^x 错误化简为 (ab)^x",
+            "zh-Hant-HK": "把 y = a·b^x 錯誤合併成 (ab)^x",
+            "en-US": "Multiplying initial value a by base b before applying the exponent: 3·2^x = 6^x",
+            "en-HK": "Combining coefficient a and base b into (ab)^x in violation of order of operations"
+          },
+          "wrong_example": "3 · 2^x = 6^x",
+          "right_example": "3 · 2^x ≠ 6^x (at x = 2: 3·4 = 12, whereas 6^2 = 36)",
+          "root_prereq_guid": "core.math.num.order_of_operations",
+          "socratic_probe": {
+            "zh-Hans": "代入 x = 2 比较 3·2^2 和 6^2，指数先算还是乘法先算？",
+            "en-US": "Plug in x = 2: compare 3 · 2^2 and 6^2. Which operation comes first?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-LE.A.1" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.C.7e" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-EXP-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    }
+  ]
+}

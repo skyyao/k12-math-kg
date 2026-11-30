@@ -1,0 +1,839 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M07_algebra2_bridge",
+  "domain": "ALG",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "Algebra II 核心跃迁（复数、多项式定理、分式、复合反函数、对数与数列）",
+    "zh-Hant-HK": "進階代數核心（複數、多項式定理、分式、反函數、對數與數列）",
+    "en-US": "Algebra II Core Bridge (Complex, Polynomials, Rationals, Inverses, Logs & Sequences)",
+    "en-HK": "Senior Algebra Core (Complex Numbers, Polynomials, Rationals, Logs & Sequences)"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.alg.complex_numbers_operations",
+      "domain": "ALG",
+      "subdomain": "complex_numbers",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "虚数单位 i、复数标准形 a+bi 与四则运算（含共轭除法）", "summary": "掌握 i^2 = -1、i 的周期幂、复数加减乘及利用共轭复数 (a - bi) 化简复数除法至标准形。", "key_terms": ["虚数单位 i", "复数", "共轭复数", "i的周期性"] },
+        "zh-Hant-HK": { "title": "複數概念與四則運算（a + bi）", "summary": "掌握 i^2 = -1、i 的次方規律、複數加減乘及運用共軛複數把複數除法化為標準式 a + bi。", "key_terms": ["複數", "虛數單位 i", "共軛複數"] },
+        "en-US": { "title": "Complex Numbers (a + bi), Powers of i & Operations", "summary": "Operate with complex numbers using i^2 = -1, cycle powers of i mod 4, and divide via complex conjugates into standard form a + bi.", "key_terms": ["imaginary unit i", "complex number", "complex conjugate", "standard form a+bi"] },
+        "en-HK": { "title": "Complex Numbers & Arithmetic Operations", "summary": "Perform addition, subtraction, multiplication, and division (via conjugates) on complex numbers a + bi.", "key_terms": ["complex number", "imaginary unit", "complex conjugate"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.radical_operations_rationalizing", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "复数除法共轭有理化与双项根式分母有理化结构完全同构", "en-US": "Complex division mirrors binomial conjugate rationalization." } },
+        { "target_guid": "core.math.alg.polynomial_multiplication", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "复数乘法按二项式展开并替换 i^2 = -1", "en-US": "Complex multiplication follows binomial expansion plus i^2 = -1." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-COMP-01",
+          "i18n_label": {
+            "zh-Hans": "在负数根号相乘时直接套用实数法则 √(-4)·√(-9) = √36 = +6（忘先提 i）",
+            "zh-Hant-HK": "負數根號相乘時直接相乘被開方數而忘記先抽出虛數單位 i",
+            "en-US": "Applying √a·√b = √(ab) to negative radicands without pulling out i first",
+            "en-HK": "Writing √(-4)√(-9) = √36 = 6 instead of (2i)(3i) = -6"
+          },
+          "wrong_example": "√(-4) · √(-9) = √((-4)(-9)) = √36 = +6",
+          "right_example": "Pull out i FIRST: (2i)(3i) = 6i^2 = -6",
+          "root_prereq_guid": "core.math.alg.simplifying_radicals",
+          "socratic_probe": {
+            "zh-Hans": "把 √(-4) 和 √(-9) 先改写成含 i 的形式，再把 (2i)(3i) 相乘看看得正 6 还是负 6？",
+            "en-US": "Rewrite √(-4) = 2i and √(-9) = 3i BEFORE multiplying: what is (2i)(3i)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-COMP-02",
+          "i18n_label": {
+            "zh-Hans": "计算 (a + bi)(a - bi) 时受实数平方差习惯误写成 a^2 - b^2 而非 a^2 + b^2",
+            "zh-Hant-HK": "計算共軛複數乘積時誤寫成 a^2 - b^2 而忘記 i^2 = -1 令其變為 a^2 + b^2",
+            "en-US": "Computing (a + bi)(a - bi) = a^2 - b^2 instead of a^2 + b^2",
+            "en-HK": "Forgetting that -(bi)^2 = -b^2(-1) = +b^2 in conjugate products"
+          },
+          "wrong_example": "(3 + 2i)(3 - 2i) = 9 - 4 = 5",
+          "right_example": "9 - 4i^2 = 9 - 4(-1) = 9 + 4 = 13",
+          "root_prereq_guid": "core.math.alg.special_products",
+          "socratic_probe": {
+            "zh-Hans": "9 - (2i)^2 = 9 - 4i^2，把 i^2 = -1 代进去，-4(-1) 是 +4 还是 -4？",
+            "en-US": "Expand 9 - 4i^2 and replace i^2 with -1: what is 9 - 4(-1)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-CN.A.1" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-CN.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-COMP-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.quadratics_complex_roots",
+      "domain": "ALG",
+      "subdomain": "complex_numbers",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "复数域内求解一元二次方程与共轭虚根成对定理", "summary": "当 Δ < 0 时在复数域求解一对共轭虚根 a ± bi，并理解实系数多项式虚根必共轭成对出现。", "key_terms": ["共轭虚根", "复数根", "Δ < 0"] },
+        "zh-Hant-HK": { "title": "複數根一元二次方程與共軛虛根成對", "summary": "當 Δ < 0 時以複數表示兩共軛非實根 a ± bi，並由已知虛根反推實係數二次方程。", "key_terms": ["非實根", "共軛複根"] },
+        "en-US": { "title": "Solving Quadratics with Complex Conjugate Solutions", "summary": "Solve quadratics with Δ < 0 over the complex numbers and apply the Complex Conjugate Root Theorem for real-coefficient equations.", "key_terms": ["complex roots", "conjugate pairs", "negative discriminant"] },
+        "en-HK": { "title": "Quadratic Equations with Non-Real Complex Roots", "summary": "Express non-real roots of ax^2 + bx + c = 0 in a ± bi form and reconstruct equations from conjugate roots.", "key_terms": ["non-real roots", "complex conjugate pair"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.complex_numbers_operations", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "需将 √(-k) 准确化为 i√k", "en-US": "Requires rewriting negative radicands via i." } },
+        { "target_guid": "core.math.alg.quad_discriminant_roots", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "扩展 Δ < 0 从实数域无解到复数域两共轭虚根", "en-US": "Extends Δ < 0 from 'no real roots' to 'two complex conjugate roots'." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QCOMP-01",
+          "i18n_label": {
+            "zh-Hans": "认为复数根方程对应抛物线与 x 轴相交于虚数坐标点（混淆实平面图像与复根）",
+            "zh-Hant-HK": "誤以為具複數根的拋物線仍與實數 x 軸相交",
+            "en-US": "Expecting complex roots to appear as x-intercepts on the real xy-plane",
+            "en-HK": "Thinking complex roots correspond to real x-intercepts on a Cartesian graph"
+          },
+          "wrong_example": "Drawing x^2 + 4 = 0 crossing the x-axis at 2 and -2",
+          "right_example": "y = x^2 + 4 stays strictly above the real x-axis (0 real x-intercepts; complex roots ±2i)",
+          "root_prereq_guid": "core.math.alg.quad_standard_vertex_intercept_forms",
+          "socratic_probe": {
+            "zh-Hans": "实数平面上的 x 轴只包含实数，y = x^2 + 4 的最小值是多少？它能碰到 x 轴吗？",
+            "en-US": "What is the minimum y-value of y = x^2 + 4 for real x? Can it ever touch y = 0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QCOMP-02",
+          "i18n_label": {
+            "zh-Hans": "化简 (-b ± √(-k))/(2a) 时把 i 留在根号里面（√(ki)）或漏写标准形实虚部分离",
+            "zh-Hant-HK": "把虛數單位 i 誤留在根號內，或未將分子兩項同除 2a 化為 a ± bi",
+            "en-US": "Writing √(5i) instead of i√5, or failing to divide both real and imaginary parts by 2a",
+            "en-HK": "Leaving i inside the radical sign or forgetting to split real and imaginary fractions"
+          },
+          "wrong_example": "x = (2 ± √(-12))/2 = 1 ± √(3i)",
+          "right_example": "x = (2 ± 2i√3)/2 = 1 ± i√3",
+          "root_prereq_guid": "core.math.alg.quad_formula",
+          "socratic_probe": {
+            "zh-Hans": "√(-12) = √(-1)·√12，其中 √(-1) 移出根号后变成什么？",
+            "en-US": "Split √(-12) = √(-1)·√4·√3: which factors come OUTSIDE the square root?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-CN.C.7" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-COMP-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.remainder_factor_theorems",
+      "domain": "ALG",
+      "subdomain": "polynomials_advanced",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10 (选修/拓展)", "HK": "S4 (HKDSE 核心)", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "多项式余式定理与因式定理", "summary": "理解 P(x) 除以 (ax - b) 的余数为 P(b/a)，且 (ax - b) 为因式当且仅当 P(b/a) = 0；用于快速求余数与高次因式分解。", "key_terms": ["余式定理", "因式定理", "有理根检验"] },
+        "zh-Hant-HK": { "title": "餘式定理與因式定理", "summary": "運用餘式定理 P(b/a) 快速求多項式除以 (ax - b) 的餘數，並用因式定理分解三次及高次多項式。", "key_terms": ["餘式定理", "因式定理", "高次因式分解"] },
+        "en-US": { "title": "Polynomial Remainder Theorem & Factor Theorem", "summary": "Evaluate remainders of P(x) ÷ (ax - b) directly via P(b/a) and use the Factor Theorem with the Rational Root Theorem to factor higher-degree polynomials.", "key_terms": ["Remainder Theorem", "Factor Theorem", "Rational Root Theorem"] },
+        "en-HK": { "title": "Remainder Theorem & Factor Theorem", "summary": "Find remainders using P(b/a) and factorize cubic/higher-degree polynomials via the Factor Theorem.", "key_terms": ["Remainder Theorem", "Factor Theorem"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.polynomial_long_synthetic_division", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "由除法恒等式 P(x)=(ax-b)Q(x)+R 代入 x=b/a 瞬间得证", "en-US": "Proved directly by plugging x = b/a into P(x) = (ax - b)Q(x) + R." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-REMFACT-01",
+          "i18n_label": {
+            "zh-Hans": "除以 (2x + 3) 时错代 P(3/2) 或 P(-3) 而非 P(-3/2)",
+            "zh-Hant-HK": "除以 (2x + 3) 時錯代 P(3/2) 或 P(-3) 而非 P(-3/2)",
+            "en-US": "Plugging in the wrong sign or ignoring coefficient a when applying Remainder Theorem to (ax + b)",
+            "en-HK": "Failing to solve ax + b = 0 correctly before substituting into P(x)"
+          },
+          "wrong_example": "Remainder of P(x) ÷ (2x + 3) is P(3/2)",
+          "right_example": "Set 2x + 3 = 0 => x = -3/2 => Remainder = P(-3/2)",
+          "root_prereq_guid": "core.math.alg.one_two_step_linear_eq",
+          "socratic_probe": {
+            "zh-Hans": "令除式 2x + 3 = 0，解出的 x 是多少？",
+            "en-US": "Solve 2x + 3 = 0 first: what x makes the divisor vanish?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-REMFACT-02",
+          "i18n_label": {
+            "zh-Hans": "混淆“因式 (x - 2)”与“零点 x = 2”的符号关系",
+            "zh-Hant-HK": "混淆「因式 (x - 2)」與「根 x = 2」的正負號",
+            "en-US": "Writing factor (x + 2) when P(2) = 0",
+            "en-HK": "Inferring (x + c) instead of (x - c) from P(c) = 0"
+          },
+          "wrong_example": "P(2) = 0 => (x + 2) is a factor",
+          "right_example": "P(2) = 0 => (x - 2) is a factor",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把 x = 2 代入 (x + 2) 和 (x - 2)，哪一个等于 0？",
+            "en-US": "Plug x = 2 into (x + 2) versus (x - 2): which factor actually equals 0?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.B.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-POLY-3" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.polynomial_roots_end_behavior",
+      "domain": "ALG",
+      "subdomain": "polynomials_advanced",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10-G11", "HK": "S4-S5", "US_STD": "G11 (Alg 2)", "US_ACC": "G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "高次多项式零点、重根穿轴行为与端点趋势", "summary": "由首项次数奇偶与系数正负判断 x→±∞ 端点趋势，区分奇重根（穿过 x 轴）与偶重根（相切反弹）。", "key_terms": ["多项式零点", "重根", "穿轴与相切", "端点趋势"] },
+        "zh-Hant-HK": { "title": "高次多項式零點、重數與圖像趨勢", "summary": "由首項次數及係數正負判斷兩端趨勢，並按因式重數（奇穿偶切）繪畫高次多項式草圖。", "key_terms": ["多項式零點", "重數", "兩端趨勢"] },
+        "en-US": { "title": "Polynomial Zeros, Multiplicity & End Behavior", "summary": "Sketch higher-degree polynomials from leading-term end behavior and root multiplicities (odd crosses x-axis, even bounces tangent).", "key_terms": ["multiplicity", "end behavior", "turning points", "real zeros"] },
+        "en-HK": { "title": "Zeros, Multiplicity & Sketching Polynomial Graphs", "summary": "Determine end behavior from leading terms and graph behavior at odd vs. even multiplicity zeros.", "key_terms": ["multiplicity", "end behavior", "polynomial graph"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.remainder_factor_theorems", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "先将高次多项式分解为因式乘积以定位全部实零点", "en-US": "Requires factoring higher-degree polynomials to expose zeros and multiplicities." } },
+        { "target_guid": "core.math.alg.quad_parabola_transformations", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "从二次偶函数趋势推广至一般 n 次多项式", "en-US": "Generalizes quadratic opening behavior to degree n." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PGRAPH-01",
+          "i18n_label": {
+            "zh-Hans": "把重数（偶数次幂）与零点本身的数值奇偶搞混（如误因 x=2 是偶数就认为反弹）",
+            "zh-Hant-HK": "混淆因式指數（重數奇偶）與零點數值本身的奇偶",
+            "en-US": "Looking at whether the zero VALUE is even/odd instead of whether its EXPONENT (multiplicity) is even/odd",
+            "en-HK": "Confusing the parity of the root value with the parity of its multiplicity"
+          },
+          "wrong_example": "In (x - 2)^3, thinking graph bounces at x = 2 because 2 is even",
+          "right_example": "Exponent is 3 (ODD) => graph crosses the x-axis (with inflection) at x = 2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "决定符号在 x = 2 两侧是否翻转的是 2 这个数字，还是 (x - 2) 外面的 3 次方？",
+            "en-US": "As x passes from 1.9 to 2.1, does (x - 2)^3 stay the same sign or flip from negative to positive?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PGRAPH-02",
+          "i18n_label": {
+            "zh-Hans": "因式分解形式下忘记把各因式次数相加，误把括号里单个最高次当多项式总次数",
+            "zh-Hant-HK": "因式分解形式下漏把各因式指數相加，錯判多項式總次數",
+            "en-US": "Reading the largest single exponent instead of summing factor exponents for total degree",
+            "en-HK": "Failing to sum exponents of factors when finding degree of factored polynomials"
+          },
+          "wrong_example": "f(x) = -2x(x - 1)^2(x + 3) has degree 2",
+          "right_example": "Degree = 1 + 2 + 1 = 4 (even degree, negative leading term => both ends ↓)",
+          "root_prereq_guid": "core.math.alg.integer_exponent_laws",
+          "socratic_probe": {
+            "zh-Hans": "把 -2x(x - 1)^2(x + 3) 的首项乘在一起：-2x · x^2 · x 是 x 的几次方？",
+            "en-US": "Multiply only the leading terms (-2x)(x^2)(x): what power of x do you get?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.B.3" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.C.7c" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-POLY-4" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "coordinate_graph" }
+    },
+    {
+      "guid": "core.math.alg.rational_expressions_simplify",
+      "domain": "ALG",
+      "subdomain": "rational_expressions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2 / S4", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "分式的基本性质、约分、乘除与定义域限制", "summary": "先对分子分母彻底因式分解，记录使原分母为 0 的禁用值，再约去公共因式并完成分式乘除。", "key_terms": ["分式约分", "最简分式", "分母不为零"] },
+        "zh-Hant-HK": { "title": "有理函數與分式化簡、乘除及定義域限制", "summary": "先因式分解分子與分母並標記分母不為零條件，再約去公因式及作乘除運算。", "key_terms": ["分式約簡", "公因式", "定義域限制"] },
+        "en-US": { "title": "Simplifying, Multiplying & Dividing Rational Expressions", "summary": "Factor numerators and denominators completely, state excluded domain values, and cancel ONLY common multiplicative factors.", "key_terms": ["rational expression", "excluded values", "cancel factors"] },
+        "en-HK": { "title": "Simplification, Multiplication & Division of Algebraic Fractions", "summary": "Factorize numerators and denominators, note domain exclusions, and simplify algebraic fractions.", "key_terms": ["algebraic fractions", "common factors", "undefined values"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.factoring_trinomials_general", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "分式约分第一步永远是彻底因式分解", "en-US": "Factoring is mandatory before any cancellation." } },
+        { "target_guid": "core.math.num.fraction_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "分式乘除与数值分数乘除（乘倒数）规则一致", "en-US": "Extends numeric fraction multiplication/division to polynomials." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RATSIMP-01",
+          "i18n_label": {
+            "zh-Hans": "约分时直接划掉加减项（如 (x + 2)/x = 2），违反“只约公因式不约加项”铁律",
+            "zh-Hant-HK": "錯誤約去加減項而非公因式（如將 (x + 2)/x 錯約為 2）",
+            "en-US": "Canceling terms across addition/subtraction instead of multiplicative factors",
+            "en-HK": "Canceling addends rather than common factors in algebraic fractions"
+          },
+          "wrong_example": "(x^2 + 3x) / (x^2 + 5) = 3x / 5",
+          "right_example": "Cannot cancel x^2 because it is added, NOT factored out of both numerator and denominator",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "代入 x = 1 试试：(1 + 3)/(1 + 5) = 4/6 = 2/3，而 3(1)/5 = 3/5，为什么划掉 x^2 就变了值？",
+            "en-US": "Plug in x = 1: (1 + 3)/(1 + 5) = 2/3, whereas 3/5 ≠ 2/3. Can we cancel pieces separated by '+'?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RATSIMP-02",
+          "i18n_label": {
+            "zh-Hans": "将相反因式 (a - b)/(b - a) 错约成 +1（应为 -1）或约去因式后遗漏原分母禁用值",
+            "zh-Hant-HK": "把相反因式 (a - b)/(b - a) 錯約為 +1 而非 -1，或約簡後忘記原分母限制",
+            "en-US": "Canceling (x - 3)/(3 - x) to +1 instead of -1, or forgetting excluded values from canceled factors",
+            "en-HK": "Simplifying (a - b)/(b - a) to 1 instead of -1"
+          },
+          "wrong_example": "(x - 5)/(5 - x) = 1",
+          "right_example": "(x - 5)/(-(x - 5)) = -1 (for x ≠ 5)",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "代入 x = 7 算一下 (7 - 5)/(5 - 7) = 2/(-2) 等于多少？",
+            "en-US": "Plug in x = 7: what is (7 - 5)/(5 - 7)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.D.7" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FRAC-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.rational_expressions_add_sub",
+      "domain": "ALG",
+      "subdomain": "rational_expressions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2 / S4", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "异分母分式通分与加减混合运算", "summary": "分解各分母求最简公分母（LCD），通分后合并分子（注意减号括号），最终再次分解约分。", "key_terms": ["最简公分母", "分式通分", "分式加减"] },
+        "zh-Hant-HK": { "title": "異分母分式通分與加減運算", "summary": "先求各分母的 LCM 作公分母，通分後合併分子並化簡至最簡分式。", "key_terms": ["分式通分", "最小公倍式", "代數分式加減"] },
+        "en-US": { "title": "Adding & Subtracting Rational Expressions (LCD)", "summary": "Factor denominators to build the least common denominator (LCD), combine numerators carefully across subtraction, and simplify.", "key_terms": ["least common denominator", "rational addition", "complex fractions"] },
+        "en-HK": { "title": "Addition & Subtraction of Algebraic Fractions", "summary": "Find the LCM of polynomial denominators, combine numerators with bracket care, and simplify.", "key_terms": ["LCM of polynomials", "algebraic fractions"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.rational_expressions_simplify", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "通分前分解分母与结果约分均依赖分式化简", "en-US": "Requires factoring denominators and reducing final sums." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RATAS-01",
+          "i18n_label": {
+            "zh-Hans": "分式加减时误像解方程那样乘 LCD 把分母直接扔掉",
+            "zh-Hant-HK": "做分式化簡加減時誤當方程兩邊同乘公分母而把分母刪去",
+            "en-US": "Dropping the denominator when simplifying an expression (confusing expression simplification with solving an equation)",
+            "en-HK": "Clearing denominators in an algebraic expression instead of retaining the common denominator"
+          },
+          "wrong_example": "1/x + 2/(x+1) => multiply by x(x+1) => (x+1) + 2x = 3x + 1",
+          "right_example": "No '=' sign! Must KEEP the denominator: (3x + 1) / [x(x + 1)]",
+          "root_prereq_guid": "core.math.num.fraction_operations",
+          "socratic_probe": {
+            "zh-Hans": "这是一道“化简表达式”还是“解等式方程”？计算 1/2 + 1/3 时能把分母 6 直接扔掉说等于 5 吗？",
+            "en-US": "Is there an equals sign here? When you add 1/2 + 1/3, does the answer equal 5 or 5/6?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RATAS-02",
+          "i18n_label": {
+            "zh-Hans": "通过给分子分母同时加一个常数（而非乘因式）强行凑同分母",
+            "zh-Hant-HK": "把分子分母同時加上常數試圖湊成相同分母",
+            "en-US": "Adding a constant to numerator and denominator to match denominators (e.g., 1/x -> (1+2)/(x+2))",
+            "en-HK": "Adding terms to top and bottom instead of multiplying by missing factors"
+          },
+          "wrong_example": "1/x + 1/(x+2) = 3/(x+2) + 1/(x+2)",
+          "right_example": "LCD is x(x+2) => (x+2)/[x(x+2)] + x/[x(x+2)] = (2x+2)/[x(x+2)]",
+          "root_prereq_guid": "core.math.num.fraction_operations",
+          "socratic_probe": {
+            "zh-Hans": "把 1/2 的分子分母同时加 2 得到 3/4，分数值还相等吗？通分只能做什么运算？",
+            "en-US": "Does adding 2 to top and bottom of 1/2 keep the fraction equal? What operation preserves fraction value?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.D.7" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FRAC-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.rational_equations_extraneous",
+      "domain": "ALG",
+      "subdomain": "rational_expressions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "分式方程求解与增根检验（去分母化整式方程）", "summary": "等式两边同乘最简公分母化为整式方程求解，并强制检验使最简公分母为 0 的增根，用于工程与行程建模。", "key_terms": ["分式方程", "去分母", "增根检验"] },
+        "zh-Hant-HK": { "title": "分式方程求解與增根檢驗", "summary": "兩邊乘以公分母化為整式方程求解，並驗證解是否令原分母為零以剔除增根。", "key_terms": ["分式方程", "增根", "驗根"] },
+        "en-US": { "title": "Solving Rational Equations & Extraneous Solutions", "summary": "Clear denominators by multiplying every term by the LCD, solve the resulting linear/quadratic equation, and reject any root causing division by zero.", "key_terms": ["rational equation", "LCD", "extraneous solution"] },
+        "en-HK": { "title": "Rational Equations & Extraneous Roots", "summary": "Multiply through by the LCM of denominators to solve rational equations and check for domain-violating extraneous roots.", "key_terms": ["rational equation", "extraneous root"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.rational_expressions_add_sub", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "需要准确找出全部多项式分母的最简公分母", "en-US": "Requires accurately identifying the LCD of polynomial denominators." } },
+        { "target_guid": "core.math.alg.quad_zero_product_factoring", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "去分母后常产生一元二次方程", "en-US": "Clearing denominators frequently yields a quadratic equation." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RATEQ-01",
+          "i18n_label": {
+            "zh-Hans": "解完整式方程忘记验根，保留了令原分母等于 0 的增根",
+            "zh-Hant-HK": "解完整式方程忘記檢驗分母不為零而保留增根",
+            "en-US": "Keeping an extraneous solution that makes an original denominator zero",
+            "en-HK": "Failing to reject roots that cause division by zero in the original equation"
+          },
+          "wrong_example": "x/(x-2) = 2/(x-2) + 1 => x = 2 (accepted)",
+          "right_example": "x = 2 makes denominator x - 2 = 0 (undefined) => No solution!",
+          "root_prereq_guid": "core.math.alg.rational_expressions_simplify",
+          "socratic_probe": {
+            "zh-Hans": "把 x = 2 代回原方程的分母 x - 2，出现除以 0 合法吗？",
+            "en-US": "Substitute x = 2 into the denominator (x - 2): can we divide by zero?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RATEQ-02",
+          "i18n_label": {
+            "zh-Hans": "乘以最简公分母去分母时，漏乘不带分母的整式或常数项",
+            "zh-Hant-HK": "兩邊同乘公分母時漏乘不含分母的整數項",
+            "en-US": "Forgetting to multiply standalone integer terms by the LCD when clearing denominators",
+            "en-HK": "Omitting non-fractional terms when multiplying through by the LCM"
+          },
+          "wrong_example": "3/(x-1) + 2 = 5/(x-1) => 3 + 2 = 5",
+          "right_example": "3 + 2(x - 1) = 5 => 2x + 1 = 5 => x = 2",
+          "root_prereq_guid": "core.math.alg.multistep_linear_eq",
+          "socratic_probe": {
+            "zh-Hans": "等式左边两项都要乘 (x - 1)，中间的常数 2 乘上 (x - 1) 了吗？",
+            "en-US": "When multiplying the entire left side by (x - 1), what must happen to the term +2?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FRAC-3" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.rational_functions_asymptotes",
+      "domain": "ALG",
+      "subdomain": "rational_expressions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9 S2 (反比例) / G11", "HK": "S5", "US_STD": "G11 (Alg 2)", "US_ACC": "G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "反比例函数与有理函数的垂直/水平渐近线及可去间断点（洞）", "summary": "由反比例函数 y = k/x 拓展到一般有理函数 P(x)/Q(x)，精准辨别垂直渐近线、空心洞（约去公因式）与水平渐近线。", "key_terms": ["反比例函数", "垂直渐近线", "水平渐近线", "空心洞"] },
+        "zh-Hant-HK": { "title": "反比例函數與有理函數的漸近線與間斷點", "summary": "由反變 y = k/x 拓展至有理函數圖像，辨別垂直漸近線、可去間斷點（孔洞）及水平漸近線。", "key_terms": ["反變", "漸近線", "孔洞"] },
+        "en-US": { "title": "Inverse Variation & Rational Function Asymptotes and Holes", "summary": "Analyze y = k/x and general rational functions P(x)/Q(x): distinguish vertical asymptotes from removable holes and find horizontal asymptotes via degree comparison.", "key_terms": ["inverse variation", "vertical asymptote", "horizontal asymptote", "removable discontinuity (hole)"] },
+        "en-HK": { "title": "Inverse Variation & Rational Graphs (Asymptotes & Holes)", "summary": "Graph inverse variation and rational functions by identifying vertical/horizontal asymptotes and removable holes.", "key_terms": ["inverse variation", "vertical asymptote", "horizontal asymptote", "hole"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.rational_expressions_simplify", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "判断是垂直渐近线还是空心洞取决于该零点因式能否被分子约去", "en-US": "Canceled denominator factors produce holes; remaining factors produce vertical asymptotes." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ASYM-01",
+          "i18n_label": {
+            "zh-Hans": "把分子分母约去的公共零点误标为垂直渐近线（实际是空心洞 Hole）",
+            "zh-Hant-HK": "把分子分母約去的公因式零點誤判為垂直漸近線而非孔洞",
+            "en-US": "Labeling a canceled factor's zero as a vertical asymptote instead of a removable hole",
+            "en-HK": "Confusing a removable discontinuity (hole) with a vertical asymptote"
+          },
+          "wrong_example": "f(x) = (x^2 - 4)/(x - 2) has a vertical asymptote at x = 2",
+          "right_example": "(x - 2) cancels => f(x) = x + 2 for x ≠ 2 => HOLE at (2, 4), NO vertical asymptote",
+          "root_prereq_guid": "core.math.alg.rational_expressions_simplify",
+          "socratic_probe": {
+            "zh-Hans": "先因式分解 (x^2 - 4)/(x - 2)，约去 (x - 2) 后当 x 逼近 2 时 y 趋向无穷大还是趋向 4？",
+            "en-US": "After factoring and canceling (x - 2), as x gets close to 2 does f(x) blow up to ∞ or approach 4?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ASYM-02",
+          "i18n_label": {
+            "zh-Hans": "误认为函数图像永远不能穿过水平渐近线（实际渐近线刻画的是 x→±∞ 远端行为）",
+            "zh-Hant-HK": "誤以為圖像在有限區域亦不可與水平漸近線相交",
+            "en-US": "Believing a rational graph can never cross a horizontal asymptote (only vertical asymptotes cannot be crossed)",
+            "en-HK": "Assuming graphs cannot cross horizontal asymptotes at finite x"
+          },
+          "wrong_example": "A rational graph can never cross y = 0 if y = 0 is its horizontal asymptote",
+          "right_example": "e.g. f(x) = x/(x^2 + 1) crosses its horizontal asymptote y = 0 at (0, 0)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "看 f(x) = x/(x^2 + 1)：当 x 趋近无穷大时它趋近 y = 0，但在 x = 0 时 f(0) 等于多少？",
+            "en-US": "Check f(x) = x/(x^2 + 1): its horizontal asymptote is y = 0, yet what is f(0)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.C.7d" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-INV-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "coordinate_graph" }
+    },
+    {
+      "guid": "core.math.alg.function_operations_composition",
+      "domain": "ALG",
+      "subdomain": "functions_advanced",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S4-S5", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "函数四则运算与复合函数 (f ∘ g)(x) = f(g(x))", "summary": "理解复合函数由内向外逐层代入机制，区分 f(g(x)) 与 g(f(x)) 的不可交换性并准确求复合定义域。", "key_terms": ["复合函数", "由内向外", "复合定义域"] },
+        "zh-Hant-HK": { "title": "函數運算與複合函數 f(g(x))", "summary": "掌握函數加減乘除與複合函數由內至外代入求值，辨別 f(g(x)) 與 g(f(x)) 的順序差異。", "key_terms": ["複合函數", "函數運算"] },
+        "en-US": { "title": "Function Operations & Composition (f ∘ g)(x)", "summary": "Perform arithmetic combinations of functions and compose functions from inside out f(g(x)), tracking domain restrictions.", "key_terms": ["function composition", "f(g(x))", "composite domain"] },
+        "en-HK": { "title": "Operations on Functions & Composite Functions", "summary": "Compute composite functions f(g(x)) from inside out and determine valid domains.", "key_terms": ["composite function", "domain restriction"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.function_definition_notation", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "建立在熟练理解函数记号与代入规则之上", "en-US": "Directly extends function evaluation f(input)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-COMPFN-01",
+          "i18n_label": {
+            "zh-Hans": "把复合运算 (f ∘ g)(x) 误当成函数相乘 f(x) · g(x)",
+            "zh-Hant-HK": "把複合函數 (f ∘ g)(x) 誤當作乘積 f(x) · g(x)",
+            "en-US": "Confusing function composition (f ∘ g)(x) with multiplication f(x)·g(x)",
+            "en-HK": "Treating the composition circle ∘ as a multiplication dot"
+          },
+          "wrong_example": "f(x)=x^2, g(x)=x+1 => (f ∘ g)(x) = x^2(x + 1)",
+          "right_example": "(f ∘ g)(x) = f(g(x)) = (x + 1)^2",
+          "root_prereq_guid": "core.math.alg.function_definition_notation",
+          "socratic_probe": {
+            "zh-Hans": "f(g(x)) 表示把 g(x) 当作新的输入喂给函数 f，而不是拿 f(x) 去乘 g(x)——把 f(x)=x^2 里的 x 整体换成 (x+1) 得什么？",
+            "en-US": "Replace every x in f(x) = x^2 with the entire expression g(x) = (x + 1): what do you get?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-COMPFN-02",
+          "i18n_label": {
+            "zh-Hans": "误以为复合函数满足交换律 f(g(x)) = g(f(x))，或漏查内层函数的定义域限制",
+            "zh-Hant-HK": "誤以為 f(g(x)) 恆等於 g(f(x))，或只看化簡後式子而漏查內層定義域",
+            "en-US": "Assuming composition is commutative, or ignoring inner-function domain restrictions after simplifying",
+            "en-HK": "Assuming f(g(x)) = g(f(x)) or ignoring the domain of g(x)"
+          },
+          "wrong_example": "f(x) = x^2, g(x) = √x => f(g(x)) = x has domain all reals",
+          "right_example": "Inner g(x) = √x requires x ≥ 0, so domain of f(g(x)) is x ≥ 0 (not all reals)",
+          "root_prereq_guid": "core.math.alg.function_definition_notation",
+          "socratic_probe": {
+            "zh-Hans": "对于 f(g(x)) = (√x)^2，能把 x = -4 先送进内层函数 g(x) = √x 吗？",
+            "en-US": "Can you feed x = -4 into the inner function g(x) = √x in the real numbers?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-BF.A.1c" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-FUNC-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.inverse_functions",
+      "domain": "ALG",
+      "subdomain": "functions_advanced",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (M1/M2)", "US_STD": "G11 (Alg 2)", "US_ACC": "G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "反函数求法、一一对应与关于 y = x 对称性", "summary": "通过互换 x、y 并解出 y 求反函数 f^(-1)(x)，掌握水平线检验（单射）、定义域/值域互换及 f(f^(-1)(x)) = x 验证。", "key_terms": ["反函数", "关于 y=x 对称", "水平线检验", "定义域值域互换"] },
+        "zh-Hant-HK": { "title": "反函數求法、一對一函數與 y = x 對稱性", "summary": "透過互換 x、y 求解反函數 f^(-1)(x)，理解其圖像關於 y = x 對稱及定義域與值域互換。", "key_terms": ["反函數", "對稱於 y = x", "一對一函數"] },
+        "en-US": { "title": "Inverse Functions, Horizontal Line Test & Reflection over y = x", "summary": "Find inverse functions by swapping x and y, verify via composition f(f^(-1)(x)) = x, restrict domains for non-one-to-one functions, and reflect graphs across y = x.", "key_terms": ["inverse function", "horizontal line test", "one-to-one", "reflection across y=x"] },
+        "en-HK": { "title": "Inverse Functions & Reflection in y = x", "summary": "Determine inverse functions algebraically and graphically using symmetry about y = x and domain/range swap.", "key_terms": ["inverse function", "one-to-one", "reflection in y = x"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.function_operations_composition", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "反函数互逆校验定义为 f(f^(-1)(x)) = x", "en-US": "Verified formally by composition f(f^(-1)(x)) = x." } },
+        { "target_guid": "core.math.alg.literal_equations", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "互换 x、y 后需解出 y 作为新主项", "en-US": "Isolating y after swapping variables uses literal equation manipulation." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-INVFN-01",
+          "i18n_label": {
+            "zh-Hans": "把反函数记号 f^(-1)(x) 误当成取倒数 1 / f(x)",
+            "zh-Hant-HK": "把反函數符號 f^(-1)(x) 誤當作倒數 1 / f(x)",
+            "en-US": "Confusing inverse function notation f^(-1)(x) with the reciprocal 1/f(x)",
+            "en-HK": "Interpreting f^(-1)(x) as (f(x))^(-1) = 1/f(x)"
+          },
+          "wrong_example": "f(x) = 2x + 3 => f^(-1)(x) = 1 / (2x + 3)",
+          "right_example": "Swap x = 2y + 3 => f^(-1)(x) = (x - 3)/2 (undoes multiply by 2 then add 3)",
+          "root_prereq_guid": "core.math.alg.zero_negative_exponents",
+          "socratic_probe": {
+            "zh-Hans": "f(x) = 2x + 3 把 5 变成 13；反函数必须把 13 变回 5。把 13 代入 1/(2x+3) 能变回 5 吗？",
+            "en-US": "f(5) = 13, so the inverse MUST send 13 back to 5. Does 1/(2·13 + 3) give 5?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-INVFN-02",
+          "i18n_label": {
+            "zh-Hans": "求 f(x) = x^2 的反函数时忘记必须先限制定义域（如 x ≥ 0）才能得到单值函数",
+            "zh-Hant-HK": "求二次函數反函數時忘記限制原定義域使其成一對一函數",
+            "en-US": "Claiming ±√x is the inverse function of y = x^2 without restricting the domain",
+            "en-HK": "Ignoring domain restriction needed for a non-one-to-one function to have an inverse function"
+          },
+          "wrong_example": "Inverse function of f(x) = x^2 is f^(-1)(x) = ±√x",
+          "right_example": "Restrict f(x) = x^2 to x ≥ 0 => unique inverse function f^(-1)(x) = √x (x ≥ 0)",
+          "root_prereq_guid": "core.math.alg.function_definition_notation",
+          "socratic_probe": {
+            "zh-Hans": "±√x 对一个输入 x = 4 输出 +2 和 -2 两个值，它还满足函数定义吗？",
+            "en-US": "Does ±√x pass the vertical line test as a function?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-BF.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-FUNC-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.logarithm_definition_conversion",
+      "domain": "ALG",
+      "subdomain": "logarithms",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G10", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "对数的定义、真数定义域与指对互化", "summary": "理解对数是指数的反函数：log_b(y) = x ⇔ b^x = y（b > 0, b ≠ 1, y > 0），掌握常用对数 lg/log 与自然对数 ln。", "key_terms": ["对数定义", "指对互化", "常用对数", "自然对数 ln"] },
+        "zh-Hant-HK": { "title": "對數定義、真數限制與指對互化", "summary": "理解對數是指數的反函數：log_b(y) = x ⇔ b^x = y（b > 0, b ≠ 1, y > 0），掌握常用對數與自然對數。", "key_terms": ["對數", "指對互化", "常用對數", "自然對數"] },
+        "en-US": { "title": "Logarithm Definition, Domain & Exponential Conversion", "summary": "Translate fluently between log_b(y) = x and b^x = y, understand logs as inverses of exponentials, and evaluate common (log) and natural (ln) logs.", "key_terms": ["logarithm", "exponential form", "common log", "natural log ln"] },
+        "en-HK": { "title": "Definition of Logarithms & Conversion with Exponentials", "summary": "Convert between y = b^x and x = log_b(y), evaluate exact logarithms, and respect y > 0 domain.", "key_terms": ["logarithm", "common logarithm", "natural logarithm"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.exponential_growth_decay", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "对数直接定义为指数函数的反函数", "en-US": "Logarithms are the exact inverse of exponential functions." } },
+        { "target_guid": "core.math.alg.inverse_functions", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "对数图像由指数图像关于 y=x 反射得到", "en-US": "Explains domain x > 0, vertical asymptote x = 0, and cancellation log_b(b^x) = x." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LOGDEF-01",
+          "i18n_label": {
+            "zh-Hans": "混淆底数、真数与指数位置（把 log_2(8) = 3 错改写成 8^2 = 3 或 3^2 = 8）",
+            "zh-Hant-HK": "指對互化時把底數、指數與真數位置放錯",
+            "en-US": "Misplacing base, exponent, and argument when converting log_b(y) = x to exponential form",
+            "en-HK": "Swapping base and argument during log-to-index conversion"
+          },
+          "wrong_example": "log_2(8) = x => x^2 = 8",
+          "right_example": "'A logarithm IS an exponent': base 2 to the power x equals 8 => 2^x = 8 => x = 3",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "记住“对数的结果就是指数”：log_2(8) 问的是 2 的几次方等于 8？",
+            "en-US": "Ask yourself: '2 raised to WHAT power equals 8?' Which number is the base and which is the exponent?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LOGDEF-02",
+          "i18n_label": {
+            "zh-Hans": "误以为 log_b(0) = 1 或允许真数为负数（忽略真数必须严格 > 0）",
+            "zh-Hant-HK": "誤以為 log_b(0) = 1 或容許負數取對數",
+            "en-US": "Evaluating log(0) = 1 or taking logs of negative numbers in the reals",
+            "en-HK": "Confusing log(1) = 0 with log(0) = 1"
+          },
+          "wrong_example": "log_10(0) = 1; log_2(-4) = -2",
+          "right_example": "log_10(1) = 0 (since 10^0 = 1); log_10(0) and log_2(-4) are UNDEFINED in the reals",
+          "root_prereq_guid": "core.math.alg.zero_negative_exponents",
+          "socratic_probe": {
+            "zh-Hans": "10 的多少次方能等于 0？2 的多少次方能等于负数 -4？",
+            "en-US": "Is there any real power x such that 10^x = 0 or 2^x = -4?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-BF.B.5" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-LOG-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.logarithm_properties",
+      "domain": "ALG",
+      "subdomain": "logarithms",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "对数运算法则（积/商/幂）与换底公式", "summary": "熟练运用 log(MN)=logM+logN、log(M/N)=logM-logN、log(M^k)=k·logM 及换底公式 log_a(b) = log_c(b)/log_c(a) 展开与合并对数。", "key_terms": ["对数运算法则", "换底公式", "积的对数等于对数的和"] },
+        "zh-Hant-HK": { "title": "對數定律與換底公式", "summary": "熟練運用對數乘除冪三大定律及換底公式化簡、展開與合併對數表達式。", "key_terms": ["對數定律", "換底公式"] },
+        "en-US": { "title": "Properties of Logarithms & Change-of-Base Formula", "summary": "Expand and condense logarithmic expressions using product, quotient, power properties, and the Change-of-Base formula.", "key_terms": ["product property", "quotient property", "power property", "change of base"] },
+        "en-HK": { "title": "Laws of Logarithms & Change of Base Formula", "summary": "Apply laws of logarithms and the change-of-base formula to simplify and evaluate expressions.", "key_terms": ["laws of logarithms", "change of base"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.logarithm_definition_conversion", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "对数定律是整数指数律的对偶映射", "en-US": "Directly mirrors exponent laws through logarithm definition." } },
+        { "target_guid": "core.math.alg.integer_exponent_laws", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "乘积变指数相加对应积的对数变对数相加", "en-US": "Product of powers adding exponents directly yields log(MN) = log M + log N." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LOGPROP-01",
+          "i18n_label": {
+            "zh-Hans": "错把“和的对数”拆成对数相加（log(A+B) = logA + logB）或把 logA/logB 误写成 log(A-B)",
+            "zh-Hant-HK": "誤將 log(A + B) 拆成 log A + log B，或將 (log A)/(log B) 錯化為 log(A - B)",
+            "en-US": "Distributing log over addition log(A + B) = log A + log B, or confusing (log A)/(log B) with log(A/B)",
+            "en-HK": "Falsely splitting log(A + B) or confusing quotient of logs with log of a quotient"
+          },
+          "wrong_example": "log(x + 3) = log x + log 3; (log 8)/(log 2) = log(8 - 2)",
+          "right_example": "log(3x) = log 3 + log x; (log 8)/(log 2) = log_2(8) = 3",
+          "root_prereq_guid": "core.math.alg.logarithm_definition_conversion",
+          "socratic_probe": {
+            "zh-Hans": "代入 A = 10, B = 10 验算：log(10 + 10) = log 20 ≈ 1.3，而 log 10 + log 10 = 1 + 1 = 2，相等吗？",
+            "en-US": "Test A = 10, B = 10: log(10 + 10) = log 20 ≈ 1.3, whereas log 10 + log 10 = 2. When does log split into a sum?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LOGPROP-02",
+          "i18n_label": {
+            "zh-Hans": "合并含减号的多个对数（log A - log B - log C）时错把 C 放到分子",
+            "zh-Hant-HK": "合併 log A - log B - log C 時錯將 C 放在分子",
+            "en-US": "Putting C in the numerator when condensing log A - log B - log C",
+            "en-HK": "Misplacing subtracted log terms into the numerator when condensing"
+          },
+          "wrong_example": "log A - log B - log C = log(AC / B)",
+          "right_example": "log A - (log B + log C) = log(A / (BC)) — EVERY negative log term goes in the denominator",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "在 log A - log B - log C 中，把后两项提取负号写成 log A - (log B + log C)，分母应该是谁？",
+            "en-US": "Factor out a minus sign: log A - (log B + log C). Which terms belong in the denominator?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-LE.A.4" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-LOG-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.exp_log_equations",
+      "domain": "ALG",
+      "subdomain": "logarithms",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "指数方程与对数方程求解（含真数增根检验）", "summary": "综合运用同底法、两边取对数、换元化二次方程（如 2^(2x)-5·2^x+4=0）解指对方程，并严格校验真数 > 0 舍去增根。", "key_terms": ["指数方程", "对数方程", "换元法", "真数增根"] },
+        "zh-Hant-HK": { "title": "指數方程與對數方程求解（含驗根）", "summary": "運用同底比較、兩邊取對數及換元法求解指數及對數方程，並檢驗所有真數嚴格大於零。", "key_terms": ["指數方程", "對數方程", "真數大於零"] },
+        "en-US": { "title": "Solving Exponential & Logarithmic Equations", "summary": "Solve exponential equations (common base, taking logs, u-substitution) and log equations (condense + exponentiate), rejecting domain-violating extraneous roots.", "key_terms": ["exponential equation", "logarithmic equation", "extraneous log solution"] },
+        "en-HK": { "title": "Exponential & Logarithmic Equations", "summary": "Solve exponential and logarithmic equations including quadratic-type substitutions and domain verification.", "key_terms": ["exponential equation", "logarithmic equation", "domain check"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.logarithm_properties", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "需先合并多对数项或两边取对数降幂", "en-US": "Requires condensing logs and bringing exponents down via power property." } },
+        { "target_guid": "core.math.alg.quad_zero_product_factoring", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "合并真数或换元后常得到一元二次方程", "en-US": "Condensed log equations and disguised exponentials often become quadratics." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-EXPLOGEQ-01",
+          "i18n_label": {
+            "zh-Hans": "解对数方程忘记代回原始方程检验真数 > 0，保留使原始对数无定义的增根",
+            "zh-Hant-HK": "解對數方程後忘記檢驗原方程各真數須大於零而誤留增根",
+            "en-US": "Keeping extraneous roots that make an original log argument ≤ 0 (remember: even x = -2 can be valid if argument is (5 - x)!)",
+            "en-HK": "Forgetting to check original log arguments > 0 (or blindly rejecting all negative x without testing)"
+          },
+          "wrong_example": "log(x) + log(x - 3) = 1 => x^2 - 3x - 10 = 0 => keeping x = -2",
+          "right_example": "Test x = -2 in log(x): argument ≤ 0 => extraneous! Only valid root is x = 5",
+          "root_prereq_guid": "core.math.alg.logarithm_definition_conversion",
+          "socratic_probe": {
+            "zh-Hans": "把 x = -2 代回合并前的原方程 log(x) + log(x - 3) = 1，log(-2) 有意义吗？",
+            "en-US": "Check x = -2 in the ORIGINAL equation before condensing: is log(-2) defined?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-EXPLOGEQ-02",
+          "i18n_label": {
+            "zh-Hans": "方程 log(x) + log(x + 1) = 2 直接“划掉所有 log”错写成 x + (x + 1) = 2",
+            "zh-Hant-HK": "方程 log(x) + log(x + 1) = 2 直接消去 log 錯寫成 x + x + 1 = 2",
+            "en-US": "Dropping 'log' term-by-term across addition instead of condensing to a single log first",
+            "en-HK": "Canceling log across a sum instead of applying log(A) + log(B) = log(AB)"
+          },
+          "wrong_example": "log_2(x) + log_2(x + 2) = 3 => x + x + 2 = 3",
+          "right_example": "Condense first: log_2(x(x + 2)) = 3 => x(x + 2) = 2^3 = 8 => x = 2",
+          "root_prereq_guid": "core.math.alg.logarithm_properties",
+          "socratic_probe": {
+            "zh-Hans": "左边两个对数相加，合并成一个对数后真数应该是相加还是相乘？右边 3 写成以 2 为底是多少？",
+            "en-US": "Combine log_2(x) + log_2(x + 2) into ONE logarithm first: do the arguments add or multiply?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-LE.A.4" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-LOG-3" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.arithmetic_geometric_sequences",
+      "domain": "ALG",
+      "subdomain": "sequences_series",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (HKDSE)", "US_STD": "G9 / G11 (Alg 2)", "US_ACC": "G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "等差数列与等比数列的通项、前 n 项和及无穷等比求和", "summary": "区分等差（公差 d，线性模型）与等比（公比 r，指数模型），掌握通项、有限项求和及 |r| < 1 时的无穷等比级数和 a1/(1-r)。", "key_terms": ["等差数列", "等比数列", "通项公式", "无穷等比级数"] },
+        "zh-Hant-HK": { "title": "等差數列、等比數列與無限項之和", "summary": "掌握等差與等比數列的通項、首 n 項之和，以及 |r| < 1 時等比數列無限項之和 S_∞ = a/(1 - r)。", "key_terms": ["等差數列", "等比數列", "無限項之和"] },
+        "en-US": { "title": "Arithmetic & Geometric Sequences and Series", "summary": "Write explicit/recursive formulas and compute finite sums for arithmetic and geometric series, plus convergent infinite geometric sums for |r| < 1.", "key_terms": ["arithmetic sequence", "geometric series", "common ratio", "infinite geometric sum"] },
+        "en-HK": { "title": "Arithmetic & Geometric Sequences and Summation to Infinity", "summary": "Apply general term, finite sum, and sum to infinity formulas for AS and GS.", "key_terms": ["arithmetic sequence", "geometric sequence", "sum to infinity"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.slope_intercept_form", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "等差数列是离散化的线性函数（公差即斜率）", "en-US": "Arithmetic sequences are discrete linear functions." } },
+        { "target_guid": "core.math.alg.exponential_growth_decay", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "等比数列是离散化的指数函数（公比即底数）", "en-US": "Geometric sequences are discrete exponential functions." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SEQ-01",
+          "i18n_label": {
+            "zh-Hans": "通项公式把 (n - 1) 错写成 n（如 a_n = a_1 + nd 或 a_1·r^n），错位 1 项",
+            "zh-Hant-HK": "通項公式漏減 1（錯寫成 a + nd 或 ar^n）導致全部項錯位一格",
+            "en-US": "Using n instead of (n - 1) in explicit formulas a_n = a_1 + (n - 1)d and a_1·r^(n - 1)",
+            "en-HK": "Off-by-one error using n instead of (n - 1) in AS/GS general terms"
+          },
+          "wrong_example": "a_1 = 5, d = 3 => a_n = 5 + 3n (gives a_1 = 8!)",
+          "right_example": "a_n = 5 + 3(n - 1) = 3n + 2 (check n = 1: gives 5)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把 n = 1 代入你写的通项公式，结果是不是恰好等于首项 a_1？",
+            "en-US": "Plug n = 1 into your formula: does it actually return the first term a_1?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SEQ-02",
+          "i18n_label": {
+            "zh-Hans": "对 |r| ≥ 1 的发散等比级数盲目套用无穷和公式 a_1/(1 - r)",
+            "zh-Hant-HK": "未檢查 |r| < 1 收斂條件便對發散等比數列盲套 a/(1 - r)",
+            "en-US": "Applying S_∞ = a_1/(1 - r) to a diverging geometric series with |r| ≥ 1",
+            "en-HK": "Using sum to infinity without verifying -1 < r < 1"
+          },
+          "wrong_example": "1 + 2 + 4 + 8 + ... = 1/(1 - 2) = -1",
+          "right_example": "|r| = 2 ≥ 1 => series DIVERGES (no finite sum); formula valid ONLY for |r| < 1",
+          "root_prereq_guid": "core.math.alg.exponential_growth_decay",
+          "socratic_probe": {
+            "zh-Hans": "一堆越来越大的正数 1 + 2 + 4 + 8 + ... 无限加下去，总和可能等于 -1 吗？什么条件保证后面的项趋近 0？",
+            "en-US": "Can a sum of positive growing numbers 1 + 2 + 4 + 8 + ... add up to -1? What condition on r guarantees convergence?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-BF.A.2" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-SEQ-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    }
+  ]
+}

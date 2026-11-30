@@ -1,0 +1,602 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M01_linear_equations_inequalities",
+  "domain": "ALG",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "线性方程、字母公式与不等式",
+    "zh-Hant-HK": "線性方程、公式主項變換與不等式",
+    "en-US": "Linear Equations, Literal Equations & Inequalities",
+    "en-HK": "Linear Equations, Change of Subject & Inequalities"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.alg.one_two_step_linear_eq",
+      "domain": "ALG",
+      "subdomain": "linear_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "一两步一元一次方程求解", "summary": "利用等式性质（两边同加减、同乘除非零数）逆运算求解 ax + b = c 并代入验根。", "key_terms": ["一元一次方程", "等式性质", "逆运算"] },
+        "zh-Hant-HK": { "title": "簡易一元一次方程求解", "summary": "運用天平原理及逆運算求解 ax + b = c 並代入檢驗解。", "key_terms": ["一元一次方程", "天平原理", "移項"] },
+        "en-US": { "title": "One- and Two-Step Linear Equations", "summary": "Isolate the variable in ax + b = c using inverse operations while maintaining equality on both sides.", "key_terms": ["inverse operations", "isolate variable", "linear equation"] },
+        "en-HK": { "title": "Simple Linear Equations in One Unknown", "summary": "Solve simple linear equations ax + b = c by balancing both sides and checking solutions.", "key_terms": ["linear equation", "unknown", "transposition"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "移项与系数除法依赖正负数四则运算", "en-US": "Requires signed arithmetic for inverse operations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-EQ1-01",
+          "i18n_label": {
+            "zh-Hans": "移项过等号忘记改变符号",
+            "zh-Hant-HK": "移項跨越等號時忘記改變正負號",
+            "en-US": "Moving a term across the equals sign without inverting its sign",
+            "en-HK": "Forgetting to change sign when transposing a term across the equals sign"
+          },
+          "wrong_example": "2x - 5 = 9 => 2x = 9 - 5 = 4",
+          "right_example": "2x - 5 = 9 => 2x = 9 + 5 = 14 => x = 7",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "为了消掉左边的 -5，等式两边应该同时做什么运算？",
+            "en-US": "What operation cancels -5 on the left side, and what happens when we do that same operation to 9?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-EQ1-02",
+          "i18n_label": {
+            "zh-Hans": "系数化为1时把分子分母除反",
+            "zh-Hant-HK": "除以未知數係數時把分子分母顛倒",
+            "en-US": "Dividing the coefficient by the constant instead of constant by coefficient",
+            "en-HK": "Inverting numerator and denominator when isolating x"
+          },
+          "wrong_example": "6x = 2 => x = 3",
+          "right_example": "6x = 2 => x = 2/6 = 1/3",
+          "root_prereq_guid": "core.math.num.fraction_operations",
+          "socratic_probe": {
+            "zh-Hans": "把 x = 3 代回 6x = 2，左边等于 18 还是 2？",
+            "en-US": "Plug x = 3 back into 6x = 2: does 6(3) equal 2?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.EE.B.4a" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-EQ-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.multistep_linear_eq",
+      "domain": "ALG",
+      "subdomain": "linear_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "多步一元一次方程（含去分母、去括号与两边未知数）", "summary": "按去分母、去括号、移项、合并同类项、系数化1的标准步骤解复杂线性方程。", "key_terms": ["去分母", "移项", "两边含未知数"] },
+        "zh-Hant-HK": { "title": "多步線性方程（含分母、括號與兩邊未知數）", "summary": "透過乘以公分母、拆括號、移項及合併同類項解複雜一元一次方程。", "key_terms": ["去分母", "拆括號", "線性方程"] },
+        "en-US": { "title": "Multi-Step Linear Equations with Fractions & Variables on Both Sides", "summary": "Clear denominators using LCM, distribute, combine like terms, and collect variable terms on one side to solve.", "key_terms": ["clearing fractions", "variables on both sides", "multi-step equation"] },
+        "en-HK": { "title": "Multi-Step Linear Equations with Fractions", "summary": "Solve linear equations involving brackets, fractional coefficients, and unknowns on both sides.", "key_terms": ["fractional coefficients", "brackets", "unknowns on both sides"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.one_two_step_linear_eq", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "多步方程最终化归为一两步方程", "en-US": "Multi-step equations reduce to two-step equations." } },
+        { "target_guid": "core.math.alg.combining_like_terms", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "需展开括号并合并同类项", "en-US": "Requires distributing and combining like terms." } },
+        { "target_guid": "core.math.num.fraction_operations", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "去分母依赖最小公倍数与分数性质", "en-US": "Clearing denominators relies on LCM and fraction equivalence." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-MEQ-01",
+          "i18n_label": {
+            "zh-Hans": "去分母时漏乘不含分母的常数项",
+            "zh-Hant-HK": "兩邊乘以公分母時漏乘不含分母的常數項",
+            "en-US": "Forgetting to multiply non-fraction constant terms when clearing denominators",
+            "en-HK": "Omitting integer terms when multiplying both sides by the LCM"
+          },
+          "wrong_example": "(x/2) + 3 = x/3  (×6) => 3x + 3 = 2x",
+          "right_example": "(x/2) + 3 = x/3  (×6) => 3x + 18 = 2x => x = -18",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "等式左边是一个整体 (x/2 + 3)，整体乘 6 时，3 也要乘 6 吗？",
+            "en-US": "If we multiply the entire left side (x/2 + 3) by 6, what happens to the 3?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-MEQ-02",
+          "i18n_label": {
+            "zh-Hans": "分子是多项式且前有减号时，去分母忘加括号导致符号错",
+            "zh-Hant-HK": "分子為多項式且前有負號時，去分母忘加括號引致變號錯誤",
+            "en-US": "Dropping implicit parentheses around a subtracted fraction numerator",
+            "en-HK": "Forgetting brackets around a multi-term numerator preceded by a minus sign"
+          },
+          "wrong_example": "x - (x - 2)/3 = 1 => 3x - x - 2 = 3",
+          "right_example": "x - (x - 2)/3 = 1 => 3x - (x - 2) = 3 => 2x + 2 = 3",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "分数线本身相当于隐形括号，减去 (x - 2) 展开后 -2 应该变成什么符号？",
+            "en-US": "A fraction bar acts like grouping parentheses: when you subtract (x - 2), what sign does the 2 get?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.C.7b" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-EQ-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.linear_eq_solution_types",
+      "domain": "ALG",
+      "subdomain": "linear_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S2", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "线性方程解的个数：唯一解、无解与恒等式", "summary": "化简至 ax = b 后，区分 a≠0（唯一解）、a=0 且 b=0（无穷多解/恒等式）、a=0 且 b≠0（无解）。", "key_terms": ["恒等式", "无解", "无穷多解", "含参方程"] },
+        "zh-Hant-HK": { "title": "線性方程解的類型與恆等式", "summary": "化簡至 ax = b 後判斷唯一解、無解及恆等式（無窮多解），並利用比較係數求恆等式常數。", "key_terms": ["恆等式", "無解", "比較係數"] },
+        "en-US": { "title": "One, Zero & Infinitely Many Solutions (Identities)", "summary": "Classify linear equations as having one solution, no solution (contradiction), or infinitely many solutions (identity).", "key_terms": ["identity", "no solution", "infinitely many solutions"] },
+        "en-HK": { "title": "Types of Solutions & Algebraic Identities", "summary": "Distinguish equations from identities and solve for unknown constants by comparing coefficients.", "key_terms": ["identity", "no solution", "comparing coefficients"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.multistep_linear_eq", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "需先化简多步方程再判断解的情况", "en-US": "Requires simplifying multi-step equations to inspect resulting coefficients." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SOLTYPE-01",
+          "i18n_label": {
+            "zh-Hans": "将解得 x = 0 误判为“无解”",
+            "zh-Hant-HK": "把解得 x = 0 誤判為「無解」",
+            "en-US": "Confusing the valid solution x = 0 with 'no solution'",
+            "en-HK": "Treating x = 0 as having no solution"
+          },
+          "wrong_example": "5x = 0 => No solution",
+          "right_example": "5x = 0 => x = 0 (one valid solution); 0x = 5 => No solution",
+          "root_prereq_guid": "core.math.alg.one_two_step_linear_eq",
+          "socratic_probe": {
+            "zh-Hans": "0 是一个实数吗？把 0 代入 5x = 0，等式成立吗？",
+            "en-US": "Is 0 a real number? Does substituting x = 0 make 5x = 0 true?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SOLTYPE-02",
+          "i18n_label": {
+            "zh-Hans": "看到 4 = 4 时误答 x = 4 而不是全体实数",
+            "zh-Hant-HK": "化簡至 4 = 4 時誤答 x = 4 而非所有實數",
+            "en-US": "Writing x = 4 when an equation simplifies to the identity 4 = 4",
+            "en-HK": "Concluding x = 4 instead of infinitely many solutions from 4 = 4"
+          },
+          "wrong_example": "2(x+2) = 2x+4 => 4 = 4 => x = 4",
+          "right_example": "4 = 4 is always true => infinitely many solutions (all real numbers)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果把 x = 10 代入 2(x+2) = 2x+4，两边还相等吗？",
+            "en-US": "Try x = 10 in 2(x+2) = 2x+4: does it work only for 4, or for every real number?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.EE.C.7a" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-EQ-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA8" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.alg.literal_equations",
+      "domain": "ALG",
+      "subdomain": "literal_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7-G8", "HK": "S2 / HKDSE", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "字母方程与公式变形（指定未知数表示）", "summary": "将多字母公式（如物理、几何公式）按指定字母解出，必要时先提取公因式分离目标字母。", "key_terms": ["字母方程", "公式变形", "用含某字母的式子表示"] },
+        "zh-Hant-HK": { "title": "公式主項變換", "summary": "把多變數公式（如幾何或科學公式）重新排列，將指定字母變為公式主項，必要時提取公因式。", "key_terms": ["公式主項變換", "主項", "提取公因式"] },
+        "en-US": { "title": "Literal Equations & Solving Formulas for a Variable", "summary": "Rearrange multi-variable formulas to isolate a specified target variable, including factoring when the variable appears twice.", "key_terms": ["literal equations", "isolate a variable", "rearranging formulas"] },
+        "en-HK": { "title": "Change of Subject of a Formula", "summary": "Make a designated variable the subject of a formula, including cases requiring factorization.", "key_terms": ["change of subject", "subject of formula", "factorization"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.multistep_linear_eq", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "字母方程使用与数值线性方程完全相同的等式变换法则", "en-US": "Uses the exact same inverse operations as numeric linear equations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LIT-01",
+          "i18n_label": {
+            "zh-Hans": "结果等号右边仍然残留目标变量（循环定义）",
+            "zh-Hant-HK": "主項變換後右方仍殘留主項變數（循環定義）",
+            "en-US": "Leaving the target variable on both sides of the final formula",
+            "en-HK": "Failing to collect all terms containing the new subject to one side"
+          },
+          "wrong_example": "ax + b = cx + d => x = (cx + d - b)/a",
+          "right_example": "ax - cx = d - b => x(a - c) = d - b => x = (d - b)/(a - c)",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "目标字母 x 出现了两次，怎样把所有含 x 的项集中到同一边并用分配律合并成一个 x？",
+            "en-US": "Since x appears in both ax and cx, how can we move them to one side and write them with a single x?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LIT-02",
+          "i18n_label": {
+            "zh-Hans": "除法变换时只除右边的一项而漏除另一项",
+            "zh-Hant-HK": "兩邊同除係數時只除右方其中一項",
+            "en-US": "Dividing only one term instead of the entire expression when isolating a variable",
+            "en-HK": "Failing to divide every term on the opposite side by the coefficient"
+          },
+          "wrong_example": "A = 2x + y => x = A/2 - y",
+          "right_example": "A - y = 2x => x = (A - y)/2",
+          "root_prereq_guid": "core.math.alg.one_two_step_linear_eq",
+          "socratic_probe": {
+            "zh-Hans": "在 A = 2x + y 中，如果先除以 2，y 也要除以 2 吗？或者应该先移走谁？",
+            "en-US": "If you divide the entire equation A = 2x + y by 2, doesn't y also get divided by 2?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-CED.A.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-EQ-4" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.linear_word_problems",
+      "domain": "ALG",
+      "subdomain": "modeling",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G7-G8", "US_ACC": "G6-G7" },
+      "i18n": {
+        "zh-Hans": { "title": "一元一次方程应用建模（行程/工程/年龄/混合）", "summary": "从文字情境中抽象未知数、寻找核心等量关系并列方程求解，最后检验解的实际意义。", "key_terms": ["设未知数", "等量关系", "方程建模"] },
+        "zh-Hant-HK": { "title": "一元一次方程應用題建模", "summary": "從文字情境設立未知數、找出等量關係並建立方程求解，同時驗證解的合理性。", "key_terms": ["設未知數", "等量關係", "應用題"] },
+        "en-US": { "title": "Linear Equation Word Problem Modeling", "summary": "Translate verbal contexts (rate-time-distance, age, mixture, cost) into linear equations and interpret solutions in context.", "key_terms": ["mathematical modeling", "rate-time-distance", "defining variables"] },
+        "en-HK": { "title": "Applications of Linear Equations", "summary": "Formulate and solve linear equations from word problems and verify reasonableness of results.", "key_terms": ["word problems", "formulating equations", "modeling"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.multistep_linear_eq", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "列出方程后需要多步求解能力", "en-US": "Solving modeled equations requires multi-step solving fluency." } },
+        { "target_guid": "core.math.num.percent_change", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "利润、浓度与折扣应用题依赖百分比建模", "en-US": "Mixture, discount, and tax word problems use percent reasoning." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-WP-01",
+          "i18n_label": {
+            "zh-Hans": "把“比 B 少 5（5 less than B）”直译为 5 - B 而非 B - 5",
+            "zh-Hant-HK": "把英文「5 less than B」直譯成 5 - B 而非 B - 5",
+            "en-US": "Translating '5 less than x' as 5 - x instead of x - 5",
+            "en-HK": "Reversing subtraction order when translating 'less than' phrases"
+          },
+          "wrong_example": "'5 less than twice x' => 5 - 2x",
+          "right_example": "'5 less than twice x' => 2x - 5",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "假设 2x 是 20，比 20 少 5 是 20 - 5 还是 5 - 20？",
+            "en-US": "If twice x were 20, what number is 5 less than 20?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-WP-02",
+          "i18n_label": {
+            "zh-Hans": "解出 x 后未回看题目真正问的是什么（如问 2x+3 或总时间）",
+            "zh-Hant-HK": "求得 x 後未核對題目最終要求的目標量",
+            "en-US": "Stopping at the value of x when the question asks for a derived quantity",
+            "en-HK": "Reporting the auxiliary unknown x instead of the quantity asked in the question"
+          },
+          "wrong_example": "Asked for sister's age (x + 4), answered x = 10",
+          "right_example": "x = 10 => sister's age = 10 + 4 = 14",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "你设的 x 代表谁？再读一遍最后一句，题目要求的是谁的值？",
+            "en-US": "What quantity did you assign to x, and is that the exact quantity asked in the final sentence?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-CED.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-EQ-5" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.linear_inequalities_sign_flip",
+      "domain": "ALG",
+      "subdomain": "inequalities",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S3", "US_STD": "G7-G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "一元一次不等式与乘除负数变号规则", "summary": "求解一元一次不等式并在数轴表示解集，核心掌握两边同乘或同除以负数时不等号必须反向。", "key_terms": ["一元一次不等式", "不等号变向", "数轴解集"] },
+        "zh-Hant-HK": { "title": "一元一次不等式與乘除負數轉向法則", "summary": "求解一元一次不等式及在數線上標示解，核心掌握兩邊乘或除以負數時須反轉不等號。", "key_terms": ["一元一次不等式", "不等號轉向", "數線表示"] },
+        "en-US": { "title": "Linear Inequalities & Negative Sign-Flip Rule", "summary": "Solve single-variable linear inequalities, graph solution sets on a number line, and reverse the inequality sign when multiplying or dividing by a negative.", "key_terms": ["linear inequality", "flip inequality sign", "number line graph"] },
+        "en-HK": { "title": "Linear Inequalities in One Unknown", "summary": "Solve linear inequalities and represent solutions on a number line, reversing the inequality sign when multiplying or dividing by a negative number.", "key_terms": ["linear inequality", "reverse sign", "solution set"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.multistep_linear_eq", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "不等式求解步骤与线性方程高度同构", "en-US": "Solving steps mirror linear equations except for negative scaling." } },
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "需理解乘以 -1 在数轴上关于原点翻转顺序", "en-US": "Multiplying by -1 reflects order across 0 on the number line." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-INEQ-01",
+          "i18n_label": {
+            "zh-Hans": "不等式两边同乘或同除以负数时忘记反转不等号方向",
+            "zh-Hant-HK": "不等式兩邊同乘或同除以負數時忘記反轉不等號方向",
+            "en-US": "Forgetting to reverse the inequality sign when multiplying or dividing by a negative",
+            "en-HK": "Failing to flip the inequality sign after multiplying or dividing by a negative number"
+          },
+          "wrong_example": "-3x > 12 => x > -4",
+          "right_example": "-3x > 12 => x < -4",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "选一个满足 x > -4 的数（比如 x = 0）代回 -3x > 12，0 > 12 成立吗？",
+            "en-US": "Test x = 0 (which satisfies x > -4) in -3x > 12: is 0 > 12 true?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-INEQ-02",
+          "i18n_label": {
+            "zh-Hans": "两边加减负数（或右边出现负数）时误把不等号反转",
+            "zh-Hant-HK": "兩邊加減負數或右方出現負數時誤把不等號反轉",
+            "en-US": "Reversing the inequality sign merely because a negative number appears during addition/subtraction or on the RHS",
+            "en-HK": "Flipping the inequality sign when dividing by a positive number into a negative constant"
+          },
+          "wrong_example": "2x < -8 => x > -4",
+          "right_example": "2x < -8 => x < -4 (divided by +2, do NOT flip)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "刚才等式两边除以的是 +2 还是 -2？只有乘除什么数时才需要变向？",
+            "en-US": "Did we divide both sides by +2 or by -2? Does the sign of -8 trigger a flip?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-INEQ-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.compound_inequalities",
+      "domain": "ALG",
+      "subdomain": "inequalities",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S4 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "一元一次不等式组与复合不等式（且/或）", "summary": "区分“且（交集 AND）”与“或（并集 OR）”两类复合不等式，并掌握数轴与区间记法。", "key_terms": ["不等式组", "交集", "并集", "区间表示"] },
+        "zh-Hant-HK": { "title": "複合一元一次不等式（及／或）", "summary": "分辨「及（交集 AND）」與「或（聯集 OR）」複合不等式的解集，並能以數線與區間表示。", "key_terms": ["複合不等式", "及與或", "交集", "聯集"] },
+        "en-US": { "title": "Compound Inequalities (AND / OR) & Interval Notation", "summary": "Solve conjunction (AND) and disjunction (OR) compound inequalities and express solution sets in interval notation.", "key_terms": ["compound inequality", "intersection", "union", "interval notation"] },
+        "en-HK": { "title": "Compound Linear Inequalities (AND / OR)", "summary": "Solve compound linear inequalities connected by 'and' or 'or' and represent solutions graphically.", "key_terms": ["compound inequality", "AND", "OR", "solution set"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.linear_inequalities_sign_flip", "strength": "hard", "encompassing_weight": 0.55, "rationale": { "zh-Hans": "复合不等式需先分别解出每个线性不等式", "en-US": "Requires solving individual linear inequalities accurately." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CINEQ-01",
+          "i18n_label": {
+            "zh-Hans": "混淆 AND（取交集）与 OR（取并集）",
+            "zh-Hant-HK": "混淆「及（取交集）」與「或（取聯集）」",
+            "en-US": "Taking the union for an AND inequality or intersection for an OR inequality",
+            "en-HK": "Confusing intersection ('and') with union ('or') on the number line"
+          },
+          "wrong_example": "x > 3 OR x > 5 => x > 5",
+          "right_example": "x > 3 OR x > 5 => x > 3 (union); x > 3 AND x > 5 => x > 5 (intersection)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "x = 4 满足“x > 3 或 x > 5”中的至少一条吗？它满足“且”吗？",
+            "en-US": "Does x = 4 satisfy at least one of 'x > 3 OR x > 5'? Does it satisfy both?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CINEQ-02",
+          "i18n_label": {
+            "zh-Hans": "三段连写不等式操作时漏掉最左或最右一段",
+            "zh-Hant-HK": "三段連寫不等式運算時漏對最左或最右段作同樣變換",
+            "en-US": "Applying an inverse operation to only two of the three parts of a chained inequality",
+            "en-HK": "Failing to apply operations symmetrically to all three parts of a < bx + c < d"
+          },
+          "wrong_example": "-2 < 2x + 4 < 10 => -2 < 2x < 6",
+          "right_example": "-2 < 2x + 4 < 10 => -6 < 2x < 6 => -3 < x < 3",
+          "root_prereq_guid": "core.math.alg.linear_inequalities_sign_flip",
+          "socratic_probe": {
+            "zh-Hans": "中间减去 4 时，左右两边是否必须同时都减去 4？",
+            "en-US": "When you subtract 4 from the middle expression, how many sides of the chained inequality must also be reduced by 4?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-INEQ-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.absolute_value_equations",
+      "domain": "ALG",
+      "subdomain": "absolute_value",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7-G10", "HK": "S4", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "绝对值方程求解与无解判定", "summary": "先孤立绝对值表达式 |ax + b| = c，再分 c ≥ 0（拆双分支）与 c < 0（无解）求解并验根。", "key_terms": ["绝对值方程", "双分支", "孤立绝对值"] },
+        "zh-Hant-HK": { "title": "絕對值方程求解與無解判定", "summary": "先孤立絕對值 |ax + b| = c，再按 c ≥ 0（拆成兩條方程）或 c < 0（無解）求解並驗根。", "key_terms": ["絕對值方程", "孤立絕對值", "增根"] },
+        "en-US": { "title": "Solving Absolute Value Equations", "summary": "Isolate the absolute value expression first, check for non-negative RHS, split into two linear equations, and check for extraneous roots.", "key_terms": ["absolute value equation", "isolate", "extraneous solution"] },
+        "en-HK": { "title": "Absolute Value Equations", "summary": "Isolate the absolute value expression, split into positive and negative cases, and verify roots.", "key_terms": ["absolute value equation", "two cases", "extraneous root"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.absolute_value_number_line", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "理解距离为 c 有左右两个位置、距离不能为负", "en-US": "Distance interpretation explains why there are two cases for c > 0 and none for c < 0." } },
+        { "target_guid": "core.math.alg.multistep_linear_eq", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "拆分支后需解两条线性方程", "en-US": "Each branch reduces to a linear equation." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ABSEQ-01",
+          "i18n_label": {
+            "zh-Hans": "未孤立绝对值就急于拆分成正负两支",
+            "zh-Hant-HK": "未孤立絕對值便直接拆成正負兩支",
+            "en-US": "Splitting into two equations before isolating the absolute value bars",
+            "en-HK": "Removing absolute value bars before isolating the modulus expression"
+          },
+          "wrong_example": "|x - 2| + 5 = 3 => x - 2 + 5 = 3 or x - 2 + 5 = -3",
+          "right_example": "|x - 2| = -2 => No solution (absolute value cannot be negative)",
+          "root_prereq_guid": "core.math.num.absolute_value_number_line",
+          "socratic_probe": {
+            "zh-Hans": "如果先把 +5 移到等号右边，|x - 2| 等于多少？绝对值能等于负数吗？",
+            "en-US": "Move +5 to the right side first: what does |x - 2| equal, and is that possible?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ABSEQ-02",
+          "i18n_label": {
+            "zh-Hans": "只解正分支而遗漏负分支（或误把绝对值内的符号全改成正）",
+            "zh-Hant-HK": "只解正分支而遺漏負分支（或誤將絕對值內減號改加號）",
+            "en-US": "Dropping the negative case or rewriting |x - 3| as x + 3",
+            "en-HK": "Omitting the negative case or changing subtraction inside the bars to addition"
+          },
+          "wrong_example": "|x - 3| = 7 => x + 3 = 7 => x = 4",
+          "right_example": "x - 3 = 7 or x - 3 = -7 => x = 10 or x = -4",
+          "root_prereq_guid": "core.math.num.absolute_value_number_line",
+          "socratic_probe": {
+            "zh-Hans": "哪些数取绝对值后等于 7？x - 3 可以等于 -7 吗？",
+            "en-US": "Which two numbers have an absolute value of 7?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-ABS-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.absolute_value_inequalities",
+      "domain": "ALG",
+      "subdomain": "absolute_value",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S4", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "绝对值不等式（小于取中间，大于取两边）", "summary": "基于距离含义将 |u| < c 转化为 -c < u < c（AND），将 |u| > c 转化为 u < -c 或 u > c（OR）。", "key_terms": ["绝对值不等式", "夹在中间", "取两边"] },
+        "zh-Hant-HK": { "title": "絕對值不等式", "summary": "根據距離意義把 |u| < c 化為 -c < u < c，把 |u| > c 化為 u < -c 或 u > c，並處理 c ≤ 0 特例。", "key_terms": ["絕對值不等式", "複合不等式", "解集"] },
+        "en-US": { "title": "Absolute Value Inequalities", "summary": "Translate |u| < c into a bounded AND inequality and |u| > c into a two-ray OR inequality, handling special cases when c ≤ 0.", "key_terms": ["absolute value inequality", "bounded interval", "union of rays"] },
+        "en-HK": { "title": "Absolute Value Inequalities", "summary": "Solve inequalities of the form |ax + b| < c and |ax + b| > c using distance interpretation.", "key_terms": ["absolute value inequality", "distance", "solution set"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.absolute_value_equations", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "需先孤立绝对值并理解边界点", "en-US": "Requires isolating the absolute value expression and identifying boundary points." } },
+        { "target_guid": "core.math.alg.compound_inequalities", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "绝对值不等式最终转化为 AND/OR 复合不等式", "en-US": "Rewrites directly into AND / OR compound inequalities." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ABSINEQ-01",
+          "i18n_label": {
+            "zh-Hans": "把 |u| > c 错误写成连写不等式 -c > u > c",
+            "zh-Hant-HK": "把 |u| > c 錯寫成連寫不等式 -c > u > c",
+            "en-US": "Mixing up AND vs OR by writing |x| > 3 as -3 < x < 3 or nonsensical -3 > x > 3",
+            "en-HK": "Using intersection instead of union for |u| > c"
+          },
+          "wrong_example": "|x - 1| > 4 => -4 < x - 1 < 4",
+          "right_example": "|x - 1| > 4 => x - 1 < -4 OR x - 1 > 4 => x < -3 or x > 5",
+          "root_prereq_guid": "core.math.alg.compound_inequalities",
+          "socratic_probe": {
+            "zh-Hans": "到 1 的距离“大于 4”的点，是靠近 1（在中间）还是远离 1（在两边）？",
+            "en-US": "Are points MORE than 4 units away from 1 located close to 1, or far outside on either side?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ABSINEQ-02",
+          "i18n_label": {
+            "zh-Hans": "把 |x| > -2 误判为无解（未区分与 |x| < -2 的差异）",
+            "zh-Hant-HK": "把 |x| > -2 誤判為無解（混淆 |x| > -2 與 |x| < -2）",
+            "en-US": "Claiming |x| > -2 has 'no solution' instead of 'all real numbers'",
+            "en-HK": "Confusing 'no solution' with 'all real numbers' when RHS is negative"
+          },
+          "wrong_example": "|2x + 1| > -5 => No solution",
+          "right_example": "|2x + 1| ≥ 0 > -5 is ALWAYS true => All real numbers",
+          "root_prereq_guid": "core.math.num.absolute_value_number_line",
+          "socratic_probe": {
+            "zh-Hans": "任何非负数（≥0）和 -5 相比，是不是永远大于 -5？",
+            "en-US": "Since an absolute value is always ≥ 0, is it always greater than -5?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.3" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-INEQ-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.linear_inequalities_two_var",
+      "domain": "ALG",
+      "subdomain": "inequalities",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "二元一次不等式与平面区域", "summary": "在坐标系中绘制边界直线（实线/虚线），并通过测试点确定满足 ax + by < c 的半平面区域。", "key_terms": ["二元一次不等式", "边界直线", "半平面区域"] },
+        "zh-Hant-HK": { "title": "二元一次不等式與圖像區域", "summary": "在坐標平面繪畫實線或虛線邊界，並以測試點確定滿足 ax + by < c 的半平面區域。", "key_terms": ["二元一次不等式", "實線與虛線", "測試點"] },
+        "en-US": { "title": "Graphing Two-Variable Linear Inequalities", "summary": "Graph boundary lines (solid vs. dashed) and shade the half-plane satisfying a two-variable linear inequality using test points.", "key_terms": ["half-plane", "boundary line", "test point"] },
+        "en-HK": { "title": "Graphical Representation of Linear Inequalities in Two Unknowns", "summary": "Represent linear inequalities in two unknowns as shaded half-planes bounded by solid or dotted lines.", "key_terms": ["shaded region", "boundary line", "test point"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.linear_inequalities_sign_flip", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "化为 y > mx + b 时若 y 系数为负必须反号", "en-US": "Isolating y may require dividing by a negative coefficient." } },
+        { "target_guid": "core.math.alg.slope_intercept_form", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "需先准确画出边界直线", "en-US": "Requires graphing the boundary line accurately." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-INEQ2V-01",
+          "i18n_label": {
+            "zh-Hans": "看到原始式中有 > 就直接涂上方区域，忽略 y 系数为负",
+            "zh-Hant-HK": "見原式有 > 便直接塗上方區域，忽略 y 係數為負",
+            "en-US": "Shading above whenever '>' appears in standard form even when y's coefficient is negative",
+            "en-HK": "Determining shading direction from '>' without checking the sign of the y-coefficient"
+          },
+          "wrong_example": "x - y > 2 => shade above y = x - 2",
+          "right_example": "x - y > 2 => y < x - 2 => shade BELOW (test (0,0): 0 > 2 is false)",
+          "root_prereq_guid": "core.math.alg.linear_inequalities_sign_flip",
+          "socratic_probe": {
+            "zh-Hans": "把原点 (0, 0) 代入 x - y > 2，0 - 0 > 2 成立吗？那包含原点的那一侧该涂还是不该涂？",
+            "en-US": "Plug the test point (0, 0) into x - y > 2: is it true or false?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-INEQ2V-02",
+          "i18n_label": {
+            "zh-Hans": "混淆严格不等号 (<, >) 用虚线与非严格不等号 (≤, ≥) 用实线",
+            "zh-Hant-HK": "混淆嚴格不等號 (<, >) 用虛線與 (≤, ≥) 用實線",
+            "en-US": "Using a solid boundary line for strict inequalities (< or >)",
+            "en-HK": "Drawing a solid line instead of a dotted line when boundary points are excluded"
+          },
+          "wrong_example": "Graphing y > 2x + 1 with a solid line",
+          "right_example": "y > 2x + 1 excludes boundary points => dashed/dotted line",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "直线 y = 2x + 1 上的点 (0, 1) 满足 y > 2x + 1 吗？",
+            "en-US": "Does the point (0, 1) on the line satisfy the strict inequality y > 2x + 1?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.D.12" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-INEQ-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "coordinate_graph" }
+    }
+  ]
+}

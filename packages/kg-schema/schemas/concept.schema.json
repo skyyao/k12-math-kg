@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://k12.kai.sarl/schemas/concept.schema.json",
+  "title": "MathConceptModuleFile",
+  "description": "A modular file of Canonical Math Concept nodes forming the language- and textbook-agnostic DAG.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "module_id": {
+      "type": "string",
+      "pattern": "^M[0-9]{2}_[a-z0-9_]+$"
+    },
+    "domain": { "$ref": "common.schema.json#/$defs/MathDomain" },
+    "version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "i18n_title": { "$ref": "common.schema.json#/$defs/LocaleText" },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/CanonicalConcept" }
+    }
+  },
+  "required": ["module_id", "domain", "version", "i18n_title", "concepts"],
+  "additionalProperties": false,
+  "$defs": {
+    "PrerequisiteEdge": {
+      "type": "object",
+      "properties": {
+        "target_guid": { "$ref": "common.schema.json#/$defs/ConceptGuid" },
+        "strength": { "type": "string", "enum": ["hard", "soft"] },
+        "encompassing_weight": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Fractional implicit-review credit propagated to prerequisite in Graph-Aware FSRS."
+        },
+        "rationale": { "$ref": "common.schema.json#/$defs/BilingualBrief" }
+      },
+      "required": ["target_guid", "strength", "encompassing_weight", "rationale"],
+      "additionalProperties": false
+    },
+    "Misconception": {
+      "type": "object",
+      "properties": {
+        "misconception_id": { "$ref": "common.schema.json#/$defs/MisconceptionId" },
+        "i18n_label": { "$ref": "common.schema.json#/$defs/LocaleText" },
+        "wrong_example": { "type": "string", "minLength": 1 },
+        "right_example": { "type": "string", "minLength": 1 },
+        "root_prereq_guid": {
+          "oneOf": [
+            { "$ref": "common.schema.json#/$defs/ConceptGuid" },
+            { "type": "null" }
+          ]
+        },
+        "socratic_probe": { "$ref": "common.schema.json#/$defs/BilingualBrief" }
+      },
+      "required": [
+        "misconception_id",
+        "i18n_label",
+        "wrong_example",
+        "right_example",
+        "socratic_probe"
+      ],
+      "additionalProperties": false
+    },
+    "StandardRef": {
+      "type": "object",
+      "properties": {
+        "region": { "$ref": "common.schema.json#/$defs/Region" },
+        "framework": {
+          "type": "string",
+          "enum": [
+            "CN-MOE-2022",
+            "CN-MOE-2017",
+            "HK-EDB-KS2",
+            "HK-EDB-KS3",
+            "HK-DSE-C",
+            "HK-DSE-M1",
+            "HK-DSE-M2",
+            "US-CCSS-M",
+            "US-CA-CMF-2023",
+            "US-AP-CED",
+            "US-AOPS-AMC"
+          ]
+        },
+        "code": { "type": "string", "minLength": 1 }
+      },
+      "required": ["region", "framework", "code"],
+      "additionalProperties": false
+    },
+    "TypicalGradeSpan": {
+      "type": "object",
+      "properties": {
+        "CN": { "type": "string", "minLength": 1 },
+        "HK": { "type": "string", "minLength": 1 },
+        "US_STD": { "type": "string", "minLength": 1 },
+        "US_ACC": { "type": "string", "minLength": 1 }
+      },
+      "required": ["CN", "HK", "US_STD", "US_ACC"],
+      "additionalProperties": false
+    },
+    "SymbolicGradingSpec": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "type": "string",
+          "enum": ["cortexjs", "sympy", "mcq_diagnostic", "proof_rubric"]
+        },
+        "equivalence_mode": {
+          "type": "string",
+          "enum": [
+            "numeric",
+            "algebraic",
+            "set_interval",
+            "equation",
+            "coordinate_graph",
+            "geometric_proof",
+            "categorical"
+          ]
+        }
+      },
+      "required": ["engine", "equivalence_mode"],
+      "additionalProperties": false
+    },
+    "CanonicalConcept": {
+      "type": "object",
+      "properties": {
+        "guid": { "$ref": "common.schema.json#/$defs/ConceptGuid" },
+        "domain": { "$ref": "common.schema.json#/$defs/MathDomain" },
+        "subdomain": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "version": { "$ref": "common.schema.json#/$defs/SemVer" },
+        "estimated_mastery_minutes": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 45
+        },
+        "bloom_level": { "$ref": "common.schema.json#/$defs/BloomLevel" },
+        "typical_grade_span": { "$ref": "#/$defs/TypicalGradeSpan" },
+        "i18n": {
+          "type": "object",
+          "properties": {
+            "zh-Hans": { "$ref": "common.schema.json#/$defs/ConceptLocaleEntry" },
+            "zh-Hant-HK": { "$ref": "common.schema.json#/$defs/ConceptLocaleEntry" },
+            "en-US": { "$ref": "common.schema.json#/$defs/ConceptLocaleEntry" },
+            "en-HK": { "$ref": "common.schema.json#/$defs/ConceptLocaleEntry" }
+          },
+          "required": ["zh-Hans", "zh-Hant-HK", "en-US", "en-HK"],
+          "additionalProperties": false
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PrerequisiteEdge" }
+        },
+        "misconceptions": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/Misconception" }
+        },
+        "standard_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/StandardRef" }
+        },
+        "symbolic_grading": { "$ref": "#/$defs/SymbolicGradingSpec" }
+      },
+      "required": [
+        "guid",
+        "domain",
+        "subdomain",
+        "version",
+        "estimated_mastery_minutes",
+        "bloom_level",
+        "typical_grade_span",
+        "i18n",
+        "prerequisites",
+        "misconceptions",
+        "standard_refs",
+        "symbolic_grading"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

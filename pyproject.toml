@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k12-math-kg"
+version = "0.1.0"
+description = "Tri-Region (Mainland China, Hong Kong, US/California) Four-Locale K-12 Mathematics Knowledge Graph with Misconception Engineering, Graph-Aware FSRS Weights, and Automated CI Validation"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+strict-schema = ["jsonschema>=4.22.0"]
+gemini = ["google-genai>=1.0.0"]
+sympy = ["sympy>=1.13.0"]
+dev = [
+  "jsonschema>=4.22.0",
+  "pytest>=8.0.0",
+  "sympy>=1.13.0",
+]
+
+[project.scripts]
+k12kg-validate = "kg_pipeline.validate:main"
+k12kg-analyze = "kg_pipeline.analyze:main"
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/kg-pipeline/tests"]

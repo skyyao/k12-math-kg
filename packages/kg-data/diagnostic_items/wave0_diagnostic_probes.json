@@ -1,0 +1,367 @@
+{
+  "$schema": "../../kg-schema/schemas/diagnostic_item.schema.json",
+  "bank_id": "wave0_high_leverage_probes",
+  "version": "0.1.0",
+  "items": [
+    {
+      "item_id": "ITEM-MATH-INEQ-001",
+      "concept_guid": "core.math.alg.linear_inequalities_sign_flip",
+      "difficulty_irt": -0.4,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解不等式：-3x + 5 > 17",
+        "zh-Hant-HK": "解不等式：-3x + 5 > 17",
+        "en-US": "Solve the inequality: -3x + 5 > 17",
+        "en-HK": "Solve the inequality: -3x + 5 > 17"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x < -4",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！移项得 -3x > 12，两边同除以负数 -3 时不等号反转得 x < -4。", "en-US": "Correct! Subtracting 5 gives -3x > 12, and dividing by -3 reverses the sign to x < -4." }
+        },
+        {
+          "key": "B",
+          "content": "x > -4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INEQ-01",
+          "targeted_feedback": { "zh-Hans": "你在两边除以 -3 时忘记反转不等号了。代入 x = 0 检查：-3(0)+5 = 5 > 17 成立吗？", "en-US": "You divided by -3 without flipping the inequality sign. Test x = 0: is 5 > 17 true?" }
+        },
+        {
+          "key": "C",
+          "content": "x < -22/3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": { "zh-Hans": "把 +5 移到右边时应该是 17 - 5 = 12，而不是 17 + 5 = 22。", "en-US": "Check the first step: subtracting 5 from 17 gives 12, not 22." }
+        },
+        {
+          "key": "D",
+          "content": "x > 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": { "zh-Hans": "正数 12 除以负数 -3 结果应为负数，同时不等号需要反向。", "en-US": "12 divided by -3 is negative (-4), and dividing by a negative reverses the inequality sign." }
+        }
+      ],
+      "symbolic_answer_latex": "x < -4",
+      "variant_generator_hint": "sympy: a in [-6..-2], b in [1..9], c = b + a*k for integer k"
+    },
+    {
+      "item_id": "ITEM-MATH-SPROD-001",
+      "concept_guid": "core.math.alg.special_products",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "展开并化简：(2x - 5)^2",
+        "zh-Hant-HK": "展開並化簡：(2x - 5)^2",
+        "en-US": "Expand and simplify: (2x - 5)^2",
+        "en-HK": "Expand and simplify: (2x - 5)^2"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "4x^2 - 25",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SPROD-01",
+          "targeted_feedback": { "zh-Hans": "漏掉了中间交叉项 2ab！把 (2x - 5)(2x - 5) 逐项相乘，中间项是多少？", "en-US": "Missing the middle term -2ab! Expand (2x - 5)(2x - 5) completely." }
+        },
+        {
+          "key": "B",
+          "content": "4x^2 - 20x - 25",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SPROD-02",
+          "targeted_feedback": { "zh-Hans": "尾项 (-5)×(-5) 同号相乘应为 +25，而非 -25。", "en-US": "Check the last term: (-5)(-5) = +25, not -25." }
+        },
+        {
+          "key": "C",
+          "content": "4x^2 - 20x + 25",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！(2x)^2 - 2(2x)(5) + (-5)^2 = 4x^2 - 20x + 25。", "en-US": "Correct! (2x)^2 - 2(2x)(5) + 5^2 = 4x^2 - 20x + 25." }
+        },
+        {
+          "key": "D",
+          "content": "2x^2 - 20x + 25",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": { "zh-Hans": "(2x)^2 中数字系数 2 也要平方变成 4，而不是 2x^2。", "en-US": "Remember to square the coefficient too: (2x)^2 = 4x^2, not 2x^2." }
+        }
+      ],
+      "symbolic_answer_latex": "4x^2 - 20x + 25",
+      "variant_generator_hint": "sympy: expand((a*x - b)**2) for a in [2..5], b in [2..7]"
+    },
+    {
+      "item_id": "ITEM-MATH-QFACT-001",
+      "concept_guid": "core.math.alg.quad_zero_product_factoring",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解方程：(x - 2)(x + 1) = 4",
+        "zh-Hant-HK": "解方程：(x - 2)(x + 1) = 4",
+        "en-US": "Solve for x: (x - 2)(x + 1) = 4",
+        "en-HK": "Solve for x: (x - 2)(x + 1) = 4"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 6 or x = 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFACT-01",
+          "targeted_feedback": { "zh-Hans": "右边不是 0 时不能直接令每个因式等于 4！应先展开移项使右边为 0。", "en-US": "Zero-Product Property ONLY applies when RHS = 0. Expand and move 4 to the left first." }
+        },
+        {
+          "key": "B",
+          "content": "x = 3 or x = -2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！展开移项得 x^2 - x - 6 = 0 => (x - 3)(x + 2) = 0 => x = 3 或 -2。", "en-US": "Correct! Expanding gives x^2 - x - 6 = 0 => (x - 3)(x + 2) = 0 => x = 3 or -2." }
+        },
+        {
+          "key": "C",
+          "content": "x = -3 or x = 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACTA1-01",
+          "targeted_feedback": { "zh-Hans": "检查因式分解符号：(x + 3)(x - 2) 展开中间项是 +x 而非 -x。", "en-US": "Check the middle term sign: (x + 3)(x - 2) gives +x, whereas we need -x." }
+        },
+        {
+          "key": "D",
+          "content": "x = 2 or x = -1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFACT-01",
+          "targeted_feedback": { "zh-Hans": "x = 2 代入左边等于 0，不等于右边的 4！别忽略等号右边的常数 4。", "en-US": "Plugging x = 2 makes the left side 0, not 4. Account for the 4 on the RHS first." }
+        }
+      ],
+      "symbolic_answer_latex": "\\{-2, 3\\}",
+      "variant_generator_hint": "sympy: solve((x-p)*(x-q) - k, x) choosing integer roots"
+    },
+    {
+      "item_id": "ITEM-MATH-COMP-001",
+      "concept_guid": "core.math.alg.complex_numbers_operations",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "化简复数乘积：√(-4) · √(-9)",
+        "zh-Hant-HK": "化簡複數乘積：√(-4) · √(-9)",
+        "en-US": "Simplify the product: √(-4) · √(-9)",
+        "en-HK": "Simplify: √(-4) · √(-9)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COMP-01",
+          "targeted_feedback": { "zh-Hans": "负数根号相乘必须先提出虚数单位 i：√(-4)=2i, √(-9)=3i，不能直接乘根号里面！", "en-US": "Pull out i BEFORE multiplying: √(-4) = 2i and √(-9) = 3i, so (2i)(3i) = 6i^2 = -6." }
+        },
+        {
+          "key": "B",
+          "content": "-6",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！2i · 3i = 6i^2 = 6(-1) = -6。", "en-US": "Correct! (2i)(3i) = 6i^2 = -6." }
+        },
+        {
+          "key": "C",
+          "content": "6i",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIKE-02",
+          "targeted_feedback": { "zh-Hans": "两个 i 相乘是 i^2 = -1，而不是 i。", "en-US": "Remember i · i = i^2 = -1, not i." }
+        },
+        {
+          "key": "D",
+          "content": "-6i",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COMP-01",
+          "targeted_feedback": { "zh-Hans": "i^2 化简后就是实数 -1，结果中不再含 i。", "en-US": "Since i^2 = -1, the final result is a real number (-6), with no i remaining." }
+        }
+      ],
+      "symbolic_answer_latex": "-6",
+      "variant_generator_hint": "sympy: sqrt(-a^2)*sqrt(-b^2) = -a*b for positive integers a, b"
+    },
+    {
+      "item_id": "ITEM-MATH-RATSIMP-001",
+      "concept_guid": "core.math.alg.rational_expressions_simplify",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在有意义的范围内化简分式：(x^2 - 9) / (3 - x)",
+        "zh-Hant-HK": "化簡代數分式：(x^2 - 9) / (3 - x)",
+        "en-US": "Simplify completely (for x ≠ 3): (x^2 - 9) / (3 - x)",
+        "en-HK": "Simplify (for x ≠ 3): (x^2 - 9) / (3 - x)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-(x + 3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！分子分解为 (x+3)(x-3)，而 (x-3)/(3-x) = -1，故得 -(x+3) = -x - 3。", "en-US": "Correct! (x + 3)(x - 3) / (-(x - 3)) = -(x + 3)." }
+        },
+        {
+          "key": "B",
+          "content": "x + 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-02",
+          "targeted_feedback": { "zh-Hans": "注意 (x - 3) 与 (3 - x) 互为相反数，约分后是 -1 而不是 +1！", "en-US": "Careful: (x - 3) and (3 - x) are opposites, so their ratio is -1, not +1." }
+        },
+        {
+          "key": "C",
+          "content": "x - 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-01",
+          "targeted_feedback": { "zh-Hans": "不能逐项直接相除（如 x^2/(-x) 与 -9/3）；必须先因式分解再约公因式。", "en-US": "Never divide term-by-term across subtraction; factor the numerator into (x + 3)(x - 3) first." }
+        },
+        {
+          "key": "D",
+          "content": "x^2 - 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-01",
+          "targeted_feedback": { "zh-Hans": "不能把 -9 和分母的 3 单独约分！请先对分子用平方差分解。", "en-US": "You cannot cancel -9 with 3 across subtraction. Factor x^2 - 9 first." }
+        }
+      ],
+      "symbolic_answer_latex": "-x - 3",
+      "variant_generator_hint": "sympy: simplify((x**2 - a**2)/(a - x)) for a in [2..8]"
+    },
+    {
+      "item_id": "ITEM-MATH-LOGEQ-001",
+      "concept_guid": "core.math.alg.exp_log_equations",
+      "difficulty_irt": 0.8,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解对数方程：log_2(x) + log_2(x - 2) = 3",
+        "zh-Hant-HK": "解對數方程：log_2(x) + log_2(x - 2) = 3",
+        "en-US": "Solve the logarithmic equation: log_2(x) + log_2(x - 2) = 3",
+        "en-HK": "Solve: log_2(x) + log_2(x - 2) = 3"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 4 only",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！合并得 x(x-2) = 2^3 = 8 => x = 4 或 -2；代回验真数 > 0，舍去增根 x = -2。", "en-US": "Correct! Condensing gives x(x - 2) = 8 => x = 4 or -2; x = -2 is extraneous because log_2(-2) is undefined." }
+        },
+        {
+          "key": "B",
+          "content": "x = 4 or x = -2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPLOGEQ-01",
+          "targeted_feedback": { "zh-Hans": "忘记代回原方程检验真数大于 0！log_2(-2) 在实数域无意义，x = -2 是增根。", "en-US": "Always check candidate roots in the ORIGINAL log equation: log_2(-2) is undefined!" }
+        },
+        {
+          "key": "C",
+          "content": "x = 2.5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPLOGEQ-02",
+          "targeted_feedback": { "zh-Hans": "不能直接划掉 log 写成 x + (x - 2) = 3！两个对数相加应合并为真数相乘：log_2(x(x - 2)) = 3。", "en-US": "Do not drop log across addition; condense to log_2(x(x - 2)) = 3 first." }
+        },
+        {
+          "key": "D",
+          "content": "x = 3 only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGDEF-01",
+          "targeted_feedback": { "zh-Hans": "指对互化时 log_2(u) = 3 对应 u = 2^3 = 8，而不是 u = 3。", "en-US": "Converting log_2(u) = 3 gives u = 2^3 = 8, not u = 3." }
+        }
+      ],
+      "symbolic_answer_latex": "x = 4",
+      "variant_generator_hint": "sympy: log(x, 2) + log(x - d, 2) = k with clean integer positive root"
+    },
+    {
+      "item_id": "ITEM-MATH-GEO-001",
+      "concept_guid": "core.math.geo.triangle_congruence_criteria",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在 △ABC 与 △DEF 中，已知 AB = DE，BC = EF，∠A = ∠D = 40°。下列结论一定成立的是？",
+        "zh-Hant-HK": "於 △ABC 與 △DEF 中，已知 AB = DE，BC = EF，∠A = ∠D = 40°。下列何者必定成立？",
+        "en-US": "In △ABC and △DEF, AB = DE, BC = EF, and ∠A = ∠D = 40°. Which statement is GUARANTEED to be true?",
+        "en-HK": "In △ABC and △DEF, AB = DE, BC = EF, and ∠A = ∠D = 40°. Which conclusion must hold?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Not enough information to guarantee congruence (SSA is ambiguous)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！∠A 并非 AB 与 BC 的夹角（夹角是 ∠B），SSA 在锐角情形下无法唯一确定全等。", "en-US": "Correct! ∠A is NOT the included angle between AB and BC; SSA does not guarantee congruence." }
+        },
+        {
+          "key": "B",
+          "content": "△ABC ≅ △DEF by SAS",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONG-01",
+          "targeted_feedback": { "zh-Hans": "画图检查：AB 与 BC 的夹角是 ∠B，而已知的是 ∠A，这是 SSA 而不是 SAS！", "en-US": "Sketch the triangle: the angle included between AB and BC is ∠B, not ∠A. This is SSA, not SAS." }
+        },
+        {
+          "key": "C",
+          "content": "△ABC ≅ △DEF by HL / RHS",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONG-01",
+          "targeted_feedback": { "zh-Hans": "HL/RHS 仅适用于 90° 直角三角形，题中已知角是 40°。", "en-US": "HL/RHS applies ONLY to 90° right triangles, not 40°." }
+        },
+        {
+          "key": "D",
+          "content": "△ABC ~ △DEF (similar by AAA)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONG-01",
+          "targeted_feedback": { "zh-Hans": "仅已知一对 40° 角，无法推出另外两对角也相等。", "en-US": "Only one pair of angles is known equal, which is insufficient for AA similarity." }
+        }
+      ],
+      "symbolic_answer_latex": "SSA",
+      "variant_generator_hint": "Vary acute angle measure and side labels"
+    },
+    {
+      "item_id": "ITEM-MATH-PYTH-001",
+      "concept_guid": "core.math.geo.pythagorean_theorem",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个直角三角形的斜边长为 13，其中一条直角边长为 5，另一条直角边长是多少？",
+        "zh-Hant-HK": "一個直角三角形的斜邊長為 13，其中一條直角邊長為 5，求另一條直角邊長度。",
+        "en-US": "A right triangle has hypotenuse 13 and one leg of length 5. What is the length of the other leg?",
+        "en-HK": "A right-angled triangle has hypotenuse 13 and one side 5. Find the length of the remaining side."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "12",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": { "zh-Hans": "正确！b = √(13^2 - 5^2) = √(169 - 25) = √144 = 12（经典 5-12-13 勾股数）。", "en-US": "Correct! b = √(13^2 - 5^2) = √144 = 12." }
+        },
+        {
+          "key": "B",
+          "content": "√194",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PYTH-01",
+          "targeted_feedback": { "zh-Hans": "13 已经是斜边 c 了，求直角边应用 c^2 - a^2，而不是把 13^2 和 5^2 相加！", "en-US": "13 is already the hypotenuse c; subtract 13^2 - 5^2 rather than adding." }
+        },
+        {
+          "key": "C",
+          "content": "144",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PYTH-02",
+          "targeted_feedback": { "zh-Hans": "144 是 b^2，最后一步别忘了开平方！", "en-US": "144 is b^2 — remember to take the square root to get b." }
+        },
+        {
+          "key": "D",
+          "content": "8",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRAD-01",
+          "targeted_feedback": { "zh-Hans": "√(13^2 - 5^2) 不等于 13 - 5！根号不能直接拆到减法里。", "en-US": "√(13^2 - 5^2) ≠ 13 - 5; radicals do not distribute over subtraction." }
+        }
+      ],
+      "symbolic_answer_latex": "12",
+      "variant_generator_hint": "Pythagorean triples: (3,4,5), (5,12,13), (8,15,17), (7,24,25)"
+    }
+  ]
+}

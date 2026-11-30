@@ -1,0 +1,108 @@
+{
+  "$schema": "../kg-schema/schemas/manifest.schema.json",
+  "schema_version": "0.1.0",
+  "kg_version": "0.1.0",
+  "generated_at": "2026-11-30T20:43:47Z",
+  "summary": {
+    "total_concepts": 96,
+    "total_edges": 152,
+    "hard_edges": 132,
+    "soft_edges": 20,
+    "total_misconceptions": 192,
+    "total_tracks": 6,
+    "total_diagnostic_items": 8,
+    "max_dag_depth": 11,
+    "regions_covered": [
+      "CN",
+      "HK",
+      "US"
+    ]
+  },
+  "files": [
+    {
+      "path": "core/M00_prealgebra_foundations.json",
+      "sha256": "fa4f376b7c62d3ef27681042d1d2a5daf535c5d1a40d4c034d6cff523270cb02",
+      "bytes": 38374
+    },
+    {
+      "path": "core/M01_linear_equations_inequalities.json",
+      "sha256": "4f01ad754905fce60dcd5469adb48ff202d2c26a74d6f9ca09973d208f41e55c",
+      "bytes": 42074
+    },
+    {
+      "path": "core/M02_linear_functions_systems.json",
+      "sha256": "6e87a4e64095e1c1771c43f5a5246bd31c3a673834b2a240e1ee82a9113398e5",
+      "bytes": 47917
+    },
+    {
+      "path": "core/M03_exponents_radicals.json",
+      "sha256": "03945f315d54e4ca3063d17b8b853c34818962eec6a46734121cfe0b87c925e6",
+      "bytes": 38553
+    },
+    {
+      "path": "core/M04_polynomials_factoring.json",
+      "sha256": "0a5bddad01979b985a714f591788e9678c11a91377d190ee2bca8f9f34e1f55e",
+      "bytes": 41739
+    },
+    {
+      "path": "core/M05_quadratics.json",
+      "sha256": "f7955a02af5cf2296111d89d76a803aadf584ed3153c9e0c2245f7295049134f",
+      "bytes": 44300
+    },
+    {
+      "path": "core/M06_geometry_foundations_proofs.json",
+      "sha256": "27906df8e4360a6b86736e146191bed7e95b6ff171f6ec60e38e66ae922b978b",
+      "bytes": 63350
+    },
+    {
+      "path": "core/M07_algebra2_bridge.json",
+      "sha256": "7da436b071a4f847ff1b59d5cb8305fcfe794295626e0a6bd899b7a6f1234d01",
+      "bytes": 63686
+    },
+    {
+      "path": "core/M08_stats_prob_amc_bridge.json",
+      "sha256": "a275b8c7345d4ee23b067b0a63bd2ff4dcedf2907e8c2dd519b58393ab9c3fda",
+      "bytes": 36695
+    },
+    {
+      "path": "diagnostic_items/wave0_diagnostic_probes.json",
+      "sha256": "0b03d54d7a5b8c18a9ef7b4a108c543dc4cf6f8e148e00f8a8e795f5438fe0cd",
+      "bytes": 17572
+    },
+    {
+      "path": "terminology/math_glossary_4locale.json",
+      "sha256": "7ebf889fd7de70205afea3dbe223a24f18e5ecb367d24722be3ca762e4708ebb",
+      "bytes": 2594
+    },
+    {
+      "path": "tracks/cn/cn_bnu_junior_high_g7_g9.json",
+      "sha256": "47c6e8d7bc39945495480b8394ae1210d3346a94404f697364e0ad8e64a962e3",
+      "bytes": 6945
+    },
+    {
+      "path": "tracks/cn/cn_pep_junior_high_g7_g9.json",
+      "sha256": "54ccd75ee940ffa6a2cc5538fead6c055db45a59885f39249eb1f18cd71e64e6",
+      "bytes": 12839
+    },
+    {
+      "path": "tracks/hk/hk_edb_pearson_s1_s4.json",
+      "sha256": "849bed174d5fd80e3e40e4f0c49e3940c108022f036596d592561e99b85a0e72",
+      "bytes": 9341
+    },
+    {
+      "path": "tracks/us/us_ca_big_ideas_alg1_geo_alg2.json",
+      "sha256": "358344d795b026b7179969f19a15e0877a58c8768f8bef751c9311337a78247b",
+      "bytes": 10672
+    },
+    {
+      "path": "tracks/us/us_ca_bisv_g7_alg1_to_alg2.json",
+      "sha256": "ff5ef46104b70ad0103bc765f550b118b0a0e4eefc192955d75995eb36414142",
+      "bytes": 16526
+    },
+    {
+      "path": "tracks/us/us_ca_cusd_cpm_cc3_alg1.json",
+      "sha256": "d8a4b9247fd66db976a1fddf61994db93691432dad2a8042ec067e54d3382484",
+      "bytes": 5205
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "us-ca-bisv-g7-alg1-to-alg2",
+  "version": "0.1.0",
+  "region": "US",
+  "subject": "math",
+  "publisher": "BASIS Curriculum / Saxon-Aligned",
+  "series_name": "BISV Accelerated Integrated Algebra I/Geometry to Algebra II/Geometry",
+  "edition_year": 2025,
+  "default_locale": "en-US",
+  "supported_locales": ["en-US", "zh-Hans", "zh-Hant-HK", "en-HK"],
+  "grade_band": ["G7", "G8"],
+  "pacing_tier": "honors_integrated",
+  "i18n_name": {
+    "zh-Hans": "美国加州 BISV 加速综合轨（Algebra I/几何 → Algebra II/几何）",
+    "zh-Hant-HK": "美國加州 BISV 加速綜合軌（Algebra I/幾何 → Algebra II/幾何）",
+    "en-US": "US California BISV Accelerated Integrated Track (Algebra I/Geo → Algebra II/Geo)",
+    "en-HK": "US California BISV Accelerated Integrated Track (Algebra I/Geo → Algebra II/Geo)"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "bisv_pre_comp",
+      "i18n_label": {
+        "zh-Hans": "BISV 期中全范围累积考（Pre-Comp）",
+        "zh-Hant-HK": "BISV 期中累積大考（Pre-Comp）",
+        "en-US": "BISV Mid-Year Pre-Comprehensive Exam (Pre-Comp)",
+        "en-HK": "BISV Mid-Year Pre-Comprehensive Exam (Pre-Comp)"
+      },
+      "typical_month": 1,
+      "cumulative": true
+    },
+    {
+      "milestone_id": "bisv_comp",
+      "i18n_label": {
+        "zh-Hans": "BISV 学年终极累积大考（Comp）",
+        "zh-Hant-HK": "BISV 學年終極累積大考（Comp）",
+        "en-US": "BISV End-of-Year Comprehensive Exam (Comp)",
+        "en-HK": "BISV End-of-Year Comprehensive Exam (Comp)"
+      },
+      "typical_month": 5,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "BISV-U1",
+      "grade_label": "G7 (Alg I/Geo)",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "第一单元：多步线性方程、字母公式与绝对值/复合不等式",
+        "zh-Hant-HK": "第一單元：多步線性方程、公式變換與絕對值／複合不等式",
+        "en-US": "Unit 1: Linear Equations, Literal Formulas & Absolute Value / Compound Inequalities",
+        "en-HK": "Unit 1: Linear Equations, Change of Subject & Inequalities"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.multistep_linear_eq", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.1" },
+        { "concept_guid": "core.math.alg.linear_eq_solution_types", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.1" },
+        { "concept_guid": "core.math.alg.literal_equations", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.1" },
+        { "concept_guid": "core.math.alg.linear_inequalities_sign_flip", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.2" },
+        { "concept_guid": "core.math.alg.compound_inequalities", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.2" },
+        { "concept_guid": "core.math.alg.absolute_value_equations", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.2" },
+        { "concept_guid": "core.math.alg.absolute_value_inequalities", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.2" }
+      ]
+    },
+    {
+      "unit_code": "BISV-U2",
+      "grade_label": "G7 (Alg I/Geo)",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "第二单元：函数、直线族、二元方程组与线性不等式组",
+        "zh-Hant-HK": "第二單元：函數、直線方程、聯立方程與線性不等式組",
+        "en-US": "Unit 2: Functions, Linear Families, Systems & Feasible Regions",
+        "en-HK": "Unit 2: Functions, Straight Lines & Simultaneous Equations"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.function_definition_notation", "target_depth": "honors", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.3" },
+        { "concept_guid": "core.math.alg.slope_intercept_form", "target_depth": "honors", "required_styles": ["graphing", "word_problem"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.3" },
+        { "concept_guid": "core.math.alg.point_slope_standard_forms", "target_depth": "honors", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.3" },
+        { "concept_guid": "core.math.alg.parallel_perpendicular_lines", "target_depth": "honors", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.3" },
+        { "concept_guid": "core.math.alg.systems_substitution", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.4" },
+        { "concept_guid": "core.math.alg.systems_elimination", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.4" },
+        { "concept_guid": "core.math.alg.systems_word_problems", "target_depth": "honors", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg I/Geo Ch.4" },
+        { "concept_guid": "core.math.alg.systems_linear_inequalities", "target_depth": "honors", "required_styles": ["graphing", "word_problem"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.4" }
+      ]
+    },
+    {
+      "unit_code": "BISV-U3",
+      "grade_label": "G7 (Alg I/Geo)",
+      "sequence_order": 3,
+      "i18n_title": {
+        "zh-Hans": "第三单元：指数律、根式运算、多项式与彻底因式分解",
+        "zh-Hant-HK": "第三單元：指數定律、根式、多項式與因式分解",
+        "en-US": "Unit 3: Exponents, Radicals, Polynomials & Complete Factoring",
+        "en-HK": "Unit 3: Indices, Surds, Polynomials & Factorization"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.integer_exponent_laws", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.5" },
+        { "concept_guid": "core.math.alg.zero_negative_exponents", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.5" },
+        { "concept_guid": "core.math.alg.simplifying_radicals", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.5" },
+        { "concept_guid": "core.math.alg.radical_operations_rationalizing", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.5" },
+        { "concept_guid": "core.math.alg.polynomial_multiplication", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.special_products", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.factoring_gcf", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.factoring_trinomials_general", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.factoring_special_patterns", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.factoring_by_grouping", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.6" }
+      ]
+    },
+    {
+      "unit_code": "BISV-U4",
+      "grade_label": "G7 (Alg I/Geo)",
+      "sequence_order": 4,
+      "i18n_title": {
+        "zh-Hans": "第四单元：一元二次方程、抛物线与几何融合证明",
+        "zh-Hant-HK": "第四單元：二次方程、拋物線與演繹幾何融合",
+        "en-US": "Unit 4: Quadratics & Integrated Euclidean Geometry / Two-Column Proofs",
+        "en-HK": "Unit 4: Quadratics & Integrated Deductive Geometry"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.quad_zero_product_factoring", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.7" },
+        { "concept_guid": "core.math.alg.quad_completing_the_square", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.7" },
+        { "concept_guid": "core.math.alg.quad_formula", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg I/Geo Ch.7" },
+        { "concept_guid": "core.math.alg.quad_discriminant_roots", "target_depth": "honors", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.7" },
+        { "concept_guid": "core.math.alg.quad_standard_vertex_intercept_forms", "target_depth": "honors", "required_styles": ["graphing", "procedural"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.8" },
+        { "concept_guid": "core.math.alg.quad_parabola_transformations", "target_depth": "honors", "required_styles": ["graphing"], "calculator_policy": "none", "textbook_ref": "Alg I/Geo Ch.8" },
+        { "concept_guid": "core.math.geo.parallel_lines_transversals", "target_depth": "honors", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "Geo Integrated Module" },
+        { "concept_guid": "core.math.geo.triangle_congruence_criteria", "target_depth": "honors", "required_styles": ["two_column_proof", "diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "Geo Integrated Module" },
+        { "concept_guid": "core.math.geo.two_column_geometric_proofs", "target_depth": "honors", "required_styles": ["two_column_proof"], "calculator_policy": "none", "textbook_ref": "Geo Integrated Module" },
+        { "concept_guid": "core.math.geo.similarity_triangles_ratios", "target_depth": "honors", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Geo Integrated Module" },
+        { "concept_guid": "core.math.geo.pythagorean_theorem", "target_depth": "honors", "required_styles": ["procedural", "diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "Geo Integrated Module" },
+        { "concept_guid": "core.math.geo.right_triangle_trig", "target_depth": "honors", "required_styles": ["word_problem", "diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "Geo Integrated Module" }
+      ]
+    },
+    {
+      "unit_code": "BISV-U5",
+      "grade_label": "G7→G8 Bridge (Alg II/Geo)",
+      "sequence_order": 5,
+      "i18n_title": {
+        "zh-Hans": "第五单元（Algebra I → II 跃迁）：复数、高次多项式、有理式、反函数与对数",
+        "zh-Hant-HK": "第五單元（Algebra I → II 躍遷）：複數、高次多項式、分式、反函數與對數",
+        "en-US": "Unit 5 (Alg I → Alg II Transition): Complex Numbers, Higher Polynomials, Rationals, Inverses & Logs",
+        "en-HK": "Unit 5 (Alg I → Alg II Transition): Complex Numbers, Polynomials, Rationals, Inverses & Logarithms"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.complex_numbers_operations", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.1" },
+        { "concept_guid": "core.math.alg.quadratics_complex_roots", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.1" },
+        { "concept_guid": "core.math.alg.quad_inequalities", "target_depth": "honors", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.1" },
+        { "concept_guid": "core.math.alg.linear_quadratic_systems", "target_depth": "honors", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.1" },
+        { "concept_guid": "core.math.alg.factoring_sum_diff_cubes", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.2" },
+        { "concept_guid": "core.math.alg.polynomial_long_synthetic_division", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.2" },
+        { "concept_guid": "core.math.alg.remainder_factor_theorems", "target_depth": "honors", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.2" },
+        { "concept_guid": "core.math.alg.polynomial_roots_end_behavior", "target_depth": "honors", "required_styles": ["graphing"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.2" },
+        { "concept_guid": "core.math.alg.rational_exponents", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.3" },
+        { "concept_guid": "core.math.alg.radical_equations_extraneous", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.3" },
+        { "concept_guid": "core.math.alg.rational_expressions_simplify", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.4" },
+        { "concept_guid": "core.math.alg.rational_expressions_add_sub", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.4" },
+        { "concept_guid": "core.math.alg.rational_equations_extraneous", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.4" },
+        { "concept_guid": "core.math.alg.rational_functions_asymptotes", "target_depth": "honors", "required_styles": ["graphing"], "calculator_policy": "graphing", "textbook_ref": "Alg II/Geo Ch.4" },
+        { "concept_guid": "core.math.alg.function_operations_composition", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.5" },
+        { "concept_guid": "core.math.alg.inverse_functions", "target_depth": "honors", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.5" },
+        { "concept_guid": "core.math.alg.exponential_growth_decay", "target_depth": "honors", "required_styles": ["word_problem", "graphing"], "calculator_policy": "scientific", "textbook_ref": "Alg II/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.logarithm_definition_conversion", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.logarithm_properties", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.exp_log_equations", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg II/Geo Ch.6" },
+        { "concept_guid": "core.math.alg.arithmetic_geometric_sequences", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg II/Geo Ch.7" },
+        { "concept_guid": "core.math.geo.circle_angles_chords_tangents", "target_depth": "honors", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "Alg II/Geo Circle Module" }
+      ]
+    }
+  ]
+}

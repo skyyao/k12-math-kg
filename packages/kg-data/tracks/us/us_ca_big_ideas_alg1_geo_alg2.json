@@ -1,0 +1,111 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "us-ca-big-ideas-alg1-geo-alg2",
+  "version": "0.1.0",
+  "region": "US",
+  "subject": "math",
+  "publisher": "Big Ideas Learning / Cengage",
+  "series_name": "Big Ideas Math California (Algebra 1, Geometry, Algebra 2)",
+  "edition_year": 2024,
+  "default_locale": "en-US",
+  "supported_locales": ["en-US", "zh-Hans"],
+  "grade_band": ["G8", "G9", "G10", "G11"],
+  "pacing_tier": "standard",
+  "i18n_name": {
+    "zh-Hans": "美国加州公立 Big Ideas Math（Algebra 1 / Geometry / Algebra 2）",
+    "zh-Hant-HK": "美國加州公立 Big Ideas Math（Algebra 1 / Geometry / Algebra 2）",
+    "en-US": "California Big Ideas Math (AGA: Algebra 1, Geometry, Algebra 2)",
+    "en-HK": "California Big Ideas Math (AGA Sequence)"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "caaspp_sbac",
+      "i18n_label": {
+        "zh-Hans": "加州 CAASPP / SBAC 年度统考",
+        "zh-Hant-HK": "加州 CAASPP / SBAC 年度統考",
+        "en-US": "California CAASPP / SBAC Math Assessment",
+        "en-HK": "California CAASPP / SBAC Assessment"
+      },
+      "typical_month": 5,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "BIM-ALG1",
+      "grade_label": "G8 (Acc) / G9 (Std)",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "Algebra 1：线性方程不等式、函数、方程组、指数、多项式、二次函数与数据统计",
+        "zh-Hant-HK": "Algebra 1：線性方程不等式、函數、方程組、指數、多項式、二次函數與統計",
+        "en-US": "Algebra 1: Linear, Systems, Exponentials, Polynomials, Quadratics & Data",
+        "en-HK": "Algebra 1: Linear, Systems, Exponentials, Polynomials, Quadratics & Data"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.multistep_linear_eq", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.1" },
+        { "concept_guid": "core.math.alg.literal_equations", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.1" },
+        { "concept_guid": "core.math.alg.absolute_value_equations", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.1" },
+        { "concept_guid": "core.math.alg.linear_inequalities_sign_flip", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.2" },
+        { "concept_guid": "core.math.alg.compound_inequalities", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.2" },
+        { "concept_guid": "core.math.alg.function_definition_notation", "target_depth": "standard", "required_styles": ["graphing", "procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.3" },
+        { "concept_guid": "core.math.alg.slope_intercept_form", "target_depth": "standard", "required_styles": ["graphing", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.3-4" },
+        { "concept_guid": "core.math.alg.point_slope_standard_forms", "target_depth": "standard", "required_styles": ["procedural", "graphing"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.4" },
+        { "concept_guid": "core.math.stat.scatter_linear_regression_residuals", "target_depth": "standard", "required_styles": ["graphing", "word_problem"], "calculator_policy": "graphing", "textbook_ref": "Alg 1 Ch.4" },
+        { "concept_guid": "core.math.alg.systems_elimination", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.5" },
+        { "concept_guid": "core.math.alg.systems_linear_inequalities", "target_depth": "standard", "required_styles": ["graphing"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.5" },
+        { "concept_guid": "core.math.alg.exponential_growth_decay", "target_depth": "standard", "required_styles": ["word_problem", "graphing"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.6" },
+        { "concept_guid": "core.math.alg.factoring_trinomials_general", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg 1 Ch.7" },
+        { "concept_guid": "core.math.alg.quad_standard_vertex_intercept_forms", "target_depth": "standard", "required_styles": ["graphing", "procedural"], "calculator_policy": "graphing", "textbook_ref": "Alg 1 Ch.8" },
+        { "concept_guid": "core.math.alg.quad_formula", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.9" },
+        { "concept_guid": "core.math.stat.center_spread_iqr_boxplot", "target_depth": "standard", "required_styles": ["graphing", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg 1 Ch.11" }
+      ]
+    },
+    {
+      "unit_code": "BIM-GEO",
+      "grade_label": "G9 (Acc) / G10 (Std)",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "Geometry：演绎证明、平行线、全等、四边形、相似、三角比与圆",
+        "zh-Hant-HK": "Geometry：演繹證明、平行線、全等、四邊形、相似、三角比與圓",
+        "en-US": "Geometry: Proofs, Parallel Lines, Congruence, Quadrilaterals, Similarity, Trig & Circles",
+        "en-HK": "Geometry: Proofs, Congruence, Similarity, Trigonometry & Circles"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.geo.parallel_lines_transversals", "target_depth": "standard", "required_styles": ["two_column_proof", "diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "Geo Ch.3" },
+        { "concept_guid": "core.math.geo.triangle_congruence_criteria", "target_depth": "standard", "required_styles": ["two_column_proof"], "calculator_policy": "none", "textbook_ref": "Geo Ch.5" },
+        { "concept_guid": "core.math.geo.two_column_geometric_proofs", "target_depth": "standard", "required_styles": ["two_column_proof"], "calculator_policy": "none", "textbook_ref": "Geo Ch.2 & Ch.5" },
+        { "concept_guid": "core.math.geo.quadrilateral_properties", "target_depth": "standard", "required_styles": ["two_column_proof", "diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "Geo Ch.7" },
+        { "concept_guid": "core.math.geo.similarity_triangles_ratios", "target_depth": "standard", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Geo Ch.8" },
+        { "concept_guid": "core.math.geo.special_right_triangles", "target_depth": "standard", "required_styles": ["procedural", "diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "Geo Ch.9" },
+        { "concept_guid": "core.math.geo.right_triangle_trig", "target_depth": "standard", "required_styles": ["word_problem", "diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "Geo Ch.9" },
+        { "concept_guid": "core.math.geo.circle_angles_chords_tangents", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "Geo Ch.10" }
+      ]
+    },
+    {
+      "unit_code": "BIM-ALG2",
+      "grade_label": "G10 (Acc) / G11 (Std)",
+      "sequence_order": 3,
+      "i18n_title": {
+        "zh-Hans": "Algebra 2：复数、高次多项式、有理指数/根式、对数、有理函数、数列与概率",
+        "zh-Hant-HK": "Algebra 2：複數、高次多項式、有理指數／根式、對數、有理函數、數列與概率",
+        "en-US": "Algebra 2: Complex Numbers, Polynomials, Radicals, Logs, Rationals, Sequences & Probability",
+        "en-HK": "Algebra 2: Complex, Polynomials, Radicals, Logarithms, Rationals & Sequences"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.complex_numbers_operations", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.3" },
+        { "concept_guid": "core.math.alg.quadratics_complex_roots", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.3" },
+        { "concept_guid": "core.math.alg.polynomial_long_synthetic_division", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg 2 Ch.4" },
+        { "concept_guid": "core.math.alg.remainder_factor_theorems", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Alg 2 Ch.4" },
+        { "concept_guid": "core.math.alg.polynomial_roots_end_behavior", "target_depth": "standard", "required_styles": ["graphing"], "calculator_policy": "graphing", "textbook_ref": "Alg 2 Ch.4" },
+        { "concept_guid": "core.math.alg.rational_exponents", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.5" },
+        { "concept_guid": "core.math.alg.radical_equations_extraneous", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.5" },
+        { "concept_guid": "core.math.alg.inverse_functions", "target_depth": "standard", "required_styles": ["procedural", "graphing"], "calculator_policy": "graphing", "textbook_ref": "Alg 2 Ch.5" },
+        { "concept_guid": "core.math.alg.logarithm_properties", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.6" },
+        { "concept_guid": "core.math.alg.exp_log_equations", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.6" },
+        { "concept_guid": "core.math.alg.rational_functions_asymptotes", "target_depth": "standard", "required_styles": ["graphing"], "calculator_policy": "graphing", "textbook_ref": "Alg 2 Ch.7" },
+        { "concept_guid": "core.math.alg.arithmetic_geometric_sequences", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.8" },
+        { "concept_guid": "core.math.disc.permutations_combinations", "target_depth": "standard", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "Alg 2 Ch.10" }
+      ]
+    }
+  ]
+}

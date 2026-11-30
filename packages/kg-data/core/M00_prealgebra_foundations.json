@@ -1,0 +1,593 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M00_prealgebra_foundations",
+  "domain": "NUM",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "数与代数前置地基（Pre-Algebra 回溯保护网）",
+    "zh-Hant-HK": "數與代數前置基礎（Pre-Algebra 回溯保護網）",
+    "en-US": "Pre-Algebra Foundations & Backtrack Guardrails",
+    "en-HK": "Pre-Algebra Foundations & Backtrack Guardrails"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.num.integer_operations",
+      "domain": "NUM",
+      "subdomain": "integers",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "有理整数加减乘除与符号法则", "summary": "熟练掌握正负整数的四则运算，理解减法转为加相反数及同号得正、异号得负。", "key_terms": ["有理数", "相反数", "符号法则"] },
+        "zh-Hant-HK": { "title": "有向數四則運算與符號法則", "summary": "熟練掌握正負整數的四則運算，理解減去負數等同加上其相反數及同號得正、異號得負。", "key_terms": ["有向數", "相反數", "符號法則"] },
+        "en-US": { "title": "Integer Operations & Sign Rules", "summary": "Add, subtract, multiply, and divide positive and negative integers fluently using additive inverses and sign rules.", "key_terms": ["integers", "additive inverse", "sign rules"] },
+        "en-HK": { "title": "Directed Numbers & Sign Rules", "summary": "Perform the four operations on positive and negative directed numbers accurately.", "key_terms": ["directed numbers", "opposite number", "sign rules"] }
+      },
+      "prerequisites": [],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-INT-01",
+          "i18n_label": {
+            "zh-Hans": "误将两负数相加按“负负得正”算成正数",
+            "zh-Hant-HK": "誤將兩負數相加套用「負負得正」計成正數",
+            "en-US": "Applying 'two negatives make a positive' to addition",
+            "en-HK": "Misapplying 'negative times negative is positive' to addition"
+          },
+          "wrong_example": "-5 + (-3) = +8",
+          "right_example": "-5 + (-3) = -8",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果温度先降 5 度，再降 3 度，总变化是在零上还是零下？",
+            "en-US": "If the temperature drops 5 degrees and then drops 3 more degrees, is the total change positive or negative?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-INT-02",
+          "i18n_label": {
+            "zh-Hans": "减去负数时未变为加正数",
+            "zh-Hant-HK": "減去負數時未轉為加正數",
+            "en-US": "Treating subtraction of a negative as regular subtraction",
+            "en-HK": "Failing to convert subtracting a negative number into addition"
+          },
+          "wrong_example": "4 - (-6) = -2",
+          "right_example": "4 - (-6) = 4 + 6 = 10",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "在数轴上从 -6 到 4 的有向距离是多少？拿走 6 元欠款后资产变多还是变少？",
+            "en-US": "If a $6 debt is removed from your balance of $4, does your balance go up or down?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.NS.A.1" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.NS.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-NUM-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.fraction_operations",
+      "domain": "NUM",
+      "subdomain": "fractions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G5-G6", "HK": "P5-P6", "US_STD": "G5-G6", "US_ACC": "G5" },
+      "i18n": {
+        "zh-Hans": { "title": "分数加减乘除、通分与约分", "summary": "利用最小公倍数通分进行分数加减，利用倒数进行分数除法，并将结果化为最简分数。", "key_terms": ["通分", "约分", "倒数", "最简分数"] },
+        "zh-Hant-HK": { "title": "分數四則運算、通分與約分", "summary": "運用最小公倍數通分作分數加減，利用倒數作分數除法，並化簡至最簡分數。", "key_terms": ["通分母", "約簡", "倒數", "最簡分數"] },
+        "en-US": { "title": "Fraction Operations, Common Denominators & Simplifying", "summary": "Add and subtract fractions using common denominators, multiply across, divide via reciprocals, and simplify to lowest terms.", "key_terms": ["common denominator", "reciprocal", "lowest terms"] },
+        "en-HK": { "title": "Operations on Fractions & Simplification", "summary": "Perform addition, subtraction, multiplication, and division of fractions and express answers in simplest form.", "key_terms": ["common denominator", "reciprocal", "simplest form"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "有理分数运算需结合正负符号法则", "en-US": "Signed rational fractions combine fraction arithmetic with integer sign rules." } },
+        { "target_guid": "core.math.num.prime_factorization_gcf_lcm", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "通分依赖 LCM，约分依赖 GCF/HCF", "en-US": "Common denominators rely on LCM and reducing fractions relies on GCF." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FRAC-01",
+          "i18n_label": {
+            "zh-Hans": "分数相加时分子分母直接分别相加",
+            "zh-Hant-HK": "分數相加時分子與分母直接分別相加",
+            "en-US": "Adding numerators and denominators straight across",
+            "en-HK": "Adding both numerators and denominators directly in fraction addition"
+          },
+          "wrong_example": "1/2 + 1/3 = 2/5",
+          "right_example": "1/2 + 1/3 = 3/6 + 2/6 = 5/6",
+          "root_prereq_guid": "core.math.num.prime_factorization_gcf_lcm",
+          "socratic_probe": {
+            "zh-Hans": "半块披萨加上三分之一块披萨，结果比半块大还是比半块小？2/5 和 1/2 哪个大？",
+            "en-US": "Compare 2/5 to 1/2: can adding 1/3 to 1/2 possibly give a result smaller than 1/2?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FRAC-02",
+          "i18n_label": {
+            "zh-Hans": "分数除法忘记对除数取倒数或误倒被除数",
+            "zh-Hant-HK": "分數除法忘記把除數取倒數或誤把被除數倒置",
+            "en-US": "Inverting the dividend instead of the divisor in fraction division",
+            "en-HK": "Taking the reciprocal of the wrong fraction during division"
+          },
+          "wrong_example": "(2/3) ÷ (4/5) = (3/2) × (4/5) = 6/5",
+          "right_example": "(2/3) ÷ (4/5) = (2/3) × (5/4) = 5/6",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "在 a ÷ b 中，哪一个数是除数？除以 4/5 相当于乘以谁？",
+            "en-US": "In a ÷ b, which fraction is the divisor whose reciprocal we multiply by?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.NS.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-FRAC-2" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-KS2-N5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.prime_factorization_gcf_lcm",
+      "domain": "NUM",
+      "subdomain": "number_theory_basics",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G5", "HK": "P4-S1", "US_STD": "G6", "US_ACC": "G5" },
+      "i18n": {
+        "zh-Hans": { "title": "质因数分解、最大公因数与最小公倍数", "summary": "将合数唯一分解为质数之积，并利用质因数分解求最大公因数（GCF）与最小公倍数（LCM）。", "key_terms": ["质因数分解", "最大公因数", "最小公倍数"] },
+        "zh-Hant-HK": { "title": "質因數分解、最大公因數 (HCF) 與最小公倍數 (LCM)", "summary": "將合成數分解為質數之積，並利用質因數連乘式求 HCF 及 LCM。", "key_terms": ["質因數分解", "最大公因數", "最小公倍數", "HCF", "LCM"] },
+        "en-US": { "title": "Prime Factorization, GCF & LCM", "summary": "Express composite numbers as products of primes and compute greatest common factors and least common multiples.", "key_terms": ["prime factorization", "GCF", "LCM"] },
+        "en-HK": { "title": "Prime Factorization, HCF & LCM", "summary": "Express integers as products of prime factors using index notation to determine HCF and LCM.", "key_terms": ["prime factorization", "HCF", "LCM", "index notation"] }
+      },
+      "prerequisites": [],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PRIME-01",
+          "i18n_label": {
+            "zh-Hans": "混淆最大公因数（GCF）与最小公倍数（LCM）的取指数规则",
+            "zh-Hant-HK": "混淆 HCF 與 LCM 選取質因數次方的規則",
+            "en-US": "Confusing GCF (smallest shared exponents) with LCM (largest exponents)",
+            "en-HK": "Swapping the exponent selection rules for HCF and LCM"
+          },
+          "wrong_example": "GCF(12, 18) = 36",
+          "right_example": "12=2^2·3, 18=2·3^2 => GCF=6, LCM=36",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "公因数应该比原数大还是小？36 能整除 12 吗？",
+            "en-US": "Can a factor of 12 ever be larger than 12?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PRIME-02",
+          "i18n_label": {
+            "zh-Hans": "误认为 1 是质数或将未分解彻底的合数留在结果中",
+            "zh-Hant-HK": "誤認 1 為質數或把合成數留在質因數連乘式中",
+            "en-US": "Treating 1 as prime or stopping factorization at composite factors like 4 or 9",
+            "en-HK": "Including 1 or composite numbers in prime factorization"
+          },
+          "wrong_example": "36 = 1 × 4 × 9",
+          "right_example": "36 = 2^2 × 3^2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "质数要求恰好有几个正因数？4 和 9 还能继续拆吗？",
+            "en-US": "How many distinct positive factors must a prime number have, and can 4 or 9 be factored further?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.NS.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-NUM-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.num.order_of_operations",
+      "domain": "NUM",
+      "subdomain": "expressions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "P6-S1", "US_STD": "G6", "US_ACC": "G5-G6" },
+      "i18n": {
+        "zh-Hans": { "title": "混合运算顺序与负底数乘方", "summary": "按括号、乘方、同级乘除（从左到右）、同级加减（从左到右）精确求值，特别区分 -3^2 与 (-3)^2。", "key_terms": ["运算顺序", "括号", "乘方优先级"] },
+        "zh-Hant-HK": { "title": "混合運算次序與負數次方", "summary": "按括號、指數、由左至右乘除、由左至右加減準確計算，清楚分辨 -3^2 與 (-3)^2。", "key_terms": ["運算次序", "括號", "指數優先"] },
+        "en-US": { "title": "Order of Operations (PEMDAS) & Negative Bases", "summary": "Evaluate multi-step numeric expressions respecting grouping, exponents, left-to-right multiplication/division, and addition/subtraction.", "key_terms": ["PEMDAS", "order of operations", "negative base"] },
+        "en-HK": { "title": "Order of Operations (BODMAS) & Negative Bases", "summary": "Evaluate expressions accurately using BODMAS and distinguish -(a^2) from (-a)^2.", "key_terms": ["BODMAS", "order of operations", "negative base"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "混合运算依赖正负数加减乘除", "en-US": "Evaluating signed expressions requires integer arithmetic." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PEMDAS-01",
+          "i18n_label": {
+            "zh-Hans": "误将 -3^2 当成 (-3)^2 算成 +9",
+            "zh-Hant-HK": "誤將 -3^2 當作 (-3)^2 計成 +9",
+            "en-US": "Evaluating -3^2 as (-3)^2 = 9 instead of -(3^2) = -9",
+            "en-HK": "Confusing -3^2 with (-3)^2"
+          },
+          "wrong_example": "-3^2 = 9",
+          "right_example": "-3^2 = -(3×3) = -9, whereas (-3)^2 = 9",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "在 -3^2 中，指数 2 紧挨着谁？负号在括号里面吗？",
+            "en-US": "In -3^2, is the negative sign inside parentheses with the base 3, or applied after squaring?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PEMDAS-02",
+          "i18n_label": {
+            "zh-Hans": "误以为乘法永远优先于除法（忽视同级从左到右）",
+            "zh-Hant-HK": "誤以為乘法永遠先於除法（忽略同級由左至右）",
+            "en-US": "Strictly doing multiplication before division instead of left-to-right",
+            "en-HK": "Computing multiplication before division regardless of left-to-right order"
+          },
+          "wrong_example": "24 ÷ 6 × 2 = 24 ÷ 12 = 2",
+          "right_example": "24 ÷ 6 × 2 = 4 × 2 = 8",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "乘和除属于同一运算优先级时，应该从哪边往哪边算？",
+            "en-US": "When division and multiplication appear together without parentheses, in which direction do we evaluate them?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.EE.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-NUM-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.absolute_value_number_line",
+      "domain": "NUM",
+      "subdomain": "number_line",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G6", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "数轴与绝对值的距离意义", "summary": "理解 |a| 表示数轴上 a 到原点的非负距离，|a - b| 表示两点距离，并掌握分段定义。", "key_terms": ["数轴", "绝对值", "非负性"] },
+        "zh-Hant-HK": { "title": "數線與絕對值的距離意義", "summary": "理解 |a| 代表數線上 a 與原點的非負距離，|a - b| 代表兩點距離，並掌握分段定義。", "key_terms": ["數線", "絕對值", "非負性"] },
+        "en-US": { "title": "Absolute Value & Distance on the Number Line", "summary": "Interpret |x| as distance from zero and |x - c| as distance from c, including piecewise definition for negative inputs.", "key_terms": ["absolute value", "distance", "number line"] },
+        "en-HK": { "title": "Absolute Value & Number Line Distance", "summary": "Understand |x| as the non-negative distance from the origin on the number line.", "key_terms": ["absolute value", "distance", "number line"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "需要理解正负数与相反数概念", "en-US": "Requires understanding signed numbers and opposites." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ABS-01",
+          "i18n_label": {
+            "zh-Hans": "误将绝对值当作“取相反数”",
+            "zh-Hant-HK": "誤把絕對值當作「取相反數」",
+            "en-US": "Confusing absolute value with taking the opposite",
+            "en-HK": "Treating absolute value as changing the sign of every number"
+          },
+          "wrong_example": "|5| = -5",
+          "right_example": "|5| = 5 and |-5| = 5",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "距离可以是负数吗？5 到 0 的距离是多少？",
+            "en-US": "Can a distance on a number line ever be negative?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ABS-02",
+          "i18n_label": {
+            "zh-Hans": "当 a < 0 时误认为 |a| = a 或把绝对值外的负号抵消",
+            "zh-Hant-HK": "當 a < 0 時誤以為 |a| = a 或將絕對值外負號抵銷",
+            "en-US": "Distributing a negative sign into absolute value bars or assuming |a| = a when a < 0",
+            "en-HK": "Canceling an external negative sign with the negative inside absolute value"
+          },
+          "wrong_example": "-|-4| = +4",
+          "right_example": "-|-4| = -(4) = -4",
+          "root_prereq_guid": "core.math.num.order_of_operations",
+          "socratic_probe": {
+            "zh-Hans": "先算绝对值里面：|-4| 等于多少？然后再在前面添上负号呢？",
+            "en-US": "Evaluate |-4| first; once you replace |-4| with 4, what does the outside minus sign do?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.NS.C.7" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-NUM-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.rational_irrational_numbers",
+      "domain": "NUM",
+      "subdomain": "real_numbers",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S2", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "有理数、无理数与实数分类", "summary": "区分整数、有限/无限循环小数（有理数）与无限不循环小数（无理数，如 √2、π），理解实数与数轴一一对应。", "key_terms": ["有理数", "无理数", "实数"] },
+        "zh-Hant-HK": { "title": "有理數、無理數與實數分類", "summary": "分辨可寫成整數比的有理數與無限不循環小數（無理數，如 √2、π），理解實數系統分類。", "key_terms": ["有理數", "無理數", "實數"] },
+        "en-US": { "title": "Rational, Irrational & Real Number System", "summary": "Classify numbers as natural, whole, integer, rational (p/q), or irrational (non-terminating non-repeating decimals).", "key_terms": ["rational number", "irrational number", "real numbers"] },
+        "en-HK": { "title": "Rational, Irrational & Real Numbers", "summary": "Distinguish rational numbers from irrational numbers and locate them on the real number line.", "key_terms": ["rational number", "irrational number", "real number system"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.fraction_operations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "有理数定义为两整数之比", "en-US": "Rational numbers are defined as ratios of integers p/q." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-REAL-01",
+          "i18n_label": {
+            "zh-Hans": "误以为带根号的数全是无理数或 22/7 是无理数",
+            "zh-Hant-HK": "誤以為帶根號的數全是無理數或 22/7 是無理數",
+            "en-US": "Thinking any radical (like √9) is irrational or 22/7 is irrational like π",
+            "en-HK": "Classifying √9 as irrational or confusing the rational approximation 22/7 with π"
+          },
+          "wrong_example": "√9 is irrational; 22/7 is irrational",
+          "right_example": "√9 = 3 (rational); 22/7 is a ratio of integers (rational), whereas π is irrational",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "√9 化简后等于多少？22/7 能写成两个整数相除的形式吗？",
+            "en-US": "Can √9 be simplified to an integer? And does 22/7 already fit the p/q form?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-REAL-02",
+          "i18n_label": {
+            "zh-Hans": "误以为无限循环小数（如 0.333...）是无理数",
+            "zh-Hant-HK": "誤以為循環小數（如 0.333...）是無理數",
+            "en-US": "Classifying repeating decimals like 0.333... as irrational because they never terminate",
+            "en-HK": "Confusing recurring decimals with non-recurring irrational decimals"
+          },
+          "wrong_example": "0.333... is irrational",
+          "right_example": "0.333... = 1/3, which is rational",
+          "root_prereq_guid": "core.math.num.fraction_operations",
+          "socratic_probe": {
+            "zh-Hans": "0.333... 能写成分数 1/3 吗？无理数要求小数部分除了无限，还需要满足什么条件？",
+            "en-US": "Can 0.333... be written as a fraction? What makes an infinite decimal truly irrational?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.NS.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-REAL-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA2" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.num.ratios_proportions",
+      "domain": "NUM",
+      "subdomain": "proportional_reasoning",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G6", "HK": "S2", "US_STD": "G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "比、比例、单位率与交叉相乘", "summary": "建立比例关系 y = kx，运用单位率与交叉相乘解比例方程及比例尺/相似缩放问题。", "key_terms": ["比例", "正比例常数", "单位率"] },
+        "zh-Hant-HK": { "title": "比、比例、率與交叉相乘", "summary": "建立正比例關係，運用率與交叉相乘求解比例方程及地圖比例尺問題。", "key_terms": ["比", "比例", "率", "交叉相乘"] },
+        "en-US": { "title": "Ratios, Unit Rates & Proportions", "summary": "Set up and solve proportional relationships using unit rates, constant of proportionality k, and cross-multiplication.", "key_terms": ["ratio", "unit rate", "proportion", "constant of proportionality"] },
+        "en-HK": { "title": "Ratios, Rates & Proportions", "summary": "Solve problems involving ratios, rates, scale factors, and direct proportion.", "key_terms": ["ratio", "rate", "proportion"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.fraction_operations", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "比例本质是等值分数关系", "en-US": "Proportions generalize equivalent fractions." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PROP-01",
+          "i18n_label": {
+            "zh-Hans": "用加法思维代替乘法缩放解比例",
+            "zh-Hant-HK": "以加法思維替代乘法縮放求解比例",
+            "en-US": "Using additive reasoning instead of multiplicative scaling in proportions",
+            "en-HK": "Adding the same constant to both terms of a ratio instead of multiplying"
+          },
+          "wrong_example": "3/5 = x/8 => 5+3=8, so x = 3+3 = 6",
+          "right_example": "3/5 = x/8 => 5x = 24 => x = 4.8",
+          "root_prereq_guid": "core.math.num.fraction_operations",
+          "socratic_probe": {
+            "zh-Hans": "把 3/5 的分子分母同时加 3 得到 6/8，它还等于 3/5 吗？",
+            "en-US": "Does adding 3 to both numerator and denominator of 3/5 keep the ratio equal?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PROP-02",
+          "i18n_label": {
+            "zh-Hans": "混淆“部分:部分”与“部分:整体”之比",
+            "zh-Hant-HK": "混淆「部分對部分」與「部分對整體」的比",
+            "en-US": "Confusing part-to-part ratio with part-to-whole fraction",
+            "en-HK": "Treating a part-to-part ratio a:b as the fraction a/b of the total"
+          },
+          "wrong_example": "Boys:Girls = 2:3 => Boys are 2/3 of the class",
+          "right_example": "Boys:Girls = 2:3 => Boys are 2/(2+3) = 2/5 of the class",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果男生占 2 份、女生占 3 份，全班一共是多少份？",
+            "en-US": "If there are 2 parts boys and 3 parts girls, how many total parts make up the whole class?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.RP.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G6-PROP-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.percent_change",
+      "domain": "NUM",
+      "subdomain": "percentages",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G6-G7", "HK": "S1-S3", "US_STD": "G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "百分比变化、折扣与连续增长率", "summary": "以原值为基准计算涨跌幅、税费、利润率及连续百分比变化（乘法因子模型）。", "key_terms": ["增长率", "折扣", "基数", "乘法因子"] },
+        "zh-Hant-HK": { "title": "百分變化、折扣與連續百分變化", "summary": "以原值為基準計算百分增減、盈利虧蝕、折扣及連續百分變化。", "key_terms": ["百分變化", "折扣", "原值", "百分增減"] },
+        "en-US": { "title": "Percent Increase, Decrease & Successive Changes", "summary": "Compute percent change relative to original value and model markups, discounts, and successive percent changes via multipliers.", "key_terms": ["percent change", "multiplier", "markup", "discount"] },
+        "en-HK": { "title": "Percentage Change, Profit, Loss & Successive Changes", "summary": "Calculate percentage increase/decrease, discount, profit/loss, and successive percentage changes using original value as base.", "key_terms": ["percentage change", "discount", "original value"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.ratios_proportions", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "百分数是分母为 100 的比例关系", "en-US": "Percentages are proportional comparisons per 100." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PCT-01",
+          "i18n_label": {
+            "zh-Hans": "误以为先涨 20% 再降 20% 会回到原价",
+            "zh-Hant-HK": "誤以為先升 20% 再跌 20% 會回到原價",
+            "en-US": "Assuming a +20% increase followed by a -20% decrease returns to original value",
+            "en-HK": "Adding successive percentage changes directly instead of multiplying factors"
+          },
+          "wrong_example": "100 -> +20% -> -20% = 100",
+          "right_example": "100 × 1.20 × 0.80 = 96 (net -4%)",
+          "root_prereq_guid": "core.math.num.ratios_proportions",
+          "socratic_probe": {
+            "zh-Hans": "第二次降价 20% 是在 100 元的基础上降，还是在 120 元的基础上降？",
+            "en-US": "Is the 20% decrease taken from the original 100, or from the new higher price of 120?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PCT-02",
+          "i18n_label": {
+            "zh-Hans": "求原价（逆向百分比）时误用乘以 (1 - r) 代替除以 (1 + r)",
+            "zh-Hant-HK": "求原值時誤乘 (1 - r) 而非除以 (1 + r)",
+            "en-US": "Multiplying by (1 - r) instead of dividing by (1 + r) to find the original price",
+            "en-HK": "Using the new value instead of the original value as the denominator"
+          },
+          "wrong_example": "After +25% price is 100 => Original = 100 × 0.75 = 75",
+          "right_example": "Original × 1.25 = 100 => Original = 100 / 1.25 = 80",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果原价真的是 75 元，涨价 25% 后会变成 100 元吗？",
+            "en-US": "Check 75: if you increase 75 by 25%, do you get 100?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.RP.A.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G6-PCT-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.distributive_property",
+      "domain": "ALG",
+      "subdomain": "algebraic_expressions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G6-G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "乘法分配律与去括号法则", "summary": "熟练运用 a(b + c) = ab + ac 展开括号，尤其掌握括号前为负号时的逐项变号规则。", "key_terms": ["乘法分配律", "去括号", "负系数展开"] },
+        "zh-Hant-HK": { "title": "乘法分配律與拆括號法則", "summary": "熟練運用 a(b + c) = ab + ac 展開括號，特別掌握括號前為負數時的逐項變號。", "key_terms": ["分配律", "拆括號", "負係數"] },
+        "en-US": { "title": "Distributive Property & Expanding Parentheses", "summary": "Apply a(b + c) = ab + ac accurately, especially when distributing negative factors across every term inside parentheses.", "key_terms": ["distributive property", "expanding", "negative coefficient"] },
+        "en-HK": { "title": "Distributive Law & Removing Brackets", "summary": "Expand expressions of the form a(b + c) and handle negative signs outside brackets without sign errors.", "key_terms": ["distributive law", "removing brackets", "sign change"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.integer_operations", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "负系数展开直接依赖有理数乘法符号法则", "en-US": "Distributing negatives directly relies on integer multiplication sign rules." } },
+        { "target_guid": "core.math.num.order_of_operations", "strength": "soft", "encompassing_weight": 0.2, "rationale": { "zh-Hans": "区分括号内加法与括号外乘法的优先级", "en-US": "Clarifies precedence between grouping and multiplication." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-DIST-01",
+          "i18n_label": {
+            "zh-Hans": "分配律只乘括号内第一项、漏乘第二项",
+            "zh-Hant-HK": "分配律只乘括號內第一項、漏乘第二項",
+            "en-US": "Multiplying only the first term inside parentheses and forgetting the second term",
+            "en-HK": "Forgetting to distribute the outer factor to every term inside brackets"
+          },
+          "wrong_example": "3(x + 4) = 3x + 4",
+          "right_example": "3(x + 4) = 3x + 12",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "3(x + 4) 表示 3 份 (x + 4) 相加，里面一共有几个 4？",
+            "en-US": "If 3(x + 4) means three groups of (x + 4), how many 4s are there in total?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-DIST-02",
+          "i18n_label": {
+            "zh-Hans": "负号去括号时忘记将括号内后续项变号",
+            "zh-Hant-HK": "負號拆括號時忘記把括號內其餘項變號",
+            "en-US": "Dropping the negative sign on the second term when distributing a negative factor",
+            "en-HK": "Forgetting to invert the sign of the second term when removing a negative bracket"
+          },
+          "wrong_example": "-2(x - 5) = -2x - 10",
+          "right_example": "-2(x - 5) = -2x + 10",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "计算 (-2) 乘以 (-5) 时，同号相乘应该得正还是得负？",
+            "en-US": "What is the sign of (-2) multiplied by (-5)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.EE.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-ALG-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.combining_like_terms",
+      "domain": "ALG",
+      "subdomain": "algebraic_expressions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G6-G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "合并同类项与整式加减化简", "summary": "识别字母与对应指数完全相同的同类项，仅合并系数并保持字母和指数不变。", "key_terms": ["同类项", "系数", "常数项"] },
+        "zh-Hant-HK": { "title": "合併同類項與代數式化簡", "summary": "辨別變數與指數完全相同的同類項，只合併係數並保持變數與指數不變。", "key_terms": ["同類項", "係數", "常數項"] },
+        "en-US": { "title": "Combining Like Terms & Simplifying Expressions", "summary": "Identify terms with identical variable factors and exponents, combining coefficients while preserving variable powers.", "key_terms": ["like terms", "coefficient", "constant term"] },
+        "en-HK": { "title": "Collecting Like Terms & Simplifying Algebraic Expressions", "summary": "Collect like terms with matching variables and powers to simplify algebraic expressions.", "key_terms": ["like terms", "coefficient", "simplification"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.distributive_property", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "合并同类项本质是分配律的逆用：ax+bx=(a+b)x", "en-US": "Combining like terms is the distributive property in reverse: ax + bx = (a + b)x." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LIKE-01",
+          "i18n_label": {
+            "zh-Hans": "将不同次幂的项（如 x 与 x^2）或变量与常数项强行合并",
+            "zh-Hant-HK": "將不同次方的項（如 x 與 x^2）或變數與常數項強行合併",
+            "en-US": "Combining unlike terms such as x and x^2 or variable terms with constants",
+            "en-HK": "Adding unlike terms with different powers or mixing constants with variable terms"
+          },
+          "wrong_example": "2x + 3x^2 = 5x^3; 4x + 5 = 9x",
+          "right_example": "2x + 3x^2 cannot be combined; 4x + 5 is already simplified",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "取 x = 2 代入验证：2x + 3x^2 和 5x^3 的数值相等吗？",
+            "en-US": "Test x = 2: does 2(2) + 3(2^2) equal 5(2^3)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LIKE-02",
+          "i18n_label": {
+            "zh-Hans": "同类项相加时误将指数也相加",
+            "zh-Hant-HK": "同類項相加時誤把指數一併相加",
+            "en-US": "Adding exponents when adding like terms",
+            "en-HK": "Adding indices when collecting like terms"
+          },
+          "wrong_example": "3x + 2x = 5x^2",
+          "right_example": "3x + 2x = 5x",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "3 个苹果加 2 个苹果是 5 个苹果，还是 5 个“平方苹果”？",
+            "en-US": "If x represents one meter, is 3 meters plus 2 meters equal to 5 meters or 5 square meters?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.EE.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-ALG-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    }
+  ]
+}

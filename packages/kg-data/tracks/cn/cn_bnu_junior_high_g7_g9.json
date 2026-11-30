@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "cn-bnu-junior-high-g7-g9",
+  "version": "0.1.0",
+  "region": "CN",
+  "subject": "math",
+  "publisher": "北京师范大学出版社 (BNU)",
+  "series_name": "义务教育教科书·数学（北师大版 2022 课标七–九年级）",
+  "edition_year": 2024,
+  "default_locale": "zh-Hans",
+  "supported_locales": ["zh-Hans", "en-US"],
+  "grade_band": ["G7", "G8", "G9"],
+  "pacing_tier": "standard",
+  "i18n_name": {
+    "zh-Hans": "中国大陆北师大版（BNU）初中数学七–九年级（进度对照轨）",
+    "zh-Hant-HK": "中國大陸北師大版（BNU）初中數學七至九年級（進度對照軌）",
+    "en-US": "Mainland China BNU Junior High Mathematics (Grades 7–9)",
+    "en-HK": "Mainland China BNU Junior Secondary Mathematics (Grades 7–9)"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "cn_zhongkao",
+      "i18n_label": {
+        "zh-Hans": "初中学业水平考试（中考）",
+        "zh-Hant-HK": "初中學業水平考試（中考）",
+        "en-US": "China Zhongkao Examination",
+        "en-HK": "China Zhongkao Examination"
+      },
+      "typical_month": 6,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "BNU-G7",
+      "grade_label": "七年级（提前整式乘除与全等三角形）",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "七年级：有理数、一元一次方程、整式乘除、平行线与全等三角形",
+        "zh-Hant-HK": "七年級：有理數、一元一次方程、多項式乘除、平行線與全等三角形",
+        "en-US": "Grade 7: Rationals, Linear Equations, Polynomial Multiplication, Parallel Lines & Congruence",
+        "en-HK": "Grade 7: Directed Numbers, Linear Equations, Polynomials & Triangle Congruence"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.num.integer_operations", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七上 Ch.2" },
+        { "concept_guid": "core.math.alg.multistep_linear_eq", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "七上 Ch.5" },
+        { "concept_guid": "core.math.alg.integer_exponent_laws", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七下 Ch.1" },
+        { "concept_guid": "core.math.alg.special_products", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七下 Ch.1" },
+        { "concept_guid": "core.math.geo.parallel_lines_transversals", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "七下 Ch.2" },
+        { "concept_guid": "core.math.geo.triangle_congruence_criteria", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "七下 Ch.4" }
+      ]
+    },
+    {
+      "unit_code": "BNU-G8",
+      "grade_label": "八年级（提前勾股定理与一次函数）",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "八年级：勾股定理、实数、一次函数、二元一次方程组、不等式、因式分解与分式",
+        "zh-Hant-HK": "八年級：畢氏定理、實數、線性函數、聯立方程、不等式、因式分解與分式",
+        "en-US": "Grade 8: Pythagorean Theorem, Real Numbers, Linear Functions, Systems, Inequalities, Factoring & Rationals",
+        "en-HK": "Grade 8: Pythagoras' Theorem, Real Numbers, Linear Functions, Factorization & Fractions"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.geo.pythagorean_theorem", "target_depth": "honors", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "八上 Ch.1" },
+        { "concept_guid": "core.math.alg.simplifying_radicals", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.2" },
+        { "concept_guid": "core.math.alg.slope_intercept_form", "target_depth": "honors", "required_styles": ["graphing", "word_problem"], "calculator_policy": "none", "textbook_ref": "八上 Ch.4" },
+        { "concept_guid": "core.math.alg.systems_elimination", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "八上 Ch.5" },
+        { "concept_guid": "core.math.alg.compound_inequalities", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八下 Ch.2" },
+        { "concept_guid": "core.math.alg.factoring_trinomials_general", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八下 Ch.4" },
+        { "concept_guid": "core.math.alg.rational_equations_extraneous", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "八下 Ch.5" },
+        { "concept_guid": "core.math.geo.quadrilateral_properties", "target_depth": "honors", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "八下 Ch.6" }
+      ]
+    },
+    {
+      "unit_code": "BNU-G9",
+      "grade_label": "九年级",
+      "sequence_order": 3,
+      "i18n_title": {
+        "zh-Hans": "九年级：一元二次方程、相似、反比例、三角函数、二次函数与圆",
+        "zh-Hant-HK": "九年級：二次方程、相似、反比例、三角比、二次函數與圓",
+        "en-US": "Grade 9: Quadratics, Similarity, Inverse Variation, Trig, Quadratic Functions & Circles",
+        "en-HK": "Grade 9: Quadratics, Similarity, Inverse Variation, Trig Ratios & Circles"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.quad_formula", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "九上 Ch.2" },
+        { "concept_guid": "core.math.geo.similarity_triangles_ratios", "target_depth": "honors", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "九上 Ch.4" },
+        { "concept_guid": "core.math.geo.right_triangle_trig", "target_depth": "honors", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "none", "textbook_ref": "九下 Ch.1" },
+        { "concept_guid": "core.math.alg.quad_standard_vertex_intercept_forms", "target_depth": "honors", "required_styles": ["graphing", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "九下 Ch.2" },
+        { "concept_guid": "core.math.geo.circle_angles_chords_tangents", "target_depth": "honors", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "九下 Ch.3" }
+      ]
+    }
+  ]
+}

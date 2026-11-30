@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://k12.kai.sarl/schemas/common.schema.json",
+  "title": "CommonK12MathKGTypes",
+  "description": "Shared Draft 2020-12 reusable definitions for the k12.kai.sarl Tri-Region Math Knowledge Graph.",
+  "$defs": {
+    "Locale": {
+      "type": "string",
+      "enum": ["zh-Hans", "zh-Hant-HK", "en-US", "en-HK"]
+    },
+    "Region": {
+      "type": "string",
+      "enum": ["CN", "HK", "US"]
+    },
+    "MathDomain": {
+      "type": "string",
+      "enum": ["NUM", "ALG", "GEO", "STAT", "CALC", "DISC"]
+    },
+    "BloomLevel": {
+      "type": "string",
+      "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"]
+    },
+    "ConceptGuid": {
+      "type": "string",
+      "pattern": "^core\\.math\\.[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "MisconceptionId": {
+      "type": "string",
+      "pattern": "^M-MATH-[A-Z0-9_]+-[0-9]{2,3}$"
+    },
+    "SemVer": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "LocaleText": {
+      "type": "object",
+      "properties": {
+        "zh-Hans": { "type": "string", "minLength": 1 },
+        "zh-Hant-HK": { "type": "string", "minLength": 1 },
+        "en-US": { "type": "string", "minLength": 1 },
+        "en-HK": { "type": "string", "minLength": 1 }
+      },
+      "required": ["zh-Hans", "zh-Hant-HK", "en-US", "en-HK"],
+      "additionalProperties": false
+    },
+    "BilingualBrief": {
+      "type": "object",
+      "properties": {
+        "zh-Hans": { "type": "string", "minLength": 1 },
+        "en-US": { "type": "string", "minLength": 1 }
+      },
+      "required": ["zh-Hans", "en-US"],
+      "additionalProperties": false
+    },
+    "ConceptLocaleEntry": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 5 },
+        "key_terms": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        }
+      },
+      "required": ["title", "summary", "key_terms"],
+      "additionalProperties": false
+    }
+  }
+}

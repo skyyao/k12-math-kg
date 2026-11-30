@@ -1,0 +1,31 @@
+name: K-12 Math KG CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-kg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install strict validation & test dependencies
+        run: pip install jsonschema pytest
+
+      - name: Run strict Knowledge Graph CI validator
+        run: python3 packages/kg-pipeline/validate.py --strict-schema
+
+      - name: Run pipeline unit tests
+        run: pytest -v
+
+      - name: Verify graph analytics & manifest freshness
+        run: python3 packages/kg-pipeline/analyze.py --check-only

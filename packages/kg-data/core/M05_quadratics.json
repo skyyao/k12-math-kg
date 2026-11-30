@@ -1,0 +1,602 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M05_quadratics",
+  "domain": "ALG",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "一元二次方程、二次函数与抛物线体系",
+    "zh-Hant-HK": "一元二次方程、二次函數與拋物線體系",
+    "en-US": "Quadratic Equations, Functions & Parabola Mastery",
+    "en-HK": "Quadratic Equations, Functions & Parabolas"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.alg.quad_zero_product_factoring",
+      "domain": "ALG",
+      "subdomain": "quadratic_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "因式分解法与零积性质解一元二次方程", "summary": "先移项化为标准形 ax^2 + bx + c = 0，分解因式后利用 ab = 0 ⇒ a = 0 或 b = 0 求出全部解。", "key_terms": ["因式分解法", "零积性质", "降次"] },
+        "zh-Hant-HK": { "title": "因式分解法解一元二次方程", "summary": "先移項化為標準式 ax^2 + bx + c = 0，因式分解後運用 ab = 0 ⇒ a = 0 或 b = 0 求全部根。", "key_terms": ["因式分解法", "一元二次方程", "零積性質"] },
+        "en-US": { "title": "Solving Quadratics by Factoring & Zero-Product Property", "summary": "Set the quadratic equal to zero, factor completely, and apply the Zero-Product Property (ab = 0 => a = 0 or b = 0).", "key_terms": ["zero-product property", "factoring quadratics", "roots"] },
+        "en-HK": { "title": "Solving Quadratic Equations by Factor Method", "summary": "Rearrange to ax^2 + bx + c = 0, factorize, and solve each linear factor set to zero.", "key_terms": ["factor method", "quadratic equation", "roots"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.factoring_trinomials_general", "strength": "hard", "encompassing_weight": 0.55, "rationale": { "zh-Hans": "解方程核心步骤是对二次三项式准确因式分解", "en-US": "Requires fluent factoring of general quadratic expressions." } },
+        { "target_guid": "core.math.alg.one_two_step_linear_eq", "strength": "hard", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "零积降次后解两个一元一次方程", "en-US": "Each factor produces a simple linear equation." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QFACT-01",
+          "i18n_label": {
+            "zh-Hans": "右边不为 0 时强行套用零积性质（如 (x-2)(x-3)=6 ⇒ x-2=6）",
+            "zh-Hant-HK": "等號右方不為 0 時強行套用零積性質",
+            "en-US": "Applying the Zero-Product Property when RHS ≠ 0 (e.g., (x - 2)(x - 3) = 6 => x - 2 = 6)",
+            "en-HK": "Setting factors equal to a non-zero constant k instead of rearranging to 0 first"
+          },
+          "wrong_example": "(x - 1)(x + 2) = 4 => x - 1 = 4 or x + 2 = 4",
+          "right_example": "Expand & set to 0: x^2 + x - 6 = 0 => (x + 3)(x - 2) = 0 => x = -3 or 2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "两个数相乘等于 4 时，其中一个数必须等于 4 吗？（比如 2×2=4 或 8×0.5=4）为什么只有右边为 0 才能拆分？",
+            "en-US": "If a · b = 4, does a have to be 4? Why does the Zero-Product Property ONLY work when RHS is 0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QFACT-02",
+          "i18n_label": {
+            "zh-Hans": "方程两边同除以含未知数因式 x 导致丢根 x = 0",
+            "zh-Hant-HK": "方程兩邊同除以未知數 x 導致漏掉根 x = 0",
+            "en-US": "Dividing both sides of x^2 = 5x by x and losing the root x = 0",
+            "en-HK": "Canceling a variable factor from both sides and losing the zero root"
+          },
+          "wrong_example": "x^2 = 5x => divide by x => x = 5",
+          "right_example": "x^2 - 5x = 0 => x(x - 5) = 0 => x = 0 or x = 5",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "把 x = 0 代回 x^2 = 5x，等式成立吗？我们能除以一个可能等于 0 的未知数吗？",
+            "en-US": "Does x = 0 satisfy x^2 = 5x? What rule did we violate when dividing by x?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.4b" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QUAD-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.quad_square_root_method",
+      "domain": "ALG",
+      "subdomain": "quadratic_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "直接开平方法解一元二次方程", "summary": "先孤立平方项 (x - h)^2 = k，再两边开平方加 ± 号求解，并识别 k < 0 时无实根。", "key_terms": ["直接开平方法", "正负号 ±", "无实根"] },
+        "zh-Hant-HK": { "title": "取平方根法解二次方程", "summary": "先孤立完全平方 (x - h)^2 = k，再兩邊取平方根加 ± 求解，並辨別 k < 0 無實根。", "key_terms": ["取平方根法", "正負號"] },
+        "en-US": { "title": "Solving Quadratics Using Square Roots", "summary": "Isolate the squared expression (x - h)^2 = k and apply ±√k to find both real solutions.", "key_terms": ["square root method", "plus-or-minus", "isolate square"] },
+        "en-HK": { "title": "Taking Square Roots to Solve Quadratic Equations", "summary": "Solve equations of the form a(x - h)^2 = k by taking ± square roots.", "key_terms": ["square root method", "real roots"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.simplifying_radicals", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "开方后的非完全平方数需化简为最简二次根式", "en-US": "Non-perfect-square k must be simplified as a radical." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QSQRT-01",
+          "i18n_label": {
+            "zh-Hans": "两边开平方时忘记加 ± 号而丢失负根",
+            "zh-Hant-HK": "兩邊取平方根時忘記加 ± 號導致漏根",
+            "en-US": "Forgetting the ± symbol when taking square roots of both sides",
+            "en-HK": "Taking only the positive square root and losing the second solution"
+          },
+          "wrong_example": "(x - 3)^2 = 16 => x - 3 = 4 => x = 7",
+          "right_example": "(x - 3)^2 = 16 => x - 3 = ±4 => x = 7 or x = -1",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "除了 4^2 = 16，还有哪一个数的平方也是 16？",
+            "en-US": "Besides +4, what other number squares to 16?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QSQRT-02",
+          "i18n_label": {
+            "zh-Hans": "在系数 a 未除掉之前直接对 a(x-h)^2 = k 开方却忘开 a",
+            "zh-Hant-HK": "未除以係數 a 便直接開方而忘記對 a 開方",
+            "en-US": "Taking square roots before isolating the squared factor",
+            "en-HK": "Forgetting to divide by coefficient a before taking square roots"
+          },
+          "wrong_example": "2(x + 1)^2 = 18 => 2(x + 1) = ±√18",
+          "right_example": "(x + 1)^2 = 9 => x + 1 = ±3 => x = 2 or -4",
+          "root_prereq_guid": "core.math.alg.one_two_step_linear_eq",
+          "socratic_probe": {
+            "zh-Hans": "在 2(x + 1)^2 = 18 中，2 也在平方里面吗？如果先两边除以 2 会发生什么？",
+            "en-US": "Is the 2 being squared in 2(x + 1)^2 = 18? Divide both sides by 2 first."
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.4b" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QUAD-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.quad_completing_the_square",
+      "domain": "ALG",
+      "subdomain": "quadratic_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4 (HKDSE)", "US_STD": "G9-G11", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "配方法解一元二次方程与化顶点式", "summary": "先将二次项系数化为 1（或提取 a），两边补加一次项系数一半的平方 (b/2)^2 构造完全平方式求解或求顶点。", "key_terms": ["配方法", "一次项系数一半的平方", "完全平方式"] },
+        "zh-Hant-HK": { "title": "配方法（解方程與求極值）", "summary": "提取二次項係數 a 後補加一次項係數一半之平方，化為完全平方式以解方程或求頂點。", "key_terms": ["配方法", "完全平方", "頂點"] },
+        "en-US": { "title": "Completing the Square", "summary": "Rewrite ax^2 + bx + c into a(x - h)^2 + k by factoring out a and adding (b/2a)^2 cleanly to solve equations and derive vertex form.", "key_terms": ["completing the square", "vertex form", "half-b squared"] },
+        "en-HK": { "title": "Method of Completing the Square", "summary": "Transform quadratic expressions into a(x - h)^2 + k by completing the square to solve equations or find extrema.", "key_terms": ["completing the square", "vertex", "extremum"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_square_root_method", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "配方完成后用直接开平方法求解", "en-US": "Finishes by solving the resulting square-root equation." } },
+        { "target_guid": "core.math.alg.special_products", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "核心是构造 x^2 + bx + (b/2)^2 = (x + b/2)^2", "en-US": "Constructs a perfect square binomial." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CTS-01",
+          "i18n_label": {
+            "zh-Hans": "提取首项系数 a 后，在等式另一侧补加时忘记乘回系数 a",
+            "zh-Hant-HK": "提取首項係數 a 後，於等號另一邊（或同側減去）忘記乘回係數 a",
+            "en-US": "Forgetting to multiply the added (b/2)^2 term by the factored leading coefficient a",
+            "en-HK": "Omitting the leading factor a when balancing the constant added inside brackets"
+          },
+          "wrong_example": "2(x^2 + 6x + 9) = 5 + 9",
+          "right_example": "2(x^2 + 6x + 9) = 5 + 2(9) = 23",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "括号里加了一个 9，但括号外面还乘着 2，实际上等号左边总共增加了多少？",
+            "en-US": "You added 9 inside parentheses multiplied by 2: how much did the left side actually increase by?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CTS-02",
+          "i18n_label": {
+            "zh-Hans": "把一次项系数 b 忘记除以 2 就直接平方，或漏在等号右边同步加",
+            "zh-Hant-HK": "忘記把一次項係數除以 2 便直接平方，或忘在等號另一邊同步加上",
+            "en-US": "Adding b^2 instead of (b/2)^2, or forgetting to add the constant to both sides",
+            "en-HK": "Using b^2 instead of (b/2)^2 when completing the square"
+          },
+          "wrong_example": "x^2 + 8x = 3 => x^2 + 8x + 64 = 67",
+          "right_example": "x^2 + 8x + (8/2)^2 = 3 + 16 => (x + 4)^2 = 19",
+          "root_prereq_guid": "core.math.alg.special_products",
+          "socratic_probe": {
+            "zh-Hans": "(x + 4)^2 的常数项是 16 还是 64？一次项系数 8 要先除以几再平方？",
+            "en-US": "In (x + k)^2 = x^2 + 2kx + k^2, if 2k = 8, what is k and what is k^2?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.4a" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QUAD-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.quad_formula",
+      "domain": "ALG",
+      "subdomain": "quadratic_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "一元二次方程求根公式与最简根式化简", "summary": "由配方法导出求根公式 x = (-b ± √(b^2 - 4ac)) / (2a)，准确读取标准形系数并化简分子分母公因数。", "key_terms": ["求根公式", "标准形系数", "根式约分"] },
+        "zh-Hant-HK": { "title": "二次公式解一元二次方程", "summary": "運用二次公式 x = (-b ± √(b^2 - 4ac)) / (2a) 求解一元二次方程並化簡至最簡根式。", "key_terms": ["二次公式", "最簡根式"] },
+        "en-US": { "title": "The Quadratic Formula", "summary": "Derive and apply x = (-b ± √(b^2 - 4ac))/(2a) from standard form ax^2 + bx + c = 0, simplifying radicals and common factors accurately.", "key_terms": ["quadratic formula", "standard form", "radical simplification"] },
+        "en-HK": { "title": "Solving Quadratic Equations by the Quadratic Formula", "summary": "Apply the quadratic formula to ax^2 + bx + c = 0 and simplify answers into exact surd form.", "key_terms": ["quadratic formula", "exact surd form"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_completing_the_square", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "求根公式是对 ax^2+bx+c=0 通用配方的直接结论", "en-US": "Derived by completing the square on ax^2 + bx + c = 0." } },
+        { "target_guid": "core.math.alg.simplifying_radicals", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "需化简 √(b^2-4ac) 并约分", "en-US": "Requires simplifying the radical and reducing fractions." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QFORM-01",
+          "i18n_label": {
+            "zh-Hans": "最后化简时只把 -b 与分母 2a 约分，忘记同时约分根号前的系数",
+            "zh-Hant-HK": "約簡分數時只約去 -b 與 2a，忘記同時約去根式前的係數",
+            "en-US": "Canceling 2a with -b alone while ignoring the radical term in (-b ± √Δ)/(2a)",
+            "en-HK": "Dividing only the rational part by 2a and forgetting the surd term"
+          },
+          "wrong_example": "(4 ± 2√5)/2 = 2 ± 2√5",
+          "right_example": "(4 ± 2√5)/2 = 2(2 ± √5)/2 = 2 ± √5",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "分母 2 同时除分子的哪两项？先把分子的公因数 2 提出来看看！",
+            "en-US": "Factor 2 out of the entire numerator (4 ± 2√5) first before canceling with the denominator 2."
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QFORM-02",
+          "i18n_label": {
+            "zh-Hans": "b 为负数时把 b^2 错算成负数（如 (-3)^2 = -9），或未先化为 =0 就读 c",
+            "zh-Hant-HK": "當 b 為負數時錯計 b^2 為負，或未先化為 =0 便讀出係數 c",
+            "en-US": "Computing b^2 as negative when b < 0, or reading c before moving all terms to one side",
+            "en-HK": "Evaluating (-b)^2 as negative or misidentifying c when RHS ≠ 0"
+          },
+          "wrong_example": "x^2 - 3x = 4 => c = 4, b^2 = -9",
+          "right_example": "x^2 - 3x - 4 = 0 => a=1, b=-3, c=-4, b^2 = (-3)^2 = +9",
+          "root_prereq_guid": "core.math.num.order_of_operations",
+          "socratic_probe": {
+            "zh-Hans": "套用求根公式前，等号右边必须等于多少？任何实数 b 的平方 (-3)^2 可能是负数吗？",
+            "en-US": "What must be on the right side before reading a, b, c? And is (-3)^2 positive or negative?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.4b" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QUAD-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.quad_discriminant_roots",
+      "domain": "ALG",
+      "subdomain": "quadratic_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4 (HKDSE)", "US_STD": "G9-G11", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "根的判别式 Δ 与韦达定理（根与系数的关系）", "summary": "利用 Δ = b^2 - 4ac 判定实根个数与抛物线 x 轴交点数；运用 α + β = -b/a 与 αβ = c/a 解决含参与对称求值问题。", "key_terms": ["判别式", "韦达定理", "根与系数关系"] },
+        "zh-Hant-HK": { "title": "判別式 Δ、根的性質與根與係數的關係", "summary": "運用 Δ = b^2 - 4ac 判斷實根數目（重根/兩相異實根/無實根），並以 α + β = -b/a 及 αβ = c/a 求解對稱式。", "key_terms": ["判別式", "兩根之和與積", "根的性質"] },
+        "en-US": { "title": "Discriminant, Nature of Roots & Vieta's Formulas", "summary": "Use Δ = b^2 - 4ac to determine the number/type of roots and x-intercepts, and apply Vieta's sum (-b/a) and product (c/a) of roots.", "key_terms": ["discriminant", "nature of roots", "Vieta's formulas"] },
+        "en-HK": { "title": "Discriminant & Sum/Product of Roots", "summary": "Determine the nature of roots using Δ = b^2 - 4ac and evaluate symmetric expressions via α + β = -b/a and αβ = c/a.", "key_terms": ["discriminant", "sum of roots", "product of roots"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_formula", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "判别式直接来自求根公式根号内表达式", "en-US": "Directly analyzes the radicand of the quadratic formula." } },
+        { "target_guid": "core.math.alg.linear_inequalities_sign_flip", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "由 Δ > 0 或 Δ ≥ 0 求参数取值范围需解不等式", "en-US": "Finding parameter ranges for real roots requires solving inequalities." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-DISC-01",
+          "i18n_label": {
+            "zh-Hans": "把判别式误写成带根号的 √(b^2 - 4ac)，或求“有实根”漏掉重根情形（用 > 漏了 ≥）",
+            "zh-Hant-HK": "將判別式錯寫成 √(b^2 - 4ac)，或題目問「有實根」時忘記包含 Δ = 0（須用 Δ ≥ 0）",
+            "en-US": "Including the square root inside Δ, or using Δ > 0 instead of Δ ≥ 0 for 'has real roots'",
+            "en-HK": "Using Δ > 0 instead of Δ ≥ 0 when 'real roots' (not necessarily distinct) is asked"
+          },
+          "wrong_example": "Equation has real roots => Δ > 0",
+          "right_example": "Has real roots => Δ ≥ 0 (includes repeated root Δ = 0); distinct real roots => Δ > 0",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "当 Δ = 0 时方程有一个重实根，它算不算“有实根”？",
+            "en-US": "If Δ = 0, does the equation have a real root? Should 0 be included in 'has real roots'?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-DISC-02",
+          "i18n_label": {
+            "zh-Hans": "含参二次方程 k x^2 + bx + c = 0 忘记限制二次项系数 k ≠ 0，或韦达定理漏写两根之和的负号",
+            "zh-Hant-HK": "含參二次方程忘記檢查首項係數 k ≠ 0，或兩根之和漏寫負號寫成 b/a",
+            "en-US": "Forgetting leading coefficient a ≠ 0 in parametric quadratics, or writing sum of roots as +b/a",
+            "en-HK": "Omitting a ≠ 0 for a quadratic equation or forgetting the negative sign in α + β = -b/a"
+          },
+          "wrong_example": "α + β = b/a; kx^2 + 2x + 1 = 0 has 2 real roots => Δ > 0 (forgetting k ≠ 0)",
+          "right_example": "α + β = -b/a; requires BOTH Δ > 0 AND k ≠ 0",
+          "root_prereq_guid": "core.math.alg.quad_formula",
+          "socratic_probe": {
+            "zh-Hans": "如果 k = 0，kx^2 + 2x + 1 = 0 还是二次方程吗？它能有两个根吗？",
+            "en-US": "If k = 0, what type of equation does kx^2 + 2x + 1 = 0 become?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.B.4b" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QUAD-3" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.quad_standard_vertex_intercept_forms",
+      "domain": "ALG",
+      "subdomain": "quadratic_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "二次函数三种形式：一般式、顶点式与交点式", "summary": "在 y = ax^2+bx+c（y截距、对称轴 x=-b/2a）、y = a(x-h)^2+k（顶点）与 y = a(x-p)(x-q)（零点）间自由互化并读图。", "key_terms": ["一般式", "顶点式", "交点式", "对称轴"] },
+        "zh-Hant-HK": { "title": "二次函數三種形式：一般式、頂點式與截距式", "summary": "於一般式、頂點式 y = a(x - h)^2 + k 與因式分解截距式間互化，準確讀出頂點、對稱軸與截距。", "key_terms": ["頂點式", "對稱軸", "y 截距", "x 截距"] },
+        "en-US": { "title": "Quadratic Function Forms: Standard, Vertex & Factored", "summary": "Convert among standard (y-intercept, x = -b/2a), vertex (h, k), and factored (x-intercepts p, q) forms to sketch and analyze parabolas.", "key_terms": ["standard form", "vertex form", "factored form", "axis of symmetry"] },
+        "en-HK": { "title": "Standard, Vertex & Intercept Forms of Quadratic Functions", "summary": "Interpret opening direction, vertex, axis of symmetry, and intercepts across all three forms of quadratic functions.", "key_terms": ["vertex form", "axis of symmetry", "parabola"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_completing_the_square", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "一般式化顶点式依赖配方法", "en-US": "Converting standard form to vertex form uses completing the square." } },
+        { "target_guid": "core.math.alg.quad_zero_product_factoring", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "交点式对应二次方程的两个 x 截距", "en-US": "Factored form directly reveals x-intercepts." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QFORM3-01",
+          "i18n_label": {
+            "zh-Hans": "从顶点式 y = a(x + 3)^2 - 5 读顶点时把 h 符号搞反写成 (3, -5)",
+            "zh-Hant-HK": "從頂點式 y = a(x + 3)^2 - 5 讀頂點時把 h 正負號讀反",
+            "en-US": "Misreading the sign of h in vertex form y = a(x + 3)^2 - 5 as (3, -5) instead of (-3, -5)",
+            "en-HK": "Forgetting to invert the sign inside (x - h)^2 when identifying the vertex"
+          },
+          "wrong_example": "Vertex of y = 2(x + 3)^2 - 5 is (3, -5)",
+          "right_example": "y = 2(x - (-3))^2 - 5 => Vertex is (-3, -5)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "x 取多少才能让平方项 (x + 3)^2 达到最小值 0？",
+            "en-US": "What value of x makes the squared term (x + 3)^2 equal to its minimum value of 0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QFORM3-02",
+          "i18n_label": {
+            "zh-Hans": "对称轴公式 x = -b/(2a) 漏写负号或忘记乘 2",
+            "zh-Hant-HK": "對稱軸公式 x = -b/(2a) 漏寫負號或漏乘 2",
+            "en-US": "Using x = b/(2a) or x = -b/a for the axis of symmetry",
+            "en-HK": "Errors in the axis of symmetry formula x = -b/(2a)"
+          },
+          "wrong_example": "Axis of y = x^2 - 6x + 5 is x = -3",
+          "right_example": "x = -(-6)/(2·1) = +3",
+          "root_prereq_guid": "core.math.alg.quad_formula",
+          "socratic_probe": {
+            "zh-Hans": "对称轴正好位于求根公式 (-b ± √Δ)/(2a) 的正中间，去掉 ±√Δ 后剩下什么？",
+            "en-US": "The axis of symmetry lies halfway between (-b ± √Δ)/(2a): what remains when you drop ±√Δ?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.C.8a" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QFUNC-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.quad_parabola_transformations",
+      "domain": "ALG",
+      "subdomain": "quadratic_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S5 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "抛物线的平移、对称与开口伸缩变换", "summary": "掌握 y = a(x - h)^2 + k 相对母函数 y = x^2 的左加右减、上加下减、竖直伸缩与关于 x 轴翻转规律。", "key_terms": ["图像平移", "左加右减", "竖直伸缩", "反射"] },
+        "zh-Hant-HK": { "title": "拋物線與函數圖像變換（平移、反射、伸縮）", "summary": "掌握函數 y = a·f(x - h) + k 的水平平移、垂直平移、伸縮及反射變換規律。", "key_terms": ["圖像變換", "平移", "反射", "伸縮"] },
+        "en-US": { "title": "Parabola & Function Transformations", "summary": "Describe and write equations for translations (h, k), vertical stretches/compressions (|a|), and reflections (a < 0) of y = x^2.", "key_terms": ["translation", "vertical stretch", "reflection", "parent function"] },
+        "en-HK": { "title": "Transformations of Quadratic & General Graphs", "summary": "Apply translations, reflections, and dilations to quadratic functions.", "key_terms": ["translation", "reflection", "dilation"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_standard_vertex_intercept_forms", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "顶点式参数 (a, h, k) 直接对应几何变换", "en-US": "Parameters a, h, k directly encode stretch, horizontal shift, and vertical shift." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TRANS-01",
+          "i18n_label": {
+            "zh-Hans": "把 y = (x - 3)^2 误判为向左平移 3 个单位（混淆水平与垂直平移方向）",
+            "zh-Hant-HK": "把 y = (x - 3)^2 誤判為向左平移 3 單位",
+            "en-US": "Thinking (x - 3)^2 shifts LEFT 3 units instead of RIGHT 3 units",
+            "en-HK": "Reversing horizontal translation direction for f(x - h)"
+          },
+          "wrong_example": "Shift y = x^2 right 3 units => y = (x + 3)^2",
+          "right_example": "Shift right 3 units => vertex moves from (0,0) to (3,0) => y = (x - 3)^2",
+          "root_prereq_guid": "core.math.alg.quad_standard_vertex_intercept_forms",
+          "socratic_probe": {
+            "zh-Hans": "顶点从 (0, 0) 右移 3 格到了 (3, 0)，把 x = 3 代入 (x + 3)^2 和 (x - 3)^2，哪个等于 0？",
+            "en-US": "The new vertex is at (3, 0): plug x = 3 into (x + 3)^2 vs (x - 3)^2 — which one gives y = 0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TRANS-02",
+          "i18n_label": {
+            "zh-Hans": "误认为 |a| 越大抛物线开口越宽（实际越窄/越陡）",
+            "zh-Hant-HK": "誤以為 |a| 越大拋物線開口越闊",
+            "en-US": "Thinking larger |a| makes a parabola wider instead of narrower (vertically stretched)",
+            "en-HK": "Confusing vertical stretch (narrower) with vertical compression (wider)"
+          },
+          "wrong_example": "y = 4x^2 is wider than y = x^2",
+          "right_example": "y = 4x^2 rises 4 times faster => narrower (vertically stretched by 4)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "在 x = 1 时，y = x^2 高度为 1，而 y = 4x^2 已经窜到高度 4，谁更陡更窄？",
+            "en-US": "At x = 1, y = x^2 is at height 1 while y = 4x^2 is already at height 4 — which curve is steeper and narrower?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-BF.B.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QFUNC-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.quad_optimization_modeling",
+      "domain": "ALG",
+      "subdomain": "quadratic_functions",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4 (HKDSE)", "US_STD": "G9 (Alg 1)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "二次函数最值、利润与抛物线运动建模", "summary": "在定域约束下利用顶点与端点求最大面积、最大利润及抛体最高点/落地时间。", "key_terms": ["最大利润", "定域最值", "抛体运动"] },
+        "zh-Hant-HK": { "title": "二次函數極大極小值與應用建模", "summary": "運用配方法與定義域限制求解最大面積、最大利潤及拋體運動最高點問題。", "key_terms": ["極大值", "極小值", "二次應用"] },
+        "en-US": { "title": "Quadratic Optimization & Projectile Motion Modeling", "summary": "Distinguish vertex questions (maximum height/area/revenue) from root questions (landing time/break-even) within domain constraints.", "key_terms": ["optimization", "projectile motion", "maximum/minimum", "domain constraint"] },
+        "en-HK": { "title": "Optimization & Applications of Quadratic Functions", "summary": "Solve maximum/minimum problems using vertex form while respecting practical domain restrictions.", "key_terms": ["optimization", "maximum value", "domain restriction"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_standard_vertex_intercept_forms", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "最值与落地时间分别对应顶点与零点", "en-US": "Directly applies vertex and x-intercept interpretations." } },
+        { "target_guid": "core.math.alg.quad_formula", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "落地时间常需解非整数根二次方程", "en-US": "Landing times often require the quadratic formula." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QOPT-01",
+          "i18n_label": {
+            "zh-Hans": "混淆题问的是“何时达到最值（顶点横坐标 h）”还是“最值本身（纵坐标 k）”",
+            "zh-Hant-HK": "混淆題目問「何時達致極值（h）」抑或「極值本身（k）」",
+            "en-US": "Reporting the x-coordinate h when asked for maximum height/profit k (or vice versa)",
+            "en-HK": "Confusing the input h achieving the extremum with the extreme value k itself"
+          },
+          "wrong_example": "h(t) = -16(t - 2)^2 + 80: asked for max height, student answers 2",
+          "right_example": "Max height is k = 80 ft, occurring at t = 2 s",
+          "root_prereq_guid": "core.math.alg.quad_standard_vertex_intercept_forms",
+          "socratic_probe": {
+            "zh-Hans": "顶点 (2, 80) 中，2 的单位是秒（时间），80 的单位是英尺（高度），题目问的是时间还是高度？",
+            "en-US": "In vertex (2, 80), which coordinate has units of seconds and which has units of height?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QOPT-02",
+          "i18n_label": {
+            "zh-Hans": "忽略自变量现实定义域（例如顶点落在允许范围外却仍取顶点作最值）",
+            "zh-Hant-HK": "忽略實際定義域限制，當頂點超出區間時仍誤取頂點作極值",
+            "en-US": "Assuming the global vertex is always feasible without checking domain boundaries (or keeping negative time roots)",
+            "en-HK": "Ignoring restricted domain bounds when finding extrema"
+          },
+          "wrong_example": "Domain 0 ≤ x ≤ 5, vertex at x = 8 => claiming max occurs at x = 8",
+          "right_example": "Vertex x = 8 is outside [0, 5]; check monotonicity and endpoints x = 0 and x = 5",
+          "root_prereq_guid": "core.math.alg.function_definition_notation",
+          "socratic_probe": {
+            "zh-Hans": "算出的顶点横坐标在题目允许的取值范围内吗？不在的话，区间内最高点在哪一端？",
+            "en-US": "Does x = 8 actually lie inside the allowed interval [0, 5]?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-IF.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-QFUNC-3" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.quad_inequalities",
+      "domain": "ALG",
+      "subdomain": "quadratic_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G8" },
+      "i18n": {
+        "zh-Hans": { "title": "一元二次不等式求解（结合抛物线图像与穿根法）", "summary": "先化首项系数 a > 0 并求零点 r1 < r2，结合抛物线开口向上得出“大于取两边、小于取中间”的解集。", "key_terms": ["一元二次不等式", "数形结合", "区间解集"] },
+        "zh-Hant-HK": { "title": "一元二次不等式求解", "summary": "結合二次函數圖像與 x 截距（或符號表）求解 ax^2 + bx + c > 0 及 < 0 的解集。", "key_terms": ["二次不等式", "圖像法", "符號表"] },
+        "en-US": { "title": "Solving Quadratic Inequalities (Graph & Sign Chart)", "summary": "Find critical zeros of ax^2 + bx + c = 0 and determine positive/negative intervals using a parabola sketch or sign chart.", "key_terms": ["quadratic inequality", "sign chart", "critical points"] },
+        "en-HK": { "title": "Quadratic Inequalities in One Unknown", "summary": "Solve quadratic inequalities graphically or algebraically via critical roots and sign analysis.", "key_terms": ["quadratic inequality", "graphical method", "sign chart"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_zero_product_factoring", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "需先求方程的临界零点", "en-US": "Requires finding boundary zeros first." } },
+        { "target_guid": "core.math.alg.compound_inequalities", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "解集表现为有界区间或双射线并集", "en-US": "Solution sets are bounded intervals or unions of two rays." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QINEQ-01",
+          "i18n_label": {
+            "zh-Hans": "把 (x - 2)(x - 5) > 0 误拆为 x > 2 且 x > 5（漏掉两负相乘也为正）",
+            "zh-Hant-HK": "把 (x - 2)(x - 5) > 0 誤解成 x > 2 及 x > 5（漏掉兩負相乘得正的區域）",
+            "en-US": "Setting each factor > 0 independently in (x - 2)(x - 5) > 0 and missing x < 2",
+            "en-HK": "Applying linear inequality logic to each factor without considering negative × negative > 0"
+          },
+          "wrong_example": "(x - 2)(x - 5) > 0 => x > 2 and x > 5 => x > 5",
+          "right_example": "x < 2 OR x > 5 (test x = 0: (-2)(-5) = +10 > 0!)",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "代入 x = 0 试试：(0 - 2)(0 - 5) = +10 大于 0 吗？为什么两负相乘也满足条件？",
+            "en-US": "Test x = 0 in (x - 2)(x - 5): is (-2)(-5) positive or negative?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QINEQ-02",
+          "i18n_label": {
+            "zh-Hans": "二次项系数 a < 0 时直接死背“大于取两边”而未先变号或看开口向下",
+            "zh-Hant-HK": "當首項係數 a < 0 時死背口訣而忽略拋物線開口向下",
+            "en-US": "Memorizing 'greater means outside' without checking whether the parabola opens downward (a < 0)",
+            "en-HK": "Ignoring downward opening when a < 0"
+          },
+          "wrong_example": "-x^2 + 4 > 0 => x < -2 or x > 2",
+          "right_example": "Multiply by -1 => x^2 - 4 < 0 => -2 < x < 2",
+          "root_prereq_guid": "core.math.alg.linear_inequalities_sign_flip",
+          "socratic_probe": {
+            "zh-Hans": "抛物线 y = -x^2 + 4 开口朝上还是朝下？它在 x 轴上方的部分在两个零点中间还是两边？",
+            "en-US": "Does y = -x^2 + 4 open upward or downward? Where is it ABOVE the x-axis?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-CED.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-INEQ-4" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.alg.linear_quadratic_systems",
+      "domain": "ALG",
+      "subdomain": "quadratic_equations",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9-G10", "HK": "S4 (HKDSE)", "US_STD": "G9-G11", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "直线与抛物线联立方程组（一次与二次联立）", "summary": "通过代入消元转化为一元二次方程求解交点坐标，并用判别式判定相交（2点）、相切（1点）或相离（0点）。", "key_terms": ["直线与抛物线交点", "相切条件 Δ=0", "代入消元"] },
+        "zh-Hant-HK": { "title": "二元一次及二元二次聯立方程", "summary": "以代入法化為一元二次方程求直線與二次曲線交點，並以判別式判定相交、相切或相離。", "key_terms": ["聯立一次及二次方程", "相切", "交點數目"] },
+        "en-US": { "title": "Linear-Quadratic Systems of Equations", "summary": "Solve systems containing one linear and one quadratic equation via substitution, interpreting 0, 1 (tangent), or 2 intersection points via Δ.", "key_terms": ["linear-quadratic system", "tangent line", "intersection points"] },
+        "en-HK": { "title": "Simultaneous Equations: One Linear & One Quadratic", "summary": "Solve linear-quadratic simultaneous equations by substitution and relate intersection counts to the discriminant.", "key_terms": ["simultaneous equations", "tangent", "discriminant"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.systems_substitution", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "通过代入法消去一个变量", "en-US": "Eliminates one variable using substitution." } },
+        { "target_guid": "core.math.alg.quad_discriminant_roots", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "相切与交点个数分析直接依赖判别式", "en-US": "Tangency and intersection counts rely directly on the discriminant." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LQSYS-01",
+          "i18n_label": {
+            "zh-Hans": "解出两个 x 值后忘记分别代回直线方程求各自对应的 y 坐标",
+            "zh-Hant-HK": "求得兩個 x 值後忘記分別代回線性方程求對應的 y 坐標",
+            "en-US": "Stopping after finding x-values without pairing each x with its corresponding y-value",
+            "en-HK": "Omitting corresponding y-values or mismatching (x, y) pairs"
+          },
+          "wrong_example": "Solutions are x = -1 and x = 3",
+          "right_example": "Substitute each x into y = 2x + 1 => (-1, -1) and (3, 7)",
+          "root_prereq_guid": "core.math.alg.systems_graphing_meaning",
+          "socratic_probe": {
+            "zh-Hans": "直线和抛物线有两个交点，每个交点都应该有 (x, y) 两个坐标，x = -1 和 x = 3 分别对应哪个 y？",
+            "en-US": "Each intersection is a point (x, y): plug both x = -1 and x = 3 into the linear equation to get each y."
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LQSYS-02",
+          "i18n_label": {
+            "zh-Hans": "判断直线与抛物线相切时误直接求原抛物线的判别式，而非联立消元后方程的判别式",
+            "zh-Hant-HK": "求直線與拋物線相切條件時錯計原拋物線的判別式，而非聯立方程的判別式",
+            "en-US": "Computing Δ of the parabola alone instead of Δ of the combined equation f(x) - (mx + b) = 0",
+            "en-HK": "Taking the discriminant before substituting the linear equation into the quadratic"
+          },
+          "wrong_example": "Line y = kx tangent to y = x^2 + 4 => set Δ(x^2 + 4) = 0",
+          "right_example": "Combine: x^2 - kx + 4 = 0 => set Δ = k^2 - 16 = 0 => k = ±4",
+          "root_prereq_guid": "core.math.alg.quad_discriminant_roots",
+          "socratic_probe": {
+            "zh-Hans": "相切是指直线和抛物线恰好有一个公共交点，所以应该先令哪两个表达式相等再求 Δ = 0？",
+            "en-US": "Tangency means the line and parabola share one point: what equation represents their intersection?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-REI.C.7" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-QUAD-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    }
+  ]
+}

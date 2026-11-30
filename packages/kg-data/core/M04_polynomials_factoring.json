@@ -1,0 +1,599 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M04_polynomials_factoring",
+  "domain": "ALG",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "多项式运算、乘法公式与因式分解全系",
+    "zh-Hant-HK": "多項式運算、恆等式與因式分解全系",
+    "en-US": "Polynomial Operations, Special Products & Factoring",
+    "en-HK": "Polynomials, Algebraic Identities & Factorization"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.alg.polynomial_add_sub",
+      "domain": "ALG",
+      "subdomain": "polynomials",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "多项式的次数、降幂排列与加减运算", "summary": "识别多项式的项数、次数与首项系数，准确去括号并进行多步整式加减。", "key_terms": ["多项式", "次数", "首项系数", "降幂排列"] },
+        "zh-Hant-HK": { "title": "多項式的次數、排列與加減", "summary": "辨別多項式的項數、次數與係數，按降冪或升冪排列並作加減運算。", "key_terms": ["多項式", "次數", "降冪排列"] },
+        "en-US": { "title": "Polynomial Degree, Standard Form & Addition/Subtraction", "summary": "Classify polynomials by degree and number of terms, write in descending standard form, and add/subtract polynomials.", "key_terms": ["polynomial", "degree", "leading coefficient", "standard form"] },
+        "en-HK": { "title": "Degree, Ordering & Addition/Subtraction of Polynomials", "summary": "Identify degree and coefficients of polynomials, arrange in descending powers, and perform addition/subtraction.", "key_terms": ["polynomial", "degree", "descending powers"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.combining_like_terms", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "多项式加减直接依赖去括号与合并同类项", "en-US": "Polynomial addition/subtraction generalizes combining like terms." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-POLYAS-01",
+          "i18n_label": {
+            "zh-Hans": "多项式相减时只把被减多项式第一项变号，后面各项漏变号",
+            "zh-Hant-HK": "多項式相減時只將第二式第一項變號，其餘項漏變號",
+            "en-US": "Distributing the subtraction sign only to the first term of the second polynomial",
+            "en-HK": "Forgetting to change signs of all terms inside subtracted brackets"
+          },
+          "wrong_example": "(3x^2 + 2x) - (x^2 - 4x + 1) = 2x^2 - 2x + 1",
+          "right_example": "3x^2 + 2x - x^2 + 4x - 1 = 2x^2 + 6x - 1",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "减去整个多项式 (x^2 - 4x + 1) 时，(-4x) 和 (+1) 前面的符号分别应怎么变？",
+            "en-US": "When you distribute -1 across (x^2 - 4x + 1), what sign does -4x become?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-POLYAS-02",
+          "i18n_label": {
+            "zh-Hans": "把各项指数相加误作多项式的次数",
+            "zh-Hant-HK": "把多項式各項的次數相加當作整個多項式的次數",
+            "en-US": "Summing exponents across different terms to find polynomial degree",
+            "en-HK": "Adding exponents of separate terms instead of taking the highest single term's degree"
+          },
+          "wrong_example": "Degree of 4x^3 + 2x^2 + x is 3 + 2 + 1 = 6",
+          "right_example": "Degree is max(3, 2, 1) = 3",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "一元多项式的次数是最高次项的指数，还是所有项指数的和？",
+            "en-US": "Is the degree of a polynomial the sum of all exponents, or the highest degree among its individual terms?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-POLY-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.polynomial_multiplication",
+      "domain": "ALG",
+      "subdomain": "polynomials",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S1-S2", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "多项式乘法与分配展开", "summary": "运用面积模型或分配律展开单项式×多项式及多项式×多项式（含二项式 FOIL 与三项式展开）。", "key_terms": ["多项式乘法", "逐项展开", "面积模型"] },
+        "zh-Hant-HK": { "title": "多項式乘法展開", "summary": "運用分配律與面積模型展開單項式乘多項式及多項式乘多項式。", "key_terms": ["多項式展開", "分配律"] },
+        "en-US": { "title": "Multiplying Polynomials (Distributive / FOIL / Area Model)", "summary": "Multiply monomials, binomials, and trinomials systematically using distribution or area box models and simplify.", "key_terms": ["FOIL", "area model", "expanding polynomials"] },
+        "en-HK": { "title": "Expansion of Polynomials", "summary": "Expand products of polynomials systematically and collect like terms.", "key_terms": ["expansion", "polynomial multiplication"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.polynomial_add_sub", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "展开后需合并同类项整理为降幂标准形", "en-US": "Requires collecting like terms after expansion." } },
+        { "target_guid": "core.math.alg.integer_exponent_laws", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "逐项相乘时同底数幂指数相加", "en-US": "Multiplying variable terms applies the product exponent rule." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PMUL-01",
+          "i18n_label": {
+            "zh-Hans": "二项式相乘只乘首项和尾项，漏掉内项与外项交叉乘积",
+            "zh-Hant-HK": "兩二項式相乘只乘首尾項，遺漏中間交叉項",
+            "en-US": "Multiplying only first and last terms in (x + a)(x + b) and dropping middle terms",
+            "en-HK": "Omitting the cross terms when expanding (x + a)(x + b)"
+          },
+          "wrong_example": "(x + 3)(x + 5) = x^2 + 15",
+          "right_example": "(x + 3)(x + 5) = x^2 + 5x + 3x + 15 = x^2 + 8x + 15",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "画一个宽为 (x+3)、长为 (x+5) 的矩形并分成 4 小块，除了 x^2 和 15 之外还有哪两块面积？",
+            "en-US": "Picture a rectangle of sides (x + 3) and (x + 5) split into 4 sub-rectangles: which two areas are missing?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PMUL-02",
+          "i18n_label": {
+            "zh-Hans": "多项式乘三项式时死套 FOIL 漏乘中间项",
+            "zh-Hant-HK": "二項式乘三項式時死套兩項展開法而漏乘中間項",
+            "en-US": "Applying FOIL rigidly to a binomial × trinomial and missing two of the six products",
+            "en-HK": "Missing products when expanding a binomial times a trinomial"
+          },
+          "wrong_example": "(x + 2)(x^2 + 3x + 1) yielding only 4 terms before combining",
+          "right_example": "2 terms × 3 terms MUST yield 6 partial products before combining like terms",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "一个 2 项式乘以一个 3 项式，合并同类项之前应该一共产生几项？",
+            "en-US": "When multiplying a 2-term polynomial by a 3-term polynomial, how many individual products must appear before combining?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-POLY-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.special_products",
+      "domain": "ALG",
+      "subdomain": "polynomials",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "乘法公式：平方差与完全平方公式", "summary": "熟练正用与逆用 (a + b)(a - b) = a^2 - b^2 与 (a ± b)^2 = a^2 ± 2ab + b^2 进行快速展开与结构识别。", "key_terms": ["平方差公式", "完全平方公式", "交叉项 2ab"] },
+        "zh-Hant-HK": { "title": "代數恆等式：平方差與完全平方", "summary": "熟練運用 (a + b)(a - b) = a^2 - b^2 及 (a ± b)^2 = a^2 ± 2ab + b^2 恆等式。", "key_terms": ["平方差恆等式", "完全平方恆等式"] },
+        "en-US": { "title": "Special Products: Difference of Squares & Perfect Squares", "summary": "Recognize and expand (a + b)(a - b) = a^2 - b^2 and (a ± b)^2 = a^2 ± 2ab + b^2 fluently.", "key_terms": ["difference of squares", "perfect square binomial", "middle term 2ab"] },
+        "en-HK": { "title": "Algebraic Identities: Difference of Squares & Perfect Squares", "summary": "Apply the identities (a + b)(a - b) ≡ a^2 - b^2 and (a ± b)^2 ≡ a^2 ± 2ab + b^2.", "key_terms": ["algebraic identities", "difference of two squares", "perfect square"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.polynomial_multiplication", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "乘法公式是多项式乘法的特殊高频恒等式", "en-US": "Derived directly from binomial multiplication." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SPROD-01",
+          "i18n_label": {
+            "zh-Hans": "完全平方漏掉中间交叉项 2ab（经典 Freshman's Dream 错误）",
+            "zh-Hant-HK": "完全平方漏寫中間項 2ab",
+            "en-US": "Freshman's Dream: expanding (a + b)^2 as a^2 + b^2 and dropping 2ab",
+            "en-HK": "Omitting the middle term 2ab when expanding (a ± b)^2"
+          },
+          "wrong_example": "(x + 3)^2 = x^2 + 9; (2x - 5)^2 = 4x^2 - 25",
+          "right_example": "(x + 3)^2 = x^2 + 6x + 9; (2x - 5)^2 = 4x^2 - 20x + 25",
+          "root_prereq_guid": "core.math.alg.polynomial_multiplication",
+          "socratic_probe": {
+            "zh-Hans": "代入 x = 1 验算：(1 + 3)^2 = 16，而 1^2 + 9 = 10，少掉的那 6 来自哪两项？",
+            "en-US": "Test x = 1: (1 + 3)^2 = 16, whereas 1^2 + 9 = 10. Where does the missing 6 come from in (x + 3)(x + 3)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SPROD-02",
+          "i18n_label": {
+            "zh-Hans": "把 (a - b)^2 的尾项误写成 -b^2",
+            "zh-Hant-HK": "把 (a - b)^2 的末項誤寫成 -b^2",
+            "en-US": "Writing the last term of (a - b)^2 as -b^2 instead of +b^2",
+            "en-HK": "Sign error on the final term of (a - b)^2"
+          },
+          "wrong_example": "(x - 4)^2 = x^2 - 8x - 16",
+          "right_example": "(x - 4)^2 = x^2 - 8x + 16 (since (-4)(-4) = +16)",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "展开 (x - 4)(x - 4) 时，最后一项 (-4) × (-4) 是正 16 还是负 16？",
+            "en-US": "In (x - 4)(x - 4), what is (-4) multiplied by (-4)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.C.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-POLY-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA8" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.factoring_gcf",
+      "domain": "ALG",
+      "subdomain": "factoring",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "提公因式法因式分解（所有分解的强制第一步）", "summary": "找出各项系数的最大公因数与相同字母的最低次幂作为公因式提取，确保括号内不再有公因式。", "key_terms": ["提公因式法", "公因式", "恒等变形"] },
+        "zh-Hant-HK": { "title": "提取公因式法因式分解", "summary": "找出各項係數的 HCF 及共同變數的最低次方並提取公因式，作為一切因式分解的首步。", "key_terms": ["提取公因式", "公因式", "因式分解"] },
+        "en-US": { "title": "Factoring Out the Greatest Common Factor (GCF)", "summary": "Extract the numeric GCF and lowest variable powers shared across all terms as the mandatory first step in factoring.", "key_terms": ["GCF factoring", "common factor", "factoring"] },
+        "en-HK": { "title": "Factorization by Taking Out Common Factors", "summary": "Extract the highest common factor (HCF) from all terms as the first step in factorization.", "key_terms": ["common factor", "factorization", "HCF"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.distributive_property", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "提公因式是乘法分配律的逆运算", "en-US": "Factoring GCF is the exact inverse of the distributive property." } },
+        { "target_guid": "core.math.num.prime_factorization_gcf_lcm", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "需先找各项数字系数的最大公因数", "en-US": "Requires finding the GCF of integer coefficients." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FGCF-01",
+          "i18n_label": {
+            "zh-Hans": "某一项恰好等于公因式，提出后漏写占位常数 1",
+            "zh-Hant-HK": "整項被提取作公因式後漏寫常數項 1",
+            "en-US": "Dropping the placeholder '1' when an entire term equals the GCF",
+            "en-HK": "Omitting the '+ 1' when an entire term is factored out"
+          },
+          "wrong_example": "4x^2 + 4x = 4x(x)",
+          "right_example": "4x^2 + 4x = 4x(x + 1)",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "把 4x(x) 重新展开只能得到 4x^2，原来的 +4x 跑哪儿去了？",
+            "en-US": "Multiply 4x(x) back out: do you recover the +4x term?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FGCF-02",
+          "i18n_label": {
+            "zh-Hans": "只提出部分公因式（未提最大公因式）或提负号后括号内忘变号",
+            "zh-Hant-HK": "未提取最大公因式，或提取負公因式後括號內忘變號",
+            "en-US": "Factoring out a partial factor instead of the GCF, or forgetting sign flips when factoring out a negative",
+            "en-HK": "Incomplete HCF extraction or sign error after factoring out -1"
+          },
+          "wrong_example": "-6x^2 + 9x = -3x(2x + 3)",
+          "right_example": "-6x^2 + 9x = -3x(2x - 3)",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "检验：(-3x) 乘以括号里的第二项，要得到 +9x，第二项应是 +3 还是 -3？",
+            "en-US": "Check (-3x) times the second term: what sign must 3 have so the product is +9x?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FACT-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.factoring_trinomials_a1",
+      "domain": "ALG",
+      "subdomain": "factoring",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S3", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "首项系数为 1 的二次三项式分解 (x^2 + bx + c)", "summary": "寻找满足 p + q = b 且 pq = c 的整数对 (p, q)，将 x^2 + bx + c 分解为 (x + p)(x + q)。", "key_terms": ["十字相乘法", "和积关系", "二次三项式"] },
+        "zh-Hant-HK": { "title": "首項係數為 1 的二次多項式分解", "summary": "尋找滿足 p + q = b 及 pq = c 的兩數，將 x^2 + bx + c 分解為 (x + p)(x + q)。", "key_terms": ["十字相乘法", "二次多項式", "因式分解"] },
+        "en-US": { "title": "Factoring Quadratic Trinomials (a = 1)", "summary": "Factor x^2 + bx + c = (x + p)(x + q) by finding integer pairs with product c and sum b.", "key_terms": ["factoring trinomials", "sum and product", "binomial factors"] },
+        "en-HK": { "title": "Factorization of Quadratic Polynomials (a = 1)", "summary": "Factorize x^2 + bx + c using the cross-method by matching sum b and product c.", "key_terms": ["cross-method", "factorization", "quadratic polynomial"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.polynomial_multiplication", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "理解 (x+p)(x+q) = x^2+(p+q)x+pq 的逆过程", "en-US": "Directly reverses binomial expansion." } },
+        { "target_guid": "core.math.alg.factoring_gcf", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "常需先提取公因式使首项系数化为 1", "en-US": "Often follows extracting a numeric GCF first." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FACTA1-01",
+          "i18n_label": {
+            "zh-Hans": "把和与积的条件颠倒，或忽略常数项 c < 0 时两数必须异号",
+            "zh-Hant-HK": "顛倒和與積條件，或當 c < 0 時誤選同號兩數",
+            "en-US": "Confusing sum and product targets, or choosing same-sign pairs when c < 0",
+            "en-HK": "Sign errors in the cross-method when constant term c is negative"
+          },
+          "wrong_example": "x^2 - 5x - 6 = (x - 2)(x - 3)",
+          "right_example": "(-2)(-3) = +6 ≠ -6; correct is (x - 6)(x + 1)",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "把 (x - 2)(x - 3) 的常数项 (-2)×(-3) 算一下，是 +6 还是 -6？",
+            "en-US": "Multiply the constants in (x - 2)(x - 3): does (-2)(-3) give -6 or +6?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FACTA1-02",
+          "i18n_label": {
+            "zh-Hans": "当 c > 0 且 b < 0 时忘记两因子必须同为负数",
+            "zh-Hant-HK": "當 c > 0 而 b < 0 時忘記兩數必同為負數",
+            "en-US": "Assigning opposite signs when c > 0 and b < 0",
+            "en-HK": "Using one positive and one negative factor when c > 0 and b < 0"
+          },
+          "wrong_example": "x^2 - 7x + 12 = (x - 3)(x + 4)",
+          "right_example": "x^2 - 7x + 12 = (x - 3)(x - 4)",
+          "root_prereq_guid": "core.math.num.integer_operations",
+          "socratic_probe": {
+            "zh-Hans": "两个数相乘得正 12、相加得负 7，这两个数的正负号必然是怎样的？",
+            "en-US": "If two numbers multiply to a POSITIVE 12 and add to a NEGATIVE -7, what must their signs be?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FACT-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.factoring_trinomials_general",
+      "domain": "ALG",
+      "subdomain": "factoring",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8-G9", "HK": "S3", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "一般二次三项式分解 (ax^2 + bx + c, a ≠ 1)", "summary": "熟练运用十字相乘法或 AC 拆项分组法分解一般二次三项式，并养成先提公因式与展开验算的习惯。", "key_terms": ["一般十字相乘", "AC拆项法", "首项系数不为1"] },
+        "zh-Hant-HK": { "title": "一般二次多項式十字相乘法 (a ≠ 1)", "summary": "運用十字相乘法或拆項分組法分解 ax^2 + bx + c（a ≠ 1），並展開核對中間項。", "key_terms": ["十字相乘法", "一般二次多項式"] },
+        "en-US": { "title": "Factoring General Quadratic Trinomials (a ≠ 1)", "summary": "Factor ax^2 + bx + c (a ≠ 1) via the AC-splitting/grouping method or systematic trial-and-error after removing GCF.", "key_terms": ["AC method", "splitting the middle term", "factoring a != 1"] },
+        "en-HK": { "title": "Factorization of General Quadratic Polynomials (a ≠ 1)", "summary": "Factorize ax^2 + bx + c (a ≠ 1) fluently using the cross-method after extracting any common factor.", "key_terms": ["cross-method", "factorization"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.factoring_trinomials_a1", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "在 a=1 和积配对基础上升级到 ac 乘积配对", "en-US": "Extends sum-product reasoning to the AC product." } },
+        { "target_guid": "core.math.alg.factoring_by_grouping", "strength": "soft", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "AC 拆项法将三项式转化为四项分组分解", "en-US": "AC splitting finishes via factoring by grouping." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FACTGEN-01",
+          "i18n_label": {
+            "zh-Hans": "直接把 AC 拆出来的两个数填进 (x + p)(x + q) 而忘除以 a 或忘分组",
+            "zh-Hant-HK": "找到滿足乘積 ac 的兩數後直接寫成 (x + p)(x + q) 而忽略首項係數 a",
+            "en-US": "Plugging the AC split numbers directly into (x + p)(x + q) without grouping or dividing out a",
+            "en-HK": "Treating ax^2 + bx + c as if a = 1 after finding numbers multiplying to ac"
+          },
+          "wrong_example": "2x^2 + 7x + 3 (ac=6, 6+1=7) => (x + 6)(x + 1)",
+          "right_example": "2x^2 + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3)",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "把 (x + 6)(x + 1) 展开，首项是 x^2 还是 2x^2？我们应该用 6x 和 1x 去拆分哪一项？",
+            "en-US": "Expand (x + 6)(x + 1): do you get 2x^2 as the leading term? How should 6 and 1 split 7x?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FACTGEN-02",
+          "i18n_label": {
+            "zh-Hans": "忽略先提公因式，导致分解结果里仍残留可提的公因式",
+            "zh-Hant-HK": "未先提取公因式，導致因式分解未徹底",
+            "en-US": "Forgetting to factor out a numeric GCF first, leaving a non-primitive factor like (2x + 4)",
+            "en-HK": "Leaving an unextracted common factor inside a bracket"
+          },
+          "wrong_example": "4x^2 + 10x + 4 = (2x + 4)(2x + 1)",
+          "right_example": "2(2x^2 + 5x + 2) = 2(x + 2)(2x + 1)",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "看看 (2x + 4) 里面还能不能再提出一个公因数？",
+            "en-US": "Look inside (2x + 4): do 2x and 4 still share a common factor?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.B.3a" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FACT-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.factoring_special_patterns",
+      "domain": "ALG",
+      "subdomain": "factoring",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2-S3", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "公式法因式分解：平方差与完全平方式", "summary": "逆用平方差与完全平方公式识别整体结构（含高次如 x^4 - 16 二次彻底分解）并辨别实数域不可分解的平方和。", "key_terms": ["公式法因式分解", "彻底分解", "平方和不可分解"] },
+        "zh-Hant-HK": { "title": "運用恆等式因式分解（平方差與完全平方）", "summary": "逆用平方差與完全平方恆等式分解多項式，並檢查高次式（如 x^4 - 16）是否徹底分解。", "key_terms": ["恆等式因式分解", "平方差", "徹底分解"] },
+        "en-US": { "title": "Factoring Difference of Squares & Perfect Square Trinomials", "summary": "Recognize and factor a^2 - b^2 and a^2 ± 2ab + b^2 completely (including quartics like x^4 - 16), while recognizing that a^2 + b^2 is prime over the reals.", "key_terms": ["difference of squares", "perfect square trinomial", "prime polynomial"] },
+        "en-HK": { "title": "Factorization Using Identities", "summary": "Factorize expressions via difference of two squares and perfect square identities completely.", "key_terms": ["difference of two squares", "perfect square", "complete factorization"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.special_products", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "直接逆用乘法公式", "en-US": "Directly reverses the special product identities." } },
+        { "target_guid": "core.math.alg.factoring_gcf", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "如 2x^2 - 18 须先提 2 再用平方差", "en-US": "Expressions like 2x^2 - 18 require GCF extraction before revealing difference of squares." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FSPEC-01",
+          "i18n_label": {
+            "zh-Hans": "把平方和 x^2 + 9 误分解成 (x + 3)^2 或 (x + 3)(x - 3)",
+            "zh-Hant-HK": "把平方和 x^2 + 9 誤分解為 (x + 3)^2 或 (x + 3)(x - 3)",
+            "en-US": "Attempting to factor a sum of squares x^2 + 9 over the real numbers",
+            "en-HK": "Falsely factorizing a^2 + b^2 as (a + b)^2"
+          },
+          "wrong_example": "x^2 + 16 = (x + 4)^2",
+          "right_example": "x^2 + 16 is irreducible (prime) over the reals",
+          "root_prereq_guid": "core.math.alg.special_products",
+          "socratic_probe": {
+            "zh-Hans": "把 (x + 4)^2 展开会多出一个什么项？实数范围内有能让 x^2 + 16 = 0 的 x 吗？",
+            "en-US": "Expand (x + 4)^2: what extra term appears that is not in x^2 + 16?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FSPEC-02",
+          "i18n_label": {
+            "zh-Hans": "高次平方差 x^4 - 16 只分解一次就停步，未对 x^2 - 4 继续分解",
+            "zh-Hant-HK": "高次平方差 x^4 - 16 只分解一次便停步，未繼續分解 x^2 - 4",
+            "en-US": "Stopping after one pass on x^4 - 16 = (x^2 + 4)(x^2 - 4) without factoring (x^2 - 4)",
+            "en-HK": "Incomplete factorization of x^4 - 16"
+          },
+          "wrong_example": "x^4 - 16 = (x^2 + 4)(x^2 - 4)",
+          "right_example": "x^4 - 16 = (x^2 + 4)(x + 2)(x - 2)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "检查每个括号：(x^2 + 4) 和 (x^2 - 4) 中，有没有哪一个还是平方差？",
+            "en-US": "Inspect both factors (x^2 + 4) and (x^2 - 4): can either one be factored again?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FACT-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA8" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.factoring_by_grouping",
+      "domain": "ALG",
+      "subdomain": "factoring",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2", "US_STD": "G9 (Alg 1)", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "分组分解法（四项式 2+2 与 3+1 分组）", "summary": "合理配对分组并分别提公因式，构造相同的二项公因式（或完全平方配平方差）实现整体分解。", "key_terms": ["分组分解法", "公因式括号", "3+1分组"] },
+        "zh-Hant-HK": { "title": "併項法（分組因式分解）", "summary": "將四項多項式合理分組（2+2 或 3+1）並提取公共二項因式完成分解。", "key_terms": ["併項法", "分組因式分解"] },
+        "en-US": { "title": "Factoring by Grouping", "summary": "Group four-term polynomials into pairs (or 3+1 square-difference patterns) to reveal a shared binomial factor.", "key_terms": ["factoring by grouping", "shared binomial factor"] },
+        "en-HK": { "title": "Factorization by Grouping Terms", "summary": "Group terms in polynomials to create common binomial factors and factorize completely.", "key_terms": ["grouping terms", "common binomial factor"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.factoring_gcf", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "分组分解本质是两轮连续提公因式", "en-US": "Grouping applies GCF extraction twice in sequence." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FGRP-01",
+          "i18n_label": {
+            "zh-Hans": "第二组前是负号时未提负公因式，导致两组括号符号相反无法合并",
+            "zh-Hant-HK": "第二組首項為負時未提取負數，導致兩組括號符號相反",
+            "en-US": "Failing to factor out a negative from the second pair, yielding mismatched binomials like (x - 3) and (-x + 3)",
+            "en-HK": "Not extracting a negative factor from the second group to match the binomial factor"
+          },
+          "wrong_example": "x^3 - 3x^2 - 2x + 6 => x^2(x - 3) + 2(-x + 3) (stuck!)",
+          "right_example": "x^2(x - 3) - 2(x - 3) = (x^2 - 2)(x - 3)",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "观察 (-x + 3) 和 (x - 3) 是什么关系？从 (-2x + 6) 中提 +2 还是提 -2 能让两个括号完全一致？",
+            "en-US": "How are (-x + 3) and (x - 3) related? What happens if you factor out -2 instead of +2?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FGRP-02",
+          "i18n_label": {
+            "zh-Hans": "把公共二项因式写两遍变成平方：(x - 3)^2(x^2 - 2)",
+            "zh-Hant-HK": "提取公共二項因式時重複寫作平方",
+            "en-US": "Squaring the common binomial factor when factoring it out",
+            "en-HK": "Writing the shared binomial twice when pulling it out"
+          },
+          "wrong_example": "x^2(x - 3) - 2(x - 3) = (x^2 - 2)(x - 3)^2",
+          "right_example": "Let u = (x - 3): x^2·u - 2·u = u(x^2 - 2) = (x - 3)(x^2 - 2)",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "把 (x - 3) 暂时看成一个字母 u，那么 x^2·u - 2·u 提公因式后是 u(x^2 - 2) 还是 u^2(x^2 - 2)？",
+            "en-US": "Temporarily replace (x - 3) with u: does x^2·u - 2·u factor as u(x^2 - 2) or u^2(x^2 - 2)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-FACT-4" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-NA6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.factoring_sum_diff_cubes",
+      "domain": "ALG",
+      "subdomain": "factoring",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9-G10", "HK": "S4", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "立方和与立方差因式分解公式", "summary": "熟练运用 a^3 + b^3 = (a + b)(a^2 - ab + b^2) 与 a^3 - b^3 = (a - b)(a^2 + ab + b^2) 分解高次多项式。", "key_terms": ["立方和公式", "立方差公式", "SOAP符号规律"] },
+        "zh-Hant-HK": { "title": "立方和與立方差公式", "summary": "熟練運用 a^3 ± b^3 = (a ± b)(a^2 ∓ ab + b^2) 分解三次及高次多項式。", "key_terms": ["立方和", "立方差", "因式分解"] },
+        "en-US": { "title": "Factoring Sum & Difference of Cubes", "summary": "Apply a^3 ± b^3 = (a ± b)(a^2 ∓ ab + b^2) using the SOAP sign pattern (Same, Opposite, Always Positive).", "key_terms": ["sum of cubes", "difference of cubes", "SOAP rule"] },
+        "en-HK": { "title": "Factorization of Sum & Difference of Two Cubes", "summary": "Apply the identities a^3 + b^3 ≡ (a + b)(a^2 - ab + b^2) and a^3 - b^3 ≡ (a - b)(a^2 + ab + b^2).", "key_terms": ["sum of two cubes", "difference of two cubes"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.factoring_special_patterns", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "延续结构识别与先提公因式再套公式的思维", "en-US": "Extends structural identity recognition to degree 3." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CUBES-01",
+          "i18n_label": {
+            "zh-Hans": "受完全平方干扰，把二次因式中间项误写成 ±2ab 而非 ∓ab",
+            "zh-Hant-HK": "受完全平方公式干擾，把二次因式中間項錯寫成 2ab",
+            "en-US": "Inserting a factor of 2 in the quadratic factor (writing a^2 - 2ab + b^2 instead of a^2 - ab + b^2)",
+            "en-HK": "Confusing the quadratic factor a^2 ∓ ab + b^2 with a perfect square (a ∓ b)^2"
+          },
+          "wrong_example": "x^3 - 8 = (x - 2)(x^2 + 4x + 4)",
+          "right_example": "x^3 - 8 = (x - 2)(x^2 + 2x + 4) (middle term is +ab = +2x, NOT +2ab)",
+          "root_prereq_guid": "core.math.alg.special_products",
+          "socratic_probe": {
+            "zh-Hans": "展开 (x - 2)(x^2 + 4x + 4) 时，x^2 项系数是 4 - 2 = 2，并没有消成 0！中间项系数应是多少才能让 x^2 恰好消掉？",
+            "en-US": "Multiply out (x - 2)(x^2 + 4x + 4): do the x^2 terms cancel to zero?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CUBES-02",
+          "i18n_label": {
+            "zh-Hans": "直接将 a^3 - b^3 误写成 (a - b)^3",
+            "zh-Hant-HK": "將 a^3 - b^3 錯寫成 (a - b)^3",
+            "en-US": "Confusing difference of cubes a^3 - b^3 with cube of a difference (a - b)^3",
+            "en-HK": "Equating a^3 - b^3 with (a - b)^3"
+          },
+          "wrong_example": "x^3 - 27 = (x - 3)^3",
+          "right_example": "x^3 - 27 = (x - 3)(x^2 + 3x + 9)",
+          "root_prereq_guid": "core.math.alg.polynomial_multiplication",
+          "socratic_probe": {
+            "zh-Hans": "取 x = 4 检验：4^3 - 27 = 37，而 (4 - 3)^3 = 1，为什么差这么多？",
+            "en-US": "Plug in x = 4: 4^3 - 27 = 37, whereas (4 - 3)^3 = 1. Why aren't they equal?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-POLY-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.polynomial_long_synthetic_division",
+      "domain": "ALG",
+      "subdomain": "polynomials",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S4 (HKDSE)", "US_STD": "G11 (Alg 2)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "多项式长除法与综合除法", "summary": "利用竖式长除法或综合除法将 P(x) 写成 P(x) = D(x)Q(x) + R(x)，注意缺项补零占位。", "key_terms": ["多项式长除法", "综合除法", "商式与余式", "缺项补零"] },
+        "zh-Hant-HK": { "title": "多項式長除法與除法算式", "summary": "運用多項式長除法求商式與餘式，滿足 P(x) = D(x)Q(x) + R(x)，並注意缺項補零。", "key_terms": ["多項式長除法", "商式", "餘式", "除法算式"] },
+        "en-US": { "title": "Polynomial Long Division & Synthetic Division", "summary": "Divide polynomials via long division and synthetic division (for x - c), writing P(x) = D(x)Q(x) + R(x) with zero placeholders for missing powers.", "key_terms": ["polynomial long division", "synthetic division", "quotient", "remainder"] },
+        "en-HK": { "title": "Long Division of Polynomials & Division Algorithm", "summary": "Perform long division of polynomials to obtain quotient and remainder, using zero placeholders for missing terms.", "key_terms": ["long division", "division algorithm", "quotient", "remainder"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.polynomial_multiplication", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "长除法每一步均为乘回除式再相减", "en-US": "Each division step multiplies the divisor and subtracts." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PDIV-01",
+          "i18n_label": {
+            "zh-Hans": "被除式缺少某次幂项时忘记补 0 占位，导致错位减错",
+            "zh-Hant-HK": "被除式缺項時忘記補 0 佔位導致直式錯位",
+            "en-US": "Forgetting 0-coefficient placeholders for missing degree terms in long or synthetic division",
+            "en-HK": "Omitting 0x^k placeholders when dividing polynomials with missing terms"
+          },
+          "wrong_example": "Dividing x^3 - 1 by (x - 1) using synthetic coefficients [1, -1]",
+          "right_example": "Write x^3 + 0x^2 + 0x - 1 => synthetic coefficients [1, 0, 0, -1]",
+          "root_prereq_guid": "core.math.alg.polynomial_add_sub",
+          "socratic_probe": {
+            "zh-Hans": "x^3 - 1 中间跳过了哪两个次幂？如果不补 0 占位，列数会对应什么次幂？",
+            "en-US": "Which powers of x are missing between x^3 and -1? What placeholder coefficients keep columns aligned?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PDIV-02",
+          "i18n_label": {
+            "zh-Hans": "综合除法除以 (x + 2) 时把 c 错取为 +2 而非 -2，或对非首一除式直接套综合除法忘除系数",
+            "zh-Hant-HK": "直式相減步驟忘記變號，或錯用綜合除法的根值符號",
+            "en-US": "Using c = +2 instead of c = -2 when synthetically dividing by (x + 2), or sign errors subtracting in long division",
+            "en-HK": "Sign errors during the subtraction step of polynomial long division"
+          },
+          "wrong_example": "Dividing by (x + 2) using +2 in the synthetic corner",
+          "right_example": "x + 2 = x - (-2) => use c = -2",
+          "root_prereq_guid": "core.math.alg.polynomial_add_sub",
+          "socratic_probe": {
+            "zh-Hans": "让除式 x + 2 等于 0 的根 x 是 +2 还是 -2？",
+            "en-US": "What value of x makes the divisor (x + 2) equal to zero?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.D.6" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-POLY-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-NA3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    }
+  ]
+}

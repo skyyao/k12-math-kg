@@ -1,0 +1,834 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M06_geometry_foundations_proofs",
+  "domain": "GEO",
+  "version": "0.1.0",
+  "i18n_title": {
+    "zh-Hans": "平面几何、演绎证明、相似、勾股与三角比",
+    "zh-Hant-HK": "平面幾何、演繹證明、相似、畢氏定理與三角比",
+    "en-US": "Euclidean Geometry, Two-Column Proofs, Similarity, Pythagorean & Trig",
+    "en-HK": "Deductive Geometry, Congruence, Similarity, Pythagoras' Theorem & Trig Ratios"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.geo.angle_relationships",
+      "domain": "GEO",
+      "subdomain": "angles_lines",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S1", "HK": "S1", "US_STD": "G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "余角、补角、邻补角与对顶角", "summary": "利用互余（和 90°）、互补（和 180°）、平角与对顶角相等列方程求未知角度。", "key_terms": ["余角", "补角", "邻补角", "对顶角"] },
+        "zh-Hant-HK": { "title": "餘角、補角、直線上的鄰角與對頂角", "summary": "運用直線上的鄰角、同頂角及對頂角相等列方程求解角度。", "key_terms": ["餘角", "補角", "直線上的鄰角", "對頂角"] },
+        "en-US": { "title": "Complementary, Supplementary, Linear Pair & Vertical Angles", "summary": "Set up and solve algebraic angle equations using complementary (90°), supplementary (180°), linear pair, and congruent vertical angle relationships.", "key_terms": ["complementary", "supplementary", "linear pair", "vertical angles"] },
+        "en-HK": { "title": "Adjacent Angles on a Straight Line, Angles at a Point & Vertically Opposite Angles", "summary": "Apply angle relations (adj. ∠s on st. line, ∠s at a pt., vert. opp. ∠s) to solve angle problems.", "key_terms": ["vertically opposite angles", "adjacent angles on a straight line", "supplementary"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.one_two_step_linear_eq", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "由角和关系列线性方程求解 x", "en-US": "Solving algebraic angle relationships uses linear equations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ANG-01",
+          "i18n_label": {
+            "zh-Hans": "混淆互余（90°）与互补（180°）",
+            "zh-Hant-HK": "混淆餘角（90°）與補角（180°）",
+            "en-US": "Swapping complementary (90°) and supplementary (180°)",
+            "en-HK": "Confusing complementary angles with supplementary angles"
+          },
+          "wrong_example": "Supplement of 40° is 50°",
+          "right_example": "Complement of 40° is 50° (90°-40°); Supplement is 140° (180°-40°)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "直角是 90°（余），平角是一条直线 180°（补）：C 在字母表里排在 S 前面，90 和 180 哪个在前？",
+            "en-US": "C comes before S in the alphabet just as 90° comes before 180°: which one is supplementary?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ANG-02",
+          "i18n_label": {
+            "zh-Hans": "把两条相交直线的对顶角误列为相加等于 180°（与邻补角混淆）",
+            "zh-Hant-HK": "把對頂角誤當成互補（相加等於 180°）而非相等",
+            "en-US": "Setting vertical angles sum to 180° instead of setting them equal",
+            "en-HK": "Confusing vertically opposite angles (equal) with adjacent angles on a straight line (sum to 180°)"
+          },
+          "wrong_example": "Vertical angles (2x+10)° and (3x-20)° => (2x+10)+(3x-20)=180",
+          "right_example": "Vertical angles are equal => 2x + 10 = 3x - 20 => x = 30",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "两个相对的“剪刀口”角大小是相等的，还是拼在一起成一条直线？",
+            "en-US": "Do vertical angles across an X-intersection look equal to each other, or do they form a straight line?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.G.B.5" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-GEO-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.parallel_lines_transversals",
+      "domain": "GEO",
+      "subdomain": "angles_lines",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7 S2", "HK": "S1", "US_STD": "G8 / G10", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "平行线的性质与判定（同位角、内错角、同旁内角）", "summary": "识别三线八角中的同位角、内错角（相等）与同旁内角（互补），并区分“平行推角（性质）”与“角推平行（判定）”。", "key_terms": ["同位角", "内错角", "同旁内角", "平行判定"] },
+        "zh-Hant-HK": { "title": "平行線與截線角關係（同位角、錯角、同旁內角）", "summary": "辨別並運用同位角相等、錯角相等及同旁內角互補的性質與平行線判定條件。", "key_terms": ["同位角", "錯角", "同旁內角", "平行線"] },
+        "en-US": { "title": "Parallel Lines Cut by a Transversal (Properties & Converses)", "summary": "Identify corresponding, alternate interior/exterior (congruent), and same-side interior (supplementary) angles, distinguishing theorems from their converses.", "key_terms": ["transversal", "corresponding angles", "alternate interior", "consecutive interior"] },
+        "en-HK": { "title": "Parallel Lines & Transversals (Corr., Alt. & Int. Angles)", "summary": "Apply corresponding angles, alternate angles, and interior angles properties and their converses to prove parallelism.", "key_terms": ["corresponding angles", "alternate angles", "interior angles", "transversal"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.angle_relationships", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "三线八角推理依赖邻补角与对顶角关系", "en-US": "Builds directly on vertical and linear-pair angle relations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PAR-01",
+          "i18n_label": {
+            "zh-Hans": "误认为同旁内角也相等（而非互补和为 180°）",
+            "zh-Hant-HK": "誤以為同旁內角相等而非互補（和為 180°）",
+            "en-US": "Setting same-side (consecutive) interior angles equal instead of summing to 180°",
+            "en-HK": "Equating interior angles on the same side instead of summing them to 180°"
+          },
+          "wrong_example": "Same-side interior angles 3x and 2x+30 => 3x = 2x + 30",
+          "right_example": "3x + (2x + 30) = 180 => 5x = 150 => x = 30",
+          "root_prereq_guid": "core.math.geo.angle_relationships",
+          "socratic_probe": {
+            "zh-Hans": "看图：这对同旁内角一个明显是锐角、一个是钝角，它们可能相等吗？它们的和是多少？",
+            "en-US": "Look at the diagram: one consecutive interior angle is acute and the other is obtuse — can they be equal?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PAR-02",
+          "i18n_label": {
+            "zh-Hans": "未确认两直线平行就贸然断言内错角/同位角相等（混淆位置定义与平行性质）",
+            "zh-Hant-HK": "未確認兩直線平行便假設錯角或同位角相等",
+            "en-US": "Assuming alternate interior angles are congruent even when lines are not given as parallel",
+            "en-HK": "Using parallel-line properties before parallelism is established"
+          },
+          "wrong_example": "Any two alternate interior angles are equal",
+          "right_example": "Alternate interior angles are equal IF AND ONLY IF the two lines are parallel",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "题目已知条件里有没有给“两条线平行”的箭头标记？还是正在让你反过来证明它们平行？",
+            "en-US": "Are the lines GIVEN to be parallel, or are you trying to PROVE they are parallel using the converse?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-CO.C.9" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G7-GEO-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.triangle_angle_sum_exterior",
+      "domain": "GEO",
+      "subdomain": "triangles",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S1", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "三角形内角和定理与外角定理", "summary": "运用三角形内角和 180° 及外角等于不相邻两内角之和求解几何角度与辅助线推理。", "key_terms": ["三角形内角和", "三角形外角定理", "不相邻内角"] },
+        "zh-Hant-HK": { "title": "三角形內角和與三角形外角定理", "summary": "運用三角形內角和為 180° 及三角形外角等於兩個內對角之和計算未知角。", "key_terms": ["三角形內角和", "三角形外角", "內對角"] },
+        "en-US": { "title": "Triangle Angle Sum & Exterior Angle Theorem", "summary": "Apply the 180° interior angle sum and the Exterior Angle Theorem (exterior = sum of two remote interior angles).", "key_terms": ["triangle sum theorem", "exterior angle theorem", "remote interior angles"] },
+        "en-HK": { "title": "Angle Sum of Triangle & Exterior Angle of Triangle", "summary": "Use ∠ sum of △ = 180° and ext. ∠ of △ = sum of two interior opposite angles.", "key_terms": ["angle sum of triangle", "exterior angle of triangle", "interior opposite angles"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.parallel_lines_transversals", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "内角和定理通过过顶点作平行线与内错角得证", "en-US": "Proved via a parallel line through a vertex and alternate interior angles." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TRIANG-01",
+          "i18n_label": {
+            "zh-Hans": "应用外角定理时错把相邻内角（而非两个不相邻内角）相加",
+            "zh-Hant-HK": "套用外角定理時誤把相鄰內角計入而非兩個內對角",
+            "en-US": "Adding the adjacent interior angle instead of the two remote interior angles in the Exterior Angle Theorem",
+            "en-HK": "Using the adjacent angle instead of the two interior opposite angles"
+          },
+          "wrong_example": "Exterior angle at C = ∠C + ∠A",
+          "right_example": "Exterior angle at C = ∠A + ∠B (remote interior angles); also = 180° - ∠C",
+          "root_prereq_guid": "core.math.geo.angle_relationships",
+          "socratic_probe": {
+            "zh-Hans": "顶点 C 处的外角和 ∠C 组成平角 180°，而 ∠A + ∠B + ∠C = 180°，所以外角等于哪两个角之和？",
+            "en-US": "Since ext∠C + ∠C = 180° and ∠A + ∠B + ∠C = 180°, which two angles must sum to ext∠C?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TRIANG-02",
+          "i18n_label": {
+            "zh-Hans": "把任意向外延伸画出的角（如两条边同时反向延长所夹的对顶角）误作三角形外角",
+            "zh-Hant-HK": "誤將兩邊同時延長所夾的對頂角當作三角形外角",
+            "en-US": "Confusing the vertical angle formed by extending both sides with an exterior angle",
+            "en-HK": "Misidentifying a vertically opposite angle at a vertex as an exterior angle"
+          },
+          "wrong_example": "Extending both sides at vertex C and calling the opposite angle the exterior angle",
+          "right_example": "An exterior angle is formed by ONE side and the extension of an ADJACENT side",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "三角形的一个外角必须与该顶点的内角构成什么关系（邻补角还是对顶角）？",
+            "en-US": "Does an exterior angle form a linear pair (supplementary) or a vertical pair with the interior angle?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.G.A.5" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-TRI-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.triangle_inequality_properties",
+      "domain": "GEO",
+      "subdomain": "triangles",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S1-S2", "US_STD": "G7 / G10", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "三角形三边关系与等腰三角形性质", "summary": "掌握两边之和严格大于第三边（|a-b| < c < a+b）及等腰三角形“等边对等角、三线合一”核心性质。", "key_terms": ["三角形不等式", "等腰三角形", "三线合一", "分类讨论"] },
+        "zh-Hant-HK": { "title": "三角形不等式與等腰三角形性質", "summary": "掌握兩邊之和嚴格大於第三邊及等腰三角形「等邊對等角」性質，處理多解情況。", "key_terms": ["三角形不等式", "等腰三角形", "等邊對等角"] },
+        "en-US": { "title": "Triangle Inequality & Isosceles Triangle Theorems", "summary": "Determine feasible third-side ranges via |a - b| < c < a + b and apply the Isosceles Triangle Theorem (base angles congruent) and its converse.", "key_terms": ["triangle inequality", "isosceles triangle", "base angles", "vertex angle"] },
+        "en-HK": { "title": "Triangle Inequality & Isosceles Triangle Properties", "summary": "Apply the triangle inequality and base-angles properties of isosceles triangles, checking multiple cases.", "key_terms": ["triangle inequality", "isosceles triangle", "base angles"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.triangle_angle_sum_exterior", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "由等腰三角形一角求其余两角依赖内角和 180°", "en-US": "Finding vertex and base angles uses the 180° sum." } },
+        { "target_guid": "core.math.alg.compound_inequalities", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "第三边取值范围表现为开区间复合不等式", "en-US": "Third-side bounds form an open compound inequality." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TRIINEQ-01",
+          "i18n_label": {
+            "zh-Hans": "允许两边之和等于第三边（如认为 3, 4, 7 能构成三角形）",
+            "zh-Hant-HK": "誤以為兩邊之和等於第三邊（如 3, 4, 7）可組成三角形",
+            "en-US": "Using ≥ instead of strictly > in the Triangle Inequality (thinking 3, 4, 7 makes a triangle)",
+            "en-HK": "Allowing equality in the triangle inequality"
+          },
+          "wrong_example": "Sides 3, 4, 7 form a triangle because 3 + 4 = 7",
+          "right_example": "3 + 4 = 7 collapses into a flat line segment; must have strictly a + b > c",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把长 3 和长 4 的两根木棍接起来正好等于 7，它们能撑起一个有面积的三角形吗？",
+            "en-US": "If sticks of length 3 and 4 connect end-to-end across a base of 7, how tall is the 'triangle'?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TRIINEQ-02",
+          "i18n_label": {
+            "zh-Hans": "等腰三角形已知一个 50° 角或两边 3 和 7 时漏掉分类讨论（未验三边关系）",
+            "zh-Hant-HK": "等腰三角形已知一角或兩邊時漏作分類討論或忘驗三角形不等式",
+            "en-US": "Forgetting that a given acute angle could be EITHER the vertex angle OR a base angle (and checking triangle inequality for sides)",
+            "en-HK": "Missing the second case in isosceles angle/side problems or failing to reject invalid side triplets"
+          },
+          "wrong_example": "Isosceles sides 3 and 7 => perimeter is 3+3+7 = 13 or 3+7+7 = 17 (keeping 3,3,7)",
+          "right_example": "3 + 3 = 6 < 7 fails triangle inequality! Only 3, 7, 7 (perimeter 17) is valid",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "检查 (3, 3, 7) 这三条边，最短两边之和 3 + 3 大于 7 吗？",
+            "en-US": "Check if (3, 3, 7) satisfies the triangle inequality: is 3 + 3 > 7?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-CO.C.10" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-TRI-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.geo.triangle_congruence_criteria",
+      "domain": "GEO",
+      "subdomain": "congruence_proofs",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S1", "US_STD": "G10 (Geo)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "全等三角形判定（SSS / SAS / ASA / AAS / HL）与对应元素", "summary": "精准辨别 5 种有效全等判定与 2 种无效组合（SSA、AAA），严格保持对应顶点书写顺序。", "key_terms": ["全等三角形", "SSS/SAS/ASA/AAS/HL", "SSA无效"] },
+        "zh-Hant-HK": { "title": "全等三角形判定條件（SSS / SAS / ASA / AAS / RHS）", "summary": "熟練運用 SSS、SAS、ASA、AAS 及 RHS 判定全等三角形，排除 SSA 與 AAA 謬誤並正確標記對應頂點。", "key_terms": ["全等三角形", "RHS", "對應頂點"] },
+        "en-US": { "title": "Triangle Congruence Criteria (SSS, SAS, ASA, AAS, HL)", "summary": "Determine triangle congruence using SSS, SAS, ASA, AAS, and HL, rejecting invalid SSA and AAA combinations and matching corresponding vertices.", "key_terms": ["congruent triangles", "SAS", "HL", "CPCTC"] },
+        "en-HK": { "title": "Conditions for Congruent Triangles (SSS, SAS, ASA, AAS, RHS)", "summary": "Identify congruent triangles using SSS, SAS, ASA, AAS, and RHS (Hypotenuse-Leg) while avoiding SSA/AAA pitfalls.", "key_terms": ["congruent triangles", "RHS", "corresponding sides"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.parallel_lines_transversals", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "公共边、对顶角、平行内错角常作为隐含全等条件", "en-US": "Parallel lines and vertical angles supply hidden angle congruences." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CONG-01",
+          "i18n_label": {
+            "zh-Hans": "误用“边边角（SSA）”或“角角角（AAA）”判定三角形全等",
+            "zh-Hant-HK": "誤用 SSA 或 AAA 判定三角形全等",
+            "en-US": "Using invalid SSA (non-included angle) or AAA to claim triangle congruence",
+            "en-HK": "Applying SSA or AAA as congruence conditions"
+          },
+          "wrong_example": "Two sides and a non-included acute angle match => congruent by SSA",
+          "right_example": "SSA can yield two non-congruent triangles (ambiguous case); AAA only guarantees SIMILARITY",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "这个已知角是否夹在两条已知边的正中间？如果不是直角，仅靠 SSA 能唯一固定三角形吗？",
+            "en-US": "Is the congruent angle INCLUDED strictly between the two congruent sides, or outside them?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CONG-02",
+          "i18n_label": {
+            "zh-Hans": "全等符号 △ABC ≅ △DEF 顶点对应顺序写乱导致推错对应边/角",
+            "zh-Hant-HK": "寫全等三角形符號時對應頂點次序混亂",
+            "en-US": "Writing congruence statements without matching corresponding vertex order",
+            "en-HK": "Mismatching vertex order in △ABC ≅ △DEF"
+          },
+          "wrong_example": "∠A=∠E, ∠B=∠D, ∠C=∠F yet writing △ABC ≅ △DEF",
+          "right_example": "Match vertices 1-to-1: △ABC ≅ △EDF => AB = ED, BC = DF",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "∠A 对应的是哪个角？那 △ABC 的第一个字母 A 应该对齐谁？",
+            "en-US": "Which vertex corresponds to A? Make sure the 1st, 2nd, and 3rd letters align one-to-one."
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-CO.B.8" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-CONG-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS7" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.geo.two_column_geometric_proofs",
+      "domain": "GEO",
+      "subdomain": "congruence_proofs",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "create",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2-S3", "US_STD": "G10 (Geo)", "US_ACC": "G7-G8 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "几何演绎推理与两栏证明法（含 CPCTC / 对应边角）", "summary": "从已知条件出发，每一步推理严格给出公理、定义或定理依据（反身性/公共边、CPCTC 等），拒绝循环论证与看图猜想。", "key_terms": ["演绎证明", "两栏证明", "全等对应边角相等", "反身性"] },
+        "zh-Hant-HK": { "title": "演繹幾何證明與兩欄證明法", "summary": "由已知條件逐步演繹推導，每步列明幾何理由（公共邊、全等三角形對應邊/角），避免循環論證。", "key_terms": ["演繹幾何", "兩欄證明", "幾何理由"] },
+        "en-US": { "title": "Deductive Reasoning & Two-Column Geometric Proofs (CPCTC)", "summary": "Construct rigorous two-column proofs pairing every statement with a valid postulate, definition, or theorem (Reflexive Property, CPCTC), avoiding circular logic.", "key_terms": ["two-column proof", "CPCTC", "reflexive property", "deductive proof"] },
+        "en-HK": { "title": "Deductive Geometric Proofs & Reasons", "summary": "Write structured geometric proofs citing valid reasons (common side, corr. sides ≅ △s) with zero circular steps.", "key_terms": ["deductive proof", "geometric reasons", "common side"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.triangle_congruence_criteria", "strength": "hard", "encompassing_weight": 0.55, "rationale": { "zh-Hans": "核心证明框架是先证三角形全等再由 CPCTC 得边角相等", "en-US": "Most middle/high school geometric proofs center on triangle congruence + CPCTC." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PROOF-01",
+          "i18n_label": {
+            "zh-Hans": "把“待证结论”当成已知条件来用（循环论证）或仅凭“图上看起来像直角/相等”直接写结论",
+            "zh-Hant-HK": "把待證結論當作已知條件（循環論證），或僅憑「圖像看起來相等」下結論",
+            "en-US": "Circular reasoning (assuming the Prove statement) or assuming visually drawn right angles/congruences not in Given",
+            "en-HK": "Assuming what is to be proved or relying on visual appearance instead of given facts"
+          },
+          "wrong_example": "Using 'AB ∥ CD' as a reason when 'Prove AB ∥ CD' is the goal",
+          "right_example": "Use ONLY Given facts, diagram-guaranteed facts (vertical angles, shared side), and already-proved steps",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "你这一步用到的条件是在题目 Given 里明写的，还是我们要证的最终目标？",
+            "en-US": "Is that fact explicitly listed in the Given information, or is it what we are trying to prove?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PROOF-02",
+          "i18n_label": {
+            "zh-Hans": "在尚未证出三角形全等之前就提前使用 CPCTC（全等对应边角相等）",
+            "zh-Hant-HK": "未先證明三角形全等便提前引用「全等三角形對應邊／角」",
+            "en-US": "Citing CPCTC before establishing triangle congruence",
+            "en-HK": "Using corresponding parts of congruent triangles before proving the triangles congruent"
+          },
+          "wrong_example": "Step 2: ∠A = ∠D (Reason: CPCTC) -> Step 3: △ABC ≅ △DEF",
+          "right_example": "First prove △ABC ≅ △DEF (e.g., SAS), THEN conclude ∠A = ∠D by CPCTC",
+          "root_prereq_guid": "core.math.geo.triangle_congruence_criteria",
+          "socratic_probe": {
+            "zh-Hans": "CPCTC 的前提是“两个三角形已经全等”，在第 2 步时我们证完它们全等了吗？",
+            "en-US": "CPCTC stands for Corresponding Parts of CONGRUENT Triangles: have we proved the triangles congruent yet?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-CO.C.10" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-CONG-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS8" }
+      ],
+      "symbolic_grading": { "engine": "proof_rubric", "equivalence_mode": "geometric_proof" }
+    },
+    {
+      "guid": "core.math.geo.quadrilateral_properties",
+      "domain": "GEO",
+      "subdomain": "quadrilaterals",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G8 S2", "HK": "S3", "US_STD": "G10 (Geo)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "特殊四边形（平行四边形/矩形/菱形/正方形/梯形）性质与判定", "summary": "梳理四边形家族包含层级，精准区分边、角、对角线（互相平分/相等/垂直/平分内角）的充要判定。", "key_terms": ["平行四边形", "矩形", "菱形", "正方形", "对角线性质"] },
+        "zh-Hant-HK": { "title": "特殊四邊形（平行四邊形、長方形、菱形、正方形）性質與判定", "summary": "掌握特殊四邊形的階層關係及邊、角、對角線的性質與判定條件。", "key_terms": ["平行四邊形", "長方形", "菱形", "正方形"] },
+        "en-US": { "title": "Properties & Hierarchy of Special Quadrilaterals", "summary": "Classify parallelograms, rectangles, rhombi, squares, and trapezoids using side, angle, and diagonal properties and proofs.", "key_terms": ["parallelogram", "rectangle", "rhombus", "trapezoid", "diagonals"] },
+        "en-HK": { "title": "Properties & Proofs of Special Quadrilaterals", "summary": "Apply properties and conditions of parallelograms, rectangles, rhombuses, squares, and trapeziums.", "key_terms": ["parallelogram", "rhombus", "trapezium", "diagonals"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.two_column_geometric_proofs", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "特殊四边形性质与判定均通过连接对角线转化为全等三角形证明", "en-US": "Quadrilateral theorems are proved by splitting along diagonals into congruent triangles." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-QUADGEO-01",
+          "i18n_label": {
+            "zh-Hans": "混淆矩形（对角线相等）与菱形（对角线互相垂直且平分内角）的对角线性质",
+            "zh-Hant-HK": "混淆長方形（對角線相等）與菱形（對角線互相垂直）的性質",
+            "en-US": "Assuming a rectangle's diagonals are perpendicular or bisect vertex angles (true for rhombus/square, not general rectangle)",
+            "en-HK": "Confusing diagonal properties of rectangles and rhombuses"
+          },
+          "wrong_example": "In a 2×10 rectangle, diagonals bisect the 90° corners into 45° and 45°",
+          "right_example": "In a non-square rectangle, diagonals are equal and bisect each other, but are NOT perpendicular and do NOT bisect corner angles",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "想象一个极细长的 1×100 矩形，它的两条对角线夹角接近 0° 还是 90°？",
+            "en-US": "Picture a very long skinny 1×100 rectangle: do its diagonals look perpendicular?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-QUADGEO-02",
+          "i18n_label": {
+            "zh-Hans": "误用“一组对边平行、另一组对边相等”判定平行四边形（忽略等腰梯形反例）",
+            "zh-Hant-HK": "誤用「一組對邊平行、另一組對邊相等」證明平行四邊形（忽略等腰梯形反例）",
+            "en-US": "Claiming one pair of parallel sides + OTHER pair of congruent sides guarantees a parallelogram",
+            "en-HK": "Forgetting that an isosceles trapezium has one parallel pair and another equal pair without being a parallelogram"
+          },
+          "wrong_example": "AB ∥ CD and AD = BC => ABCD is a parallelogram",
+          "right_example": "Counterexample: isosceles trapezoid! Must be the SAME pair both parallel and equal",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "等腰梯形满足“上底平行下底，且两腰相等”，它是平行四边形吗？",
+            "en-US": "Does an isosceles trapezoid have one pair of parallel sides and the other pair equal? Is it a parallelogram?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-CO.C.11" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-QUAD-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS8" }
+      ],
+      "symbolic_grading": { "engine": "proof_rubric", "equivalence_mode": "geometric_proof" }
+    },
+    {
+      "guid": "core.math.geo.polygon_interior_exterior_angles",
+      "domain": "GEO",
+      "subdomain": "polygons",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S1", "HK": "S2", "US_STD": "G8 / G10", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "多边形内角和 (n-2)·180° 与外角和 360°", "summary": "通过三角剖分导出凸 n 边形内角和公式，并熟练运用任意凸多边形外角和恒为 360° 快速求正多边形边数。", "key_terms": ["多边形内角和", "多边形外角和", "正多边形"] },
+        "zh-Hant-HK": { "title": "多邊形內角和與外角和", "summary": "運用凸多邊形內角和 (n - 2)×180° 及外角和恆為 360° 求解正多邊形邊數與角度。", "key_terms": ["多邊形內角和", "多邊形外角和", "正多邊形"] },
+        "en-US": { "title": "Polygon Interior & Exterior Angle Sums", "summary": "Compute convex n-gon interior angle sums (n - 2)·180°, constant exterior sum 360°, and regular polygon measures.", "key_terms": ["polygon angle sum", "exterior angle sum", "regular polygon"] },
+        "en-HK": { "title": "Interior & Exterior Angles of Convex Polygons", "summary": "Apply (n - 2)×180° and the 360° exterior angle sum to find angles and number of sides.", "key_terms": ["angle sum of polygon", "sum of exterior angles", "regular polygon"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.triangle_angle_sum_exterior", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "从一顶点引对角线将 n 边形分为 (n-2) 个三角形", "en-US": "Triangulating an n-gon produces (n - 2) triangles." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-POLYANG-01",
+          "i18n_label": {
+            "zh-Hans": "误以为多边形边数越多，外角和也会跟着增大（未记住外角和恒为 360°）",
+            "zh-Hant-HK": "誤以為多邊形邊數越多，外角和亦隨之增加",
+            "en-US": "Thinking the exterior angle sum depends on n rather than always equaling 360°",
+            "en-HK": "Forgetting that the sum of exterior angles of ANY convex polygon is always 360°"
+          },
+          "wrong_example": "Exterior angle sum of a decagon is 10 × 360° or (10 - 2) × 180°",
+          "right_example": "Walking once around ANY convex polygon turns a full circle: always 360°",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "沿着任何凸多边形边界走一圈回到起点面向原方向，你一共转了多少度？",
+            "en-US": "If you walk all the way around the perimeter of a 10-sided park and end facing your starting direction, how many total degrees did you turn?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-POLYANG-02",
+          "i18n_label": {
+            "zh-Hans": "已知内角和反求边数 n 时漏加 2（如 720÷180 = 4 误答四边形而非六边形）",
+            "zh-Hant-HK": "由內角和反求邊數 n 時忘記把結果加 2",
+            "en-US": "Dividing interior sum by 180° and forgetting to add 2 to recover n",
+            "en-HK": "Reporting (n - 2) instead of n after dividing interior angle sum by 180°"
+          },
+          "wrong_example": "(n - 2)·180 = 720 => n = 720/180 = 4",
+          "right_example": "n - 2 = 4 => n = 6 (hexagon)",
+          "root_prereq_guid": "core.math.alg.one_two_step_linear_eq",
+          "socratic_probe": {
+            "zh-Hans": "720 ÷ 180 = 4 代表的是“分成的三角形个数 (n - 2)”，那多边形本身有几条边？",
+            "en-US": "720 ÷ 180 = 4 equals (n - 2), not n — so what is n?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-CO.C.10" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-TRI-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.similarity_triangles_ratios",
+      "domain": "GEO",
+      "subdomain": "similarity",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9 S2", "HK": "S1 / S3", "US_STD": "G10 (Geo)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "相似三角形判定（AA / SAS / SSS）及周长比、面积比与体积比", "summary": "判定相似三角形并用对应边成比例求边长，核心掌握相似比 k、面积比 k^2 与体积比 k^3 的幂次关系。", "key_terms": ["相似三角形", "相似比", "面积比等于相似比平方"] },
+        "zh-Hant-HK": { "title": "相似三角形判定（AAA / 三邊成比例 / 兩邊成比例且夾角相等）與面積體積比", "summary": "判定相似三角形求未知邊，掌握長度比 k、面積比 k^2 及體積比 k^3 之關係。", "key_terms": ["相似三角形", "面積比", "體積比"] },
+        "en-US": { "title": "Similar Triangles (AA, SAS, SSS), Scale Factor & Area/Volume Ratios", "summary": "Prove similarity using AA, SAS~, and SSS~, solve proportional side lengths, and apply k : k^2 : k^3 scaling for length, area, and volume.", "key_terms": ["similar triangles", "AA similarity", "scale factor", "area ratio k^2"] },
+        "en-HK": { "title": "Similar Triangles & Ratios of Areas and Volumes", "summary": "Identify similar triangles (AAA, 3 sides prop., ratio of 2 sides inc. ∠) and apply A1/A2 = (L1/L2)^2 and V1/V2 = (L1/L2)^3.", "key_terms": ["similar triangles", "area ratio", "volume ratio"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.triangle_congruence_criteria", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "相似推广全等（相似比 k=1 即全等），且延续对应顶点对齐", "en-US": "Generalizes congruence (k = 1) and preserves vertex correspondence." } },
+        { "target_guid": "core.math.num.ratios_proportions", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "相似三角形边长求解依赖列比例方程", "en-US": "Finding missing sides sets up proportional equations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SIM-01",
+          "i18n_label": {
+            "zh-Hans": "把相似三角形的面积比直接当成相似比 k（忘记平方成 k^2）",
+            "zh-Hant-HK": "把相似圖形的面積比直接等同於邊長比 k（忘記平方成 k^2）",
+            "en-US": "Using scale factor k instead of k^2 for the ratio of areas of similar figures",
+            "en-HK": "Forgetting to square the length ratio when computing area ratio"
+          },
+          "wrong_example": "Side ratio is 2:3 => Area ratio is 2:3",
+          "right_example": "Side ratio is 2:3 => Area ratio is 2^2 : 3^2 = 4:9 (Volume ratio is 8:27)",
+          "root_prereq_guid": "core.math.num.ratios_proportions",
+          "socratic_probe": {
+            "zh-Hans": "把一个正方形的每条边都放大到原来的 3 倍，它的面积变成了原来的 3 倍还是 9 倍？",
+            "en-US": "If you triple BOTH the base and the height of a triangle, by what factor does its area grow?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SIM-02",
+          "i18n_label": {
+            "zh-Hans": "“A字型”相似三角形中错把下半段截线长度当成大三角形整条边长列比例",
+            "zh-Hant-HK": "在嵌套相似三角形中誤把底段截線長當作大三角形整條邊長",
+            "en-US": "Comparing a partial segment (bottom piece) instead of the FULL side length of the larger nested triangle",
+            "en-HK": "Using the segment below the parallel line instead of the full side when setting up the base ratio"
+          },
+          "wrong_example": "Top side 4, lower segment 6, parallel bases x and 15 => 4/6 = x/15",
+          "right_example": "Full large side is 4 + 6 = 10 => 4/10 = x/15 => x = 6",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "平行底边 x 和 15 分别是小三角形和大三角形的边，那么大三角形对应的那条完整侧边长是 6 还是 4 + 6？",
+            "en-US": "What is the FULL side length of the larger triangle: 6, or 4 + 6?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-SRT.A.2" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-SRT.B.5" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-SIM-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS7" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.pythagorean_theorem",
+      "domain": "GEO",
+      "subdomain": "right_triangles",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8 S2", "HK": "S2", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "勾股定理及其逆定理（直角/锐角/钝角判定）", "summary": "在直角三角形中熟练应用 a^2 + b^2 = c^2 求斜边或直角边，并用逆定理判定三角形是否为直角三角形。", "key_terms": ["勾股定理", "勾股逆定理", "斜边", "勾股数"] },
+        "zh-Hant-HK": { "title": "畢氏定理及其逆定理", "summary": "於直角三角形運用 a^2 + b^2 = c^2 求斜邊或直角邊，並以畢氏定理逆定理判定直角三角形。", "key_terms": ["畢氏定理", "畢氏定理逆定理", "斜邊"] },
+        "en-US": { "title": "Pythagorean Theorem & Its Converse", "summary": "Apply a^2 + b^2 = c^2 to find missing legs or hypotenuse in right triangles and use the converse to classify acute, right, and obtuse triangles.", "key_terms": ["Pythagorean Theorem", "hypotenuse", "Pythagorean triples", "converse"] },
+        "en-HK": { "title": "Pythagoras' Theorem & Converse of Pythagoras' Theorem", "summary": "Apply Pythagoras' Theorem to solve right-angled triangles and use its converse to prove right angles.", "key_terms": ["Pythagoras' Theorem", "hypotenuse", "converse"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.simplifying_radicals", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "精确表示边长常需化简二次根式", "en-US": "Exact side lengths require simplifying radicals." } },
+        { "target_guid": "core.math.alg.quad_square_root_method", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "解 c^2 = k 取正根得边长", "en-US": "Solves for positive geometric lengths from squares." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PYTH-01",
+          "i18n_label": {
+            "zh-Hans": "已知斜边和一条直角边求另一直角边时，仍把两已知边平方相加（未识别 c 必须是斜边）",
+            "zh-Hant-HK": "已知斜邊及一直角邊求另一直角邊時誤把兩邊平方相加",
+            "en-US": "Always plugging the two given numbers into a and b even when one given side is the hypotenuse c",
+            "en-HK": "Adding squares when the hypotenuse is already given instead of subtracting"
+          },
+          "wrong_example": "Leg = 6, Hypotenuse = 10 => missing leg = √(6^2 + 10^2) = √136",
+          "right_example": "6^2 + b^2 = 10^2 => b = √(100 - 36) = 8",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "直角三角形里哪条边一定是最长的？你算出的直角边 √136 ≈ 11.7 比斜边 10 还长，合理吗？",
+            "en-US": "Can a leg of a right triangle ever be longer than its hypotenuse of 10?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PYTH-02",
+          "i18n_label": {
+            "zh-Hans": "误认为勾股定理适用于所有三角形（忽略必须有 90° 直角）或最后忘记开平方",
+            "zh-Hant-HK": "誤將畢氏定理用於非直角三角形，或計出 c^2 後忘記開方",
+            "en-US": "Applying a^2 + b^2 = c^2 to non-right triangles or forgetting the final square root",
+            "en-HK": "Using Pythagoras' Theorem on oblique triangles or leaving c^2 as c"
+          },
+          "wrong_example": "Legs 3 and 4 => hypotenuse c = 25",
+          "right_example": "c^2 = 25 => c = √25 = 5",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "25 是 c 还是 c^2？还差哪一步才能得到边长 c？",
+            "en-US": "Does 3^2 + 4^2 = 25 give c or c^2?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.G.B.7" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G8-PYTH-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.geo.special_right_triangles",
+      "domain": "GEO",
+      "subdomain": "right_triangles",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G8-G9", "HK": "S3", "US_STD": "G10 (Geo)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "特殊直角三角形（45-45-90 与 30-60-90 边比）", "summary": "熟练记忆并推导 45-45-90（1:1:√2）与 30-60-90（1:√3:2）边长比例，实现无计算器快速精确求解。", "key_terms": ["45-45-90三角形", "30-60-90三角形", "特殊边比"] },
+        "zh-Hant-HK": { "title": "特殊直角三角形邊比（45°-45°-90° 與 30°-60°-90°）", "summary": "由正方形對角線與等邊三角形高推導 1:1:√2 及 1:√3:2 邊比，快速求精確值。", "key_terms": ["特殊角", "特殊直角三角形", "精確值"] },
+        "en-US": { "title": "Special Right Triangles (45-45-90 & 30-60-90)", "summary": "Derive and apply exact side ratios 1 : 1 : √2 and 1 : √3 : 2 without a calculator, including rationalizing denominators.", "key_terms": ["45-45-90 triangle", "30-60-90 triangle", "exact values"] },
+        "en-HK": { "title": "Special Right-Angled Triangles (45°-45°-90° & 30°-60°-90°)", "summary": "Use exact ratios 1 : 1 : √2 and 1 : √3 : 2 to compute exact lengths and special trig values.", "key_terms": ["special angles", "exact surd values"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.pythagorean_theorem", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "两种特殊边比均由勾股定理直接导出", "en-US": "Both ratios follow directly from the Pythagorean Theorem on squares and equilateral triangles." } },
+        { "target_guid": "core.math.alg.radical_operations_rationalizing", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "已知斜边/长直角边反求短边时常需分母有理化", "en-US": "Dividing by √2 or √3 requires rationalizing denominators." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SRT-01",
+          "i18n_label": {
+            "zh-Hans": "在 30-60-90 三角形中混淆 √3（60°对边）与 2（90°斜边），误把 √3 当成斜边",
+            "zh-Hant-HK": "在 30-60-90 三角形中混淆 60° 對邊（√3）與斜邊（2）",
+            "en-US": "Placing √3 on the hypotenuse instead of 2 in a 30-60-90 triangle",
+            "en-HK": "Swapping √3 and 2 on the 60° opposite side and hypotenuse"
+          },
+          "wrong_example": "30-60-90 sides listed as 1 (30°), 2 (60°), √3 (90°)",
+          "right_example": "Since 1 < √3 ≈ 1.73 < 2, the largest side 2 MUST be opposite 90° (hypotenuse)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "比较 √3 ≈ 1.73 和 2 哪个更大？90° 对面必须是哪一条边？",
+            "en-US": "Which is larger: √3 (≈1.73) or 2? Which side must sit opposite the largest angle (90°)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SRT-02",
+          "i18n_label": {
+            "zh-Hans": "已知 45-45-90 斜边求直角边时误乘 √2 而非除以 √2",
+            "zh-Hant-HK": "已知 45-45-90 斜邊求直角邊時誤乘 √2 而非除以 √2",
+            "en-US": "Multiplying the hypotenuse by √2 instead of dividing by √2 to find the leg",
+            "en-HK": "Scaling in the wrong direction when moving from hypotenuse to leg"
+          },
+          "wrong_example": "Hypotenuse = 8 => leg = 8√2",
+          "right_example": "Leg = 8 / √2 = 4√2 (shorter than hypotenuse 8!)",
+          "root_prereq_guid": "core.math.alg.radical_operations_rationalizing",
+          "socratic_probe": {
+            "zh-Hans": "直角边应该比斜边 8 短还是长？8√2 ≈ 11.3 比 8 长了，应该是乘还是除？",
+            "en-US": "Should the leg be shorter or longer than the hypotenuse of 8?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-SRT.C.6" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-TRIG-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.geo.right_triangle_trig",
+      "domain": "GEO",
+      "subdomain": "trigonometry_intro",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9 S2", "HK": "S3", "US_STD": "G10 (Geo)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "锐角三角函数（sin / cos / tan）与解直角三角形", "summary": "基于相似直角三角形定义正弦、余弦、正切，熟练运用三角比及反三角函数解边角与仰角/俯角应用问题。", "key_terms": ["正弦", "余弦", "正切", "仰角与俯角"] },
+        "zh-Hant-HK": { "title": "三角比（sin / cos / tan）與解直角三角形", "summary": "運用對邊、鄰邊、斜邊之三角比求解直角三角形未知邊與角，並處理仰角、俯角及方位角問題。", "key_terms": ["三角比", "對邊", "鄰邊", "仰角與俯角"] },
+        "en-US": { "title": "Right Triangle Trigonometry (SOH-CAH-TOA) & Inverse Trig", "summary": "Apply sine, cosine, tangent, and inverse trig functions to find unknown side lengths and angles, including angle of elevation/depression problems.", "key_terms": ["SOH-CAH-TOA", "sine", "cosine", "tangent", "angle of elevation"] },
+        "en-HK": { "title": "Trigonometric Ratios & Solving Right-Angled Triangles", "summary": "Use sin, cos, and tan ratios and inverse trigonometric operations to solve right-angled triangles and elevation/depression problems.", "key_terms": ["trigonometric ratios", "angle of elevation", "angle of depression"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.similarity_triangles_ratios", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "三角比与三角形大小无关的本质是 AA 相似", "en-US": "Trig ratios are well-defined precisely because of AA similarity." } },
+        { "target_guid": "core.math.geo.special_right_triangles", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "直接给出 30°/45°/60° 的精确三角比", "en-US": "Provides exact values for 30°, 45°, and 60°." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TRIG-01",
+          "i18n_label": {
+            "zh-Hans": "把俯角（视线与水平线夹角）错画成视线与铅垂线的夹角",
+            "zh-Hant-HK": "把俯角錯標為視線與鉛垂線的夾角而非與水平線的夾角",
+            "en-US": "Measuring angle of depression from the vertical instead of from the horizontal",
+            "en-HK": "Confusing angle of depression with the angle to the vertical wall"
+          },
+          "wrong_example": "Marking the angle between a lighthouse wall and the line of sight as the angle of depression",
+          "right_example": "Both angle of elevation and angle of depression are ALWAYS measured from a HORIZONTAL line",
+          "root_prereq_guid": "core.math.geo.parallel_lines_transversals",
+          "socratic_probe": {
+            "zh-Hans": "站高处平视前方是哪条线？低头看目标时转过的角度是相对水平线还是相对墙面？",
+            "en-US": "When you look straight ahead horizontally and then tilt your eyes downward, which line is the angle measured from?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TRIG-02",
+          "i18n_label": {
+            "zh-Hans": "未知边在分母时（如 sin 30° = 5 / x）误算成 x = 5 · sin 30° 而非 5 / sin 30°",
+            "zh-Hant-HK": "未知數在分母時誤把乘除調反（如 sin 30° = 5/x 誤計 5·sin 30°）",
+            "en-US": "Multiplying instead of dividing when the unknown side is in the denominator of a trig ratio",
+            "en-HK": "Algebraic rearrangement error when the unknown lies in the denominator"
+          },
+          "wrong_example": "sin 30° = 5/x => x = 5 · sin 30° = 2.5",
+          "right_example": "x · sin 30° = 5 => x = 5 / sin 30° = 10",
+          "root_prereq_guid": "core.math.alg.literal_equations",
+          "socratic_probe": {
+            "zh-Hans": "x 是斜边，斜边可能比对边 5 还短（2.5）吗？把方程两边先同乘 x 看看！",
+            "en-US": "If x is the hypotenuse, could it be 2.5 when a leg is 5? Multiply both sides by x first."
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-SRT.C.8" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-TRIG-2" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS10" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.circle_basics_arcs_sectors",
+      "domain": "GEO",
+      "subdomain": "circles",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S2", "US_STD": "G10 (Geo)", "US_ACC": "G7-G8" },
+      "i18n": {
+        "zh-Hans": { "title": "圆的基本性质、弧长与扇形面积", "summary": "利用圆心角占 360° 的比例推导弧长 L = (θ/360)·2πr 与扇形面积 S = (θ/360)·πr^2，并注意扇形周长包含两条半径。", "key_terms": ["弧长", "扇形面积", "圆心角", "扇形周长"] },
+        "zh-Hant-HK": { "title": "圓的基本性質、弧長與扇形面積", "summary": "按圓心角比例計算弧長與扇形面積，並準確求扇形周界（弧長加兩條半徑）。", "key_terms": ["弧長", "扇形面積", "扇形周界", "圓心角"] },
+        "en-US": { "title": "Circle Parts, Arc Length & Sector Area", "summary": "Compute arc length and sector area proportionally from central angles (in degrees or radians) and distinguish arc length from sector perimeter.", "key_terms": ["arc length", "sector area", "central angle", "sector perimeter"] },
+        "en-HK": { "title": "Arc Lengths & Areas of Sectors", "summary": "Calculate arc length, sector area, and perimeter of a sector from central angles and radii.", "key_terms": ["arc length", "sector area", "sector perimeter"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.ratios_proportions", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "弧长与扇形面积本质是圆心角占整圆的比例", "en-US": "Directly applies proportional fraction θ/360 of full circumference and area." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ARC-01",
+          "i18n_label": {
+            "zh-Hans": "求扇形周长时只算了弧长，漏加两条半径 2r",
+            "zh-Hant-HK": "求扇形周界時只計算弧長而忘記加上兩條半徑 2r",
+            "en-US": "Reporting only arc length when asked for the perimeter of a sector (omitting + 2r)",
+            "en-HK": "Forgetting to add 2r to arc length when finding sector perimeter"
+          },
+          "wrong_example": "Sector r=6, θ=60° => perimeter = (60/360)·12π = 2π",
+          "right_example": "Perimeter = arc + 2 radii = 2π + 12",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果用铁丝围出一块披萨（扇形）的完整外框，除了弯弯的弧边，还需要围哪两条直边？",
+            "en-US": "Trace your finger around a pizza slice: besides the curved crust, what two straight edges close the boundary?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ARC-02",
+          "i18n_label": {
+            "zh-Hans": "混淆弧的度数（等于圆心角）与弧的长度（随半径缩放）",
+            "zh-Hant-HK": "混淆弧的度數與弧的實際長度，或混淆 2πr 與 πr^2",
+            "en-US": "Confusing arc measure (degrees) with arc length (linear units), or swapping 2πr and πr^2",
+            "en-HK": "Swapping circumference 2πr and area πr^2 in arc/sector formulas"
+          },
+          "wrong_example": "Two 90° arcs on circles of radii 3 and 6 have the same arc length",
+          "right_example": "Same arc measure (90°), but arc length scales linearly with radius: (3/2)π vs 3π",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "半径 3 cm 和半径 6 cm 的圆各自取四分之一圆弧，它们圆心角都是 90°，弧长一样长吗？",
+            "en-US": "Compare a quarter-circle of radius 3 cm vs radius 6 cm: same angle, same length?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-C.B.5" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-CIRC-3" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.geo.circle_angles_chords_tangents",
+      "domain": "GEO",
+      "subdomain": "circles",
+      "version": "0.1.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G9 S1", "HK": "S4-S5 (HKDSE)", "US_STD": "G10 (Geo)", "US_ACC": "G8" },
+      "i18n": {
+        "zh-Hans": { "title": "圆周角定理、垂径定理、圆内接四边形与切线性质", "summary": "综合运用同弧圆周角为圆心角一半、直径所对圆周角 90°、圆内接四边形对角互补、垂径定理及切线垂直半径。", "key_terms": ["圆周角定理", "垂径定理", "圆内接四边形", "切线性质"] },
+        "zh-Hant-HK": { "title": "圓的基本性質：圓周角、圓內接四邊形、弦與切線", "summary": "運用圓心角兩倍於圓周角、半圓上的圓周角、圓內接四邊形對角互補及切線垂直半徑解幾何題。", "key_terms": ["圓周角", "圓內接四邊形", "切線垂直半徑"] },
+        "en-US": { "title": "Inscribed Angles, Chords, Cyclic Quadrilaterals & Tangent Theorems", "summary": "Apply inscribed angle (= half intercepted arc), Thales' theorem (90° in semicircle), cyclic quadrilateral opposite angles (180°), and radius ⊥ tangent.", "key_terms": ["inscribed angle", "cyclic quadrilateral", "tangent perpendicular to radius", "chord bisector"] },
+        "en-HK": { "title": "Circle Properties: Inscribed Angles, Chords, Cyclic Quads & Tangents", "summary": "Apply ∠ at centre = 2 ∠ at circumference, ∠ in semi-circle = 90°, opp. ∠s cyclic quad., and tangent ⊥ radius.", "key_terms": ["angle at centre", "cyclic quadrilateral", "tangent perpendicular to radius"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.circle_basics_arcs_sectors", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "依赖圆心角、弧、弦、直径等基础概念", "en-US": "Builds on central angles, arcs, and circle anatomy." } },
+        { "target_guid": "core.math.geo.pythagorean_theorem", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "垂径定理与切线长计算均构成直角三角形", "en-US": "Chord-bisector and tangent-radius configurations form right triangles." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CIRC-01",
+          "i18n_label": {
+            "zh-Hans": "把圆心角与圆周角的 2 倍关系搞反（误认为圆周角是圆心角的 2 倍）",
+            "zh-Hant-HK": "把圓心角兩倍於圓周角的關係顛倒",
+            "en-US": "Reversing the 2:1 ratio between central angle and inscribed angle",
+            "en-HK": "Setting inscribed angle equal to twice the angle at centre instead of half"
+          },
+          "wrong_example": "Central angle = 80° => inscribed angle = 160°",
+          "right_example": "Inscribed angle = (1/2) × central angle = 40° (vertex farther back = narrower angle!)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把观察点从圆心往后退到圆周上看着同一段弧，视角会变窄（一半）还是变宽（两倍）？",
+            "en-US": "As you back up from the center to the edge of the circle looking at the same arc, does the viewing angle get narrower (half) or wider (double)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CIRC-02",
+          "i18n_label": {
+            "zh-Hans": "把任意顶点未全部落在圆上的四边形误套“圆内接四边形对角互补”",
+            "zh-Hant-HK": "把其中一頂點在圓心而非圓周上的四邊形誤用「圓內接四邊形對角互補」",
+            "en-US": "Applying cyclic quadrilateral (opposite angles sum to 180°) when one vertex is at the CENTER instead of on the circle",
+            "en-HK": "Applying opp. ∠s cyclic quad. when a vertex lies at the centre rather than the circumference"
+          },
+          "wrong_example": "Quadrilateral OABC (O is center) => ∠O + ∠B = 180°",
+          "right_example": "ALL FOUR vertices must lie ON the circumference to be a cyclic quadrilateral",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "检查四边形 OABC 的四个顶点：点 O 在圆周上吗？",
+            "en-US": "Check all four vertices of OABC: does the center O lie ON the circle's circumference?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-C.A.2" },
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-C.A.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-CIRC-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    }
+  ]
+}

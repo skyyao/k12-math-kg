@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "cn-pep-junior-high-g7-g9",
+  "version": "0.1.0",
+  "region": "CN",
+  "subject": "math",
+  "publisher": "人民教育出版社 (PEP)",
+  "series_name": "义务教育教科书·数学（人教版 2022 课标七–九年级）",
+  "edition_year": 2024,
+  "default_locale": "zh-Hans",
+  "supported_locales": ["zh-Hans", "en-US"],
+  "grade_band": ["G7", "G8", "G9"],
+  "pacing_tier": "standard",
+  "i18n_name": {
+    "zh-Hans": "中国大陆人教版（PEP）初中数学七–九年级全册（2022 新课标）",
+    "zh-Hant-HK": "中國大陸人教版（PEP）初中數學七至九年級全冊（2022 新課標）",
+    "en-US": "Mainland China PEP Junior High Mathematics (Grades 7–9, 2022 MOE Standards)",
+    "en-HK": "Mainland China PEP Junior Secondary Mathematics (Grades 7–9)"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "cn_zhongkao",
+      "i18n_label": {
+        "zh-Hans": "初中学业水平考试（中考）",
+        "zh-Hant-HK": "初中學業水平考試（中考）",
+        "en-US": "China Senior High School Entrance Exam (Zhongkao)",
+        "en-HK": "China Zhongkao Examination"
+      },
+      "typical_month": 6,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "PEP-G7-S1",
+      "grade_label": "七年级上册",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "七上：有理数、整式加减、一元一次方程与几何图形初步",
+        "zh-Hant-HK": "七上：有理數、整式加減、一元一次方程與幾何初步",
+        "en-US": "Grade 7 Sem 1: Rational Numbers, Polynomial Add/Sub, Linear Equations & Angles",
+        "en-HK": "Grade 7 Sem 1: Directed Numbers, Polynomials, Linear Equations & Angles"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.num.integer_operations", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七上 Ch.1-2" },
+        { "concept_guid": "core.math.num.absolute_value_number_line", "target_depth": "honors", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "七上 Ch.1" },
+        { "concept_guid": "core.math.alg.polynomial_add_sub", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七上 Ch.4" },
+        { "concept_guid": "core.math.alg.multistep_linear_eq", "target_depth": "honors", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "七上 Ch.5" },
+        { "concept_guid": "core.math.alg.linear_word_problems", "target_depth": "honors", "required_styles": ["word_problem"], "calculator_policy": "none", "textbook_ref": "七上 Ch.5" },
+        { "concept_guid": "core.math.geo.angle_relationships", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "七上 Ch.6" }
+      ]
+    },
+    {
+      "unit_code": "PEP-G7-S2",
+      "grade_label": "七年级下册",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "七下：相交平行线、实数、平面直角坐标系、二元一次方程组与不等式组",
+        "zh-Hant-HK": "七下：平行線、實數、直角坐標系、聯立方程與不等式組",
+        "en-US": "Grade 7 Sem 2: Parallel Lines, Real Numbers, Coordinate Plane, Linear Systems & Inequalities",
+        "en-HK": "Grade 7 Sem 2: Parallel Lines, Real Numbers, Coordinates, Simultaneous Eqs & Inequalities"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.geo.parallel_lines_transversals", "target_depth": "honors", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "七下 Ch.7" },
+        { "concept_guid": "core.math.alg.square_cube_roots", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七下 Ch.8" },
+        { "concept_guid": "core.math.num.rational_irrational_numbers", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七下 Ch.8" },
+        { "concept_guid": "core.math.alg.cartesian_plane_distance_midpoint", "target_depth": "standard", "required_styles": ["graphing"], "calculator_policy": "none", "textbook_ref": "七下 Ch.9" },
+        { "concept_guid": "core.math.alg.systems_substitution", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "七下 Ch.10" },
+        { "concept_guid": "core.math.alg.systems_elimination", "target_depth": "honors", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "七下 Ch.10" },
+        { "concept_guid": "core.math.alg.systems_word_problems", "target_depth": "honors", "required_styles": ["word_problem"], "calculator_policy": "none", "textbook_ref": "七下 Ch.10" },
+        { "concept_guid": "core.math.alg.linear_inequalities_sign_flip", "target_depth": "honors", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "七下 Ch.11" },
+        { "concept_guid": "core.math.alg.compound_inequalities", "target_depth": "honors", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "七下 Ch.11" }
+      ]
+    },
+    {
+      "unit_code": "PEP-G8-S1",
+      "grade_label": "八年级上册",
+      "sequence_order": 3,
+      "i18n_title": {
+        "zh-Hans": "八上：三角形、全等三角形、整式乘除与因式分解、分式与分式方程",
+        "zh-Hant-HK": "八上：三角形、全等三角形、多項式乘除因式分解、分式與分式方程",
+        "en-US": "Grade 8 Sem 1: Triangles, Congruence, Polynomials & Factoring, Rational Expressions & Equations",
+        "en-HK": "Grade 8 Sem 1: Triangles, Congruence, Factorization & Algebraic Fractions"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.geo.triangle_angle_sum_exterior", "target_depth": "honors", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "八上 Ch.13" },
+        { "concept_guid": "core.math.geo.triangle_congruence_criteria", "target_depth": "honors", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "八上 Ch.14" },
+        { "concept_guid": "core.math.alg.integer_exponent_laws", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.16" },
+        { "concept_guid": "core.math.alg.special_products", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.16" },
+        { "concept_guid": "core.math.alg.factoring_gcf", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.17" },
+        { "concept_guid": "core.math.alg.factoring_trinomials_general", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.17" },
+        { "concept_guid": "core.math.alg.factoring_special_patterns", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.17" },
+        { "concept_guid": "core.math.alg.rational_expressions_simplify", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.18" },
+        { "concept_guid": "core.math.alg.rational_expressions_add_sub", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八上 Ch.18" },
+        { "concept_guid": "core.math.alg.rational_equations_extraneous", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "八上 Ch.18" }
+      ]
+    },
+    {
+      "unit_code": "PEP-G8-S2",
+      "grade_label": "八年级下册",
+      "sequence_order": 4,
+      "i18n_title": {
+        "zh-Hans": "八下：二次根式、勾股定理、平行四边形、一次函数与数据分析",
+        "zh-Hant-HK": "八下：二次根式、畢氏定理、四邊形、線性函數與統計",
+        "en-US": "Grade 8 Sem 2: Radicals, Pythagorean Theorem, Quadrilaterals, Linear Functions & Stats",
+        "en-HK": "Grade 8 Sem 2: Surds, Pythagoras' Theorem, Quadrilaterals, Linear Functions & Stats"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.simplifying_radicals", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八下 Ch.16" },
+        { "concept_guid": "core.math.alg.radical_operations_rationalizing", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "八下 Ch.16" },
+        { "concept_guid": "core.math.geo.pythagorean_theorem", "target_depth": "honors", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "none", "textbook_ref": "八下 Ch.17" },
+        { "concept_guid": "core.math.geo.quadrilateral_properties", "target_depth": "honors", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "八下 Ch.18" },
+        { "concept_guid": "core.math.alg.slope_intercept_form", "target_depth": "honors", "required_styles": ["graphing", "word_problem", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "八下 Ch.19" },
+        { "concept_guid": "core.math.stat.variance_standard_deviation", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "八下 Ch.20" }
+      ]
+    },
+    {
+      "unit_code": "PEP-G9",
+      "grade_label": "九年级全册",
+      "sequence_order": 5,
+      "i18n_title": {
+        "zh-Hans": "九年级：一元二次方程、二次函数、圆、概率、反比例函数、相似与锐角三角函数",
+        "zh-Hant-HK": "九年級：二次方程、二次函數、圓、概率、反比例函數、相似與三角比",
+        "en-US": "Grade 9 Full Year: Quadratics, Circles, Probability, Inverse Variation, Similarity & Trig",
+        "en-HK": "Grade 9 Full Year: Quadratics, Circles, Probability, Inverse Variation, Similarity & Trig"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.quad_zero_product_factoring", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "九上 Ch.21" },
+        { "concept_guid": "core.math.alg.quad_completing_the_square", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "九上 Ch.21" },
+        { "concept_guid": "core.math.alg.quad_formula", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "九上 Ch.21" },
+        { "concept_guid": "core.math.alg.quad_discriminant_roots", "target_depth": "honors", "required_styles": ["parametric_discussion"], "calculator_policy": "none", "textbook_ref": "九上 Ch.21" },
+        { "concept_guid": "core.math.alg.quad_standard_vertex_intercept_forms", "target_depth": "honors", "required_styles": ["graphing", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "九上 Ch.22" },
+        { "concept_guid": "core.math.alg.quad_optimization_modeling", "target_depth": "honors", "required_styles": ["word_problem", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "九上 Ch.22" },
+        { "concept_guid": "core.math.geo.circle_angles_chords_tangents", "target_depth": "honors", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "九上 Ch.24" },
+        { "concept_guid": "core.math.stat.basic_compound_probability", "target_depth": "standard", "required_styles": ["word_problem"], "calculator_policy": "none", "textbook_ref": "九上 Ch.25" },
+        { "concept_guid": "core.math.alg.rational_functions_asymptotes", "target_depth": "standard", "required_styles": ["graphing"], "calculator_policy": "none", "textbook_ref": "九下 Ch.26" },
+        { "concept_guid": "core.math.geo.similarity_triangles_ratios", "target_depth": "honors", "required_styles": ["diagram_reasoning", "two_column_proof"], "calculator_policy": "none", "textbook_ref": "九下 Ch.27" },
+        { "concept_guid": "core.math.geo.right_triangle_trig", "target_depth": "honors", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "none", "textbook_ref": "九下 Ch.28" }
+      ]
+    }
+  ]
+}
