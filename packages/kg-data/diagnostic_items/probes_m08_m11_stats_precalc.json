@@ -1,0 +1,1261 @@
+{
+  "$schema": "../../kg-schema/schemas/diagnostic_item.schema.json",
+  "bank_id": "wave1_m08_m11_stats_precalc_probes",
+  "version": "0.2.0",
+  "items": [
+    {
+      "item_id": "ITEM-MATH-PREC-001",
+      "concept_guid": "core.math.stat.center_spread_iqr_boxplot",
+      "difficulty_irt": 0.0,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "根据 7 名学生未排序的测验成绩绘制箱线图：24, 8, 12, 30, 10, 16, 14。下列说法正确的是？",
+        "zh-Hant-HK": "根據 7 名學生未排序的測驗成績繪製框線圖：24, 8, 12, 30, 10, 16, 14。下列哪一項關於中位數、四分位數間距 (IQR) 及框線圖的陳述正確？",
+        "en-US": "A box plot is drawn from 7 unsorted test scores: 24, 8, 12, 30, 10, 16, 14. Which statement is TRUE?",
+        "en-HK": "A box-and-whisker diagram is drawn from 7 unsorted test scores: 24, 8, 12, 30, 10, 16, 14. Which statement about the median, interquartile range (IQR), and diagram is TRUE?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Median = 14, IQR = 14, and [14, 24] holds more data values than [10, 14] because that box section is wider",
+          "is_correct": false,
+          "misconception_id": "M-MATH-STATBOX-01",
+          "targeted_feedback": {
+            "zh-Hans": "中位数 14 与 IQR = 24 - 10 = 14 算对了，但箱线图四段各占约 25% 数据！[14, 24] 更宽只说明该段数据更分散，并非个数更多。",
+            "en-US": "Median 14 and IQR = 24 - 10 = 14 are right, but each quartile section holds ~25% of the data; a wider section means more spread, not more values."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Median = 14, IQR = 14, and [14, 24] is wider than [10, 14] because its values are more spread out, not more numerous",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！排序得 8, 10, 12, 14, 16, 24, 30，故 Q1 = 10、中位数 = 14、Q3 = 24、IQR = 14；各四分区段数据占比相同，宽度仅反映离散程度。",
+            "en-US": "Correct! Sorted: 8, 10, 12, 14, 16, 24, 30 gives Q1 = 10, Median = 14, Q3 = 24, IQR = 14; wider box sections indicate greater spread, not higher count."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Median = 30 and IQR = 8 (using the 2nd, 4th, and 6th numbers as listed)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-STATBOX-02",
+          "targeted_feedback": {
+            "zh-Hans": "求中位数和四分位数之前必须先把数据从小到大排序！排序后为 8, 10, 12, 14, 16, 24, 30，中位数是 14 而非 30。",
+            "en-US": "You must sort the data from least to greatest before finding Q1, median, and Q3! Sorted: 8, 10, 12, 14, 16, 24, 30 gives Median = 14, IQR = 14."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Median = 14, IQR = 14, and adding 5 bonus points to every score raises the IQR to 19",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SD-01",
+          "targeted_feedback": {
+            "zh-Hans": "每个成绩同加 5 分会使 Q1 变为 15、Q3 变为 29，差值 IQR = 29 - 15 = 14 保持不变，不会增加 5。",
+            "en-US": "Adding 5 to every score shifts Q1 to 15 and Q3 to 29, so IQR = 29 - 15 = 14 stays unchanged."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{Median} = 14,\\; \\text{IQR} = 14",
+      "variant_generator_hint": "Generate 7 distinct unsorted integers with asymmetric Q3 - Med > Med - Q1; verify Tukey and (n+1)/4 quartiles coincide"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-002",
+      "concept_guid": "core.math.stat.variance_standard_deviation",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一组数据的标准差为 3、方差为 9。若把每个数据 x 线性变换为 y = -2x + 5，则新数据的标准差与方差分别是多少？",
+        "zh-Hant-HK": "一組數據的標準差為 3、方差為 9。若把每個數據 x 變換為 y = -2x + 5，求新數據的標準差及方差。",
+        "en-US": "A data set has standard deviation 3 and variance 9. Every value x is transformed to y = -2x + 5. What are the new standard deviation and new variance?",
+        "en-HK": "A set of data has standard deviation 3 and variance 9. Each datum x is changed to y = -2x + 5. Find the new standard deviation and new variance."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "SD = 11, Variance = 121",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SD-01",
+          "targeted_feedback": {
+            "zh-Hans": "全组数据同加常数 +5 只会平移中心，不会改变数据间的离散程度！标准差只乘 |-2| = 2 得 6，而不是 2×3 + 5 = 11。",
+            "en-US": "Adding +5 shifts the mean but does NOT change spread! Multiply SD by |-2| only (6), not 2(3) + 5 = 11."
+          }
+        },
+        {
+          "key": "B",
+          "content": "SD = 6, Variance = 18",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SD-02",
+          "targeted_feedback": {
+            "zh-Hans": "标准差变为 |-2|×3 = 6 正确，但方差是离差平方的均值，需乘以 (-2)^2 = 4 得 9×4 = 36，而不是乘 2 得 18。",
+            "en-US": "SD scales by |-2| to 6, but variance scales by k^2 = (-2)^2 = 4: 9 × 4 = 36, not 9 × 2 = 18."
+          }
+        },
+        {
+          "key": "C",
+          "content": "SD = -6, Variance = 36",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TGRAPH-02",
+          "targeted_feedback": {
+            "zh-Hans": "标准差度量偏离均值的距离，与振幅一样恒为非负数！缩放因子应取绝对值 |-2|×3 = 6，不能写出负标准差。",
+            "en-US": "Standard deviation is a distance from the mean and (like amplitude) can never be negative: SD = |-2|(3) = 6."
+          }
+        },
+        {
+          "key": "D",
+          "content": "SD = 6, Variance = 36",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！加常数 5 不影响离散度，乘以 -2 使标准差变为 |-2|×3 = 6，方差变为 (-2)^2×9 = 36。",
+            "en-US": "Correct! Adding 5 leaves spread unchanged; scaling by -2 gives new SD = |-2|(3) = 6 and new variance = (-2)^2(9) = 36."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\sigma_y = 6,\\; \\sigma_y^2 = 36",
+      "variant_generator_hint": "Choose k in [-4..-2, 2..5], c in [2..9], sigma in [2..6]; new_sd = abs(k)*sigma, new_var = k**2 * sigma**2"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-003",
+      "concept_guid": "core.math.stat.scatter_linear_regression_residuals",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某双变量散点图的线性回归方程为 ŷ = -2x + 30，相关系数 r = -0.92。对于实测数据点 (6, 21)，下列结论正确的是？",
+        "zh-Hant-HK": "某組數據散點圖的最佳擬合直線為 ŷ = -2x + 30，相關係數 r = -0.92。就實測數據點 (6, 21) 而言，下列哪一項陳述正確？",
+        "en-US": "A bivariate dataset has least-squares regression line ŷ = -2x + 30 and correlation r = -0.92. For the observed point (6, 21), which statement is TRUE?",
+        "en-HK": "A scatter diagram has line of best fit ŷ = -2x + 30 and correlation coefficient r = -0.92. For the observed data point (6, 21), which statement is TRUE?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Residual = +3, and r = -0.92 indicates a stronger linear correlation than r = +0.65 (without proving causation)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！预测值 ŷ = -2(6) + 30 = 18，残差 = 实际 - 预测 = 21 - 18 = +3；相关强弱看 |r|，|-0.92| > 0.65，且强相关不等同因果。",
+            "en-US": "Correct! Predicted ŷ = -2(6) + 30 = 18, so residual = actual - predicted = 21 - 18 = +3; strength uses |r| (0.92 > 0.65) and does not imply causation."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Residual = -3, because residual equals predicted minus actual (18 - 21)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REG-02",
+          "targeted_feedback": {
+            "zh-Hans": "残差公式写反了！残差定义为“实际值 - 预测值” = 21 - 18 = +3（实测点位于回归直线上方）。",
+            "en-US": "Residual is reversed: use Actual - Predicted = 21 - 18 = +3 (the actual point lies ABOVE the regression line)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Residual = +3, and r = -0.92 indicates a weaker linear correlation than r = +0.65 because -0.92 < 0.65",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REG-01",
+          "targeted_feedback": {
+            "zh-Hans": "r 的负号只表示负相关方向（斜率为负），关联强弱由绝对值 |r| 决定：|-0.92| = 0.92 远强于 0.65。",
+            "en-US": "The negative sign gives direction, not weakness: strength depends on |r|, and |-0.92| = 0.92 is much stronger than 0.65."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Residual = +3, and adding 5 to every y-value in the dataset increases every residual by 5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SD-01",
+          "targeted_feedback": {
+            "zh-Hans": "所有 y 值同加 5 会使回归线截距也同步上移 5，因此每个点到回归线的竖直残差 (y + 5) - (ŷ + 5) 保持不变。",
+            "en-US": "Adding 5 to every y-value also shifts the regression line up by 5, so every residual (y + 5) - (ŷ + 5) stays unchanged."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "e = 21 - 18 = +3",
+      "variant_generator_hint": "Choose negative slope m in [-4..-1], intercept b, point (x0, y0) above line, r in [-0.95..-0.85] vs r2 in [0.50..0.75]"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-004",
+      "concept_guid": "core.math.stat.basic_compound_probability",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个袋子中有 3 个红球和 5 个蓝球。从中随机不放回地连续抽取 2 个球，至少抽到 1 个红球的概率是多少？",
+        "zh-Hant-HK": "一個袋內有 3 個紅球及 5 個藍球。隨機不放回地連續抽出 2 個球，求至少抽中 1 個紅球的概率。",
+        "en-US": "A bag contains 3 red balls and 5 blue balls. Two balls are drawn at random WITHOUT replacement. What is the probability of drawing at least one red ball?",
+        "en-HK": "A bag contains 3 red balls and 5 blue balls. Two balls are drawn randomly without replacement. Find the probability of drawing at least one red ball."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "39/64",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROB-02",
+          "targeted_feedback": {
+            "zh-Hans": "你按“有放回”算成了 1 - (5/8)×(5/8) = 39/64！不放回抽样时第二次只剩 4 个蓝球和 7 个总球，应为 1 - (5/8)×(4/7)。",
+            "en-US": "You computed 1 - (5/8)(5/8) = 39/64 as if drawn WITH replacement! Without replacement, the second blue probability is 4/7."
+          }
+        },
+        {
+          "key": "B",
+          "content": "3/4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROB-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能把“至少抽到 1 个红球”直接算成 3/8 + 3/8 = 3/4，这样会把“两球都红”重复计算两次！请用对立事件 1 - P(两球都蓝)。",
+            "en-US": "Do not add 3/8 + 3/8 = 3/4 for 'at least one' — that double-counts drawing two reds! Use the complement: 1 - P(both blue)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "9/14",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！利用对立事件：P(至少 1 红) = 1 - P(两蓝) = 1 - (5/8)×(4/7) = 1 - 5/14 = 9/14。",
+            "en-US": "Correct! Using the complement: P(at least 1 red) = 1 - (5/8)(4/7) = 1 - 5/14 = 9/14."
+          }
+        },
+        {
+          "key": "D",
+          "content": "3/28",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COUNT-02",
+          "targeted_feedback": {
+            "zh-Hans": "(3/8)×(2/7) = 3/28 求的是“两个都是红球”（且）的概率，而题目问的是“至少 1 个红球”，应使用补集 1 - P(两蓝)。",
+            "en-US": "(3/8)(2/7) = 3/28 is P(BOTH red), multiplying for an AND event instead of finding 'at least one' via 1 - P(both blue)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{9}{14}",
+      "variant_generator_hint": "Choose r in [2..4], b in [4..7] with r < b; answer = 1 - (b/(r+b))*((b-1)/(r+b-1))"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-005",
+      "concept_guid": "core.math.disc.counting_principles_inclusion_exclusion",
+      "difficulty_irt": 0.5,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个密码由 1 个选自 {A, B, C} 的字母后接 1 个数字组成，该数字是从 1 到 24 中能被 4 或 6 整除的整数。一共可以组成多少个有效密码？",
+        "zh-Hant-HK": "一個密碼由 1 個選自 {A, B, C} 的字母後接 1 個整數組成，該整數為 1 至 24 之間能被 4 或 6 整除的數。共可組成多少個有效密碼？",
+        "en-US": "A code consists of 1 letter from {A, B, C} followed by 1 integer from 1 to 24 inclusive that is divisible by 4 or 6. How many valid codes can be formed?",
+        "en-HK": "A passcode consists of 1 letter from {A, B, C} followed by 1 integer from 1 to 24 (inclusive) divisible by 4 or 6. How many valid passcodes are possible?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "11",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COUNT-02",
+          "targeted_feedback": {
+            "zh-Hans": "选字母（3 种）和选数字（8 种）是分步完成一件事，应用乘法原理 3 × 8 = 24，而不是加法 3 + 8 = 11。",
+            "en-US": "Choosing a letter (3 ways) AND then a number (8 ways) are sequential steps: multiply 3 × 8 = 24, do not add 3 + 8 = 11."
+          }
+        },
+        {
+          "key": "B",
+          "content": "27",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MOD-02",
+          "targeted_feedback": {
+            "zh-Hans": "4 和 6 不互质！同时被 4 和 6 整除的数是最小公倍数 lcm(4, 6) = 12 的倍数（12 和 24，共 2 个），而不是 4×6 = 24 的倍数（仅 1 个）。",
+            "en-US": "4 and 6 are NOT coprime! Numbers divisible by both 4 and 6 are multiples of lcm(4, 6) = 12 (12 and 24, so 2 numbers), not 4 × 6 = 24 (only 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "30",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COUNT-01",
+          "targeted_feedback": {
+            "zh-Hans": "你在容斥计数时把 6 + 4 = 10 直接乘了 3，忘记减去同时是 4 和 6 倍数的 12 和 24（被重复数了两次）！应为 3 × (6 + 4 - 2) = 24。",
+            "en-US": "You used 6 + 4 = 10 without subtracting the overlap {12, 24} counted twice! By inclusion-exclusion: 3 × (6 + 4 - 2) = 24."
+          }
+        },
+        {
+          "key": "D",
+          "content": "24",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！1 到 24 中 4 的倍数有 6 个、6 的倍数有 4 个、12 的倍数有 2 个，共 6 + 4 - 2 = 8 个；再由乘法原理得 3 × 8 = 24。",
+            "en-US": "Correct! Multiples of 4 (6) + multiples of 6 (4) - multiples of lcm(4,6)=12 (2) = 8 numbers; multiplying by 3 letters gives 3 × 8 = 24."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "24",
+      "variant_generator_hint": "Choose L letters, non-coprime (a, b) such as (4, 6) or (6, 9), N = k*a*b; valid_nums = N//a + N//b - N//lcm(a,b), ans = L*valid_nums"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-006",
+      "concept_guid": "core.math.disc.permutations_combinations",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "从 5 名学生中选出 3 人组成无职位区分的委员会，再把字母 B、E、E 排成一个 3 字母队名代码。一共能形成多少种不同的（委员会，队名代码）组合？",
+        "zh-Hant-HK": "由 5 名學生中選出 3 人組成不分職位的委員會，再把字母 B、E、E 排成一個 3 字母隊名代碼。共可組成多少種不同的（委員會，隊名代碼）配對？",
+        "en-US": "A teacher selects a 3-person committee (with identical roles) from 5 students and also forms a 3-letter team code by arranging the letters B, E, E. How many distinct (committee, code) pairs are possible?",
+        "en-HK": "From 5 students, a 3-person committee (with no distinct roles) is chosen, and a 3-letter team code is formed by arranging the letters B, E, E. How many different (committee, code) pairs can be formed?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "180",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERM-01",
+          "targeted_feedback": {
+            "zh-Hans": "委员会不分职位顺序，应使用组合 C(5, 3) = 10 而非排列 P(5, 3) = 60！你算成了 60 × 3 = 180。",
+            "en-US": "Order does not matter for a committee with identical roles: use C(5, 3) = 10, not P(5, 3) = 60 (which gave 60 × 3 = 180)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "30",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！委员会选法为 C(5, 3) = 10，字母 B、E、E 的不同排列为 3!/2! = 3（BEE, EBE, EEB），分步相乘得 10 × 3 = 30。",
+            "en-US": "Correct! Committee choices = C(5, 3) = 10 and distinct arrangements of BEE = 3!/2! = 3; multiplying gives 10 × 3 = 30."
+          }
+        },
+        {
+          "key": "C",
+          "content": "60",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERM-02",
+          "targeted_feedback": {
+            "zh-Hans": "排列 B、E、E 时两个 E 完全相同，必须除以 2! 消去重复（3!/2! = 3，而非 3! = 6），故应为 10 × 3 = 30。",
+            "en-US": "In arranging B, E, E, the two E's are identical: divide 3! by 2! to get 3 codes (not 6), giving 10 × 3 = 30."
+          }
+        },
+        {
+          "key": "D",
+          "content": "13",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COUNT-02",
+          "targeted_feedback": {
+            "zh-Hans": "选定委员会（10 种）后再配队名代码（3 种）是两个连续步骤，应相乘 10 × 3 = 30，而不是相加 10 + 3 = 13。",
+            "en-US": "Selecting a committee (10 ways) AND a code (3 ways) are independent sequential steps: multiply 10 × 3 = 30, not 10 + 3 = 13."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "30",
+      "variant_generator_hint": "Choose C(n, r) for n in [5..7], r in [2..3], paired with 3- or 4-letter word with 1 repeated pair (e.g. BEE, TOO, BOOK)"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-007",
+      "concept_guid": "core.math.disc.divisibility_modular_arithmetic",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知整数 72 = 2^3 × 3^2。关于 72 的正因数个数与整除判别条件，下列说法完全正确的是？",
+        "zh-Hant-HK": "已知整數 72 = 2^3 × 3^2。關於 72 的正因數數目及整除性判別，下列哪一項陳述完全正確？",
+        "en-US": "Given 72 = 2^3 × 3^2, which statement about the number of positive divisors of 72 and divisibility by 72 is COMPLETELY TRUE?",
+        "en-HK": "Given 72 = 2^3 × 3^2, which statement about the number of positive factors of 72 and divisibility by 72 is COMPLETELY TRUE?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "72 has 3 × 2 = 6 positive divisors, and any integer divisible by both 8 and 9 is divisible by 72",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MOD-01",
+          "targeted_feedback": {
+            "zh-Hans": "求正因数个数时每个质因子的指数必须加 1（包含 0 次方）：(3 + 1)(2 + 1) = 12 个，而不是直接 3 × 2 = 6。",
+            "en-US": "Add 1 to each prime exponent (to allow exponent 0): (3 + 1)(2 + 1) = 12 positive divisors, not 3 × 2 = 6."
+          }
+        },
+        {
+          "key": "B",
+          "content": "72 has 12 positive divisors, and any integer divisible by both 6 and 12 is guaranteed to be divisible by 72",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MOD-02",
+          "targeted_feedback": {
+            "zh-Hans": "6 和 12 不互质（gcd(6, 12) = 6 ≠ 1）！反例：12 能同时被 6 和 12 整除，但不能被 72 整除。必须拆成互质因数 8 和 9。",
+            "en-US": "6 and 12 are NOT coprime! Counterexample: 12 is divisible by both 6 and 12, yet not by 72. Split 72 into coprime factors 8 and 9."
+          }
+        },
+        {
+          "key": "C",
+          "content": "72 has (3 + 1)(2 + 1) = 12 positive divisors, and any integer divisible by both 8 and 9 is guaranteed to be divisible by 72",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！2 的指数有 4 种选法 {0,1,2,3}，3 的指数有 3 种选法 {0,1,2}，共 12 个正因数；且 gcd(8, 9) = 1，故能同时被 8 和 9 整除必能被 72 整除。",
+            "en-US": "Correct! Exponent choices give (3 + 1)(2 + 1) = 12 positive divisors, and because gcd(8, 9) = 1, divisibility by 8 and 9 guarantees divisibility by 72."
+          }
+        },
+        {
+          "key": "D",
+          "content": "72 has (3 + 1) + (2 + 1) = 7 positive divisors, and any integer divisible by both 8 and 9 is guaranteed to be divisible by 72",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COUNT-02",
+          "targeted_feedback": {
+            "zh-Hans": "每个质因子指数的选法是独立分步组合的，应用乘法原理 (3 + 1) × (2 + 1) = 12，而不是相加 (3 + 1) + (2 + 1) = 7。",
+            "en-US": "Choices of exponents for 2 and 3 combine sequentially by multiplication: (3 + 1) × (2 + 1) = 12, not (3 + 1) + (2 + 1) = 7."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "12",
+      "variant_generator_hint": "Use N = p^a * q^b (e.g. 72 = 2^3*3^2, 36 = 2^2*3^2, 200 = 2^3*5^2); contrast coprime pair (p^a, q^b) vs non-coprime pair"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-008",
+      "concept_guid": "core.math.disc.diophantine_amc_problem_solving",
+      "difficulty_irt": 1.4,
+      "estimated_seconds": 65,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "有多少组有序整数对 (x, y) 满足不定方程 xy - 2x - 2y = 8？（注意：x, y 可为任意整数，包括负整数与 0）",
+        "zh-Hant-HK": "有多少組有序整數對 (x, y) 滿足不定方程 xy - 2x - 2y = 8？（注意：x、y 可為任意整數，包括負整數及 0）",
+        "en-US": "How many ordered pairs of integers (x, y) satisfy the equation xy - 2x - 2y = 8? (Note: x and y may be any integers, including 0 or negatives.)",
+        "en-HK": "How many ordered pairs of integers (x, y) satisfy the Diophantine equation xy - 2x - 2y = 8? (x and y may be positive, zero, or negative.)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "12",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！两边加 4 配凑因式得 (x - 2)(y - 2) = 12 = 2^2 × 3^1，12 有 (2+1)(1+1) = 6 个正因数和 6 个负因数，共 12 组有序整数对。",
+            "en-US": "Correct! Adding 4 gives (x - 2)(y - 2) = 12 = 2^2 · 3^1, which has 6 positive and 6 negative integer factor pairs = 12 ordered integer pairs."
+          }
+        },
+        {
+          "key": "B",
+          "content": "6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIOPH-02",
+          "targeted_feedback": {
+            "zh-Hans": "你只枚举了 (x - 2)(y - 2) = 12 的 6 组正因数对，漏掉了 6 组负因数对（如 (-3)(-4) = 12 对应 x = -1, y = -2）！",
+            "en-US": "You listed only the 6 positive factor pairs of 12 and missed the 6 negative factor pairs (such as (-3)(-4) = 12 giving x = -1, y = -2)!"
+          }
+        },
+        {
+          "key": "C",
+          "content": "4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MOD-01",
+          "targeted_feedback": {
+            "zh-Hans": "12 = 2^2 × 3^1 的正因数个数是 (2 + 1)(1 + 1) = 6，而不是 2 × 1 = 2！加上正负号应有 2 × 6 = 12 组解而非 2 × 2 = 4 组。",
+            "en-US": "12 = 2^2 · 3^1 has (2 + 1)(1 + 1) = 6 positive divisors, not 2 × 1 = 2! Counting both ± signs gives 12 pairs, not 4."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Infinitely many (1 equation with 2 unknowns cannot have finitely many solutions)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIOPH-01",
+          "targeted_feedback": {
+            "zh-Hans": "实数解确实有无穷多，但题目限定 x, y 为整数！配凑为 (x - 2)(y - 2) = 12 后，整数因数对只有有限的 12 组。",
+            "en-US": "Over the reals there are infinitely many solutions, but the integer constraint restricts (x - 2)(y - 2) = 12 to finitely many (12) factor pairs."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "12",
+      "variant_generator_hint": "SFFT: xy - a*x - b*y = k - a*b => (x - b)(y - a) = k for k in {12, 18, 20}; total integer pairs = 2 * tau(k)"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-009",
+      "concept_guid": "core.math.alg.radians_unit_circle",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在弧度制下，利用单位圆求 cos(2π/3) 的精确值。",
+        "zh-Hant-HK": "於弧度制下，利用單位圓求 cos(2π/3) 的精確值。",
+        "en-US": "Using the unit circle, find the exact value of cos(2π/3).",
+        "en-HK": "Using the unit circle in radians, find the exact value of cos(2π/3)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "1/2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNITC-02",
+          "targeted_feedback": {
+            "zh-Hans": "参考角是 π/3 没错，但 2π/3 (= 120°) 落在第二象限，横坐标 x = cos θ 为负值，别忘了加负号：-1/2！",
+            "en-US": "The reference angle is π/3, but 2π/3 (120°) lies in Quadrant II where x = cos θ is negative: -1/2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "√3/2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNITC-01",
+          "targeted_feedback": {
+            "zh-Hans": "单位圆上点坐标是 (cos θ, sin θ) 而非 (sin θ, cos θ)！√3/2 是 sin(2π/3) 的值，cos(2π/3) 应读横坐标 -1/2。",
+            "en-US": "Unit circle coordinates are (cos θ, sin θ), not (sin θ, cos θ)! √3/2 is sin(2π/3); cos(2π/3) is the x-coordinate -1/2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-1/2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！2π/3 在第二象限，参考角为 π - 2π/3 = π/3，单位圆坐标为 (-1/2, √3/2)，故 cos(2π/3) = -1/2。",
+            "en-US": "Correct! 2π/3 is in QII with reference angle π/3, giving unit-circle point (-1/2, √3/2), so cos(2π/3) = -1/2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SUMANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能把系数 2 直接提出 cos 外面写成 2 cos(π/3) = 2(1/2) = 1！三角函数不是线性函数。",
+            "en-US": "You cannot pull the factor 2 outside cosine as 2 cos(π/3) = 2(1/2) = 1; trig functions are not linear."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-\\frac{1}{2}",
+      "variant_generator_hint": "Evaluate cos or sin at QII/QIII/QIV multiples of pi/6 or pi/3 (e.g., cos(2pi/3), cos(5pi/6), sin(4pi/3))"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-010",
+      "concept_guid": "core.math.alg.trig_graphs_amplitude_period",
+      "difficulty_irt": 0.5,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求三角函数 f(x) = -4 sin(2x - π/3) + 1 的振幅、最小正周期与水平相位平移。",
+        "zh-Hant-HK": "求三角函數 f(x) = -4 sin(2x - π/3) + 1 的振幅、周期及水平相位平移。",
+        "en-US": "Determine the amplitude, period, and horizontal phase shift of f(x) = -4 sin(2x - π/3) + 1.",
+        "en-HK": "Find the amplitude, period, and phase shift of the function f(x) = -4 sin(2x - π/3) + 1."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Amplitude = 4, Period = π, Phase shift = π/3 to the right",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TGRAPH-01",
+          "targeted_feedback": {
+            "zh-Hans": "必须先提取 x 的系数 2：2x - π/3 = 2(x - π/6)，故向右平移量为 π/6 而非 π/3。",
+            "en-US": "Factor out 2 before reading the phase shift: 2x - π/3 = 2(x - π/6), so the shift is π/6 right, not π/3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Amplitude = -4, Period = π, Phase shift = π/6 to the right",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TGRAPH-02",
+          "targeted_feedback": {
+            "zh-Hans": "振幅是波峰到中线的距离，永远取绝对值 |A| = |-4| = 4（不能为负）；负号仅表示图像上下翻折。",
+            "en-US": "Amplitude is always positive: |A| = |-4| = 4; the minus sign causes a vertical reflection, not a negative amplitude."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Amplitude = 4, Period = 2π, Phase shift = π/6 to the right",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIGEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "括号内的 2x 使波形水平压缩为原来的 1/2，在 [0, 2π) 内完成 2 个周期，故周期 T = 2π/|2| = π 而非 2π。",
+            "en-US": "The factor 2 in 2x compresses the wave horizontally so it completes 2 cycles on [0, 2π), giving period 2π/2 = π, not 2π."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Amplitude = 4, Period = π, Phase shift = π/6 to the right",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！改写为 f(x) = -4 sin(2(x - π/6)) + 1，得振幅 |-4| = 4，周期 2π/2 = π，向右平移 π/6。",
+            "en-US": "Correct! Rewriting as -4 sin(2(x - π/6)) + 1 gives amplitude |-4| = 4, period 2π/2 = π, and phase shift π/6 right."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "A = 4,\\; T = \\pi,\\; \\phi = \\frac{\\pi}{6}",
+      "variant_generator_hint": "y = -a*sin(b*x - c) + d with a in [2..6], b in [2..4], c in {pi/2, pi/3, pi/4}; phase_shift = c/b, T = 2*pi/b"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-011",
+      "concept_guid": "core.math.alg.inverse_trig_functions",
+      "difficulty_irt": 0.8,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求反三角复合表达式 sin^(-1)(sin(4π/3)) 的精确值。",
+        "zh-Hant-HK": "按反三角函數的主值區間，求 sin^(-1)(sin(4π/3)) 的精確值。",
+        "en-US": "Evaluate the exact value of sin^(-1)(sin(4π/3)).",
+        "en-HK": "Using the principal range of inverse sine, evaluate the exact value of sin^(-1)(sin(4π/3))."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "4π/3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INVTRIG-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能直接把 sin^(-1) 和 sin 消掉！4π/3 超出了 arcsin 的主值区间 [-π/2, π/2]，应先算 sin(4π/3) = -√3/2，再得 -π/3。",
+            "en-US": "Do not cancel sin^(-1) and sin blindly: 4π/3 is outside the principal range [-π/2, π/2]. Evaluate sin(4π/3) = -√3/2 first."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-π/3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！4π/3 在第三象限，sin(4π/3) = -√3/2；落在主值区间 [-π/2, π/2] 内且正弦为 -√3/2 的唯一角是 -π/3。",
+            "en-US": "Correct! sin(4π/3) = -√3/2, and the unique angle in [-π/2, π/2] whose sine is -√3/2 is -π/3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "π/3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNITC-02",
+          "targeted_feedback": {
+            "zh-Hans": "漏掉了第三象限的负号！4π/3 在第三象限，sin(4π/3) = -√3/2（而非 +√3/2），因此反三角结果为 -π/3。",
+            "en-US": "You dropped the QIII negative sign: sin(4π/3) = -√3/2 (not +√3/2), so arcsin(-√3/2) = -π/3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "-2√3/3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INVTRIG-02",
+          "targeted_feedback": {
+            "zh-Hans": "sin^(-1) 表示反正弦函数 arcsin（输出角度），不是倒数 1/sin(4π/3) = -2√3/3！",
+            "en-US": "sin^(-1) denotes the inverse sine function (returning an angle), NOT the reciprocal 1/sin(4π/3) = -2√3/3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-\\frac{\\pi}{3}",
+      "variant_generator_hint": "Evaluate arcsin(sin(theta)) for theta in QII/QIII (e.g., 5pi/6, 4pi/3, 7pi/6) or arccos(cos(theta)) for theta in QIII/QIV"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-012",
+      "concept_guid": "core.math.alg.pythagorean_trig_identities",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "为了证明三角恒等式 (1 - cos^2 θ) / (sin θ cos θ) = tan θ（在有意义范围内），下列哪一种推理步骤是严格正确的？",
+        "zh-Hant-HK": "為證明三角恆等式 (1 - cos^2 θ) / (sin θ cos θ) ≡ tan θ（於有定義範圍內），下列哪一項推理步驟嚴格正確？",
+        "en-US": "To prove the trigonometric identity (1 - cos^2 θ) / (sin θ cos θ) = tan θ (where defined), which proof strategy is mathematically VALID?",
+        "en-HK": "To prove the trigonometric identity (1 - cos^2 θ) / (sin θ cos θ) ≡ tan θ (where defined), which reasoning is strictly VALID?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Multiply both sides across '=' by sin θ cos θ to get 1 - cos^2 θ = tan θ sin θ cos θ, then cancel until 0 = 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TID-01",
+          "targeted_feedback": {
+            "zh-Hans": "证明恒等式不能预设 '=' 成立并跨等号两边同乘！必须只从左边（或右边）单向变形推导出另一边。",
+            "en-US": "Do not assume '=' holds and operate across both sides! Work strictly from one side (LHS) alone to derive the other (RHS)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Take square roots of sin^2 θ + cos^2 θ = 1 to get sin θ + cos θ = 1, so 1 - cos θ = sin θ, and simplify",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TID-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能由 sin^2 θ + cos^2 θ = 1 逐项开方推出 sin θ + cos θ = 1（例如 θ = 45° 时 sin 45° + cos 45° = √2 ≠ 1）！",
+            "en-US": "You cannot take square roots term-by-term: sin θ + cos θ ≠ 1 in general (check θ = 45°: √2/2 + √2/2 = √2 ≠ 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Start from the LHS only: replace 1 - cos^2 θ with sin^2 θ, cancel one sin θ to get sin θ / cos θ, which equals tan θ",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！严格从左边单向出发：利用平方关系 1 - cos^2 θ = sin^2 θ，约去 sin θ 得 sin θ / cos θ = tan θ = 右边。",
+            "en-US": "Correct! Working strictly from LHS: (1 - cos^2 θ)/(sin θ cos θ) = sin^2 θ/(sin θ cos θ) = sin θ/cos θ = tan θ = RHS."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Rewrite 1 / cos θ as cos^(-1)(θ) so the LHS becomes sin θ · cos^(-1)(θ), which defines tan θ",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INVTRIG-02",
+          "targeted_feedback": {
+            "zh-Hans": "1 / cos θ 是倒数 sec θ，而不是反余弦函数 cos^(-1)(θ) = arccos θ！两者记号含义完全不同。",
+            "en-US": "1 / cos θ is the reciprocal sec θ, NOT the inverse cosine function cos^(-1)(θ) = arccos θ."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{\\sin^2\\theta}{\\sin\\theta\\cos\\theta} = \\tan\\theta",
+      "variant_generator_hint": "Swap to (1 - sin^2 θ)/(sin θ cos θ) = cot θ or (sec^2 θ - 1)/tan θ = tan θ, testing one-sided proof vs cross-equals vs sqrt-sum fallacy"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-013",
+      "concept_guid": "core.math.alg.sum_diff_double_angle_identities",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "利用两角和公式（将 75° 写为 45° + 30°），求 cos(75°) 的精确值。",
+        "zh-Hant-HK": "利用複角公式（把 75° 寫作 45° + 30°），求 cos(75°) 的精確值。",
+        "en-US": "Using the cosine sum identity with 75° = 45° + 30°, find the exact value of cos(75°).",
+        "en-HK": "Using the compound angle formula with 75° = 45° + 30°, find the exact value of cos(75°)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(√6 + √2) / 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SUMANG-02",
+          "targeted_feedback": {
+            "zh-Hans": "cos(A + B) 展开时中间符号必须反号为减号：cos A cos B - sin A sin B！(√6 + √2)/4 实际上是 cos(15°)。",
+            "en-US": "In cos(A + B), the middle sign flips to minus: cos A cos B - sin A sin B. (√6 + √2)/4 is cos(15°), not cos(75°)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(√6 - √2) / 4",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！cos(45° + 30°) = cos 45° cos 30° - sin 45° sin 30° = (√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4。",
+            "en-US": "Correct! cos(45° + 30°) = (√2/2)(√3/2) - (√2/2)(1/2) = (√6 - √2)/4."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(√2 + √3) / 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SUMANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能把 cos 线性拆成 cos 45° + cos 30°！(√2 + √3)/2 大于 1.57，已超出余弦值域 [-1, 1]。",
+            "en-US": "You cannot distribute cosine as cos 45° + cos 30°! (√2 + √3)/2 ≈ 1.57 even exceeds 1."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(√2 - √6) / 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNITC-01",
+          "targeted_feedback": {
+            "zh-Hans": "你把 cos 30° = √3/2 与 sin 30° = 1/2 记反了！75° 在第一象限，cos 75° 必为正数，而 (√2 - √6)/4 是负数。",
+            "en-US": "You swapped cos 30° = √3/2 and sin 30° = 1/2! Since 75° is in QI, cos 75° must be positive, not (√2 - √6)/4 < 0."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{\\sqrt{6} - \\sqrt{2}}{4}",
+      "variant_generator_hint": "Evaluate cos(75°), cos(15°), cos(105°), or sin(15°) via 45° ± 30° or 60° ± 45°"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-014",
+      "concept_guid": "core.math.alg.solving_trig_equations",
+      "difficulty_irt": 1.1,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求三角方程 sin(2x) = sin x 在区间 [0, 2π) 内的全部解集。",
+        "zh-Hant-HK": "解三角方程 sin(2x) = sin x，求於區間 [0, 2π) 內的全部解集。",
+        "en-US": "Find the complete solution set of the equation sin(2x) = sin x on the interval [0, 2π).",
+        "en-HK": "Solve the trigonometric equation sin(2x) = sin x for 0 ≤ x < 2π."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "{0, π/3, π, 5π/3}",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！化为 2 sin x cos x - sin x = sin x (2 cos x - 1) = 0，由 sin x = 0 得 {0, π}，由 cos x = 1/2 得 {π/3, 5π/3}，共 4 个解。",
+            "en-US": "Correct! Factoring 2 sin x cos x - sin x = sin x(2 cos x - 1) = 0 yields sin x = 0 ({0, π}) and cos x = 1/2 ({π/3, 5π/3})."
+          }
+        },
+        {
+          "key": "B",
+          "content": "{π/3, 5π/3}",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIGEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "在 2 sin x cos x = sin x 中直接两边同除以 sin x 会丢失 sin x = 0 的根（0 和 π）！应移项提公因式分解。",
+            "en-US": "Dividing 2 sin x cos x = sin x by sin x loses the roots where sin x = 0 (0 and π)! Move terms to one side and factor instead."
+          }
+        },
+        {
+          "key": "C",
+          "content": "{0, π}",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SUMANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "sin(2x) 不等于 2 sin x！若错写成 2 sin x = sin x 只会得到 sin x = 0。请使用二倍角公式 sin(2x) = 2 sin x cos x。",
+            "en-US": "sin(2x) ≠ 2 sin x! Writing 2 sin x = sin x misses the cos x = 1/2 roots. Use sin(2x) = 2 sin x cos x."
+          }
+        },
+        {
+          "key": "D",
+          "content": "{0, π/3}",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIGEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "用 2x = π - x + 2πk 求解时，未按多倍角范围扩展 3x ∈ [0, 6π)（漏掉了 k = 1 时的 x = π 与 k = 2 时的 x = 5π/3）！",
+            "en-US": "Solving 2x = π - x + 2πk without expanding the multiple-angle domain for 3x ∈ [0, 6π) drops the solutions π and 5π/3!"
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\left\\{0, \\frac{\\pi}{3}, \\pi, \\frac{5\\pi}{3}\\right\\}",
+      "variant_generator_hint": "Solve sin(2x) = sin(x) or sin(2x) = cos(x) or sin(2x) = sqrt(3)*sin(x) on [0, 2*pi)"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-015",
+      "concept_guid": "core.math.geo.law_of_sines_cosines",
+      "difficulty_irt": 0.9,
+      "estimated_seconds": 60,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "运用正弦定理与余弦定理解下列两题：(I) 在 △ABC 中，a = 7, b = 8, ∠A = 60°，共能构成几个互不全等的三角形？(II) 在 △PQR 中，p = 5, q = 8, ∠R = 60°，求边 r 的长度。",
+        "zh-Hant-HK": "運用正弦公式及餘弦公式解下列兩題：(I) 於 △ABC 中，a = 7、b = 8、∠A = 60°，共可構成多少個互不全等的三角形？(II) 於 △PQR 中，p = 5、q = 8、∠R = 60°，求邊長 r。",
+        "en-US": "Apply the Law of Sines and Law of Cosines to both parts: (I) In △ABC with a = 7, b = 8, ∠A = 60°, how many distinct triangles exist? (II) In △PQR with p = 5, q = 8, ∠R = 60°, find side r.",
+        "en-HK": "Using the sine formula and cosine formula: (I) In △ABC with a = 7, b = 8, ∠A = 60°, how many non-congruent triangles exist? (II) In △PQR with p = 5, q = 8, ∠R = 60°, find the length of side r."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(I) 1 triangle; (II) r = 7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LAWSIN-01",
+          "targeted_feedback": {
+            "zh-Hans": "第 (I) 题是 SSA 模糊情形！高 h = 8 sin 60° = 4√3 ≈ 6.93 < 7 < 8，故锐角 B1 ≈ 81.8° 与钝角补角 B2 ≈ 98.2° 均满足 A + B < 180°，存在 2 个三角形。",
+            "en-US": "Part (I) is the ambiguous SSA case! Since h = 8 sin 60° ≈ 6.93 < 7 < 8, both acute B1 ≈ 81.8° and obtuse B2 = 180° - B1 ≈ 98.2° form valid triangles (2 triangles)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(I) 2 triangles; (II) r = 3√2 / 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LAWSIN-02",
+          "targeted_feedback": {
+            "zh-Hans": "第 (II) 题违反了先乘后减！在 r^2 = 5^2 + 8^2 - 2(5)(8) cos 60° = 89 - 80(1/2) 中应先算 80×(1/2) = 40，得 r^2 = 49、r = 7，而非 (89 - 80)×(1/2) = 9/2。",
+            "en-US": "Order-of-operations error in (II): compute 80 cos(60°) = 40 BEFORE subtracting from 89, giving r^2 = 49 (r = 7), not (89 - 80)(0.5) = 4.5."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(I) 2 triangles; (II) r = 7",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(I) 因 8 sin 60° ≈ 6.93 < 7 < 8，存在 2 个三角形（c = 5 或 3）；(II) r^2 = 25 + 64 - 80(1/2) = 49，故 r = 7。",
+            "en-US": "Correct! (I) Since 8 sin 60° < 7 < 8, 2 triangles exist (c = 5 or 3); (II) r^2 = 25 + 64 - 2(5)(8)(1/2) = 49, so r = 7."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(I) 2 triangles; (II) r = √129",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNITC-02",
+          "targeted_feedback": {
+            "zh-Hans": "检查第 (II) 题余弦符号：60° 为锐角，cos 60° = +1/2，故 r^2 = 89 - 40 = 49 (r = 7)，而不是 89 + 40 = 129。",
+            "en-US": "Check the cosine sign in (II): 60° is acute so cos 60° = +1/2, giving r^2 = 89 - 40 = 49 (r = 7), not 89 + 40 = 129."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(2,\\; 7)",
+      "variant_generator_hint": "Use integer-sided 60-degree triangle pairs (7, 8, 5) and (7, 8, 3) or (7, 8, 5) vs (13, 15, 7/8) for clean SSA + SAS pairs"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-016",
+      "concept_guid": "core.math.geo.conics_circles_ellipses",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求椭圆 x^2 / 9 + y^2 / 25 = 1 的焦点坐标。",
+        "zh-Hant-HK": "求橢圓 x^2 / 9 + y^2 / 25 = 1 的焦點坐標。",
+        "en-US": "Find the coordinates of the foci of the ellipse x^2 / 9 + y^2 / 25 = 1.",
+        "en-HK": "Find the coordinates of the foci of the ellipse x^2 / 9 + y^2 / 25 = 1."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(±4, 0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ELLIP-02",
+          "targeted_feedback": {
+            "zh-Hans": "较大分母 25 在 y^2 下方，说明长轴沿 y 轴（竖直方向）！焦点位于长轴上，应为 (0, ±4) 而非 (±4, 0)。",
+            "en-US": "The larger denominator 25 lies under y^2, so the major axis is VERTICAL! The foci lie on the y-axis at (0, ±4), not (±4, 0)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(0, ±√34)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ELLIP-01",
+          "targeted_feedback": {
+            "zh-Hans": "椭圆的焦点在内部，满足 c^2 = a^2 - b^2 = 25 - 9 = 16 (c = 4)，不要与双曲线的 c^2 = a^2 + b^2 混淆！",
+            "en-US": "For an ellipse, foci lie inside the vertices so c^2 = a^2 - b^2 = 25 - 9 = 16 (c = 4), not a^2 + b^2 = 34."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(0, ±2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TID-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能对减法逐项开平方！c = √(25 - 9) = √16 = 4，而不是 √25 - √9 = 5 - 3 = 2。",
+            "en-US": "Do not take square roots term-by-term across subtraction: c = √(25 - 9) = √16 = 4, not 5 - 3 = 2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(0, ±4)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！25 > 9 在 y^2 下方故长轴竖直，a^2 = 25、b^2 = 9，c = √(25 - 9) = 4，焦点坐标为 (0, ±4)。",
+            "en-US": "Correct! Since 25 > 9 is under y^2, the major axis is vertical with c = √(25 - 9) = 4, giving foci (0, ±4)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(0, \\pm 4)",
+      "variant_generator_hint": "Use Pythagorean triples (b, c, a) such as (3, 4, 5), (5, 12, 13), (8, 15, 17) with larger denominator under y^2"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-017",
+      "concept_guid": "core.math.geo.conics_parabolas_hyperbolas",
+      "difficulty_irt": 0.9,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求双曲线 y^2 / 9 - x^2 / 16 = 1 的焦点坐标与渐近线方程。",
+        "zh-Hant-HK": "求雙曲線 y^2 / 9 - x^2 / 16 = 1 的焦點坐標及漸近線方程。",
+        "en-US": "Find the foci and asymptote equations of the hyperbola y^2 / 9 - x^2 / 16 = 1.",
+        "en-HK": "Find the coordinates of the foci and the equations of the asymptotes of the hyperbola y^2 / 9 - x^2 / 16 = 1."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Foci (0, ±5), asymptotes y = ±(3/4)x",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！正号项是 y^2 故上下开口，c = √(9 + 16) = 5 得焦点 (0, ±5)；令 y^2/9 - x^2/16 = 0 得渐近线 y = ±(3/4)x。",
+            "en-US": "Correct! Positive y^2 gives a vertical transverse axis with c = √(9 + 16) = 5 => foci (0, ±5), and y^2/9 = x^2/16 => asymptotes y = ±(3/4)x."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Foci (±5, 0), asymptotes y = ±(3/4)x",
+          "is_correct": false,
+          "misconception_id": "M-MATH-HYP-01",
+          "targeted_feedback": {
+            "zh-Hans": "双曲线开口方向不看分母大小（16 > 9），而是看哪一项前面是正号！本题 y^2 为正，故焦点在 y 轴上：(0, ±5)。",
+            "en-US": "Hyperbola orientation depends on which squared term is POSITIVE (y^2), not which denominator is larger! Foci lie on the y-axis at (0, ±5)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Foci (0, ±5), asymptotes y = ±(4/3)x",
+          "is_correct": false,
+          "misconception_id": "M-MATH-HYP-02",
+          "targeted_feedback": {
+            "zh-Hans": "渐近线斜率写反了！把右边的 1 改为 0 解 y^2/9 = x^2/16，得 y = ±(3/4)x，而不是 ±(4/3)x。",
+            "en-US": "Slope rise/run is swapped! Set y^2/9 - x^2/16 = 0 and solve for y to get y = ±(3/4)x, not ±(4/3)x."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Foci (0, ±√7), asymptotes y = ±(3/4)x",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ELLIP-01",
+          "targeted_feedback": {
+            "zh-Hans": "双曲线的焦点满足 c^2 = a^2 + b^2 = 9 + 16 = 25 (c = 5)，不要错套椭圆的减法公式 16 - 9 = 7！",
+            "en-US": "For a hyperbola, c^2 = a^2 + b^2 = 9 + 16 = 25 (c = 5); do not use the ellipse subtraction formula 16 - 9 = 7."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(0, \\pm 5),\\; y = \\pm \\frac{3}{4}x",
+      "variant_generator_hint": "Vertical hyperbola y^2/a^2 - x^2/b^2 = 1 with Pythagorean triple (a, b, c) and a < b (e.g., (3,4,5), (5,12,13))"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-018",
+      "concept_guid": "core.math.alg.vectors_2d_3d_dot_product",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知二维向量 u = ⟨2, 4⟩ 与 v = ⟨-2, 1⟩，计算数量积（点积）u · v 并判断两向量的夹角关系。",
+        "zh-Hant-HK": "已知二維向量 u = ⟨2, 4⟩ 及 v = ⟨-2, 1⟩，計算點積 u · v 並判斷兩向量的夾角關係。",
+        "en-US": "Given vectors u = ⟨2, 4⟩ and v = ⟨-2, 1⟩, compute the dot product u · v and determine the angle relationship between u and v.",
+        "en-HK": "Given vectors u = ⟨2, 4⟩ and v = ⟨-2, 1⟩, find the scalar (dot) product u · v and state the angle relationship between u and v."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "u · v = ⟨-4, 4⟩; not orthogonal",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VEC-01",
+          "targeted_feedback": {
+            "zh-Hans": "点积（数量积）的结果是一个纯数（标量）而非向量！必须把对应分量乘积相加：2(-2) + 4(1) = -4 + 4 = 0。",
+            "en-US": "The dot product is a SCALAR, not a vector! Sum the component products: 2(-2) + 4(1) = -4 + 4 = 0."
+          }
+        },
+        {
+          "key": "B",
+          "content": "u · v = 0; orthogonal (θ = 90°)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！u · v = 2(-2) + 4(1) = 0；两个非零向量点积为 0 说明 cos θ = 0，即两向量正交垂直（θ = 90°）。",
+            "en-US": "Correct! u · v = 2(-2) + 4(1) = 0; since both vectors are nonzero, cos θ = 0 so they are orthogonal (θ = 90°)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "2(1) - (-2)(4) = 10 ≠ 0; not orthogonal",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VEC-02",
+          "targeted_feedback": {
+            "zh-Hans": "你把向量垂直条件（u · v = x1x2 + y1y2 = 0）和向量平行条件（x1y2 - x2y1 = 0）搞混了！点积为 2(-2) + 4(1) = 0，故垂直。",
+            "en-US": "You used the parallelism check x1y2 - x2y1 = 0 instead of the orthogonality check u · v = x1x2 + y1y2 = 0!"
+          }
+        },
+        {
+          "key": "D",
+          "content": "u · v = 0; parallel in the same direction (θ = 0°, since cos 0° = 0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNITC-01",
+          "targeted_feedback": {
+            "zh-Hans": "cos 0° = 1 而不是 0（sin 0° 才等于 0）！cos θ = 0 对应的夹角是 θ = 90°，表示两向量互相垂直。",
+            "en-US": "cos 0° = 1, not 0 (sin 0° = 0)! Having cos θ = 0 means θ = 90°, so the vectors are perpendicular."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\mathbf{u}\\cdot\\mathbf{v} = 0,\\; \\theta = 90^\\circ",
+      "variant_generator_hint": "Pick nonzero u = <a, b> and orthogonal v = <-k*b, k*a> with a != b and distinct x1*y2 - x2*y1 != 0"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-019",
+      "concept_guid": "core.math.alg.matrices_determinants_inverses",
+      "difficulty_irt": 1.2,
+      "estimated_seconds": 65,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知矩阵 A = [[2, 1], [2, 2]]，B = [[4, 2], [6, 4]]。利用行列式与逆矩阵求解矩阵方程 AX = B 中的矩阵 X。",
+        "zh-Hant-HK": "已知矩陣 A = [[2, 1], [2, 2]] 及 B = [[4, 2], [6, 4]]。利用行列式及逆矩陣解矩陣方程 AX = B，求矩陣 X。",
+        "en-US": "Given matrices A = [[2, 1], [2, 2]] and B = [[4, 2], [6, 4]], solve the matrix equation AX = B for X.",
+        "en-HK": "Given matrices A = [[2, 1], [2, 2]] and B = [[4, 2], [6, 4]], use the determinant and inverse matrix to solve AX = B for X."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "[[2, 0], [2, 1]]",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MAT-02",
+          "targeted_feedback": {
+            "zh-Hans": "矩阵乘法不可交换！解 AX = B 必须两边同“左乘” A^(-1) 得 X = A^(-1)B = [[1, 0], [2, 2]]，而不是右乘 B A^(-1) = [[2, 0], [2, 1]]。",
+            "en-US": "Matrix multiplication is NOT commutative! Left-multiply AX = B by A^(-1) to get X = A^(-1)B = [[1, 0], [2, 2]], not BA^(-1) = [[2, 0], [2, 1]]."
+          }
+        },
+        {
+          "key": "B",
+          "content": "[[4, -1], [-6, 4]]",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MAT-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能把 A^(-1) = [[1, -1/2], [-1, 1]] 与 B 按对应格子逐元素相乘！必须按“行点乘列”规则计算矩阵乘法。",
+            "en-US": "Do not multiply A^(-1) and B entry-by-entry! Compute each entry of A^(-1)B as a row-by-column dot product."
+          }
+        },
+        {
+          "key": "C",
+          "content": "[[8, 5], [5, 3]]",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INVTRIG-02",
+          "targeted_feedback": {
+            "zh-Hans": "逆矩阵 A^(-1) 不是对矩阵每个元素取倒数 [[1/2, 1], [1/2, 1/2]]！应使用 2×2 逆矩阵公式 (1/det(A))[[d, -b], [-c, a]]。",
+            "en-US": "A^(-1) is NOT the matrix of entrywise reciprocals [[1/2, 1], [1/2, 1/2]]! Use (1/det(A))[[d, -b], [-c, a]]."
+          }
+        },
+        {
+          "key": "D",
+          "content": "[[1, 0], [2, 2]]",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！det(A) = 2×2 - 1×2 = 2，A^(-1) = (1/2)[[2, -1], [-2, 2]] = [[1, -1/2], [-1, 1]]，左乘得 X = A^(-1)B = [[1, 0], [2, 2]]。",
+            "en-US": "Correct! det(A) = 2, A^(-1) = [[1, -1/2], [-1, 1]], and left-multiplying gives X = A^(-1)B = [[1, 0], [2, 2]]."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\begin{pmatrix} 1 & 0 \\\\ 2 & 2 \\end{pmatrix}",
+      "variant_generator_hint": "Choose invertible 2x2 matrix A with nonzero entries, det(A) = 2, and integer X so B = A*X; verify A^(-1)*B != B*A^(-1)"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-020",
+      "concept_guid": "core.math.alg.polar_parametric_equations",
+      "difficulty_irt": 1.0,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "完成下列两项转换：(I) 消去参数方程 x = √t, y = t - 2（t ≥ 0）中的参数 t；(II) 将直角坐标点 (-1, -√3) 化为极坐标 (r, θ)（r > 0, 0 ≤ θ < 2π）。",
+        "zh-Hant-HK": "完成以下兩項轉換：(I) 消去參數方程 x = √t、y = t - 2（t ≥ 0）中的參數 t；(II) 將直角坐標點 (-1, -√3) 轉為極坐標 (r, θ)（r > 0，0 ≤ θ < 2π）。",
+        "en-US": "Complete both conversions: (I) Eliminate the parameter t (t ≥ 0) from x = √t, y = t - 2. (II) Convert the rectangular point (-1, -√3) to polar coordinates (r, θ) with r > 0 and 0 ≤ θ < 2π.",
+        "en-HK": "Perform both conversions: (I) Eliminate t (t ≥ 0) from the parametric equations x = √t, y = t - 2. (II) Convert the Cartesian point (-1, -√3) to polar coordinates (r, θ) where r > 0 and 0 ≤ θ < 2π."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(I) y = x^2 - 2 (x ≥ 0); (II) (2, 4π/3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(I) 因 x = √t ≥ 0 且 t = x^2，得抛物线右半支 y = x^2 - 2 (x ≥ 0)；(II) r = √(1 + 3) = 2，点在第三象限，θ = π/3 + π = 4π/3。",
+            "en-US": "Correct! (I) t = x^2 with x = √t ≥ 0 gives y = x^2 - 2 (x ≥ 0); (II) r = 2 and (-1, -√3) is in QIII, so θ = π/3 + π = 4π/3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(I) y = x^2 - 2 (all real x); (II) (2, 4π/3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLAR-01",
+          "targeted_feedback": {
+            "zh-Hans": "第 (I) 题消参后漏掉了定义域限制！原方程中 x = √t 不可能为负，必须保留 x ≥ 0（不含左半支）。",
+            "en-US": "In (I), you dropped the domain restriction from the parameter: since x = √t ≥ 0, only the right half (x ≥ 0) exists."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(I) y = x^2 - 2 (x ≥ 0); (II) (2, π/3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLAR-02",
+          "targeted_feedback": {
+            "zh-Hans": "第 (II) 题不能直接取 arctan((-√3)/(-1)) = π/3！点 (-1, -√3) 在第三象限，必须加 π 得 θ = 4π/3。",
+            "en-US": "In (II), do not take arctan(√3) = π/3 blindly! The point (-1, -√3) is in Quadrant III, so add π to get θ = 4π/3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(I) y = x^2 - 2 (x ≥ 0); (II) (2, 7π/6)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNITC-01",
+          "targeted_feedback": {
+            "zh-Hans": "第 (II) 题把 x 和 y 写反了！tan θ = y/x = √3（参考角 π/3，得 4π/3），而非 x/y = 1/√3（7π/6 对应点 (-√3, -1)）。",
+            "en-US": "In (II), x and y were swapped: tan θ = y/x = √3 gives θ = 4π/3, whereas (2, 7π/6) gives (-√3, -1)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "y = x^2 - 2\\;(x \\ge 0),\\; \\left(2, \\frac{4\\pi}{3}\\right)",
+      "variant_generator_hint": "Parametric x = sqrt(t), y = t + c paired with QII/QIII polar conversion (-1, -sqrt(3)), (-sqrt(3), 1), or (-1, 1)"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-021",
+      "concept_guid": "core.math.alg.binomial_theorem_expansion",
+      "difficulty_irt": 1.0,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "利用二项式定理，求 (2x - 1)^5 按 x 的降幂展开时第 3 项的系数。",
+        "zh-Hant-HK": "利用二項式定理，求 (2x - 1)^5 按 x 的降冪展開式之第 3 項係數。",
+        "en-US": "Using the Binomial Theorem, find the coefficient of the 3rd term in the expansion of (2x - 1)^5 written in descending powers of x.",
+        "en-HK": "Using the Binomial Theorem, find the coefficient of the 3rd term in the expansion of (2x - 1)^5 in descending powers of x."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "10",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BINOM-01",
+          "targeted_feedback": {
+            "zh-Hans": "10 只是二项式系数 C(5, 2)！该项总系数还必须乘上 (2x)^3 中的 2^3 = 8 与 (-1)^2 = 1，得 10 × 8 = 80。",
+            "en-US": "10 is only the binomial coefficient C(5, 2)! Include the factor 2^3 = 8 and (-1)^2 = 1 to get 10 × 8 = 80."
+          }
+        },
+        {
+          "key": "B",
+          "content": "80",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！展开式从 r = 0 开始计数，第 3 项对应 r = 2：C(5, 2)(2x)^3(-1)^2 = 10 · 8x^3 · 1 = 80x^3，系数为 80。",
+            "en-US": "Correct! Since terms index from r = 0, the 3rd term uses r = 2: C(5, 2)(2x)^3(-1)^2 = 10(8x^3)(1) = 80x^3, so the coefficient is 80."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-40",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BINOM-02",
+          "targeted_feedback": {
+            "zh-Hans": "下标差了 1！因为第 1 项对应 r = 0，所以第 3 项对应 r = 2（不是 r = 3）。r = 3 算出的是第 4 项系数 C(5, 3)(2)^2(-1)^3 = -40。",
+            "en-US": "Off-by-one term index! Terms start at r = 0, so the 3rd term uses r = 2 (giving 80), whereas r = 3 gives the 4th term coefficient -40."
+          }
+        },
+        {
+          "key": "D",
+          "content": "160",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERM-01",
+          "targeted_feedback": {
+            "zh-Hans": "二项式定理系数是组合数 C(5, 2) = 10，而不是排列数 P(5, 2) = 20！用排列数错算成了 20 × 8 = 160。",
+            "en-US": "Binomial expansion uses combinations C(5, 2) = 10, not permutations P(5, 2) = 20 (which gave 20 × 8 = 160)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "80",
+      "variant_generator_hint": "Expand (a*x - b)^n for a in [2..3], b in [1..2], n in [4..6]; ask for k-th term (r = k - 1) coefficient"
+    },
+    {
+      "item_id": "ITEM-MATH-PREC-022",
+      "concept_guid": "core.math.alg.mathematical_induction",
+      "difficulty_irt": 1.3,
+      "estimated_seconds": 60,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用数学归纳法证明：对一切正整数 n ≥ 1，恒有 1 + 3 + 5 + ... + (2n - 1) = n^2。下列哪一项证明流程逻辑严谨且完全正确？",
+        "zh-Hant-HK": "利用數學歸納法證明：對所有正整數 n ≥ 1，1 + 3 + 5 + ... + (2n - 1) = n^2。下列哪一項證明步驟嚴謹且完全正確？",
+        "en-US": "To prove by mathematical induction that 1 + 3 + 5 + ... + (2n - 1) = n^2 for all integers n ≥ 1, which proof outline is completely rigorous and valid?",
+        "en-HK": "To prove by mathematical induction that 1 + 3 + 5 + ... + (2n - 1) = n^2 for all positive integers n, which proof procedure is completely valid?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Skip n = 1; assume the formula holds for ALL positive integers k, then immediately conclude it holds for k + 1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-IND-02",
+          "targeted_feedback": {
+            "zh-Hans": "既遗漏了基础步 n = 1（没推倒第一块骨牌），又在归纳假设中误写“对所有 k 成立”（直接预设了待证结论）！应先验 n = 1，再设对某个固定整数 k ≥ 1 成立。",
+            "en-US": "Never omit the base case n = 1, and never assume the formula holds for ALL k (that assumes what you are proving)! Assume P(k) for SOME fixed k ≥ 1."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Verify n = 1; assume P(k); then write [1 + ... + (2k + 1)] = (k + 1)^2 and subtract (2k + 1) from both sides to reach k^2 = k^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-IND-01",
+          "targeted_feedback": {
+            "zh-Hans": "递推步犯了循环论证错误！不能一开始就假定 P(k + 1) 成立并对等号两边同时操作，应只从 LHS(k + 1) 单向代入 P(k) 推出 RHS(k + 1)。",
+            "en-US": "Circular reasoning! Do not start by assuming P(k + 1) and operating across '='; start strictly from LHS(k + 1), substitute P(k), and derive RHS(k + 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Verify n = 1; assume P(k) for some fixed k ≥ 1; then add the next term (2k + 3) to LHS(k) to obtain k^2 + 2k + 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BINOM-02",
+          "targeted_feedback": {
+            "zh-Hans": "第 (k + 1) 项下标代入差了 1！把 n = k + 1 代入通项 2n - 1 得 2(k + 1) - 1 = 2k + 1，而不是 2k + 3。",
+            "en-US": "Off-by-one term index! Substituting n = k + 1 into 2n - 1 yields 2(k + 1) - 1 = 2k + 1, not 2k + 3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Verify n = 1 (1 = 1^2); assume P(k) for some fixed k ≥ 1; then start from LHS(k + 1) = [1 + ... + (2k - 1)] + (2k + 1) = k^2 + 2k + 1 = (k + 1)^2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！完整包含奠基步 n = 1、对某个固定 k ≥ 1 的归纳假设，以及从 LHS(k + 1) 单向代入 P(k) 推导出 (k + 1)^2 的递推步。",
+            "en-US": "Correct! Verifies the base case n = 1, states P(k) for some fixed k ≥ 1, and derives RHS(k + 1) one-way from LHS(k + 1) using P(k)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "k^2 + (2k + 1) = (k + 1)^2",
+      "variant_generator_hint": "Swap summation identity to sum_{i=1}^n i = n(n+1)/2 or sum_{i=1}^n 2i = n(n+1) or divisibility of 7^n - 1 by 6"
+    }
+  ]
+}

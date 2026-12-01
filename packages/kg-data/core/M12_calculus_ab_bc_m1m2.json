@@ -1,0 +1,961 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M12_calculus_ab_bc_m1m2",
+  "domain": "CALC",
+  "version": "0.2.0",
+  "i18n_title": {
+    "zh-Hans": "微积分全系（AP Calculus AB/BC、HKDSE M1/M2、中国高中导数与积分）",
+    "zh-Hant-HK": "微積分全系（AP Calculus AB/BC、HKDSE M1/M2 必修與延伸微積分）",
+    "en-US": "Calculus AB & BC (Limits, Derivatives, Integrals, ODEs & Taylor Series)",
+    "en-HK": "Calculus (HKDSE M1/M2 & AP Calculus AB/BC)"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.calc.limits_graphical_algebraic",
+      "domain": "CALC",
+      "subdomain": "limits",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "函数极限、左右极限与 0/0 不定型化简（含夹逼定理）", "summary": "理解极限描述 x→c 附近趋势而非 f(c) 点值，熟练用因式分解、共轭有理化、通分及 sin(x)/x→1 处理 0/0 不定型。", "key_terms": ["极限", "左右极限", "0/0不定型", "夹逼定理"] },
+        "zh-Hant-HK": { "title": "函數極限、單邊極限與 0/0 不定型化簡（M1/M2）", "summary": "區分極限趨勢與點值 f(c)，運用因式分解、有理化及 lim(sin x / x) = 1 求極限。", "key_terms": ["極限", "單邊極限", "不定型"] },
+        "en-US": { "title": "Limits: Graphical, One-Sided & Algebraic 0/0 Indeterminate Forms", "summary": "Evaluate two-sided and one-sided limits graphically and algebraically (factoring, conjugates, trig limits, Squeeze Theorem).", "key_terms": ["limit", "one-sided limit", "indeterminate form 0/0", "Squeeze Theorem"] },
+        "en-HK": { "title": "Limits of Functions & 0/0 Indeterminate Forms (M1/M2)", "summary": "Evaluate limits using factorization, conjugate rationalization, and standard trig/exponential limits.", "key_terms": ["limit", "indeterminate form", "Squeeze Theorem"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.rational_functions_asymptotes", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "0/0 不定型几何对应有理函数的空心洞", "en-US": "0/0 limits directly correspond to removable discontinuities (holes)." } },
+        { "target_guid": "core.math.alg.radical_operations_rationalizing", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "含根号极限依赖分子共轭有理化消去零因子", "en-US": "Radical 0/0 limits require multiplying by conjugates." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LIM-01",
+          "i18n_label": {
+            "zh-Hans": "遇到 0/0 就立刻断定极限不存在（DNE），或把 f(c) 有定义时的跳跃点值误当成极限",
+            "zh-Hant-HK": "見 0/0 便斷言極限不存在，或把分段函數孤立點值 f(c) 誤當極限",
+            "en-US": "Concluding 'Does Not Exist' immediately upon getting 0/0, or equating lim_{x→c} f(x) with f(c) at a removable hole",
+            "en-HK": "Treating 0/0 as 'undefined/DNE' instead of simplifying further"
+          },
+          "wrong_example": "lim_{x→2} (x^2 - 4)/(x - 2) = 0/0 => Does Not Exist",
+          "right_example": "0/0 means KEEP SIMPLIFYING: factor (x-2)(x+2)/(x-2) => lim = 2 + 2 = 4",
+          "root_prereq_guid": "core.math.alg.rational_expressions_simplify",
+          "socratic_probe": {
+            "zh-Hans": "0/0 说明分子分母共享了哪个零因子？约去 (x - 2) 后，当 x 非常接近 2 时值趋向几？",
+            "en-US": "Getting 0/0 means both numerator and denominator vanish at x = 2 — what common factor can you factor and cancel?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LIM-02",
+          "i18n_label": {
+            "zh-Hans": "把 k/0 (k≠0) 与 0/0 混淆，或左右极限不等仍强行写单侧值作为双侧极限",
+            "zh-Hant-HK": "左右極限不相等時仍誤寫雙邊極限存在",
+            "en-US": "Claiming a two-sided limit exists when left-hand and right-hand limits disagree",
+            "en-HK": "Ignoring mismatch between left-hand and right-hand limits"
+          },
+          "wrong_example": "lim_{x→0} |x|/x = 1",
+          "right_example": "Left limit is -1, right limit is +1 (-1 ≠ +1) => two-sided limit Does Not Exist",
+          "root_prereq_guid": "core.math.num.absolute_value_number_line",
+          "socratic_probe": {
+            "zh-Hans": "从左边取 x = -0.01 代入 |x|/x 得多少？从右边取 x = +0.01 得多少？两边一致吗？",
+            "en-US": "Test x = -0.01 from the left and x = +0.01 from the right in |x|/x: do they approach the same number?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-1.6" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-CALC-1" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.calc.limits_infinity_lhopital",
+      "domain": "CALC",
+      "subdomain": "limits",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11-G12", "HK": "S5 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "无穷远极限、水平渐近线与洛必达法则", "summary": "通过比较分子分母最高次幂（含 x→-∞ 时 √(x^2) = -x）求无穷远极限；在确认 0/0 或 ∞/∞ 条件后规范使用洛必达法则。", "key_terms": ["无穷远极限", "洛必达法则", "水平渐近线"] },
+        "zh-Hant-HK": { "title": "無窮遠極限、水平漸近線與洛必達法則", "summary": "以同除最高次冪求 x → ±∞ 極限（注意 x → -∞ 時 √(x^2) = -x），並於 0/0 或 ∞/∞ 條件下應用洛必達法則。", "key_terms": ["無窮遠極限", "洛必達法則", "水平漸近線"] },
+        "en-US": { "title": "Limits at Infinity, Horizontal Asymptotes & L'Hôpital's Rule", "summary": "Evaluate limits as x → ±∞ (including √(x^2) = |x|) and apply L'Hôpital's Rule ONLY after explicitly verifying 0/0 or ∞/∞.", "key_terms": ["limits at infinity", "L'Hôpital's Rule", "horizontal asymptote"] },
+        "en-HK": { "title": "Limits at Infinity & L'Hôpital's Rule", "summary": "Determine horizontal asymptotes via dominant terms as x → ±∞ and apply L'Hôpital's Rule legally.", "key_terms": ["limits at infinity", "L'Hôpital's Rule"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.limits_graphical_algebraic", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "建立在基本极限与不定型概念之上", "en-US": "Extends finite limits to infinite behavior." } },
+        { "target_guid": "core.math.calc.derivative_rules_power_prod_quot", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "洛必达法则分别对分子与分母求导", "en-US": "L'Hôpital's Rule differentiates numerator and denominator separately." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LHOP-01",
+          "i18n_label": {
+            "zh-Hans": "未验证是否为 0/0 或 ∞/∞ 不定型就盲目套用洛必达法则，或误用商法则求导",
+            "zh-Hant-HK": "未驗證 0/0 或 ∞/∞ 便亂用洛必達法則，或誤把分子分母按商法則求導",
+            "en-US": "Applying L'Hôpital's Rule when the limit is NOT 0/0 or ∞/∞, or using Quotient Rule instead of f'(x)/g'(x)",
+            "en-HK": "Applying L'Hôpital's Rule to determinate forms (e.g., 2/1) or misusing the quotient rule"
+          },
+          "wrong_example": "lim_{x→1} (x^2 + 1)/(x + 1) = lim (2x)/1 = 2",
+          "right_example": "Direct substitution gives (1 + 1)/(1 + 1) = 1 (NOT 0/0; L'Hôpital is ILLEGAL here!)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "先直接把 x = 1 代进去看看分子和分母分别等于几？是 0/0 吗？",
+            "en-US": "Plug x = 1 in first: what are the numerator and denominator? Is this actually 0/0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LHOP-02",
+          "i18n_label": {
+            "zh-Hans": "当 x → -∞ 时误将 √(x^2) 当成 +x 而非 -x，漏掉负侧第二条水平渐近线",
+            "zh-Hant-HK": "當 x → -∞ 時誤寫 √(x^2) = +x 而非 -x，漏掉負方向水平漸近線",
+            "en-US": "Simplifying √(x^2) = x instead of -x as x → -∞, missing a second horizontal asymptote",
+            "en-HK": "Forgetting √(x^2) = -x when taking limits as x → -∞"
+          },
+          "wrong_example": "lim_{x→-∞} √(x^2 + 1) / x = +1",
+          "right_example": "For x < 0, √(x^2 + 1) > 0 while x < 0 => ratio MUST be negative => limit is -1",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "当 x = -1000 时，分子 √(x^2+1) 是正数，分母 x 是负数，正数除以负数可能是 +1 吗？",
+            "en-US": "Plug in x = -1000: the numerator √(x^2 + 1) is positive and denominator x is negative — what sign must the limit have?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-4.7" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-CALC-2" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.calc.continuity_ivt",
+      "domain": "CALC",
+      "subdomain": "limits",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "G10 (零点存在)", "HK": "S5 (M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "函数连续性三条件、间断点分类与介值/零点存在定理 (IVT)", "summary": "检验连续三要素（点值存在、极限存在、极限等于点值），区分可去/跳跃/无穷间断点，并用闭区间连续性论证介值定理。", "key_terms": ["连续性三条件", "可去间断点", "介值定理 IVT", "零点存在定理"] },
+        "zh-Hant-HK": { "title": "函數連續性、間斷點分類與介值定理 (IVT)", "summary": "運用連續三條件驗證分段函數連續性，並於閉區間應用介值定理證明方程存在實根。", "key_terms": ["連續性", "介值定理", "間斷點"] },
+        "en-US": { "title": "Continuity, Types of Discontinuities & Intermediate Value Theorem (IVT)", "summary": "Verify all 3 conditions of continuity, classify removable/jump/infinite discontinuities, and justify root existence via IVT.", "key_terms": ["continuity", "removable discontinuity", "jump discontinuity", "Intermediate Value Theorem"] },
+        "en-HK": { "title": "Continuity & Intermediate Value Theorem", "summary": "Test continuity at a point via the 3-part definition and apply IVT on closed intervals.", "key_terms": ["continuity", "IVT", "discontinuity"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.limits_graphical_algebraic", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "连续性的严格定义是 lim_{x→c} f(x) = f(c)", "en-US": "Continuity formally equates the two-sided limit to f(c)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CONT-01",
+          "i18n_label": {
+            "zh-Hans": "套用介值定理 IVT 时未验证闭区间 [a, b] 上函数连续（如对含垂直渐近线的 1/x 在 [-1, 1] 误用）",
+            "zh-Hant-HK": "未確認閉區間連續性便誤套介值定理（如對 1/x 在 [-1, 1] 誤推有零點）",
+            "en-US": "Applying IVT without verifying continuity on [a, b] (e.g., f(x) = 1/x changes sign on [-1, 1] yet has no root)",
+            "en-HK": "Ignoring the continuity hypothesis required for the Intermediate Value Theorem"
+          },
+          "wrong_example": "f(x) = 1/x has f(-1) = -1 < 0 and f(1) = 1 > 0 => by IVT, 1/x = 0 has a root in [-1, 1]",
+          "right_example": "f(x) = 1/x is DISCONTINUOUS at x = 0 ∈ [-1, 1], so IVT does NOT apply!",
+          "root_prereq_guid": "core.math.alg.rational_functions_asymptotes",
+          "socratic_probe": {
+            "zh-Hans": "f(x) = 1/x 在 [-1, 1] 里的每一点都连续吗？它在哪一点断开了？",
+            "en-US": "Is f(x) = 1/x continuous everywhere on [-1, 1]? What happens at x = 0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CONT-02",
+          "i18n_label": {
+            "zh-Hans": "在 AP FRQ 中只写“左右极限相等”而忘写出 f(c) 存在且等于极限值",
+            "zh-Hant-HK": "驗證連續性時漏檢驗極限值等於該點函數值 f(c)",
+            "en-US": "Showing the limit exists without verifying that lim_{x→c} f(x) = f(c)",
+            "en-HK": "Omitting the condition lim_{x→c} f(x) = f(c) in continuity justification"
+          },
+          "wrong_example": "Left limit = right limit = 5, therefore f is continuous at c",
+          "right_example": "Must ALSO verify f(c) is defined and equals 5 (otherwise it's a removable hole!)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果图像在 x = c 处左右极限都是 5，但点值 f(c) 被挪到了 9（一个空心洞），函数连续吗？",
+            "en-US": "What if left and right limits both equal 5, but the solid dot f(c) sits at 9? Is that continuous?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-1.11" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-1.16" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-FUNC-3" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-1" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.calc.derivative_definition_tangent",
+      "domain": "CALC",
+      "subdomain": "derivatives",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "导数极限定义（第一原理）、瞬时变化率与切线/法线方程", "summary": "理解导数是割线斜率在 h→0 时的极限，掌握“可导必连续，连续未必可导（尖点/垂切）”，会求点处切线与法线方程。", "key_terms": ["导数定义", "瞬时变化率", "切线与法线", "可导必连续"] },
+        "zh-Hant-HK": { "title": "導數定義（由基本原理求導）、瞬時變率與切線／法線方程", "summary": "理解 f'(x) = lim_{h→0} [f(x+h)-f(x)]/h，辨別可微與連續關係，並求切線及法線方程。", "key_terms": ["基本原理求導", "切線", "法線", "可微性"] },
+        "en-US": { "title": "Limit Definition of Derivative, Differentiability & Tangent/Normal Lines", "summary": "Connect average rate of change to instantaneous rate f'(x) = lim_{h→0} (f(x+h)-f(x))/h, identify non-differentiable corners/cusps, and write tangent/normal lines.", "key_terms": ["difference quotient", "differentiability", "tangent line", "normal line"] },
+        "en-HK": { "title": "Differentiation from First Principles & Tangent/Normal Equations", "summary": "Differentiate from first principles, link differentiability to continuity, and write tangent and normal equations.", "key_terms": ["first principles", "tangent", "normal", "differentiability"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.continuity_ivt", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "可导必然连续，不连续处必不可导", "en-US": "Differentiability implies continuity." } },
+        { "target_guid": "core.math.alg.point_slope_standard_forms", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "切线方程由点斜式 y - f(a) = f'(a)(x - a) 直接写出", "en-US": "Tangent lines use point-slope form directly." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-DERDEF-01",
+          "i18n_label": {
+            "zh-Hans": "误以为“连续就一定可导”（忽略 y = |x| 在 x = 0 处的尖点连续但不可导）",
+            "zh-Hant-HK": "誤以為連續必可微（忽略 y = |x| 尖點連續但不可微）",
+            "en-US": "Believing continuity implies differentiability (ignoring corners like |x|, cusps like x^(2/3), and vertical tangents)",
+            "en-HK": "Reversing the implication 'differentiable => continuous'"
+          },
+          "wrong_example": "f(x) = |x| is continuous at x = 0, so f'(0) exists",
+          "right_example": "Left slope is -1 and right slope is +1 at x = 0 => continuous yet NOT differentiable!",
+          "root_prereq_guid": "core.math.num.absolute_value_number_line",
+          "socratic_probe": {
+            "zh-Hans": "在 y = |x| 的尖点 x = 0 处，左边斜率是 -1，右边斜率是 +1，能画出唯一一条切线吗？",
+            "en-US": "At the sharp corner of y = |x| at x = 0, what is the slope just left of 0 versus just right of 0?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-DERDEF-02",
+          "i18n_label": {
+            "zh-Hans": "写切线方程时忘记把切点 x0 代入 f'(x)，把整个导函数 f'(x) 当斜率乘进了 (x - x0)",
+            "zh-Hant-HK": "寫切線方程時錯把整個導函數 f'(x) 直接作斜率而非代入切點值 f'(x0)",
+            "en-US": "Using the derivative function f'(x) instead of the numeric slope f'(a) in the tangent line equation",
+            "en-HK": "Substituting the expression f'(x) instead of the constant slope f'(a) into y - y0 = m(x - x0)"
+          },
+          "wrong_example": "Tangent to y = x^2 at (3, 9): y - 9 = 2x(x - 3)",
+          "right_example": "Slope is constant m = f'(3) = 2(3) = 6 => y - 9 = 6(x - 3) (a straight line!)",
+          "root_prereq_guid": "core.math.alg.point_slope_standard_forms",
+          "socratic_probe": {
+            "zh-Hans": "y - 9 = 2x(x - 3) 展开后是直线还是二次抛物线？切线斜率必须是一个常数！",
+            "en-US": "Is y - 9 = 2x(x - 3) a straight line or a parabola? What numeric slope do you get at x = 3?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-2.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-DER-1" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.calc.derivative_rules_power_prod_quot",
+      "domain": "CALC",
+      "subdomain": "derivatives",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "基本求导公式与乘积法则、商法则", "summary": "熟练求幂、指（e^x, a^x）、对（ln x）、三角函数导数，并精准应用乘积法则 (uv)' = u'v + uv' 与商法则 (u/v)' = (u'v - uv')/v^2。", "key_terms": ["幂求导法则", "乘积法则", "商法则", "超越函数求导"] },
+        "zh-Hant-HK": { "title": "基本求導法則：冪、積、商與超越函數求導（M1/M2）", "summary": "熟練運用乘積法則、商法則及基本指對數、三角函數導數公式進行準確求導。", "key_terms": ["積法則", "商法則", "求導公式"] },
+        "en-US": { "title": "Derivative Rules: Power, Product, Quotient & Transcendentals", "summary": "Differentiate power, exponential, logarithmic, and trigonometric functions fluently using linearity, Product Rule, and Quotient Rule.", "key_terms": ["power rule", "product rule", "quotient rule", "derivatives of trig/exp/log"] },
+        "en-HK": { "title": "Rules of Differentiation (Power, Product, Quotient & Transcendental)", "summary": "Apply product rule, quotient rule, and standard derivatives of e^x, ln x, and trig functions.", "key_terms": ["product rule", "quotient rule", "differentiation"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.derivative_definition_tangent", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "全部求导法则均由极限定义证明", "en-US": "All rules follow rigorously from the limit definition." } },
+        { "target_guid": "core.math.alg.rational_exponents", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "根式与分式幂先改写为有理/负指数再用幂法则", "en-US": "Rewriting roots and reciprocals as rational/negative powers enables the Power Rule." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PRODRULE-01",
+          "i18n_label": {
+            "zh-Hans": "乘积/商求导错直接各自求导再相乘/相除：(uv)' = u'v'",
+            "zh-Hant-HK": "誤以為兩函數乘積的導數等於各自導數之積 (uv)' = u'v'",
+            "en-US": "Differentiating products as (f·g)' = f'·g' instead of f'g + fg'",
+            "en-HK": "Falsely writing d/dx(uv) = u'v' or d/dx(u/v) = u'/v'"
+          },
+          "wrong_example": "d/dx (x^2 · x^3) = (2x)(3x^2) = 6x^3",
+          "right_example": "x^2·x^3 = x^5 has derivative 5x^4; Product Rule gives 2x(x^3) + x^2(3x^2) = 5x^4!",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "用 x^2 · x^3 = x^5 检验：x^5 的导数是 5x^4，直接相乘 (2x)(3x^2) = 6x^3 对吗？",
+            "en-US": "Test on x^2 · x^3 = x^5 (whose derivative is 5x^4): does (2x)(3x^2) = 6x^3 match?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PRODRULE-02",
+          "i18n_label": {
+            "zh-Hans": "商法则分子减法顺序颠倒（写成 (uv' - u'v)/v^2），或把 π^2/e^2 当成变量用幂法则求导",
+            "zh-Hant-HK": "商法則分子次序顛倒（負號相反），或把常數 π^2 誤當變數求導",
+            "en-US": "Reversing subtraction order in Quotient Rule, or applying Power Rule to constants like d/dx(e^2) = 2e",
+            "en-HK": "Swapping terms in Quotient Rule numerator or differentiating constants like π^3 as 3π^2"
+          },
+          "wrong_example": "d/dx(e^2) = 2e; d/dx(u/v) = (uv' - u'v)/v^2",
+          "right_example": "e^2 is a CONSTANT => derivative is 0; Quotient Rule is (low·d-high - high·d-low)/low^2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "e^2 里面含有变量 x 吗？一个常数的变化率是多少？",
+            "en-US": "Does e^2 change when x changes? What is the derivative of ANY constant?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-2.8" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-2.9" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-DER-2" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-CALC-2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.calc.chain_rule_implicit_diff",
+      "domain": "CALC",
+      "subdomain": "derivatives",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "复合函数链式求导法则、隐函数求导与对数求导法", "summary": "熟练逐层由外向内求复合导数 d/dx[f(g(x))] = f'(g(x))·g'(x)，并对含 y 的隐方程及 x^x 型函数求导。", "key_terms": ["链式法则", "隐函数求导", "对数求导法"] },
+        "zh-Hant-HK": { "title": "連鎖法則、隱函數求導與對數求導法（M1/M2）", "summary": "熟練由外至內套用連鎖法則，並對隱式方程及指數含變數函數（如 x^x）求 dy/dx。", "key_terms": ["連鎖法則", "隱函數求導", "對數求導法"] },
+        "en-US": { "title": "Chain Rule, Implicit Differentiation & Logarithmic Differentiation", "summary": "Differentiate nested compositions via f'(g(x))·g'(x), apply implicit differentiation (remembering dy/dx on y-terms), and use log differentiation for x^x.", "key_terms": ["Chain Rule", "implicit differentiation", "logarithmic differentiation"] },
+        "en-HK": { "title": "Chain Rule, Implicit & Logarithmic Differentiation", "summary": "Apply the Chain Rule systematically to composite, implicit, and variable-exponent functions.", "key_terms": ["Chain Rule", "implicit differentiation", "dy/dx"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.derivative_rules_power_prod_quot", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "链式求导结合基本导数与乘积法则", "en-US": "Combines directly with power, product, and quotient rules." } },
+        { "target_guid": "core.math.alg.function_operations_composition", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "必须准确剥离复合函数的外层与内层", "en-US": "Requires decomposing outer f and inner g cleanly." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CHAIN-01",
+          "i18n_label": {
+            "zh-Hans": "链式法则漏乘内层导数 g'(x)，或把内层直接换成 g'(x) 塞进外层导数 f'(g'(x))",
+            "zh-Hant-HK": "套用連鎖法則忘乘內層導數 g'(x)，或錯寫成 f'(g'(x))",
+            "en-US": "Forgetting to multiply by g'(x) or plugging g'(x) inside f' as f'(g'(x))",
+            "en-HK": "Omitting the inner derivative factor or writing f'(g'(x))"
+          },
+          "wrong_example": "d/dx sin(3x^2) = cos(6x)",
+          "right_example": "Keep inside UNCHANGED first, then multiply by inner derivative: cos(3x^2) · 6x",
+          "root_prereq_guid": "core.math.alg.function_operations_composition",
+          "socratic_probe": {
+            "zh-Hans": "链式法则是 f'(g(x)) · g'(x)——外层求导时括号里面的 3x^2 应该保持不动，6x 乘在哪里？",
+            "en-US": "In f'(g(x)) · g'(x), does the inside 3x^2 stay intact inside cos(...) while 6x multiplies outside?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CHAIN-02",
+          "i18n_label": {
+            "zh-Hans": "隐函数对 x 求导时对 y^2 忘记乘 dy/dx，或对 xy 忘记用乘积法则",
+            "zh-Hant-HK": "隱函數求導時對 y 項忘記乘 dy/dx，或對 xy 漏用積法則",
+            "en-US": "Differentiating y^2 with respect to x as 2y instead of 2y·(dy/dx), or skipping Product Rule on xy",
+            "en-HK": "Omitting dy/dx when differentiating y-terms implicitly"
+          },
+          "wrong_example": "d/dx(x^2 + y^2 = 25) => 2x + 2y = 0",
+          "right_example": "2x + 2y(dy/dx) = 0 => dy/dx = -x/y",
+          "root_prereq_guid": "core.math.calc.derivative_rules_power_prod_quot",
+          "socratic_probe": {
+            "zh-Hans": "y 是关于 x 的隐函数 y(x)，用链式法则对 [y(x)]^2 关于 x 求导，内层导数是什么？",
+            "en-US": "Since y is a function of x, what extra factor does the Chain Rule produce when differentiating [y(x)]^2 with respect to x?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-3.1" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-3.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-DER-3" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.calc.mvt_extrema_concavity_curve_sketch",
+      "domain": "CALC",
+      "subdomain": "derivative_apps",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "G11 (高考压轴核心)", "HK": "S5-S6 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "中值定理 (MVT)、导数判单调/极值/最值与凹凸拐点", "summary": "综合运用拉格朗日中值定理、一阶导变号判极大极小、闭区间端点检验全局最值及二阶导变号判凹凸性与拐点。", "key_terms": ["中值定理 MVT", "驻点与极值", "闭区间最值", "凹凸性与拐点"] },
+        "zh-Hant-HK": { "title": "一階與二階導數判別極值、凹凸性、拐點及中值定理", "summary": "利用一階導數正負變號求極大極小值，以二階導數判別凹凸性與拐點，並結合端點求全域最值。", "key_terms": ["極大極小值", "凹凸性", "拐點", "中值定理"] },
+        "en-US": { "title": "MVT, First/Second Derivative Tests, Concavity & Inflection Points", "summary": "Apply Mean Value Theorem, Candidates Test (critical points + endpoints) for absolute extrema, and sign changes of f' and f'' for local extrema and inflection points.", "key_terms": ["Mean Value Theorem", "critical number", "Candidates Test", "concavity", "inflection point"] },
+        "en-HK": { "title": "Extrema Tests, Concavity, Points of Inflection & Curve Sketching", "summary": "Locate stationary points, test local/global extrema, and determine concavity and points of inflection via f' and f''.", "key_terms": ["stationary point", "point of inflection", "concavity"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.chain_rule_implicit_diff", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "需要熟练求一阶与二阶导数及解临界点", "en-US": "Requires computing f' and f'' accurately." } },
+        { "target_guid": "core.math.calc.continuity_ivt", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "MVT 与 EVT 极值定理强依赖闭区间连续与开区间可导", "en-US": "MVT and EVT require continuity on [a, b] and differentiability on (a, b)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-EXTREMA-01",
+          "i18n_label": {
+            "zh-Hans": "误认为 f'(c) = 0 就一定是极值点、f''(c) = 0 就一定是拐点（忽略必须发生正负变号！）",
+            "zh-Hant-HK": "誤以為 f'(c) = 0 必為極值或 f''(c) = 0 必為拐點（忽略導數必須變號）",
+            "en-US": "Assuming f'(c) = 0 guarantees a local extremum or f''(c) = 0 guarantees an inflection point without checking a sign change",
+            "en-HK": "Skipping sign-change verification at stationary points or candidate inflection points"
+          },
+          "wrong_example": "f(x) = x^3 has f'(0) = 0 => x = 0 is a local extremum; f(x) = x^4 has f''(0) = 0 => inflection point",
+          "right_example": "For x^3, f'(x) = 3x^2 ≥ 0 NEVER changes sign (not an extremum); for x^4, f''(x) = 12x^2 ≥ 0 never changes sign (not an inflection point!)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "检查 f(x) = x^3 在 x = 0 左右两侧的导数 f'(x) = 3x^2：符号从正变负或从负变正了吗？",
+            "en-US": "Check the sign of f'(x) = 3x^2 just left and right of 0: does it actually change sign?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-EXTREMA-02",
+          "i18n_label": {
+            "zh-Hans": "求闭区间 [a, b] 全局最大/最小值时忘记检验两个端点 f(a), f(b) 以及导数不存在的临界点",
+            "zh-Hant-HK": "求閉區間全域最值時漏檢驗區間端點及導數無定義之臨界點",
+            "en-US": "Omitting interval endpoints a, b or points where f'(x) is undefined when finding absolute extrema",
+            "en-HK": "Forgetting endpoints in global extremum tests on closed intervals"
+          },
+          "wrong_example": "Only comparing f'(x) = 0 values for absolute max on [0, 5]",
+          "right_example": "Candidates Test: evaluate f at ALL critical numbers (f'=0 or DNE) AND both endpoints a, b",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "在单调递增函数 f(x) = x^2 上，区间 [1, 5] 的最大值出现在驻点还是区间端点？",
+            "en-US": "For f(x) = x^2 on [1, 5], where do the absolute minimum and maximum occur?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-5.1" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-5.5" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-DER-4" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-CALC-3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.calc.related_rates_optimization",
+      "domain": "CALC",
+      "subdomain": "derivative_apps",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "create",
+      "typical_grade_span": { "CN": "G11", "HK": "S5-S6 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "导数应用：相关变化率（关于时间 t 求导）与微积分最优化", "summary": "建立几何/物理关联方程后先对时间 t 隐式求导再代瞬时值；用单变量目标函数与二阶导/候选点法解决最优化设计。", "key_terms": ["相关变化率", "瞬时值后代", "微积分最优化"] },
+        "zh-Hant-HK": { "title": "相關變率與微積分最優化應用（M1/M2）", "summary": "先建立變數關係式並對時間 t 隱式求導，最後才代入特定時刻數值；透過目標函數求最優尺寸或成本。", "key_terms": ["相關變率", "最優化", "變率"] },
+        "en-US": { "title": "Related Rates & Calculus Optimization", "summary": "Relate changing quantities geometrically, differentiate implicitly with respect to time t BEFORE plugging in snapshot values, and optimize constrained objective functions.", "key_terms": ["related rates", "optimization", "constraint equation"] },
+        "en-HK": { "title": "Rates of Change & Optimization Problems (M1/M2)", "summary": "Solve linked rates-of-change problems by differentiating wrt t prior to substitution, and solve constrained optimization problems.", "key_terms": ["rate of change", "optimization", "constraint"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.mvt_extrema_concavity_curve_sketch", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "最优化必须验证找到的驻点确实是全局极大或极小", "en-US": "Optimization requires formal justification of absolute extrema." } },
+        { "target_guid": "core.math.geo.volume_prisms_cylinders_cones_spheres", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "充气球体、圆锥漏水与梯子滑落等模型依赖几何公式", "en-US": "Classic models use cone, sphere, cylinder, and Pythagorean relations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RELRAT-01",
+          "i18n_label": {
+            "zh-Hans": "在求导之前就把瞬时快照数值（如 r = 5 时）提前代入方程，导致变量变常数导数为 0",
+            "zh-Hant-HK": "求導前便提早代入「當 r = 5 時」的瞬時數值，令變數變成常數",
+            "en-US": "Substituting changing snapshot values (like 'when r = 5') BEFORE differentiating with respect to t",
+            "en-HK": "Plugging in instant values prior to taking d/dt"
+          },
+          "wrong_example": "V = (4/3)πr^3, when r = 5 => plug in 5 => V = (500/3)π => dV/dt = 0",
+          "right_example": "Differentiate FIRST: dV/dt = 4πr^2 (dr/dt), THEN substitute r = 5!",
+          "root_prereq_guid": "core.math.calc.chain_rule_implicit_diff",
+          "socratic_probe": {
+            "zh-Hans": "半径 r 是一直固定为 5，还是正在随时间膨胀变化？只能在求导前还是求导后代入 r = 5？",
+            "en-US": "Is r permanently constant at 5, or is r changing over time? Should snapshot values go in BEFORE or AFTER d/dt?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RELRAT-02",
+          "i18n_label": {
+            "zh-Hans": "忽略“正在缩小/下降”对应负的变化率（漏写负号）",
+            "zh-Hant-HK": "忽略「減少／下降」對應負變率而漏寫負號",
+            "en-US": "Using a positive rate when a quantity is decreasing (e.g., water draining or ladder height dropping)",
+            "en-HK": "Omitting the negative sign for decreasing rates of change"
+          },
+          "wrong_example": "Water drains at 3 cm^3/s => dV/dt = +3",
+          "right_example": "Draining decreases volume => dV/dt = -3 cm^3/s",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "水位正在上升还是下降？体积在减少时 dV/dt 的正负号应该是什么？",
+            "en-US": "Is the volume increasing or decreasing as water drains out? What sign does dV/dt have?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-4.5" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-5.11" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-DER-5" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-CALC-4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.calc.riemann_sums_definite_integral",
+      "domain": "CALC",
+      "subdomain": "integrals",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G11 (选修)", "HK": "S5-S6 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "黎曼和、定积分有向面积意义与梯形法则近似", "summary": "理解定积分为分割求和取极限的净累积量（x 轴下方取负），掌握左右/中点黎曼和、梯形法则及单调凹凸性判过估/低估。", "key_terms": ["黎曼和", "定积分", "有向面积", "梯形法则"] },
+        "zh-Hant-HK": { "title": "黎曼和、定積分與梯形法則（M1/M2）", "summary": "理解定積分為有向面積淨累積量，運用梯形法則近似積分並由二階導凹凸性判定過估或低估。", "key_terms": ["定積分", "梯形法則", "過估與低估"] },
+        "en-US": { "title": "Riemann Sums, Definite Integrals & Trapezoidal Rule", "summary": "Approximate definite integrals via Left, Right, Midpoint Riemann sums and Trapezoidal Rule, determine over/underestimates via monotonicity/concavity, and interpret signed net accumulation.", "key_terms": ["Riemann sum", "trapezoidal rule", "signed area", "overestimate/underestimate"] },
+        "en-HK": { "title": "Riemann Sums, Definite Integrals & Trapezoidal Rule (M1/M2)", "summary": "Approximate definite integrals with the trapezoidal rule, justify over/underestimation via concavity, and interpret signed area.", "key_terms": ["trapezoidal rule", "definite integral", "signed area"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.area_triangles_parallelograms_trapezoids", "strength": "hard", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "黎曼和与梯形法则直接求和矩形与梯形面积", "en-US": "Directly sums rectangle and trapezoid slice areas." } },
+        { "target_guid": "core.math.calc.limits_graphical_algebraic", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "定积分定义为网格加密 n→∞ 的黎曼和极限", "en-US": "Definite integral is the limit of Riemann sums as n → ∞." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RIEM-01",
+          "i18n_label": {
+            "zh-Hans": "把定积分 ∫_a^b f(x)dx 混同为总几何面积（忽视 x 轴下方区域带负号）",
+            "zh-Hant-HK": "混淆定積分淨值與總幾何面積（忘記 x 軸以下面積計為負）",
+            "en-US": "Assuming ∫_a^b f(x)dx is always positive total area instead of signed net area",
+            "en-HK": "Treating definite integral of a negative function as positive geometric area"
+          },
+          "wrong_example": "∫_0^(2π) sin(x) dx = 4",
+          "right_example": "Positive arch (+2) cancels negative arch (-2) => ∫_0^(2π) sin(x) dx = 0 (total area ∫|sin x|dx = 4)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "sin(x) 在 [0, π] 在 x 轴上方，在 [π, 2π] 在 x 轴下方且完全对称——净累积位移是多少？",
+            "en-US": "On [0, 2π], sin(x) has equal area above and below the x-axis: what is the NET signed integral?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RIEM-02",
+          "i18n_label": {
+            "zh-Hans": "用单调性（而非凹凸性 f''）去判断梯形法则是否过估，或不等宽表格错当等宽",
+            "zh-Hant-HK": "錯用單調性而非凹凸性（f'' 正負）判定梯形法則過估或低估",
+            "en-US": "Using increasing/decreasing instead of concavity to judge Trapezoidal over/underestimates, or assuming unequal table intervals have equal Δx",
+            "en-HK": "Using monotonicity instead of concavity to justify trapezoidal rule over/underestimation"
+          },
+          "wrong_example": "f is increasing => Trapezoidal Rule is an overestimate",
+          "right_example": "Left/Right depend on increasing/decreasing; Trapezoidal depends on CONCAVITY (concave up => secant sits above curve => overestimate!)",
+          "root_prereq_guid": "core.math.calc.mvt_extrema_concavity_curve_sketch",
+          "socratic_probe": {
+            "zh-Hans": "画一条向下凹（上凸，像碗）的曲线 y = x^2，连接两点的弦在曲线上方还是下方？",
+            "en-US": "Sketch a concave-up curve like y = x^2: does the straight trapezoid top lie ABOVE or BELOW the curve?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-6.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-INT-1" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-CALC-5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.calc.ftc_antiderivatives",
+      "domain": "CALC",
+      "subdomain": "integrals",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11 (选修)", "HK": "S5-S6 (M1/M2)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "不定积分（原函数 + C）与微积分基本定理 FTC（含变上限积分求导）", "summary": "掌握牛顿-莱布尼茨公式 ∫_a^b f(x)dx = F(b) - F(a) 及变上限积分求导 d/dx ∫_a^{g(x)} f(t)dt = f(g(x))·g'(x)。", "key_terms": ["不定积分", "微积分基本定理 FTC", "变上限积分求导", "常数 C"] },
+        "zh-Hant-HK": { "title": "不定積分、牛頓-萊布尼茨公式與微積分基本定理 (FTC)", "summary": "熟練求基本原函數（含積分常數 C）、運用 FTC 計算定積分及對變上限積分求導。", "key_terms": ["不定積分", "微積分基本定理", "積分常數 C"] },
+        "en-US": { "title": "Antiderivatives & Fundamental Theorem of Calculus (Parts 1 & 2)", "summary": "Evaluate indefinite integrals (+ C), definite integrals via F(b) - F(a), and derivatives of accumulation functions using FTC Part 1 + Chain Rule.", "key_terms": ["antiderivative", "Fundamental Theorem of Calculus", "accumulation function", "+ C"] },
+        "en-HK": { "title": "Indefinite Integrals & Fundamental Theorem of Calculus", "summary": "Find antiderivatives (+ C), evaluate definite integrals via F(b) - F(a), and differentiate integral-defined functions.", "key_terms": ["indefinite integral", "FTC", "constant of integration"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.riemann_sums_definite_integral", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "FTC 将定积分与微分逆运算彻底打通", "en-US": "FTC bridges Riemann-sum definite integrals with antiderivatives." } },
+        { "target_guid": "core.math.calc.chain_rule_implicit_diff", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "变上限为 g(x) 时 FTC Part 1 必须乘上界导数 g'(x)", "en-US": "Differentiating ∫_a^{g(x)} f(t)dt requires the Chain Rule factor g'(x)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FTC-01",
+          "i18n_label": {
+            "zh-Hans": "对变上限积分 d/dx ∫_2^{x^3} sin(t)dt 求导时忘记乘上限导数 3x^2",
+            "zh-Hant-HK": "對變上限積分求導時忘記乘以上限函數的導數 g'(x)",
+            "en-US": "Applying FTC Part 1 without multiplying by the Chain Rule factor g'(x) when the upper limit is g(x)",
+            "en-HK": "Omitting the Chain Rule derivative of the upper limit in FTC Part 1"
+          },
+          "wrong_example": "d/dx ∫_2^{x^3} sin(t) dt = sin(x^3)",
+          "right_example": "sin(x^3) · d/dx(x^3) = 3x^2 sin(x^3)",
+          "root_prereq_guid": "core.math.calc.chain_rule_implicit_diff",
+          "socratic_probe": {
+            "zh-Hans": "令 G(u) = ∫_2^u sin(t)dt，你要求的是复合函数 G(x^3) 的导数，链式法则外还要乘谁？",
+            "en-US": "Think of this as G(x^3) where G'(u) = sin(u): what factor does the Chain Rule demand?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FTC-02",
+          "i18n_label": {
+            "zh-Hans": "不定积分漏写 + C，或把 ∫ (1/x) dx 错套幂法则写成 x^0/0（实为 ln|x| + C）",
+            "zh-Hant-HK": "不定積分漏寫常數 C，或誤把 ∫ (1/x) dx 套用冪法則而非 ln|x| + C",
+            "en-US": "Forgetting + C on indefinite integrals, or misapplying Power Rule to x^(-1) instead of ln|x| + C",
+            "en-HK": "Omitting + C or failing to recognize ∫ (1/x) dx = ln|x| + C"
+          },
+          "wrong_example": "∫ (1/x) dx = x^0 / 0",
+          "right_example": "∫ (1/x) dx = ln|x| + C (Power Rule works for all n ≠ -1)",
+          "root_prereq_guid": "core.math.calc.derivative_rules_power_prod_quot",
+          "socratic_probe": {
+            "zh-Hans": "哪一个基本函数的导数恰好等于 1/x？",
+            "en-US": "Which elementary function differentiates to 1/x?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-6.4" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-6.7" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-INT-2" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-CALC-5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.calc.integration_u_substitution",
+      "domain": "CALC",
+      "subdomain": "integrals",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G12 / 大学先修", "HK": "S5-S6 (M1/M2 核心)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "换元积分法（u-Substitution）与定积分同步换限", "summary": "作为链式求导法则的逆运算，合理选取内层函数 u = g(x) 并配平 du = g'(x)dx；定积分换元时必须同步将上下限从 x 换为 u。", "key_terms": ["换元积分法", "u换元", "同步换限"] },
+        "zh-Hant-HK": { "title": "代換積分法（u-Substitution）與定積分換限（M1/M2）", "summary": "辨別複合被積函數中的 u 與 du 完成代換積分，計算定積分時必須同步轉換積分上下限。", "key_terms": ["代換積分法", "轉換上下限"] },
+        "en-US": { "title": "Integration by u-Substitution & Changing Definite Limits", "summary": "Reverse the Chain Rule by substituting u = g(x), du = g'(x)dx, and converting integration bounds from x-values to u-values on definite integrals.", "key_terms": ["u-substitution", "differential du", "changing limits"] },
+        "en-HK": { "title": "Integration by Substitution (M1/M2)", "summary": "Evaluate indefinite and definite integrals via substitution u = g(x), updating limits consistently.", "key_terms": ["integration by substitution", "limits of integration"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.ftc_antiderivatives", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "换元后归结为基本原函数与 FTC 求值", "en-US": "Reduces complex integrals to basic antiderivatives." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-USUB-01",
+          "i18n_label": {
+            "zh-Hans": "定积分换元后把旧的 x 上下限直接代进新变量 u 的原函数（忘换限也忘换回 x）",
+            "zh-Hant-HK": "定積分代換後未轉換上下限便把原 x 上下限直接代入 u 函數",
+            "en-US": "Plugging original x-limits directly into the u-antiderivative without changing limits or substituting back",
+            "en-HK": "Mixing x-bounds with a u-variable antiderivative"
+          },
+          "wrong_example": "∫_0^2 2x(x^2 + 1)^3 dx => [u^4/4]_0^2",
+          "right_example": "Update limits: x=0 => u=1, x=2 => u=5 => [u^4/4]_1^5 = (625 - 1)/4 = 156",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "x = 0 和 x = 2 是 x 的值还是 u = x^2 + 1 的值？把它们换成 u 分别是几？",
+            "en-US": "Are 0 and 2 values of x or values of u = x^2 + 1? Compute u(0) and u(2)."
+          }
+        },
+        {
+          "misconception_id": "M-MATH-USUB-02",
+          "i18n_label": {
+            "zh-Hans": "忘记除以常数因子（如 ∫ cos(3x) dx 错写成 sin(3x) + C 或 3 sin(3x) + C）",
+            "zh-Hant-HK": "忘記除以內層常數係數（把 ∫ cos(3x) dx 錯寫成 3 sin(3x) + C）",
+            "en-US": "Multiplying instead of dividing by the inner constant derivative (e.g., ∫ e^(4x)dx = 4e^(4x) + C)",
+            "en-HK": "Confusing differentiation (×k) and integration (÷k) on linear inner arguments"
+          },
+          "wrong_example": "∫ e^(4x) dx = 4 e^(4x) + C",
+          "right_example": "du = 4 dx => dx = (1/4)du => (1/4) e^(4x) + C (differentiate to verify!)",
+          "root_prereq_guid": "core.math.calc.chain_rule_implicit_diff",
+          "socratic_probe": {
+            "zh-Hans": "把你的答案 4e^(4x) 求导验算一下：会得到 16e^(4x) 还是 e^(4x)？",
+            "en-US": "Differentiate 4e^(4x) as a check: do you get e^(4x) or 16e^(4x)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-6.9" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-CALC-6" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-4" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-INT-3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.calc.integration_parts_partial_fractions",
+      "domain": "CALC",
+      "subdomain": "integrals",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "大学先修", "HK": "S6 (M2 核心)", "US_STD": "G12 (AP Calc BC)", "US_ACC": "G10-G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "分部积分法（LIATE 选 u）与有理分式裂项积分（BC / M2）", "summary": "逆用乘积求导法则执行 ∫ u dv = uv - ∫ v du（含列表法与循环回归），并分解真有理分式为部分分式积分。", "key_terms": ["分部积分法", "LIATE法则", "部分分式裂项"] },
+        "zh-Hant-HK": { "title": "分部積分法與部分分式積分（M2 / AP Calc BC）", "summary": "運用 ∫ u dv = uv - ∫ v du（按 LIATE 次序選 u）及部分分式拆項求高階不定與定積分。", "key_terms": ["分部積分法", "部分分式"] },
+        "en-US": { "title": "Integration by Parts & Partial Fraction Decomposition (BC)", "summary": "Apply ∫ u dv = uv - ∫ v du (LIATE & tabular method) and decompose linear-factor rational functions via partial fractions.", "key_terms": ["integration by parts", "LIATE", "partial fractions"] },
+        "en-HK": { "title": "Integration by Parts & Partial Fractions (M2 / BC)", "summary": "Apply integration by parts (including repeated/cyclic forms) and partial fraction decomposition.", "key_terms": ["integration by parts", "partial fractions"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.integration_u_substitution", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "裂项后的分式与分部积分常嵌套 u 换元", "en-US": "Both techniques build directly on u-substitution fluency." } },
+        { "target_guid": "core.math.alg.rational_expressions_add_sub", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "部分分式裂项是异分母分式通分的精确逆过程", "en-US": "Partial fractions reverses adding rational expressions over an LCD." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-IBP-01",
+          "i18n_label": {
+            "zh-Hans": "二次分部积分时忘记在减号后给整个第二轮 uv - ∫vdu 加括号导致符号错乱",
+            "zh-Hant-HK": "連續兩次分部積分時漏在減號後加括號引致正負號錯誤",
+            "en-US": "Dropping parentheses around the second round of (uv - ∫ v du) after a minus sign",
+            "en-HK": "Sign errors when applying integration by parts twice in succession"
+          },
+          "wrong_example": "uv - u2 v2 - ∫ v2 du2",
+          "right_example": "uv - [u2 v2 - ∫ v2 du2] = uv - u2 v2 + ∫ v2 du2",
+          "root_prereq_guid": "core.math.alg.distributive_property",
+          "socratic_probe": {
+            "zh-Hans": "第一轮分部积分前面有个大减号 - ∫ v du，把里面的积分再拆开时应该先套上什么？",
+            "en-US": "Wrap the entire second integration-by-parts expansion in brackets after the minus sign: what happens to the inner minus?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-IBP-02",
+          "i18n_label": {
+            "zh-Hans": "对假有理分式（分子次数 ≥ 分母次数）未先做多项式长除法就直接强行裂项",
+            "zh-Hant-HK": "對分子次數大於或等於分母次數的假分式未先作長除法便直接拆部分分式",
+            "en-US": "Attempting partial fraction decomposition on an improper rational function without polynomial long division first",
+            "en-HK": "Skipping long division when degree(numerator) ≥ degree(denominator)"
+          },
+          "wrong_example": "x^2 / (x^2 - 1) = A/(x-1) + B/(x+1)",
+          "right_example": "Divide first: x^2/(x^2 - 1) = 1 + 1/(x^2 - 1) = 1 + (1/2)/(x-1) - (1/2)/(x+1)",
+          "root_prereq_guid": "core.math.alg.polynomial_long_synthetic_division",
+          "socratic_probe": {
+            "zh-Hans": "比较 x^2 / (x^2 - 1) 分子和分母的次数：是真分式吗？拆项前必须先做什么？",
+            "en-US": "Compare the degree of numerator vs denominator in x^2/(x^2 - 1): must you perform long division first?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-6.11" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-6.12" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.calc.integral_area_volume_revolution",
+      "domain": "CALC",
+      "subdomain": "integral_apps",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G12", "HK": "S6 (M2 核心)", "US_STD": "G12 (AP Calc AB)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "定积分求曲线围成面积、已知截面体积与旋转体体积（盘法/垫圈法）", "summary": "用 ∫(上-下)dx 或 ∫(右-左)dy 求面积，用 π∫(R^2 - r^2)dx 求绕任意轴旋转体体积及已知垂直截面立体体积。", "key_terms": ["曲边面积", "旋转体体积", "圆盘法与垫圈法", "已知截面体积"] },
+        "zh-Hant-HK": { "title": "定積分求面積與旋轉體體積（M2 核心）", "summary": "運用上下／左右函數差求封閉區域面積，及圓盤法／墊圈法 π∫(R^2 - r^2)dx 求繞軸旋轉體體積。", "key_terms": ["旋轉體體積", "圓盤法", "墊圈法"] },
+        "en-US": { "title": "Area Between Curves, Cross-Sections & Volumes of Revolution (Disk/Washer)", "summary": "Compute areas via ∫(top - bottom)dx or ∫(right - left)dy, volumes with known cross-sections, and revolution volumes π∫(R^2 - r^2)dx around any axis.", "key_terms": ["area between curves", "disk method", "washer method", "cross-section volume"] },
+        "en-HK": { "title": "Plane Areas & Volumes of Solids of Revolution (M2)", "summary": "Find enclosed areas and volumes of revolution using disk and washer integration methods.", "key_terms": ["solid of revolution", "washer method", "disk method"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.ftc_antiderivatives", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "面积与体积积分公式最终用 FTC 求值", "en-US": "Evaluates area and volume integrals via FTC." } },
+        { "target_guid": "core.math.geo.circle_circumference_area", "strength": "hard", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "垫圈截面面积为大圆减同心小圆 π(R^2 - r^2)", "en-US": "Washer slice area is annulus area π(R^2 - r^2)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-VOLREV-01",
+          "i18n_label": {
+            "zh-Hans": "垫圈法体积错写成 π∫(R - r)^2 dx 而非 π∫(R^2 - r^2) dx",
+            "zh-Hant-HK": "墊圈法體積錯寫為 π∫(R - r)^2 dx 而非 π∫(R^2 - r^2) dx",
+            "en-US": "Writing washer volume as π∫(R - r)^2 dx instead of π∫(R^2 - r^2) dx",
+            "en-HK": "Confusing (R - r)^2 with (R^2 - r^2) in washer-method volume integrals"
+          },
+          "wrong_example": "V = π ∫ (f(x) - g(x))^2 dx",
+          "right_example": "Outer disk minus inner hole => V = π ∫ ( [R(x)]^2 - [r(x)]^2 ) dx",
+          "root_prereq_guid": "core.math.geo.circle_circumference_area",
+          "socratic_probe": {
+            "zh-Hans": "垫圈截面是外圆面积减去内圆孔面积：πR^2 - πr^2 提公因式 π 后是 π(R^2 - r^2) 还是 π(R - r)^2？",
+            "en-US": "A washer is an outer disk minus an inner hole: factor π out of πR^2 - πr^2."
+          }
+        },
+        {
+          "misconception_id": "M-MATH-VOLREV-02",
+          "i18n_label": {
+            "zh-Hans": "绕非坐标轴（如 y = -2 或 y = 5）旋转时忘记用 |y_curve - y_axis| 调整外半径 R 与内半径 r",
+            "zh-Hant-HK": "繞非坐標軸旋轉時忘記以與旋轉軸之距離修正半徑 R 與 r",
+            "en-US": "Using f(x) directly as radius when revolving around a shifted axis like y = -2 or y = 5",
+            "en-HK": "Forgetting to shift radii relative to an off-axis line of revolution"
+          },
+          "wrong_example": "Revolving y = x^2 (above y = -2) around y = -2 with R = x^2",
+          "right_example": "Distance from curve to axis y = -2 is R = x^2 - (-2) = x^2 + 2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "画一条从曲线点 (x, f(x)) 垂直连到旋转轴 y = -2 的半径线段，它有多长？",
+            "en-US": "Draw the radius from the curve y = f(x) down to the axis y = -2: what is top minus bottom?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-8.4" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-8.11" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-CALC-5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.calc.differential_equations_slope_fields",
+      "domain": "CALC",
+      "subdomain": "differential_equations",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "大学先修", "HK": "S6 (M1 拓展)", "US_STD": "G12 (AP Calc AB/BC)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "常微分方程、斜率场、分离变量法与欧拉法（含逻辑斯蒂增长）", "summary": "通过斜率场定性追踪解曲线，用分离变量法（dy/y = k dx）求解特解并利用欧拉折线法步进数值近似（BC）。", "key_terms": ["分离变量法", "斜率场", "欧拉法", "逻辑斯蒂模型"] },
+        "zh-Hant-HK": { "title": "微分方程、斜率場、分離變數法與歐拉法", "summary": "解讀斜率場、運用分離變數法求初值特解，以及應用歐拉法與邏輯斯蒂增長模型。", "key_terms": ["分離變數法", "斜率場", "歐拉法"] },
+        "en-US": { "title": "Separable Differential Equations, Slope Fields, Euler's Method & Logistic", "summary": "Sketch and match slope fields, solve initial-value separable ODEs (separating variables FIRST), and approximate with Euler's method and logistic models (BC).", "key_terms": ["separable ODE", "slope field", "Euler's method", "logistic growth"] },
+        "en-HK": { "title": "Separable Differential Equations & Slope Fields", "summary": "Solve separable first-order ODEs with initial conditions and interpret slope fields and logistic carrying capacity.", "key_terms": ["separable ODE", "slope field", "carrying capacity"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.integration_u_substitution", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "分离变量后需对两边分别积分并定常数 C", "en-US": "Solving separable ODEs integrates both sides and solves for C." } },
+        { "target_guid": "core.math.alg.exp_log_equations", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "ln|y| = kx + C 需用指数化简解出显式 y(x)", "en-US": "Exponentiating ln|y| = kx + C produces explicit solutions y = A e^(kx)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ODE-01",
+          "i18n_label": {
+            "zh-Hans": "把 e^(kx + C) 错写成 e^(kx) + C（应为 e^C · e^(kx) = A e^(kx)），或未分离变量直接积分",
+            "zh-Hant-HK": "把指數 e^(kx + C) 錯寫成 e^(kx) + C 而非乘性常數 A e^(kx)",
+            "en-US": "Rewriting e^(kx + C) as e^(kx) + C instead of C_0·e^(kx), or integrating dy/dx = 2y as y = y^2 + C",
+            "en-HK": "Turning the additive constant C inside an exponent into an additive term outside"
+          },
+          "wrong_example": "ln|y| = 2x + C => y = e^(2x) + C",
+          "right_example": "y = ±e^C · e^(2x) = A e^(2x) (multiplicative constant A!)",
+          "root_prereq_guid": "core.math.alg.integer_exponent_laws",
+          "socratic_probe": {
+            "zh-Hans": "由同底数幂法则，e^(2x + C) 等于 e^(2x) 加 e^C 还是 e^(2x) 乘 e^C？",
+            "en-US": "By exponent rules, does e^(2x + C) equal e^(2x) + e^C or e^(2x) · e^C?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ODE-02",
+          "i18n_label": {
+            "zh-Hans": "在初始条件给定负 y 值（如 y(0) = -3）时开绝对值 ln|y| 漏取负分支",
+            "zh-Hant-HK": "初值 y(0) < 0 時去絕對值 |y| 忘記選取負分支",
+            "en-US": "Dropping absolute value bars on |y| as +y even when the initial condition has y0 < 0",
+            "en-HK": "Ignoring the negative sign branch of |y| for negative initial values"
+          },
+          "wrong_example": "y(0) = -3, |y| = 3e^x => y = 3e^x",
+          "right_example": "Since y(0) = -3 < 0, choose the negative branch: y = -3e^x",
+          "root_prereq_guid": "core.math.alg.absolute_value_equations",
+          "socratic_probe": {
+            "zh-Hans": "把 x = 0 代入你的特解 y = 3e^x，它等于初始条件 -3 吗？",
+            "en-US": "Plug x = 0 into y = 3e^x: does it match the initial condition y(0) = -3?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-7.6" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-7.9" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-CALC-6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.calc.improper_integrals_series_convergence",
+      "domain": "CALC",
+      "subdomain": "series_bc",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 35,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "大学先修", "HK": "大学先修", "US_STD": "G12 (AP Calc BC)", "US_ACC": "G10-G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "反常积分与无穷级数敛散判别全集（nth-Term / p-级数 / 比较 / 交错 / 比值）", "summary": "用极限严谨处理无穷限/瑕点反常积分，并系统选择发散检验、几何/p-级数、极限比较、交错级数与比值判别法判定绝对/条件收敛。", "key_terms": ["反常积分", "无穷级数收敛", "比值判别法", "绝对与条件收敛"] },
+        "zh-Hant-HK": { "title": "瑕積分與無窮級數收斂判別法（AP Calc BC）", "summary": "以極限計算瑕積分，系統運用發散檢驗、p-級數、比較判別、交錯級數與比值判別法判斷收斂性。", "key_terms": ["瑕積分", "級數收斂", "比值判別法", "條件收斂"] },
+        "en-US": { "title": "Improper Integrals & Infinite Series Convergence Tests (BC)", "summary": "Evaluate improper integrals via limits and select optimal convergence tests (nth-Term Divergence, Geometric, p-Series, Integral, Comparison, AST, Ratio Test).", "key_terms": ["improper integral", "p-series", "Ratio Test", "Alternating Series Test", "absolute vs conditional convergence"] },
+        "en-HK": { "title": "Improper Integrals & Series Convergence Tests (AP Calc BC)", "summary": "Evaluate improper integrals rigorously via limits and test infinite series for absolute or conditional convergence.", "key_terms": ["improper integral", "convergence test", "Ratio Test"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.limits_infinity_lhopital", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "反常积分与比值/极限比较判别法全部落脚到无穷极限", "en-US": "Improper integrals and limit/ratio tests evaluate limits at infinity." } },
+        { "target_guid": "core.math.alg.arithmetic_geometric_sequences", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "几何级数 |r| < 1 是最核心收敛标尺", "en-US": "Geometric series |r| < 1 anchors comparison and ratio tests." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SERIES-01",
+          "i18n_label": {
+            "zh-Hans": "把通项趋零 lim a_n = 0 误当作级数收敛的充分条件（忽略调和级数 Σ 1/n 发散经典反例！）",
+            "zh-Hant-HK": "誤以為 lim a_n = 0 即足以證明級數收斂（忽略調和級數 Σ 1/n 發散）",
+            "en-US": "Using nth-Term Test to prove convergence: thinking lim a_n = 0 implies Σ a_n converges (Harmonic Series counterexample!)",
+            "en-HK": "Misusing the divergence test as a convergence test"
+          },
+          "wrong_example": "lim_{n→∞} (1/n) = 0 => therefore Σ (1/n) converges",
+          "right_example": "nth-Term Test can ONLY prove DIVERGENCE (when lim ≠ 0). Σ(1/n) has lim = 0 yet DIVERGES (p = 1 ≤ 1)!",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "调和级数 1 + 1/2 + 1/3 + 1/4 + ... 的通项 1/n 趋于 0 吗？但它的级数和收敛还是发散？",
+            "en-US": "Does 1/n → 0 for the Harmonic Series Σ(1/n)? Yet does Σ(1/n) converge or diverge?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SERIES-02",
+          "i18n_label": {
+            "zh-Hans": "反常积分遇到内部垂直渐近线（如 ∫_{-1}^1 (1/x^2) dx）时未拆分瑕点直接盲用 FTC 得出负数",
+            "zh-Hant-HK": "被積函數在區間內部有垂直漸近線時未拆點取極限而直接套 FTC 得出謬誤",
+            "en-US": "Applying FTC blindly across an interior vertical asymptote (computing ∫_{-1}^1 1/x^2 dx = -2 instead of diverging!)",
+            "en-HK": "Ignoring an interior discontinuity in an improper definite integral"
+          },
+          "wrong_example": "∫_{-1}^1 (1/x^2) dx = [-1/x]_{-1}^1 = -1 - 1 = -2",
+          "right_example": "1/x^2 > 0 everywhere so integral cannot be -2! Split at x = 0 => limit diverges to +∞",
+          "root_prereq_guid": "core.math.calc.continuity_ivt",
+          "socratic_probe": {
+            "zh-Hans": "1/x^2 永远是正数，正函数下方围成的面积怎么可能是 -2？它在 [-1, 1] 内部哪里断开了？",
+            "en-US": "Since 1/x^2 is ALWAYS positive, how could its integral be -2? Where is it undefined in [-1, 1]?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-6.13" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-10.8" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.calc.taylor_maclaurin_series",
+      "domain": "CALC",
+      "subdomain": "series_bc",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 35,
+      "bloom_level": "create",
+      "typical_grade_span": { "CN": "大学先修", "HK": "大学先修", "US_STD": "G12 (AP Calc BC)", "US_ACC": "G10-G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "泰勒/麦克劳林级数展开、收敛区间与拉格朗日余项误差界", "summary": "构造 Σ f^(n)(a)/n!·(x-a)^n，熟记 e^x、sin x、cos x、1/(1-x) 展开及代入/逐项微积分技巧，并用比值法+端点检求收敛区间及误差界。", "key_terms": ["泰勒级数", "麦克劳林级数", "收敛半径与区间", "拉格朗日余项"] },
+        "zh-Hant-HK": { "title": "泰勒／麥克勞林級數、收斂區間與誤差界（AP Calc BC）", "summary": "構造泰勒多項式與冪級數，熟用基本展開式作代換及逐項微積分，並檢驗端點求收斂區間與誤差上界。", "key_terms": ["泰勒級數", "麥克勞林級數", "收斂區間", "拉格朗日誤差"] },
+        "en-US": { "title": "Taylor & Maclaurin Series, Interval of Convergence & Lagrange Error Bound (BC)", "summary": "Build Taylor polynomials/series, manipulate core Maclaurin series (e^x, sin x, cos x, 1/(1-x)), find intervals of convergence (testing endpoints!), and bound error via Alternating & Lagrange bounds.", "key_terms": ["Taylor series", "Maclaurin series", "interval of convergence", "Lagrange error bound"] },
+        "en-HK": { "title": "Taylor & Maclaurin Series, Radius of Convergence & Error Bounds (BC)", "summary": "Construct and manipulate Taylor/Maclaurin power series, test convergence endpoints, and compute Lagrange error bounds.", "key_terms": ["Taylor series", "radius of convergence", "Lagrange error bound"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.calc.improper_integrals_series_convergence", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "求幂级数收敛区间需用比值判别法加两端点专项敛散测试", "en-US": "Radius and endpoints of convergence rely directly on Ratio Test + endpoint series tests." } },
+        { "target_guid": "core.math.calc.derivative_rules_power_prod_quot", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "泰勒系数依赖高阶导数 f^(n)(a)", "en-US": "Taylor coefficients require higher-order derivatives f^(n)(a)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TAYLOR-01",
+          "i18n_label": {
+            "zh-Hans": "求幂级数收敛区间时用完比值法得出 |x - a| < R 后忘记分别单独检验左右两个端点！",
+            "zh-Hant-HK": "用比值判別法得開區間後忘記分別把兩個端點代回測試收斂性",
+            "en-US": "Reporting the open interval (a - R, a + R) from Ratio Test without testing the two endpoints x = a ± R",
+            "en-HK": "Forgetting endpoint convergence checks when finding interval of convergence"
+          },
+          "wrong_example": "Ratio test on Σ x^n / n gives |x| < 1 => interval is (-1, 1)",
+          "right_example": "Test x = -1 (Alternating Harmonic: CONVERGES) and x = 1 (Harmonic: DIVERGES) => interval is [-1, 1)",
+          "root_prereq_guid": "core.math.calc.improper_integrals_series_convergence",
+          "socratic_probe": {
+            "zh-Hans": "比值判别法在极限 L = 1（即端点 x = ±1）时是没有结论的——把 x = -1 和 x = 1 代回原级数分别是什么级数？",
+            "en-US": "The Ratio Test is inconclusive when L = 1 (the endpoints): plug x = -1 and x = 1 directly into Σ x^n/n."
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TAYLOR-02",
+          "i18n_label": {
+            "zh-Hans": "泰勒展开系数漏除阶乘 n!，或把中心点 a 处的 f^(n)(a) 错写成含变量函数 f^(n)(x)",
+            "zh-Hant-HK": "泰勒展開漏除階乘 n!，或把係數常數 f^(n)(a) 錯留成變數 f^(n)(x)",
+            "en-US": "Forgetting 1/n! in Taylor coefficients, or leaving f^(n)(x) instead of evaluating at center a",
+            "en-HK": "Omitting n! or leaving x inside Taylor polynomial coefficients"
+          },
+          "wrong_example": "T_2(x) = f(a) + f'(a)(x - a) + f''(a)(x - a)^2",
+          "right_example": "Must divide by n!: T_2(x) = f(a) + f'(a)(x - a) + [f''(a)/2!](x - a)^2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "对 (x - a)^2 连续求两次导会掉出一个因子 2!，为了使 T_2''(a) 恰好等于 f''(a)，系数分母应除什么？",
+            "en-US": "Differentiating (x - a)^2 twice brings down a factor of 2! — what must we divide by so T_2''(a) = f''(a)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-10.11" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-10.14" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    }
+  ]
+}

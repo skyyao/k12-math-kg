@@ -1,0 +1,1603 @@
+{
+  "$schema": "../../kg-schema/schemas/diagnostic_item.schema.json",
+  "bank_id": "wave1_m06_m07_geo_alg2_probes",
+  "version": "0.2.0",
+  "items": [
+    {
+      "item_id": "ITEM-MATH-GALG2-001",
+      "concept_guid": "core.math.geo.angle_relationships",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "两条直线相交形成一对对顶角 ∠1 = (3x - 10)° 与 ∠2 = (x + 30)°。求 ∠1 的补角的度数。",
+        "zh-Hant-HK": "兩條直線相交形成一對對頂角 ∠1 = (3x - 10)° 與 ∠2 = (x + 30)°。求 ∠1 的補角度數。",
+        "en-US": "Two straight lines intersect to form a pair of vertical angles ∠1 = (3x - 10)° and ∠2 = (x + 30)°. What is the measure of the supplement of ∠1?",
+        "en-HK": "Two straight lines intersect to form a pair of vertically opposite angles ∠1 = (3x - 10)° and ∠2 = (x + 30)°. Find the supplement of ∠1."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "40°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "你先正确求出 ∠1 = 50°，但 90° - 50° = 40° 是余角而非补角！补角应满足两角之和为 180°。",
+            "en-US": "You correctly found ∠1 = 50°, but 90° - 50° = 40° is the complement, not the supplement! Supplementary angles sum to 180°."
+          }
+        },
+        {
+          "key": "B",
+          "content": "130°",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！对顶角相等得 3x - 10 = x + 30 => x = 20，故 ∠1 = 50°，其补角为 180° - 50° = 130°。",
+            "en-US": "Correct! Vertical angles are equal, so 3x - 10 = x + 30 => x = 20 and ∠1 = 50°. Its supplement is 180° - 50° = 130°."
+          }
+        },
+        {
+          "key": "C",
+          "content": "70°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ANG-02",
+          "targeted_feedback": {
+            "zh-Hans": "对顶角是相等的，而不是相加等于 180°！你误列 (3x - 10) + (x + 30) = 180 得 x = 40、∠1 = 110°，导致补角错算成 70°。",
+            "en-US": "Vertical angles are congruent, not supplementary! Setting (3x - 10) + (x + 30) = 180 gave x = 40 and ∠1 = 110°, leading to 70°."
+          }
+        },
+        {
+          "key": "D",
+          "content": "50°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PAR-01",
+          "targeted_feedback": {
+            "zh-Hans": "50° 是 ∠1 本身的度数；互补的两个角之和为 180°，而不是相等，还需用 180° - 50° 求补角。",
+            "en-US": "50° is ∠1 itself; supplementary angles sum to 180° rather than being equal, so subtract 50° from 180°."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "130^\\circ",
+      "variant_generator_hint": "sympy: solve(a*x + b - (c*x + d)) for integer x with acute angle A, return 180 - A; ensure (a+c)*x + (b+d) = 180 also yields integer x"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-002",
+      "concept_guid": "core.math.geo.parallel_lines_transversals",
+      "difficulty_irt": 0.0,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "直线 l 与 m 被截线 t 所截，形成一对同旁内角，度数分别为 (4x - 20)° 与 (2x + 20)°。下列关于判定 l ∥ m 的说法正确的是？",
+        "zh-Hant-HK": "直線 l 與 m 被截線 t 所截，形成一對同旁內角，度數分別為 (4x - 20)° 及 (2x + 20)°。下列關於判定 l ∥ m 的陳述何者正確？",
+        "en-US": "Lines l and m are cut by a transversal t, forming a pair of same-side (consecutive) interior angles measuring (4x - 20)° and (2x + 20)°. Which statement correctly determines when l ∥ m?",
+        "en-HK": "Lines l and m are cut by a transversal t, forming a pair of interior angles on the same side measuring (4x - 20)° and (2x + 20)°. Which statement correctly determines when l ∥ m?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "l ∥ m when x = 20 (since same-side interior angles must be equal)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PAR-01",
+          "targeted_feedback": {
+            "zh-Hans": "同旁内角判定平行要求两角互补（和为 180°），而非相等！当 x = 20 时两角均为 60°，和仅 120° ≠ 180°。",
+            "en-US": "Consecutive interior angles prove parallelism when they are supplementary (sum to 180°), not equal! At x = 20 both angles are 60°, summing to 120° ≠ 180°."
+          }
+        },
+        {
+          "key": "B",
+          "content": "l ∥ m when x = 15 (since same-side interior angles must sum to 90°)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "混淆了互余（90°）与互补（180°）！同旁内角互补之和应为 180°，而非 90°。",
+            "en-US": "You used complementary (90°) instead of supplementary (180°). Same-side interior angles must sum to 180° for l ∥ m."
+          }
+        },
+        {
+          "key": "C",
+          "content": "l ∥ m when x = 30 (since same-side interior angles must sum to 180°)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 (4x - 20) + (2x + 20) = 180 得 6x = 180 => x = 30（两角为 100° 与 80°），同旁内角互补故 l ∥ m。",
+            "en-US": "Correct! (4x - 20) + (2x + 20) = 180 gives 6x = 180 => x = 30 (angles 100° and 80°), proving l ∥ m by the converse."
+          }
+        },
+        {
+          "key": "D",
+          "content": "l ∥ m holds automatically for every x > 5 because a transversal forms same-side interior angles",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PAR-02",
+          "targeted_feedback": {
+            "zh-Hans": "任意两直线被截线所截都会形成位置上的同旁内角，但只有当它们恰好互补（和为 180°）时才能推出 l ∥ m！",
+            "en-US": "Any two lines cut by a transversal form same-side interior angles by position, but parallelism holds ONLY when their sum equals 180°."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = 30",
+      "variant_generator_hint": "sympy: choose (a*x - b) + (c*x + b) = 180 where (a + c) divides both 180 and 90, and a*x - b = c*x + b gives a distinct positive integer x"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-003",
+      "concept_guid": "core.math.geo.triangle_angle_sum_exterior",
+      "difficulty_irt": -0.4,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在 △ABC 中，∠A = 42°，∠B = 68°。延长边 BC 过点 C 至点 D 形成三角形的外角 ∠ACD，求 ∠ACD 的度数。",
+        "zh-Hant-HK": "於 △ABC 中，∠A = 42°，∠B = 68°。延長邊 BC 過點 C 至點 D 形成外角 ∠ACD，求 ∠ACD。",
+        "en-US": "In △ABC, ∠A = 42° and ∠B = 68°. Side BC is extended past C to point D to form the exterior angle ∠ACD. What is the measure of ∠ACD?",
+        "en-HK": "In △ABC, ∠A = 42° and ∠B = 68°. Side BC is produced past C to D to form the exterior angle ∠ACD. Find ∠ACD."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "110°",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由三角形外角定理，∠ACD = ∠A + ∠B = 42° + 68° = 110°（也可先求 ∠ACB = 70°，再算 180° - 70° = 110°）。",
+            "en-US": "Correct! By the Exterior Angle Theorem, ∠ACD = ∠A + ∠B = 42° + 68° = 110° (equivalently 180° - 70° = 110°)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "112°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "你错把相邻内角 ∠ACB = 70° 与 ∠A = 42° 相加得 112°！外角应等于两个不相邻内角（∠A 与 ∠B）之和。",
+            "en-US": "You added the adjacent interior angle ∠ACB = 70° with ∠A = 42° to get 112°. The exterior angle equals the sum of the two REMOTE interior angles ∠A + ∠B."
+          }
+        },
+        {
+          "key": "C",
+          "content": "70°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIANG-02",
+          "targeted_feedback": {
+            "zh-Hans": "70° 是内角 ∠ACB（及其对顶角）的度数；外角 ∠ACD 仅由一条边 AC 与邻边 BC 的延长线构成，与 ∠ACB 互为邻补角，应为 180° - 70° = 110°。",
+            "en-US": "70° is the interior angle ∠ACB (and its vertical angle when both sides are extended). The exterior angle ∠ACD is supplementary to ∠ACB: 180° - 70° = 110°."
+          }
+        },
+        {
+          "key": "D",
+          "content": "20°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "∠ACD 与 ∠ACB = 70° 构成平角（180°）而非直角（90°），不能用 90° - 70° = 20°。",
+            "en-US": "∠ACD and ∠ACB = 70° form a linear pair (180°), not complementary angles (90°), so compute 180° - 70°, not 90° - 70°."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "110^\\circ",
+      "variant_generator_hint": "Choose acute ∠A, ∠B with ∠A ≠ ∠B, ∠C = 180 - A - B < 90 and ∠C ≠ ∠B so A+B, C+A, C, and 90-C are all distinct"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-004",
+      "concept_guid": "core.math.geo.triangle_inequality_properties",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个等腰三角形有两条边的长度分别为 4 cm 和 8 cm，该三角形的周长是多少？",
+        "zh-Hant-HK": "一個等腰三角形有兩條邊的長度分別為 4 cm 及 8 cm，求該三角形的周界。",
+        "en-US": "An isosceles triangle has two sides of lengths 4 cm and 8 cm. What is the perimeter of the triangle?",
+        "en-HK": "An isosceles triangle has two sides of lengths 4 cm and 8 cm. Find the perimeter of the triangle."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "16 cm or 20 cm",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIINEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "分类讨论时别忘了用三角形不等式验边！(4, 4, 8) 满足 4 + 4 = 8，并非严格大于 8，不能构成三角形，必须舍去 16 cm。",
+            "en-US": "Always check every isosceles case against the Triangle Inequality! The triplet (4, 4, 8) fails because 4 + 4 = 8 is NOT strictly greater than 8, so 16 cm must be rejected."
+          }
+        },
+        {
+          "key": "B",
+          "content": "16 cm only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIINEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "三角形两边之和必须严格大于（>）第三边，不能等于！边长 (4, 4, 8) 中 4 + 4 = 8 会压扁成一条线段，只有 (4, 8, 8) 有效。",
+            "en-US": "The Triangle Inequality requires strictly > (not ≥). Sides (4, 4, 8) satisfy 4 + 4 = 8 and collapse into a flat segment; only (4, 8, 8) forms a triangle."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(12 + 4√5) cm",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PYTH-02",
+          "targeted_feedback": {
+            "zh-Hans": "题目并未给出这是直角三角形，不能套用勾股定理算第三边 √(4^2 + 8^2) = 4√5；而且这样三条边互不相等，也不再是等腰三角形。",
+            "en-US": "This triangle is not given as a right triangle, so a^2 + b^2 = c^2 does not apply—and a third side of 4√5 would not even make it isosceles."
+          }
+        },
+        {
+          "key": "D",
+          "content": "20 cm only",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！两种候选三边为 (4, 4, 8) 与 (4, 8, 8)；因 4 + 4 = 8 不满足严格大于第三边，仅 (4, 8, 8) 成立，周长为 4 + 8 + 8 = 20 cm。",
+            "en-US": "Correct! Testing (4, 4, 8) vs (4, 8, 8): 4 + 4 = 8 fails the strict Triangle Inequality, leaving only (4, 8, 8) with perimeter 20 cm."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "20\\text{ cm}",
+      "variant_generator_hint": "Choose isosceles side lengths a and 2a (a in [3..9]) so (a, a, 2a) hits exact equality a + a = 2a and only (a, 2a, 2a) with perimeter 5a is valid"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-005",
+      "concept_guid": "core.math.geo.triangle_congruence_criteria",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在 △PQR 与 △XYZ 中，已知 PQ = YZ，QR = ZX，且 ∠Q = ∠Z = 65°。下列全等写法与判定依据均正确的是？",
+        "zh-Hant-HK": "於 △PQR 與 △XYZ 中，已知 PQ = YZ，QR = ZX，且 ∠Q = ∠Z = 65°。下列全等三角形記法及判定條件均正確的是？",
+        "en-US": "In △PQR and △XYZ, it is given that PQ = YZ, QR = ZX, and ∠Q = ∠Z = 65°. Which congruence statement and criterion are both valid?",
+        "en-HK": "In △PQR and △XYZ, it is given that PQ = YZ, QR = ZX, and ∠Q = ∠Z = 65°. Which congruence statement and reason are both correct?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "△PQR ≅ △XYZ by SAS",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONG-02",
+          "targeted_feedback": {
+            "zh-Hans": "SAS 判定是对的，但对应顶点顺序写错了！由 ∠Q = ∠Z、PQ = YZ、QR = ZX 可知 P↔Y、Q↔Z、R↔X，应写作 △PQR ≅ △YZX。",
+            "en-US": "SAS is right, but the vertex order is mismatched! Since Q ↔ Z, PQ = YZ (P ↔ Y), and QR = ZX (R ↔ X), write △PQR ≅ △YZX."
+          }
+        },
+        {
+          "key": "B",
+          "content": "△PQR ≅ △YZX by SSA",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONG-01",
+          "targeted_feedback": {
+            "zh-Hans": "SSA 不是有效的全等判定定理！本题中 ∠Q 恰好夹在已知边 PQ 与 QR 之间，∠Z 夹在 YZ 与 ZX 之间，因此依据是 SAS。",
+            "en-US": "SSA is NOT a valid congruence criterion! Here ∠Q is included between PQ and QR (and ∠Z between YZ and ZX), so the valid reason is SAS."
+          }
+        },
+        {
+          "key": "C",
+          "content": "△PQR ≅ △YZX by SAS",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！∠Q 与 ∠Z 分别是两组等边的夹角，满足 SAS，且对应顶点严格对齐为 P↔Y、Q↔Z、R↔X，故 △PQR ≅ △YZX。",
+            "en-US": "Correct! ∠Q and ∠Z are the included angles between the congruent sides (SAS), and matching vertices P↔Y, Q↔Z, R↔X gives △PQR ≅ △YZX."
+          }
+        },
+        {
+          "key": "D",
+          "content": "△PQR ≅ △YZX by CPCTC",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROOF-02",
+          "targeted_feedback": {
+            "zh-Hans": "CPCTC（全等三角形对应边角相等）只能在证明三角形全等之后使用，不能用来证明两个三角形全等本身！",
+            "en-US": "CPCTC can only be cited AFTER triangle congruence is established—it cannot be used as the criterion to prove two triangles congruent."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\triangle PQR \\cong \\triangle YZX\\text{ (SAS)}",
+      "variant_generator_hint": "Permute vertex labels of the second triangle non-trivially while keeping the given equal angle strictly included between the two given equal sides"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-006",
+      "concept_guid": "core.math.geo.two_column_geometric_proofs",
+      "difficulty_irt": 0.8,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在四边形 ABCD 中连接对角线 AC。已知：AB = CD，BC = DA。求证：∠B = ∠D。下列两栏证明思路中逻辑严密且无漏洞的是？",
+        "zh-Hant-HK": "於四邊形 ABCD 中連接對角線 AC。已知：AB = CD 及 BC = DA。求證：∠B = ∠D。下列演繹證明步驟中邏輯完全嚴密的是？",
+        "en-US": "In quadrilateral ABCD, diagonal AC is drawn. Given: AB = CD and BC = DA. Prove: ∠B = ∠D. Which two-column proof plan is logically valid?",
+        "en-HK": "In quadrilateral ABCD, diagonal AC is drawn. Given: AB = CD and BC = DA. Prove: ∠B = ∠D. Which deductive proof plan is logically valid?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "State AC = CA (Reflexive / common side), prove △ABC ≅ △CDA by SSS, then conclude ∠B = ∠D by CPCTC",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由已知 AB = CD、BC = DA 加上公共边 AC = CA，用 SSS 证得 △ABC ≅ △CDA，最后由 CPCTC 推出 ∠B = ∠D。",
+            "en-US": "Correct! Combining the Given sides with the common side AC = CA proves △ABC ≅ △CDA by SSS, and CPCTC then yields ∠B = ∠D."
+          }
+        },
+        {
+          "key": "B",
+          "content": "State ∠B = ∠D by CPCTC first, then use AB = CD and BC = DA to prove △ABC ≅ △CDA by SAS",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROOF-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能在证明三角形全等之前就使用 CPCTC！而且这也把待证结论 ∠B = ∠D 提前当已知用了。",
+            "en-US": "You cannot cite CPCTC before proving the triangles congruent—doing so also assumes the very statement you are trying to prove."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Claim ∠BAC = ∠DCA as alternate interior angles (without proving AB ∥ CD), then prove △ABC ≅ △CDA by SAS",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PAR-02",
+          "targeted_feedback": {
+            "zh-Hans": "题目并未给出 AB ∥ CD，在未证明平行前不能断言内错角 ∠BAC = ∠DCA 相等！应利用公共边 AC 走 SSS。",
+            "en-US": "AB ∥ CD is NOT given, so you cannot assume alternate interior angles ∠BAC and ∠DCA are equal. Use the common side AC for SSS instead."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Observe from the diagram that ∠B and ∠D both appear to be 90°, so ∠B = ∠D",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROOF-01",
+          "targeted_feedback": {
+            "zh-Hans": "演绎证明严禁仅凭图形外观假设未给出的直角或相等条件，必须严格依据已知条件和定理逐步推导。",
+            "en-US": "Deductive proofs never assume unstated right angles or congruences from a sketch's appearance; every step must follow from Given facts and theorems."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{SSS} \\Rightarrow \\text{CPCTC}",
+      "variant_generator_hint": "Vary quadrilateral/kite congruence proof templates requiring Reflexive/Vertical-angle bridge before SSS/SAS and CPCTC"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-007",
+      "concept_guid": "core.math.geo.quadrilateral_properties",
+      "difficulty_irt": 0.5,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "下列关于平面四边形性质与判定的命题中，一定成立的是？",
+        "zh-Hant-HK": "下列關於四邊形性質與判定條件的命題中，何者必定正確？",
+        "en-US": "Which of the following statements about quadrilaterals is ALWAYS true?",
+        "en-HK": "Which of the following statements about quadrilaterals is ALWAYS true?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "The diagonals of every rectangle are perpendicular and bisect its 90° corner angles",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QUADGEO-01",
+          "targeted_feedback": {
+            "zh-Hans": "对角线互相垂直且平分内角是菱形和正方形的性质，非正方形的矩形（如 2 × 10）的对角线既不垂直也不平分直角！",
+            "en-US": "Perpendicular angle-bisecting diagonals belong to rhombi and squares—in a non-square rectangle (like 2 × 10), the diagonals are neither perpendicular nor angle bisectors."
+          }
+        },
+        {
+          "key": "B",
+          "content": "If AB ∥ CD and AD = BC in quadrilateral ABCD, then ABCD must be a parallelogram",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QUADGEO-02",
+          "targeted_feedback": {
+            "zh-Hans": "一组对边平行、另一组对边相等存在反例——等腰梯形！必须同一组对边既平行又相等才能判定平行四边形。",
+            "en-US": "One pair parallel and the OTHER pair equal has a counterexample: an isosceles trapezoid! The SAME pair of opposite sides must be both parallel and congruent."
+          }
+        },
+        {
+          "key": "C",
+          "content": "In every parallelogram, any two consecutive interior angles are equal",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PAR-01",
+          "targeted_feedback": {
+            "zh-Hans": "平行四边形的邻角是同旁内角，它们互补（和为 180°），只有在矩形中才会相等（各 90°）。",
+            "en-US": "Consecutive interior angles of a parallelogram are supplementary (sum to 180°), not equal—except when the parallelogram is a rectangle."
+          }
+        },
+        {
+          "key": "D",
+          "content": "If AB ∥ CD and AB = CD in quadrilateral ABCD, then ABCD must be a parallelogram",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！同一组对边平行且相等（AB ∥ CD 且 AB = CD）可借由对角线与 SAS 全等推出另一组对边也平行相等，必为平行四边形。",
+            "en-US": "Correct! Having the SAME pair of opposite sides both parallel and congruent guarantees a parallelogram (proved via a diagonal and SAS)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "AB \\parallel CD \\land AB = CD \\implies \\text{parallelogram}",
+      "variant_generator_hint": "Rotate valid quadrilateral sufficiency theorems against rectangle-vs-rhombus diagonal confusions and isosceles trapezoid counterexamples"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-008",
+      "concept_guid": "core.math.geo.polygon_interior_exterior_angles",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个凸多边形的内角和为 1440°。求它的边数 n 以及它的外角和（每个顶点取一个外角）。",
+        "zh-Hant-HK": "一個凸多邊形的內角和為 1440°。求該多邊形的邊數 n 及外角和（每個頂點取一個外角）。",
+        "en-US": "The sum of the interior angles of a convex polygon is 1440°. Find the number of sides n and the sum of its exterior angles (one at each vertex).",
+        "en-HK": "The sum of the interior angles of a convex polygon is 1440°. Find the number of sides n and the sum of its exterior angles."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "n = 8, exterior angle sum = 360°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLYANG-02",
+          "targeted_feedback": {
+            "zh-Hans": "1440 ÷ 180 = 8 算出的是 (n - 2) 而非边数 n！别忘了把 8 加回 2 得到 n = 10。",
+            "en-US": "1440 ÷ 180 = 8 gives (n - 2), not n! Remember to add 2 to recover n = 10."
+          }
+        },
+        {
+          "key": "B",
+          "content": "n = 10, exterior angle sum = 360°",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 (n - 2)·180° = 1440° 得 n - 2 = 8 => n = 10；任意凸多边形的外角和恒为 360°。",
+            "en-US": "Correct! (n - 2)·180° = 1440° gives n - 2 = 8 => n = 10, and the exterior angle sum of any convex polygon is always 360°."
+          }
+        },
+        {
+          "key": "C",
+          "content": "n = 10, exterior angle sum = 3600°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLYANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "多边形的外角和不会随边数 n 增大！绕任何凸多边形一周总共只转 360°，而非 10 × 360° = 3600°。",
+            "en-US": "The exterior angle sum does NOT scale with n—walking once around any convex polygon always turns 360°, not 10 × 360° = 3600°."
+          }
+        },
+        {
+          "key": "D",
+          "content": "n = 18, exterior angle sum = 360°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "每个三角形的内角和是 180° 而非 90°！用 1440 ÷ 90 + 2 = 18 混淆了直角 90° 与平角 180°。",
+            "en-US": "Each triangulated piece has angle sum 180°, not 90°—dividing 1440° by 90° instead of 180° gave n = 18."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "n = 10,\\; 360^\\circ",
+      "variant_generator_hint": "Choose n in [6..14], give interior sum S = (n - 2)*180; distractors use S/180, n*360, and S/90 + 2"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-009",
+      "concept_guid": "core.math.geo.similarity_triangles_ratios",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在 △ABC 中，点 D、E 分别在边 AB、AC 上，且 DE ∥ BC。若 AD = 3，DB = 6，则面积比 Area(△ADE) : Area(△ABC) 等于多少？",
+        "zh-Hant-HK": "於 △ABC 中，點 D 及 E 分別在邊 AB 及 AC 上，且 DE ∥ BC。若 AD = 3 及 DB = 6，求面積比 Area(△ADE) : Area(△ABC)。",
+        "en-US": "In △ABC, points D and E lie on sides AB and AC respectively with DE ∥ BC. If AD = 3 and DB = 6, what is the ratio Area(△ADE) : Area(△ABC)?",
+        "en-HK": "In △ABC, D and E lie on AB and AC respectively such that DE ∥ BC. If AD = 3 and DB = 6, find Area(△ADE) : Area(△ABC)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "1 : 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SIM-01",
+          "targeted_feedback": {
+            "zh-Hans": "1 : 3 是相似比（边长比）AD : AB = 3 : 9，而相似图形的面积比等于相似比的平方 k^2 = (1/3)^2 = 1 : 9！",
+            "en-US": "1 : 3 is the linear scale factor AD : AB = 3 : 9, not the area ratio! For similar triangles, the area ratio is k^2 = (1/3)^2 = 1 : 9."
+          }
+        },
+        {
+          "key": "B",
+          "content": "1 : 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SIM-02",
+          "targeted_feedback": {
+            "zh-Hans": "大三角形 △ABC 的对应整边是 AB = AD + DB = 3 + 6 = 9，不能拿截下的下半段 DB = 6 当作大三角形边长算 (3/6)^2 = 1 : 4！",
+            "en-US": "The full corresponding side of △ABC is AB = AD + DB = 9, not the lower segment DB = 6! Using (3/6)^2 = 1 : 4 compares part to part instead of part to whole."
+          }
+        },
+        {
+          "key": "C",
+          "content": "1 : 9",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 DE ∥ BC 得 △ADE ~ △ABC，完整边长比 k = AD / AB = 3 / (3 + 6) = 1/3，故面积比为 k^2 = 1 : 9。",
+            "en-US": "Correct! Since DE ∥ BC, △ADE ~ △ABC with scale factor k = AD / AB = 3 / 9 = 1/3, so the area ratio is k^2 = 1 : 9."
+          }
+        },
+        {
+          "key": "D",
+          "content": "1 : 1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONG-01",
+          "targeted_feedback": {
+            "zh-Hans": "DE ∥ BC 推出三对对应角相等（AAA），但 AAA 只保证相似而不保证全等！△ADE 明显小于 △ABC，面积比不是 1 : 1。",
+            "en-US": "DE ∥ BC gives three equal angle pairs (AAA), which proves similarity—NOT congruence! △ADE is strictly smaller than △ABC, so the area ratio is not 1 : 1."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "1:9",
+      "variant_generator_hint": "Choose AD = p, DB = q (e.g., (2,4), (3,6), (2,6)); area ratio is p^2 : (p+q)^2 while distractors are p:(p+q), p^2:q^2, and 1:1"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-010",
+      "concept_guid": "core.math.geo.pythagorean_theorem",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一架长 17 m 的梯子斜靠在竖直墙面上，梯脚在水平地面上距离墙根 8 m。梯子顶端离地面的高度是多少？",
+        "zh-Hant-HK": "一架長 17 m 的梯子靠在垂直牆壁上，梯腳在水平地面上距離牆底 8 m。利用畢氏定理，求梯頂離地面的高度。",
+        "en-US": "A 17 m ladder leans against a vertical wall with its base 8 m from the wall on level ground. How high up the wall does the top of the ladder reach?",
+        "en-HK": "A 17 m ladder leans against a vertical wall with its foot 8 m away from the wall on horizontal ground. Find how high up the wall the ladder reaches."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "√353 m",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PYTH-01",
+          "targeted_feedback": {
+            "zh-Hans": "梯子长 17 m 是直角三角形的斜边 c，求直角边高度应做减法 √(17^2 - 8^2)，而不是相加 √(17^2 + 8^2) = √353！",
+            "en-US": "The 17 m ladder is the hypotenuse c, so subtract 17^2 - 8^2 rather than adding 17^2 + 8^2 = 353 (a leg cannot exceed the hypotenuse!)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "15 m",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 h^2 + 8^2 = 17^2 得 h^2 = 289 - 64 = 225，开平方得 h = 15 m（8-15-17 勾股数）。",
+            "en-US": "Correct! h^2 + 8^2 = 17^2 gives h^2 = 289 - 64 = 225, so h = √225 = 15 m (an 8-15-17 Pythagorean triple)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "225 m",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PYTH-02",
+          "targeted_feedback": {
+            "zh-Hans": "225 = 17^2 - 8^2 是高度的平方 h^2，最后一步别忘了开平方得到 h = √225 = 15 m！",
+            "en-US": "225 is h^2, not h! Remember to take the square root in the final step: √225 = 15 m."
+          }
+        },
+        {
+          "key": "D",
+          "content": "9 m",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIINEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能直接算 17 - 8 = 9！这不仅漏掉了平方，而且 (8, 9, 17) 满足 8 + 9 = 17，连严格的三角形不等式 a + b > c 都不满足。",
+            "en-US": "You cannot subtract 17 - 8 = 9 directly—not only does it ignore squares, sides (8, 9, 17) have 8 + 9 = 17 and fail the strict Triangle Inequality."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "15\\text{ m}",
+      "variant_generator_hint": "Pythagorean triples distinct from (5,12,13): (8,15,17), (7,24,25), (9,40,41), (6,8,10)"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-011",
+      "concept_guid": "core.math.geo.special_right_triangles",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在直角三角形 △ABC 中，∠C = 90°，∠A = 45°，斜边 AB = 10。求直角边 AC 的精确长度。",
+        "zh-Hant-HK": "於直角三角形 △ABC 中，∠C = 90°，∠A = 45°，斜邊 AB = 10。求直角邊 AC 的精確長度。",
+        "en-US": "In right triangle △ABC, ∠C = 90°, ∠A = 45°, and hypotenuse AB = 10. What is the exact length of leg AC?",
+        "en-HK": "In right-angled triangle △ABC, ∠C = 90°, ∠A = 45°, and hypotenuse AB = 10. Find the exact length of AC."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "5√2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！在 45°-45°-90° 三角形中边比为 1 : 1 : √2，故直角边 AC = 10 / √2 = 10√2 / 2 = 5√2。",
+            "en-US": "Correct! In a 45°-45°-90° triangle (ratio 1 : 1 : √2), divide the hypotenuse by √2: AC = 10 / √2 = 5√2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "10√2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRT-02",
+          "targeted_feedback": {
+            "zh-Hans": "由斜边求直角边应除以 √2，而不是乘以 √2！10√2 ≈ 14.1 比斜边 10 还长，显然不合理。",
+            "en-US": "Going from hypotenuse to leg requires DIVIDING by √2, not multiplying! 10√2 ≈ 14.1 is longer than the hypotenuse 10."
+          }
+        },
+        {
+          "key": "C",
+          "content": "5√3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRT-01",
+          "targeted_feedback": {
+            "zh-Hans": "你把 30°-60°-90° 的 √3 比例混用到 45°-45°-90° 三角形里了！45°-45°-90° 的边比是 1 : 1 : √2。",
+            "en-US": "√3 belongs to a 30°-60°-90° triangle, not a 45°-45°-90° triangle! Use the 1 : 1 : √2 ratio to get 10 / √2 = 5√2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "50",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PYTH-02",
+          "targeted_feedback": {
+            "zh-Hans": "设 AC = BC = x，由 2x^2 = 10^2 = 100 得 x^2 = 50，最后一步别忘了开平方得 x = √50 = 5√2！",
+            "en-US": "From 2x^2 = 10^2 = 100 you got x^2 = 50, but forgot the final square root: x = √50 = 5√2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "5\\sqrt{2}",
+      "variant_generator_hint": "Choose even hypotenuse h = 2k (k in [3..9]) in a 45-45-90 triangle: leg = k*sqrt(2), distractors = 2k*sqrt(2), k*sqrt(3), 2k^2"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-012",
+      "concept_guid": "core.math.geo.right_triangle_trig",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "从高 20 m 的悬崖顶部测得海面上一艘小船的俯角为 30°。求悬崖顶部到小船的直线距离 d。",
+        "zh-Hant-HK": "從高 20 m 的懸崖頂部測得海面上一艘小船的俯角為 30°。運用三角比，求懸崖頂部至小船的直線距離 d。",
+        "en-US": "From the top of a 20 m vertical cliff overlooking the sea, the angle of depression to a boat is 30°. What is the straight-line distance d from the top of the cliff to the boat?",
+        "en-HK": "From the top of a 20 m vertical cliff overlooking the sea, the angle of depression of a boat is 30°. Find the straight-line distance d from the top of the cliff to the boat."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "10 m",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIG-02",
+          "targeted_feedback": {
+            "zh-Hans": "在 sin 30° = 20 / d 中未知数 d 在分母，应解得 d = 20 / sin 30° = 40 m，而非 20 · sin 30° = 10 m（斜边不可能比 20 m 的悬崖还短）！",
+            "en-US": "In sin 30° = 20 / d, d is in the denominator, so d = 20 / sin 30° = 40 m—not 20 · sin 30° = 10 m (the hypotenuse cannot be shorter than the 20 m cliff)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(40√3)/3 m",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRIG-01",
+          "targeted_feedback": {
+            "zh-Hans": "你把俯角 30° 错标成了视线与竖直崖壁的夹角（从而列成 cos 30° = 20 / d）！俯角永远是视线与水平线的夹角。",
+            "en-US": "You measured the 30° angle of depression from the vertical cliff wall (giving cos 30° = 20 / d). Angles of depression are ALWAYS measured from the horizontal."
+          }
+        },
+        {
+          "key": "C",
+          "content": "20√3 m",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRT-01",
+          "targeted_feedback": {
+            "zh-Hans": "在 30°-60°-90° 三角形中，30° 对边与斜边之比是 1 : 2（而非 1 : √3）；20√3 m 是小船到崖底的水平距离，不是斜边直线距离。",
+            "en-US": "In a 30°-60°-90° triangle, the hypotenuse is 2 times the 30° leg (not √3 times); 20√3 m is the horizontal distance to the cliff base, not the hypotenuse."
+          }
+        },
+        {
+          "key": "D",
+          "content": "40 m",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！俯角与水平海面的仰角互为内错角均为 30°，故 sin 30° = 20 / d => d = 20 / (1/2) = 40 m。",
+            "en-US": "Correct! By alternate interior angles the angle of elevation from the boat is 30°, so sin 30° = 20 / d => d = 20 / 0.5 = 40 m."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "40\\text{ m}",
+      "variant_generator_hint": "Vary cliff height h in [12, 18, 20, 24, 30] with 30° depression angle: d = 2h, distractors = h/2, 2h*sqrt(3)/3, h*sqrt(3)"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-013",
+      "concept_guid": "core.math.geo.circle_basics_arcs_sectors",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个扇形的半径为 r = 6 cm，圆心角为 90°。求该扇形的精确周长。",
+        "zh-Hant-HK": "一個扇形的半徑為 r = 6 cm，圓心角為 90°。求該扇形的精確周界。",
+        "en-US": "A circular sector has radius r = 6 cm and central angle 90°. What is the exact perimeter of the sector?",
+        "en-HK": "A sector of a circle has radius r = 6 cm and central angle 90°. Find the exact perimeter of the sector."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "3π cm",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ARC-01",
+          "targeted_feedback": {
+            "zh-Hans": "3π cm 只是扇形的弧长，求扇形周长还必须加上两条半径 2r = 12 cm，得 (3π + 12) cm！",
+            "en-US": "3π cm is only the arc length! A sector's perimeter also includes the two straight radii (+ 2r = + 12 cm), giving (3π + 12) cm."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(9π + 12) cm",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ARC-02",
+          "targeted_feedback": {
+            "zh-Hans": "你把整圆周长 2πr = 12π 错代成了整圆面积 πr^2 = 36π（从而把 9π 扇形面积误当作弧长）！弧长应为 (90/360)·2π(6) = 3π。",
+            "en-US": "You swapped circumference 2πr = 12π with area πr^2 = 36π, getting 9π (sector area) instead of arc length 3π."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(3π + 12) cm",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！弧长 L = (90/360) × 2π(6) = 3π cm，加上两条半径 2 × 6 = 12 cm，扇形周长为 (3π + 12) cm。",
+            "en-US": "Correct! Arc length L = (90/360)·2π(6) = 3π cm, plus two radii 2(6) = 12 cm gives perimeter (3π + 12) cm."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(6π + 12) cm",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ANG-01",
+          "targeted_feedback": {
+            "zh-Hans": "90° 是整圆 360° 的四分之一而非二分之一（180°）！你把四分之一圆弧 3π 误算成了半圆弧 6π。",
+            "en-US": "90° is one quarter (90/360 = 1/4) of a circle, not half (180°)! Using 1/2 of the circumference gave 6π instead of 3π."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(3\\pi + 12)\\text{ cm}",
+      "variant_generator_hint": "Choose even radius r = 2k (k in [2..8], k ≠ 1 so 2πr ≠ πr^2) and θ = 90°: perimeter = k*π + 4k, distractors = k*π, k^2*π + 4k, 2k*π + 4k"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-014",
+      "concept_guid": "core.math.geo.circle_angles_chords_tangents",
+      "difficulty_irt": 0.9,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "点 A、B、C 在以 O 为圆心的圆上，且点 B 位于劣弧 AC 上，使 OABC 构成一个凸四边形。若圆周角 ∠ABC = 110°，求劣弧 AC 所对的圆心角 ∠AOC（小于 180°）。",
+        "zh-Hant-HK": "點 A、B 及 C 在以 O 為圓心的圓上，且點 B 位於劣弧 AC 上，令 OABC 成為凸四邊形。若圓周角 ∠ABC = 110°，求劣弧 AC 所對的圓心角 ∠AOC（小於 180°）。",
+        "en-US": "Points A, B, and C lie on a circle with center O, with B on minor arc AC so that OABC is a convex quadrilateral. If inscribed angle ∠ABC = 110°, what is the minor central angle ∠AOC?",
+        "en-HK": "Points A, B, and C lie on a circle with centre O, where B lies on minor arc AC so that OABC is a convex quadrilateral. If ∠ABC = 110°, find the minor angle at centre ∠AOC."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "70°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CIRC-02",
+          "targeted_feedback": {
+            "zh-Hans": "OABC 不是圆内接四边形，因为点 O 是圆心而非圆周上的点！不能直接用 180° - 110° = 70°（70° 是优弧 AC 上任意圆周角的度数，还需乘 2 得圆心角）。",
+            "en-US": "OABC is NOT a cyclic quadrilateral because center O does not lie on the circumference! 180° - 110° = 70° is an inscribed angle on the major arc—double it to get ∠AOC = 140°."
+          }
+        },
+        {
+          "key": "B",
+          "content": "140°",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！∠ABC = 110° 所对优弧的优圆心角为 2 × 110° = 220°，因此劣圆心角 ∠AOC = 360° - 220° = 140°（或在优弧取点 D，由圆内接四边形得 ∠ADC = 70°，再得 ∠AOC = 140°）。",
+            "en-US": "Correct! Reflex ∠AOC = 2 × 110° = 220°, so minor ∠AOC = 360° - 220° = 140° (or pick D on major arc AC: cyclic quad gives ∠ADC = 70°, so ∠AOC = 140°)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "55°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CIRC-01",
+          "targeted_feedback": {
+            "zh-Hans": "把圆心角与圆周角的 2 倍关系搞反了！圆心角是同弧圆周角的 2 倍而非一半，应先乘 2 得优圆心角 220°，再用 360° - 220° = 140°。",
+            "en-US": "You reversed the 2:1 ratio by halving 110° to 55°. The central angle is TWICE the inscribed angle (reflex = 220°), leaving minor ∠AOC = 360° - 220° = 140°."
+          }
+        },
+        {
+          "key": "D",
+          "content": "110°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROOF-01",
+          "targeted_feedback": {
+            "zh-Hans": "不要被草图外观误导把 OABC 当成菱形或平行四边形而假设对角相等！只有当 ∠ABC = 120° 时 ∠AOC 才会等于 120°。",
+            "en-US": "Do not assume from a rough sketch that OABC is a rhombus with opposite angles equal! ∠AOC = ∠ABC occurs only when both equal 120°."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "140^\\circ",
+      "variant_generator_hint": "Choose even obtuse ∠ABC = θ in (95°..150°) with θ ≠ 120°: minor ∠AOC = 360 - 2θ, distractors = 180 - θ, θ/2, θ"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-015",
+      "concept_guid": "core.math.alg.complex_numbers_operations",
+      "difficulty_irt": 0.5,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "化简复数表达式：(3 + 4i)(3 - 4i) + √(-9) · √(-16)",
+        "zh-Hant-HK": "化簡複數表達式：(3 + 4i)(3 - 4i) + √(-9) · √(-16)",
+        "en-US": "Simplify the complex expression: (3 + 4i)(3 - 4i) + √(-9) · √(-16)",
+        "en-HK": "Simplify: (3 + 4i)(3 - 4i) + √(-9) · √(-16)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "37",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COMP-01",
+          "targeted_feedback": {
+            "zh-Hans": "负数根号相乘必须先提出虚数单位 i：√(-9)·√(-16) = (3i)(4i) = 12i^2 = -12，不能直接相乘根号内得 +12（25 + 12 = 37）！",
+            "en-US": "Pull out i BEFORE multiplying negative radicals: √(-9)·√(-16) = (3i)(4i) = -12, not √144 = +12 (which gave 25 + 12 = 37)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-19",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COMP-02",
+          "targeted_feedback": {
+            "zh-Hans": "共轭复数相乘 (3 + 4i)(3 - 4i) = 9 - 16i^2 = 9 - 16(-1) = 25，而不是实数平方差 9 - 16 = -7（-7 - 12 = -19）！",
+            "en-US": "The conjugate product is 9 - 16i^2 = 9 + 16 = 25, not 9 - 16 = -7 (which gave -7 - 12 = -19)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "25 + 12i",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QCOMP-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简 (3i)(4i) 时应得到 12i^2 = -12，不能把两个 i 相乘错留成单个 i（25 + 12i）！",
+            "en-US": "Simplifying (3i)(4i) gives 12i^2 = -12 (a real number), not 12i; remember i · i = i^2 = -1."
+          }
+        },
+        {
+          "key": "D",
+          "content": "13",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(3 + 4i)(3 - 4i) = 9 + 16 = 25，且 √(-9)·√(-16) = (3i)(4i) = -12，故总和为 25 - 12 = 13。",
+            "en-US": "Correct! (3 + 4i)(3 - 4i) = 9 + 16 = 25 and (3i)(4i) = 12i^2 = -12, giving 25 - 12 = 13."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "13",
+      "variant_generator_hint": "sympy: (a + b*I)*(a - b*I) + sqrt(-p^2)*sqrt(-q^2) = a^2 + b^2 - p*q for positive integers a, b, p, q"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-016",
+      "concept_guid": "core.math.alg.quadratics_complex_roots",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在复数域内解一元二次方程 x^2 - 4x + 7 = 0，并判断抛物线 y = x^2 - 4x + 7 与实数 x 轴有几个交点。",
+        "zh-Hant-HK": "於複數範圍內解一元二次方程 x^2 - 4x + 7 = 0，並判斷拋物線 y = x^2 - 4x + 7 的圖像有多少個實數 x 軸截距。",
+        "en-US": "Solve x^2 - 4x + 7 = 0 over the complex numbers, and determine how many real x-intercepts the graph of y = x^2 - 4x + 7 has.",
+        "en-HK": "Solve x^2 - 4x + 7 = 0 in the complex number system, and find the number of real x-intercepts of the graph of y = x^2 - 4x + 7."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 2 ± 2i√3, with 0 real x-intercepts",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QCOMP-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简 (4 ± 2i√3)/2 时，分子的实部与虚部都必须除以 2，漏除虚部系数 2 会错得 2 ± 2i√3！",
+            "en-US": "When simplifying (4 ± 2i√3)/2, divide BOTH the real and imaginary parts by 2 to get 2 ± i√3, not 2 ± 2i√3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 2 ± i√3, with 2 real x-intercepts",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QCOMP-01",
+          "targeted_feedback": {
+            "zh-Hans": "共轭虚根不会作为交点出现在实数 xy 平面上！配得 y = (x - 2)^2 + 3 ≥ 3，图像全程位于 x 轴上方，有 0 个实数 x 轴交点。",
+            "en-US": "Complex conjugate roots do NOT appear as x-intercepts on the real xy-plane! Since y = (x - 2)^2 + 3 ≥ 3 > 0, there are 0 real x-intercepts."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 2 ± i√3, with 0 real x-intercepts",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！Δ = (-4)^2 - 4(1)(7) = -12 < 0，故 x = (4 ± 2i√3)/2 = 2 ± i√3，且图像与实数 x 轴有 0 个交点。",
+            "en-US": "Correct! Δ = 16 - 28 = -12 < 0 gives x = (4 ± 2i√3)/2 = 2 ± i√3, and the parabola has 0 real x-intercepts."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = -2 ± i√3, with 0 real x-intercepts",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "求根公式分子第一项是 -b = -(-4) = +4，根的实部应为 +2 而非 -2（-2 ± i√3 是 x^2 + 4x + 7 = 0 的根）。",
+            "en-US": "Check the sign of -b: since b = -4, -b = +4 so the real part is +2, not -2 (-2 ± i√3 solves x^2 + 4x + 7 = 0)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "2 \\pm i\\sqrt{3}",
+      "variant_generator_hint": "sympy: solve(x**2 - 2*h*x + (h**2 + k), x) for integer h in [2..5] and square-free k in [2, 3, 5, 7]"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-017",
+      "concept_guid": "core.math.alg.remainder_factor_theorems",
+      "difficulty_irt": 1.0,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知多项式 P(x) = 4x^3 - 8x^2 - 3x + 9。求 P(x) 除以 (2x + 3) 的余数，并指出哪一个一次式是 P(x) 的因式。",
+        "zh-Hant-HK": "設多項式 P(x) = 4x^3 - 8x^2 - 3x + 9。運用餘式定理與因式定理，求 P(x) 除以 (2x + 3) 的餘數，並找出 P(x) 的一個線性因式。",
+        "en-US": "Let P(x) = 4x^3 - 8x^2 - 3x + 9. Find the remainder when P(x) is divided by (2x + 3), and identify which binomial is a factor of P(x).",
+        "en-HK": "Let P(x) = 4x^3 - 8x^2 - 3x + 9. Using the Remainder and Factor Theorems, find the remainder when P(x) is divided by (2x + 3), and identify a linear factor of P(x)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Remainder = -18; (2x - 3) is a factor",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！令 2x + 3 = 0 得 x = -3/2，余数 P(-3/2) = -27/2 - 18 + 9/2 + 9 = -18；且 P(3/2) = 27/2 - 18 - 9/2 + 9 = 0，故 (2x - 3) 是因式。",
+            "en-US": "Correct! Setting 2x + 3 = 0 gives x = -3/2 and P(-3/2) = -18; meanwhile P(3/2) = 0 confirms (2x - 3) is a factor."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Remainder = 0; (2x + 3) is a factor",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-01",
+          "targeted_feedback": {
+            "zh-Hans": "除以 (2x + 3) 时应令 2x + 3 = 0 代入 x = -3/2，而不是代入 +3/2！P(3/2) = 0 说明 (2x - 3) 才是因式。",
+            "en-US": "To divide by (2x + 3), solve 2x + 3 = 0 => x = -3/2, NOT +3/2! Evaluating P(3/2) = 0 actually proves (2x - 3) is a factor."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Remainder = -18; (x - 1) is a factor",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "余数 -18 算对了，但 P(-1) = 0 对应的因式是 (x + 1) 而非 (x - 1)！代入检验 P(1) = 4 - 8 - 3 + 9 = 2 ≠ 0。",
+            "en-US": "Remainder -18 is right, but P(-1) = 0 means (x + 1) is a factor, NOT (x - 1)! Check P(1) = 4 - 8 - 3 + 9 = 2 ≠ 0."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Remainder = -162; (2x - 3) is a factor",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATAS-01",
+          "targeted_feedback": {
+            "zh-Hans": "解 2x + 3 = 0 得 x = -3/2，不能丢掉分母 2 直接代入 x = -3 计算 P(-3) = -162！",
+            "en-US": "Solving 2x + 3 = 0 gives x = -3/2; do not drop the denominator 2 and evaluate P(-3) = -162."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "R = -18,\\; (2x - 3) \\mid P(x)",
+      "variant_generator_hint": "sympy: P(x) = (2*x - b)**2 * (x + c) for odd b in [1, 3, 5] and integer c; test division by (2*x + b)"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-018",
+      "concept_guid": "core.math.alg.polynomial_roots_end_behavior",
+      "difficulty_irt": 0.8,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知多项式函数 f(x) = -x(x - 2)^3(x + 1)^2。判断它的总次数、当 x → -∞ 时的端点趋势，以及图像在零点 x = 2 处的穿轴行为。",
+        "zh-Hant-HK": "考慮多項式函數 f(x) = -x(x - 2)^3(x + 1)^2。求其總次數、當 x → -∞ 時的兩端趨勢，以及圖像在零點 x = 2 處與 x 軸的相交行為。",
+        "en-US": "Consider the polynomial function f(x) = -x(x - 2)^3(x + 1)^2. Determine its degree, its end behavior as x → -∞, and its behavior at the zero x = 2.",
+        "en-HK": "Consider f(x) = -x(x - 2)^3(x + 1)^2. Determine its degree, its end behaviour as x → -∞, and how the graph behaves at x = 2."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Degree 6; f(x) → -∞ as x → -∞; touches and bounces at x = 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PGRAPH-01",
+          "targeted_feedback": {
+            "zh-Hans": "决定穿轴还是相切反弹的是因式指数（重数 3，为奇数），而不是零点数值 2 本身是偶数！重数 3 为奇数，故图像穿过 x 轴。",
+            "en-US": "Crossing vs. bouncing depends on the EXPONENT (multiplicity 3, odd), NOT on whether the root value 2 is even! Odd multiplicity crosses the x-axis."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Degree 3; f(x) → +∞ as x → -∞; crosses the x-axis at x = 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PGRAPH-02",
+          "targeted_feedback": {
+            "zh-Hans": "因式分解形式的总次数必须把各因式指数相加（1 + 3 + 2 = 6），不能只取单个最大指数 3！首项是 -x^6，故 x → -∞ 时 f(x) → -∞。",
+            "en-US": "Sum ALL factor exponents for total degree: 1 + 3 + 2 = 6, not the single largest exponent 3! With leading term -x^6, f(x) → -∞ as x → -∞."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Degree 6; f(x) → -∞ as x → -∞; crosses the x-axis at x = -2 (not x = 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "因式 (x - 2)^3 令其等于 0 解得零点是 x = +2 而非 x = -2（检验：f(-2) = -128 ≠ 0）。",
+            "en-US": "The factor (x - 2)^3 has zero at x = +2, not x = -2 (check: f(-2) = -128 ≠ 0)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Degree 6; f(x) → -∞ as x → -∞; crosses the x-axis at x = 2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！总次数为 1 + 3 + 2 = 6（偶次且首项系数 -1 < 0，故两端均趋于 -∞），且 (x - 2)^3 为奇重根，图像在 x = 2 处穿过 x 轴。",
+            "en-US": "Correct! Leading term is -x^6 (even degree, negative coeff => f(x) → -∞ as x → -∞), and odd multiplicity 3 at x = 2 means the graph crosses the x-axis."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\deg(f)=6,\\; \\lim_{x\\to -\\infty} f(x) = -\\infty,\\; \\text{crosses at } x=2",
+      "variant_generator_hint": "sympy: f(x) = -x*(x - 2*k)**(2*m+1)*(x + c)**(2*p) so even zero value has odd multiplicity and total degree is even"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-019",
+      "concept_guid": "core.math.alg.rational_expressions_simplify",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在有意义的范围内（x ≠ 2 且 x ≠ -2），彻底化简分式：(x^2 + 3x - 10) / (4 - x^2)",
+        "zh-Hant-HK": "化簡代數分式（其中 x ≠ 2 且 x ≠ -2）：(x^2 + 3x - 10) / (4 - x^2)",
+        "en-US": "Simplify completely (for x ≠ 2 and x ≠ -2): (x^2 + 3x - 10) / (4 - x^2)",
+        "en-HK": "Simplify (for x ≠ ±2): (x^2 + 3x - 10) / (4 - x^2)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(x + 5) / (x + 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-02",
+          "targeted_feedback": {
+            "zh-Hans": "约分时忽略了相反因式的负号！(x - 2) 与 (2 - x) 互为相反数，约去后应为 -1 而非 +1，正确答案前须保留负号。",
+            "en-US": "Careful with opposite factors: (x - 2) / (2 - x) = -1, not +1! Keep the leading minus sign."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-(x + 5) / (x + 2)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！分子分解为 (x + 5)(x - 2)，分母分解为 (2 - x)(2 + x) = -(x - 2)(x + 2)，约去 (x - 2) 得 -(x + 5)/(x + 2)。",
+            "en-US": "Correct! Factoring gives (x + 5)(x - 2) / [(2 - x)(2 + x)] = -(x + 5) / (x + 2)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(3x - 10) / 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能直接划掉分子分母中的加减项 x^2！分式约分必须先彻底因式分解，再约去公共乘积因式。",
+            "en-US": "Never cancel x^2 across addition/subtraction! Factor both numerator and denominator completely before canceling common factors."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(x - 5) / (2 - x)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "检查分子因式分解的符号：(x - 5)(x + 2) 展开是 x^2 - 3x - 10，而原分子中间项是 +3x，应分解为 (x + 5)(x - 2)。",
+            "en-US": "Check your factoring signs: (x - 5)(x + 2) expands to x^2 - 3x - 10, whereas we need +3x: (x + 5)(x - 2)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-\\frac{x + 5}{x + 2}",
+      "variant_generator_hint": "sympy: simplify(((x + p)*(x - a))/(a**2 - x**2)) for distinct positive integers p > a in [2..7]"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-020",
+      "concept_guid": "core.math.alg.rational_expressions_add_sub",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "合并并化简异分母分式（x ≠ 0 且 x ≠ -3）：2/x - 1/(x + 3)",
+        "zh-Hant-HK": "通分並化簡異分母代數分式（x ≠ 0 且 x ≠ -3）：2/x - 1/(x + 3)",
+        "en-US": "Combine into a single simplified rational expression (for x ≠ 0, -3): 2/x - 1/(x + 3)",
+        "en-HK": "Express as a single algebraic fraction in simplest form (for x ≠ 0, -3): 2/x - 1/(x + 3)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x + 6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATAS-01",
+          "targeted_feedback": {
+            "zh-Hans": "这是化简表达式而非解方程！不能乘以最简公分母 x(x + 3) 后就把分母扔掉，必须保留分母 x(x + 3)。",
+            "en-US": "This is an expression, NOT an equation! You must KEEP the common denominator x(x + 3) rather than clearing it."
+          }
+        },
+        {
+          "key": "B",
+          "content": "4 / (x + 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATAS-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能给 2/x 的分子分母同时加 3 凑成 5/(x + 3)！通分只能对分子分母同乘非零因式，LCD 是 x(x + 3)。",
+            "en-US": "You cannot add 3 to the top and bottom of 2/x to get 5/(x + 3). Build the LCD x(x + 3) by multiplying numerator and denominator by missing factors."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(x + 6) / [x(x + 3)]",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！以 x(x + 3) 为最简公分母通分得 [2(x + 3) - x] / [x(x + 3)] = (x + 6) / [x(x + 3)]。",
+            "en-US": "Correct! Using LCD = x(x + 3) gives [2(x + 3) - x] / [x(x + 3)] = (x + 6) / [x(x + 3)]."
+          }
+        },
+        {
+          "key": "D",
+          "content": "6 / (x + 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-01",
+          "targeted_feedback": {
+            "zh-Hans": "通分得到 (x + 6)/[x(x + 3)] 后，分子的 x 是加项而不是公因式，绝不能与分母的 x 直接划掉约分！",
+            "en-US": "In (x + 6) / [x(x + 3)], the x in the numerator is an addend, not a common factor—you cannot cancel it with the x in the denominator!"
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{x + 6}{x(x + 3)}",
+      "variant_generator_hint": "sympy: together(2/x - 1/(x + c)) for integer c in [2..7]; distractors drop LCD, add c to top/bottom, or cancel x across +"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-021",
+      "concept_guid": "core.math.alg.rational_equations_extraneous",
+      "difficulty_irt": 1.1,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解分式方程：2x / (x - 3) - 4 = -6 / (3 - x)",
+        "zh-Hant-HK": "解分式方程：2x / (x - 3) - 4 = -6 / (3 - x)",
+        "en-US": "Solve the rational equation: 2x / (x - 3) - 4 = -6 / (3 - x)",
+        "en-HK": "Solve the rational equation: 2x / (x - 3) - 4 = -6 / (3 - x)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "No solution",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先将右边化为 6/(x - 3)，两边同乘 (x - 3) 得 2x - 4(x - 3) = 6 => -2x = -6 => x = 3；代回原分母 x - 3 = 0 为增根，故无解。",
+            "en-US": "Correct! Rewriting RHS as 6/(x - 3) and multiplying by (x - 3) gives 2x - 4(x - 3) = 6 => x = 3, which makes the denominator 0 (extraneous), so there is no solution."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "解整式方程确实得到 x = 3，但忘检验原方程分母了！x = 3 使分母 x - 3 = 0（除以 0 无意义），是必须舍去的增根。",
+            "en-US": "You solved the cleared equation to get x = 3, but forgot to check the original denominators! x = 3 causes division by zero, so it is extraneous."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "两边同乘最简公分母 (x - 3) 时漏乘了常数项 -4！误写 2x - 4 = 6 才得到 x = 5，正确应为 2x - 4(x - 3) = 6。",
+            "en-US": "You forgot to multiply the standalone term -4 by (x - 3)! Writing 2x - 4 = 6 gave x = 5; every term must be multiplied by the LCD."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 9",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-02",
+          "targeted_feedback": {
+            "zh-Hans": "注意分母 (3 - x) = -(x - 3)，故 -6/(3 - x) = +6/(x - 3)！你把 (3 - x) 当成 (x - 3) 列成 2x - 4(x - 3) = -6 才错得 x = 9。",
+            "en-US": "Notice (3 - x) = -(x - 3), so -6/(3 - x) = +6/(x - 3). Treating (3 - x) as (x - 3) gave 2x - 4(x - 3) = -6 => x = 9 (check: LHS = -1 ≠ RHS = +1)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\varnothing",
+      "variant_generator_hint": "sympy: 2*x/(x - c) - 4 = -(2*c)/(c - x) for integer c in [2..7]: cleared root x = c (extraneous), missed-term root x = c + 2, sign-flip root x = 3*c"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-022",
+      "concept_guid": "core.math.alg.rational_functions_asymptotes",
+      "difficulty_irt": 1.2,
+      "estimated_seconds": 60,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知有理函数 f(x) = [(x - 2)(x + 1)] / [(x - 2)(x^2 + 4)]。下列关于其间断点与水平渐近线的描述正确的是？",
+        "zh-Hant-HK": "設有理函數 f(x) = [(x - 2)(x + 1)] / [(x - 2)(x^2 + 4)]。下列關於其間斷點與水平漸近線的描述何者正確？",
+        "en-US": "Consider the rational function f(x) = [(x - 2)(x + 1)] / [(x - 2)(x^2 + 4)]. Which statement accurately describes its discontinuities and horizontal asymptote?",
+        "en-HK": "Consider the rational function f(x) = [(x - 2)(x + 1)] / [(x - 2)(x^2 + 4)]. Which statement correctly describes its discontinuities and horizontal asymptote?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Vertical asymptote at x = 2, and the graph crosses its horizontal asymptote y = 0 at (-1, 0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ASYM-01",
+          "targeted_feedback": {
+            "zh-Hans": "公因式 (x - 2) 可与分子约去，约去后 f(x) = (x + 1)/(x^2 + 4) 在 x → 2 时趋近有限值 3/8，因此 x = 2 是空心洞（可去间断点）而非垂直渐近线！",
+            "en-US": "Because (x - 2) cancels from numerator and denominator, f(x) approaches the finite value 3/8 as x → 2—so x = 2 is a removable HOLE, not a vertical asymptote."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Hole at x = 2, no vertical asymptote, and the graph never touches or crosses its horizontal asymptote y = 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ASYM-02",
+          "targeted_feedback": {
+            "zh-Hans": "水平渐近线只描述 x → ±∞ 的远端趋势，图像完全可以在有限处穿过它！检验 x = -1 时 f(-1) = 0，图像在 (-1, 0) 穿过 y = 0。",
+            "en-US": "Horizontal asymptotes only describe end behavior as x → ±∞—a graph CAN cross them at finite x! Here f(-1) = 0, so the graph crosses y = 0 at (-1, 0)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Hole at x = -2, no vertical asymptote, and the graph crosses its horizontal asymptote y = 0 at (1, 0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "因式与零点的符号写反了！(x - 2) = 0 对应洞在 x = +2，而 (x + 1) = 0 对应零点 (-1, 0)。",
+            "en-US": "You flipped the signs of both zeros: (x - 2) = 0 places the hole at x = +2, and (x + 1) = 0 gives the x-intercept at (-1, 0)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Hole at x = 2, no vertical asymptote, and the graph crosses its horizontal asymptote y = 0 at (-1, 0)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！约去 (x - 2) 得可去间断点 (2, 3/8)；分母 x^2 + 4 > 0 无垂直渐近线；分子次数低于分母故水平渐近线为 y = 0，且在 (-1, 0) 穿过它。",
+            "en-US": "Correct! Canceling (x - 2) produces a hole at (2, 3/8); x^2 + 4 > 0 gives no vertical asymptote; degree 2 < 3 yields horizontal asymptote y = 0, crossed at (-1, 0)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{hole at } (2, \\tfrac{3}{8}),\\; \\text{HA: } y = 0\\text{ crossed at } (-1, 0)",
+      "variant_generator_hint": "f(x) = ((x - a)*(x + b)) / ((x - a)*(x^2 + c)) with positive a, b, c and a ≠ -b: hole at x = a, no VA, HA y = 0 crossed at (-b, 0)"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-023",
+      "concept_guid": "core.math.alg.function_operations_composition",
+      "difficulty_irt": 0.9,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "设 f(x) = x^2 + 3，g(x) = √(x - 2)。求复合函数 (f ∘ g)(x) = f(g(x)) 的化简表达式及其在实数域上的定义域。",
+        "zh-Hant-HK": "設 f(x) = x^2 + 3 及 g(x) = √(x - 2)。求複合函數 (f ∘ g)(x) = f(g(x)) 的化簡表達式及其於實數範圍內的定義域。",
+        "en-US": "Let f(x) = x^2 + 3 and g(x) = √(x - 2). Find the simplified expression and real domain of the composite function (f ∘ g)(x) = f(g(x)).",
+        "en-HK": "Let f(x) = x^2 + 3 and g(x) = √(x - 2). Find the simplified expression and real domain of the composite function (f ∘ g)(x) = f(g(x))."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x + 1, with domain all real numbers",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COMPFN-02",
+          "targeted_feedback": {
+            "zh-Hans": "表达式化简为 x + 1 是对的，但不能只看化简后的式子而忽略内层函数 g(x) = √(x - 2) 的定义域限制 x ≥ 2！例如 x = 0 无法输入 g。",
+            "en-US": "The formula simplifies to x + 1, but you must STILL respect the inner function g(x) = √(x - 2)'s domain x ≥ 2! For instance, g(0) is not real."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x + 1, with domain x ≥ 2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！将 g(x) = √(x - 2) 代入 f 得 (√(x - 2))^2 + 3 = x + 1，同时须满足内层根式 x - 2 ≥ 0 即 x ≥ 2。",
+            "en-US": "Correct! Substituting g(x) into f yields (√(x - 2))^2 + 3 = x + 1, restricted to the inner domain x - 2 ≥ 0 => x ≥ 2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(x^2 + 3)√(x - 2), with domain x ≥ 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COMPFN-01",
+          "targeted_feedback": {
+            "zh-Hans": "圆圈符号 ∘ 表示复合代入 f(g(x))，不是函数相乘 f(x) · g(x)！应把 f(x) 中的 x 整体替换成 √(x - 2)。",
+            "en-US": "The composition symbol ∘ means plugging g(x) into f, NOT multiplying f(x) · g(x). Replace x in f(x) with √(x - 2)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x + 1, with domain x ≥ -2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "解 x - 2 ≥ 0 得 x ≥ +2 而非 x ≥ -2！把 x = 0 代入内层 g(0) = √(-2) 在实数域无意义。",
+            "en-US": "Solving x - 2 ≥ 0 gives x ≥ +2, not x ≥ -2! Check x = 0: g(0) = √(-2) is undefined in the reals."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x + 1,\\; x \\ge 2",
+      "variant_generator_hint": "sympy: f(x) = x**2 + b, g(x) = sqrt(x - a) for positive integers a, b => f(g(x)) = x + (b - a) on x >= a"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-024",
+      "concept_guid": "core.math.alg.inverse_functions",
+      "difficulty_irt": 0.8,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知函数 f(x) = (x - 3)^2（限制定义域为 x ≥ 3）。求其反函数 f^(-1)(x)。",
+        "zh-Hant-HK": "設函數 f(x) = (x - 3)^2（限制定義域為 x ≥ 3）。求其反函數 f^(-1)(x)。",
+        "en-US": "Let f(x) = (x - 3)^2 with restricted domain x ≥ 3. What is its inverse function f^(-1)(x)?",
+        "en-HK": "Let f(x) = (x - 3)^2 for x ≥ 3. Find the inverse function f^(-1)(x)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "f^(-1)(x) = √x + 3 (for x ≥ 0)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！互换 x、y 得 x = (y - 3)^2（且 y ≥ 3），开正平方根得 y = √x + 3（定义域 x ≥ 0）。检验：f(5) = 4 且 f^(-1)(4) = 5。",
+            "en-US": "Correct! Swapping gives x = (y - 3)^2 with y ≥ 3, so y - 3 = +√x => f^(-1)(x) = √x + 3 (for x ≥ 0). Check: f(5) = 4 and f^(-1)(4) = 5."
+          }
+        },
+        {
+          "key": "B",
+          "content": "f^(-1)(x) = 1 / (x - 3)^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INVFN-01",
+          "targeted_feedback": {
+            "zh-Hans": "f^(-1)(x) 表示反函数而非倒数 1/f(x)！f(5) = 4，反函数必须把 4 映射回 5，而 1/(4 - 3)^2 = 1 ≠ 5。",
+            "en-US": "f^(-1)(x) denotes the inverse function, NOT the reciprocal 1/f(x)! Since f(5) = 4, f^(-1)(4) must return 5, whereas 1/(4 - 3)^2 = 1."
+          }
+        },
+        {
+          "key": "C",
+          "content": "f^(-1)(x) = ±√x + 3 (for x ≥ 0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INVFN-02",
+          "targeted_feedback": {
+            "zh-Hans": "带 ± 号对每个 x > 0 输出两个值，不满足单值函数定义！原定义域 x ≥ 3 决定反函数值域 y ≥ 3，故只取正号 +√x + 3。",
+            "en-US": "Including ± outputs two y-values for each x > 0, failing the vertical line test! The original domain x ≥ 3 forces range y ≥ 3, selecting +√x + 3 only."
+          }
+        },
+        {
+          "key": "D",
+          "content": "f^(-1)(x) = √x - 3 (for x ≥ 0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REMFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "移项解 y - 3 = √x 时符号错了，应两边加 3 得 y = √x + 3！检验 f(5) = 4，但 √4 - 3 = -1 ≠ 5。",
+            "en-US": "Watch the sign when isolating y from y - 3 = √x: add 3 to get √x + 3. Check f(5) = 4, whereas √4 - 3 = -1 ≠ 5."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\sqrt{x} + 3",
+      "variant_generator_hint": "sympy: invert f(x) = (x - h)**2 on x >= h for integer h in [2..8] => sqrt(x) + h on x >= 0"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-025",
+      "concept_guid": "core.math.alg.logarithm_definition_conversion",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "下列关于实数域上对数定义与指对互化的陈述中，正确的是？",
+        "zh-Hant-HK": "下列關於實數範圍內對數定義與指對互化的陳述中，何者正確？",
+        "en-US": "Which of the following statements about logarithms in the real numbers is TRUE?",
+        "en-HK": "Which of the following statements about logarithms in the real number system is TRUE?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "log_2(x) = 3 implies x = 3^2 = 9",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGDEF-01",
+          "targeted_feedback": {
+            "zh-Hans": "指对互化时把底数 2 和指数 3 写反了！log_2(x) = 3 表示底数 2 的 3 次方等于 x，即 x = 2^3 = 8，而非 3^2 = 9。",
+            "en-US": "You swapped base 2 and exponent 3! log_2(x) = 3 means base 2 to the power 3 equals x, so x = 2^3 = 8, not 3^2 = 9."
+          }
+        },
+        {
+          "key": "B",
+          "content": "log_10(0) = 1, because 10^0 = 1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGDEF-02",
+          "targeted_feedback": {
+            "zh-Hans": "10^0 = 1 对应的对数式是 log_10(1) = 0！真数必须严格大于 0，log_10(0) 在实数域无意义。",
+            "en-US": "10^0 = 1 converts to log_10(1) = 0, NOT log_10(0) = 1! Log arguments must be strictly positive, so log_10(0) is undefined."
+          }
+        },
+        {
+          "key": "C",
+          "content": "log_3(1/9) = -2, because 3^(-2) = 1/9",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由负整数指数 3^(-2) = 1/3^2 = 1/9，指对互化即得 log_3(1/9) = -2。",
+            "en-US": "Correct! Since 3^(-2) = 1/3^2 = 1/9, converting to logarithmic form gives log_3(1/9) = -2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "log_2(4 + 4) = log_2(4) + log_2(4) = 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGPROP-01",
+          "targeted_feedback": {
+            "zh-Hans": "对数不能分配到加法上！log_2(4 + 4) = log_2(8) = 3，而 log_2(4) + log_2(4) = log_2(4 × 4) = 4。",
+            "en-US": "Logarithms do NOT distribute over addition! log_2(4 + 4) = log_2(8) = 3, whereas log_2(4) + log_2(4) = log_2(16) = 4."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\log_3\\!\\left(\\frac{1}{9}\\right) = -2",
+      "variant_generator_hint": "Vary negative-exponent log_b(1/b^k) = -k against base/exponent swaps (b^k vs k^b), log(0)=1 trap, and log(A+B) split"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-026",
+      "concept_guid": "core.math.alg.logarithm_properties",
+      "difficulty_irt": 0.9,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "将下列表达式合并为一个以 2 为底的对数（其中 x, y, z > 0）：3 + log_2(x) - log_2(y) - 2 log_2(z)",
+        "zh-Hant-HK": "將下列算式合併為單一以 2 為底的對數（其中 x, y, z > 0）：3 + log_2(x) - log_2(y) - 2 log_2(z)",
+        "en-US": "Condense into a single base-2 logarithm (for x, y, z > 0): 3 + log_2(x) - log_2(y) - 2 log_2(z)",
+        "en-HK": "Express as a single logarithm with base 2 (for x, y, z > 0): 3 + log_2(x) - log_2(y) - 2 log_2(z)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "log_2((8x z^2) / y)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGPROP-02",
+          "targeted_feedback": {
+            "zh-Hans": "合并 -log_2(y) - log_2(z^2) 时应提出负号写成 -(log_2(y) + log_2(z^2))，所有带减号的对数项真数都要放在分母，z^2 不应在分子！",
+            "en-US": "Factor out the minus sign: -(log_2(y) + log_2(z^2)). EVERY subtracted log term belongs in the denominator, so z^2 goes downstairs with y."
+          }
+        },
+        {
+          "key": "B",
+          "content": "log_2(8 + x - y - z^2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGPROP-01",
+          "targeted_feedback": {
+            "zh-Hans": "对数相加合并后是真数相乘，对数相减合并后是真数相除，绝不是把加减号直接放进真数里面！",
+            "en-US": "Sums of logs condense to PRODUCTS inside one log, and differences condense to QUOTIENTS—never sums/differences inside the argument."
+          }
+        },
+        {
+          "key": "C",
+          "content": "log_2((9x) / (y z^2))",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGDEF-01",
+          "targeted_feedback": {
+            "zh-Hans": "把常数 3 改写成以 2 为底的对数时写反了底数与指数！3 = log_2(2^3) = log_2(8)，而不是 log_2(3^2) = log_2(9)。",
+            "en-US": "Check how you rewrote the constant 3 as a base-2 log: 3 = log_2(2^3) = log_2(8), NOT log_2(3^2) = log_2(9)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "log_2((8x) / (y z^2))",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！将 3 = log_2(8) 与 2 log_2(z) = log_2(z^2) 代入，正项 8 与 x 在分子，负项 y 与 z^2 在分母，得 log_2((8x)/(y z^2))。",
+            "en-US": "Correct! Rewrite 3 = log_2(8) and 2 log_2(z) = log_2(z^2); positive log terms multiply in the numerator and both subtracted terms go in the denominator."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\log_2\\!\\left(\\frac{8x}{y z^2}\\right)",
+      "variant_generator_hint": "Choose base b in [2, 3], constant k != b (e.g. b=2,k=3 or b=3,k=2) so b^k != k^b, and condense k + log_b(x) - log_b(y) - m*log_b(z)"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-027",
+      "concept_guid": "core.math.alg.exp_log_equations",
+      "difficulty_irt": 1.1,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解常用对数方程：log_10(x + 6) + log_10(x - 3) = 1",
+        "zh-Hant-HK": "解常用對數方程：log_10(x + 6) + log_10(x - 3) = 1",
+        "en-US": "Solve the logarithmic equation: log_10(x + 6) + log_10(x - 3) = 1",
+        "en-HK": "Solve the logarithmic equation: log_10(x + 6) + log_10(x - 3) = 1"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 4 or x = -7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPLOGEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "忘记代回原方程检验真数大于 0！当 x = -7 时，x + 6 = -1 < 0 且 x - 3 = -10 < 0，对数无意义，必须舍去增根 x = -7。",
+            "en-US": "Always check candidate roots in the ORIGINAL log equation! At x = -7, both (x + 6) = -1 and (x - 3) = -10 are negative, so x = -7 is extraneous."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 4 only",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！合并得 (x + 6)(x - 3) = 10^1 = 10 => x^2 + 3x - 28 = 0 => x = 4 或 -7；验真数 > 0 舍去 x = -7，仅 x = 4 成立。",
+            "en-US": "Correct! Condensing gives (x + 6)(x - 3) = 10 => (x - 4)(x + 7) = 0; checking original arguments > 0 rejects x = -7, leaving x = 4 only."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = -1 only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPLOGEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能直接划掉 log_10 写成 (x + 6) + (x - 3) = 1！两对数相加应先合并成真数乘积 log_10((x + 6)(x - 3)) = 1。",
+            "en-US": "Do not drop log_10 across addition to write (x + 6) + (x - 3) = 1! Condense to log_10((x + 6)(x - 3)) = 1 first."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 3 or x = -6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LOGDEF-02",
+          "targeted_feedback": {
+            "zh-Hans": "log_10(u) = 1 对应 u = 10^1 = 10，而不是 u = 0！log_10(0) 在实数域无意义，不能令 (x + 6)(x - 3) = 0。",
+            "en-US": "log_10(u) = 1 converts to u = 10^1 = 10, NOT u = 0! Remember log_10(0) is undefined in the reals."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = 4",
+      "variant_generator_hint": "sympy: log(x + p, 10) + log(x - q, 10) = 1 with integer roots (one > q, one < -p) and (1 - p + q) even for clean drop-log distractor"
+    },
+    {
+      "item_id": "ITEM-MATH-GALG2-028",
+      "concept_guid": "core.math.alg.arithmetic_geometric_sequences",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知等比数列 3, 6, 12, 24, ...（n ≥ 1）。写出其通项公式 a_n，并判断无穷等比级数 3 + 6 + 12 + 24 + ... 是否存在有限和 S_∞。",
+        "zh-Hant-HK": "考慮等比數列 3, 6, 12, 24, ...（n ≥ 1）。求其通項公式 a_n，並判斷無限項之和 3 + 6 + 12 + 24 + ... 是否收斂為有限數值。",
+        "en-US": "Consider the geometric sequence 3, 6, 12, 24, ... (for n ≥ 1). Find its explicit formula a_n, and determine whether the infinite series 3 + 6 + 12 + 24 + ... has a finite sum S_∞.",
+        "en-HK": "Consider the geometric sequence 3, 6, 12, 24, ... (for n ≥ 1). Find its general term a_n, and determine whether the sum to infinity 3 + 6 + 12 + 24 + ... exists."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "a_n = 3 · 2^(n - 1); the infinite series diverges (no finite sum)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！首项 a_1 = 3、公比 r = 2，通项为 a_n = 3 · 2^(n - 1)（n = 1 时得 3）；因 |r| = 2 ≥ 1，无穷级数发散无有限和。",
+            "en-US": "Correct! With a_1 = 3 and r = 2, a_n = 3 · 2^(n - 1) (check n = 1 gives 3), and since |r| = 2 ≥ 1, the infinite series diverges."
+          }
+        },
+        {
+          "key": "B",
+          "content": "a_n = 3 · 2^n; the infinite series diverges (no finite sum)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "通项指数漏减 1 了！把 n = 1 代入 3 · 2^n 得到的是 6 而不是首项 3，正确通项应为 a_n = 3 · 2^(n - 1)。",
+            "en-US": "Off-by-one exponent error! Plugging n = 1 into 3 · 2^n gives 6 instead of a_1 = 3; use a_n = 3 · 2^(n - 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "a_n = 3 · 2^(n - 1); S_∞ = -3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "无穷等比求和公式 a_1/(1 - r) 仅在 |r| < 1 时成立！这里 r = 2 满足 |r| ≥ 1，一串正数越加越大，绝不可能加出 -3，级数发散。",
+            "en-US": "The formula S_∞ = a_1/(1 - r) is ONLY valid for |r| < 1! Here r = 2 diverges—a sum of growing positive numbers cannot equal -3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "a_n = 3 · 2^(n - 1); S_∞ = 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATSIMP-02",
+          "targeted_feedback": {
+            "zh-Hans": "把分母 (1 - r) 错换成相反数 (r - 1) 算得 3/(2 - 1) = 3，而且即使符号没反，因 |r| = 2 ≥ 1，无穷级数本身发散无有限和！",
+            "en-US": "Swapping (1 - r) to its opposite (r - 1) turned -3 into +3, and regardless of sign the series diverges because |r| = 2 ≥ 1 (the sum already exceeds 3 after one term!)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "a_n = 3 \\cdot 2^{n-1},\\; \\text{diverges}",
+      "variant_generator_hint": "Choose a_1 in [2..7] and r in [2, 3, 4] (|r| >= 1): a_n = a_1*r^(n-1), diverges; distractors use r^n, a_1/(1-r), and a_1/(r-1)"
+    }
+  ]
+}

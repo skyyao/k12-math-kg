@@ -24,7 +24,10 @@
         "en-US": { "title": "Integer Operations & Sign Rules", "summary": "Add, subtract, multiply, and divide positive and negative integers fluently using additive inverses and sign rules.", "key_terms": ["integers", "additive inverse", "sign rules"] },
         "en-HK": { "title": "Directed Numbers & Sign Rules", "summary": "Perform the four operations on positive and negative directed numbers accurately.", "key_terms": ["directed numbers", "opposite number", "sign rules"] }
       },
-      "prerequisites": [],
+      "prerequisites": [
+        { "target_guid": "core.math.num.addition_subtraction_regrouping", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "有理整数运算建立在小学整数加减与位值基础之上", "en-US": "Extends whole-number addition/subtraction to negative integers." } },
+        { "target_guid": "core.math.num.division_remainders_long_div", "strength": "soft", "encompassing_weight": 0.2, "rationale": { "zh-Hans": "整数乘除法则衔接小学乘除基本功", "en-US": "Connects signed multiplication/division to whole-number fluency." } }
+      ],
       "misconceptions": [
         {
           "misconception_id": "M-MATH-INT-01",
@@ -83,7 +86,8 @@
       },
       "prerequisites": [
         { "target_guid": "core.math.num.integer_operations", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "有理分数运算需结合正负符号法则", "en-US": "Signed rational fractions combine fraction arithmetic with integer sign rules." } },
-        { "target_guid": "core.math.num.prime_factorization_gcf_lcm", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "通分依赖 LCM，约分依赖 GCF/HCF", "en-US": "Common denominators rely on LCM and reducing fractions relies on GCF." } }
+        { "target_guid": "core.math.num.prime_factorization_gcf_lcm", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "通分依赖 LCM，约分依赖 GCF/HCF", "en-US": "Common denominators rely on LCM and reducing fractions relies on GCF." } },
+        { "target_guid": "core.math.num.mixed_improper_fraction_compare", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "分数四则运算以假分数与带分数互化及等值分数为基础", "en-US": "Fraction arithmetic extends equivalence and mixed/improper conversions." } }
       ],
       "misconceptions": [
         {
@@ -140,7 +144,9 @@
         "en-US": { "title": "Prime Factorization, GCF & LCM", "summary": "Express composite numbers as products of primes and compute greatest common factors and least common multiples.", "key_terms": ["prime factorization", "GCF", "LCM"] },
         "en-HK": { "title": "Prime Factorization, HCF & LCM", "summary": "Express integers as products of prime factors using index notation to determine HCF and LCM.", "key_terms": ["prime factorization", "HCF", "LCM", "index notation"] }
       },
-      "prerequisites": [],
+      "prerequisites": [
+        { "target_guid": "core.math.num.multiples_factors_divisibility_intro", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "质因数分解与求最大公因数/最小公倍数直接建立在因数、倍数与质数辨别之上", "en-US": "Prime factorization directly builds on factors, multiples, and prime identification." } }
+      ],
       "misconceptions": [
         {
           "misconception_id": "M-MATH-PRIME-01",
@@ -429,7 +435,8 @@
         "en-HK": { "title": "Percentage Change, Profit, Loss & Successive Changes", "summary": "Calculate percentage increase/decrease, discount, profit/loss, and successive percentage changes using original value as base.", "key_terms": ["percentage change", "discount", "original value"] }
       },
       "prerequisites": [
-        { "target_guid": "core.math.num.ratios_proportions", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "百分数是分母为 100 的比例关系", "en-US": "Percentages are proportional comparisons per 100." } }
+        { "target_guid": "core.math.num.ratios_proportions", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "百分数是分母为 100 的比例关系", "en-US": "Percentages are proportional comparisons per 100." } },
+        { "target_guid": "core.math.num.fraction_decimal_percent_convert", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "增长率乘法因子依赖百分数与小数流利互化", "en-US": "Percent multipliers rely on fluent percent-decimal conversion." } }
       ],
       "misconceptions": [
         {

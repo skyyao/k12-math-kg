@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "us-ca-k5-elementary-singapore-im",
+  "version": "0.2.0",
+  "region": "US",
+  "subject": "math",
+  "publisher": "Singapore Math (Dimensions) / Illustrative Mathematics / Bridges",
+  "series_name": "California Bay Area Elementary Math (K–5 Core + Singapore Bar Modeling)",
+  "edition_year": 2025,
+  "default_locale": "en-US",
+  "supported_locales": ["en-US", "zh-Hans", "zh-Hant-HK"],
+  "grade_band": ["K", "G1", "G2", "G3", "G4", "G5"],
+  "pacing_tier": "accelerated",
+  "i18n_name": {
+    "zh-Hans": "美国加州湾区小学 K–5（Bridges / IM + 新加坡数学条形图建模）",
+    "zh-Hant-HK": "美國加州灣區小學 K–5（Bridges / IM + 新加坡數學條形圖建模）",
+    "en-US": "California Bay Area K–5 Elementary (Bridges / IM + Singapore Math)",
+    "en-HK": "US California K–5 Elementary + Singapore Math"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "caaspp_elem",
+      "i18n_label": {
+        "zh-Hans": "加州小学 CAASPP 数学统考（G3–G5）",
+        "zh-Hant-HK": "加州小學 CAASPP 數學統考（G3–G5）",
+        "en-US": "California CAASPP Elementary Math (Grades 3–5)",
+        "en-HK": "California CAASPP Elementary Math"
+      },
+      "typical_month": 5,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "US-K5-NUM",
+      "grade_label": "K–G4",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "K–4 年级：位值、多位数四则运算、新加坡条形图建模与因数倍数",
+        "zh-Hant-HK": "K–4 年級：位值、多位數四則運算、條形圖建模與因數倍數",
+        "en-US": "Grades K–4: Place Value, Whole-Number Operations, Bar Modeling & Factors",
+        "en-HK": "Grades K–4: Place Value, Operations, Bar Models & Factors"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.num.counting_place_value_base10", "target_depth": "standard", "required_styles": ["visual_inquiry", "procedural"], "calculator_policy": "none", "textbook_ref": "Dimensions 1A-2A" },
+        { "concept_guid": "core.math.num.addition_subtraction_regrouping", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "Dimensions 2A-3A" },
+        { "concept_guid": "core.math.num.multiplication_meaning_fluency", "target_depth": "honors", "required_styles": ["visual_inquiry", "procedural"], "calculator_policy": "none", "textbook_ref": "Dimensions 3A-4A" },
+        { "concept_guid": "core.math.num.division_remainders_long_div", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "Dimensions 4A" },
+        { "concept_guid": "core.math.num.bar_modeling_word_problems", "target_depth": "honors", "required_styles": ["word_problem", "visual_inquiry"], "calculator_policy": "none", "textbook_ref": "Singapore Math 3-5" },
+        { "concept_guid": "core.math.num.multiples_factors_divisibility_intro", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "IM Grade 4 Unit 1" }
+      ]
+    },
+    {
+      "unit_code": "US-K5-FRAC-GEO",
+      "grade_label": "G4–G5",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "4–5 年级：分数小数百分数、单位换算、平面图形与面积体积启蒙",
+        "zh-Hant-HK": "4–5 年級：分數小數百分數、單位換算、幾何與面積體積啟蒙",
+        "en-US": "Grades 4–5: Fractions, Decimals, Conversions, Early Algebra & Geometry",
+        "en-HK": "Grades 4–5: Fractions, Decimals, Measurement & Geometry"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.num.fraction_meaning_equivalence", "target_depth": "standard", "required_styles": ["visual_inquiry"], "calculator_policy": "none", "textbook_ref": "IM G4 Unit 2" },
+        { "concept_guid": "core.math.num.mixed_improper_fraction_compare", "target_depth": "honors", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Dimensions 4B" },
+        { "concept_guid": "core.math.num.decimal_place_value_ops", "target_depth": "honors", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "Dimensions 5A-5B" },
+        { "concept_guid": "core.math.num.fraction_decimal_percent_convert", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "Dimensions 5B" },
+        { "concept_guid": "core.math.num.unit_conversion_measurement", "target_depth": "standard", "required_styles": ["word_problem"], "calculator_policy": "none", "textbook_ref": "IM G5 Unit 6" },
+        { "concept_guid": "core.math.alg.patterns_early_variables", "target_depth": "standard", "required_styles": ["visual_inquiry"], "calculator_policy": "none", "textbook_ref": "Dimensions 5B" },
+        { "concept_guid": "core.math.geo.angle_measurement_protractor", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "IM G4 Unit 7" },
+        { "concept_guid": "core.math.geo.2d_shapes_symmetry_classification", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "IM G5 Unit 7" },
+        { "concept_guid": "core.math.geo.perimeter_area_rectangles", "target_depth": "standard", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "none", "textbook_ref": "Dimensions 4B" },
+        { "concept_guid": "core.math.geo.area_triangles_parallelograms_trapezoids", "target_depth": "honors", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "Dimensions 5A" },
+        { "concept_guid": "core.math.geo.volume_prisms_cylinders_cones_spheres", "target_depth": "foundation", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "IM G5 Unit 1" }
+      ]
+    }
+  ]
+}

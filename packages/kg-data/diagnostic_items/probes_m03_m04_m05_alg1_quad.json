@@ -1,0 +1,1660 @@
+{
+  "$schema": "../../kg-schema/schemas/diagnostic_item.schema.json",
+  "bank_id": "wave1_m03_m04_m05_alg1_quad_probes",
+  "version": "0.2.0",
+  "items": [
+    {
+      "item_id": "ITEM-MATH-ALG1-001",
+      "concept_guid": "core.math.alg.integer_exponent_laws",
+      "difficulty_irt": -0.4,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "化简：2 · (3x^2)^2 · x^3",
+        "zh-Hant-HK": "化簡：2 · (3x^2)^2 · x^3",
+        "en-US": "Simplify: 2 · (3x^2)^2 · x^3",
+        "en-HK": "Simplify: 2 · (3x^2)^2 · x^3"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "18x^12",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-01",
+          "targeted_feedback": {
+            "zh-Hans": "同底数幂相乘时指数应相加而非相乘：x^4 · x^3 = x^(4+3) = x^7，不是 x^12。",
+            "en-US": "When multiplying powers with the same base, ADD the exponents: x^4 · x^3 = x^(4+3) = x^7, not x^12."
+          }
+        },
+        {
+          "key": "B",
+          "content": "6x^7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "积的乘方 (3x^2)^2 中数字系数 3 也要平方变成 9，再乘 2 得 18，不是 2 × 3 = 6。",
+            "en-US": "Raise the numerical coefficient inside (3x^2)^2 to the 2nd power too: (3x^2)^2 = 9x^4, so 2 · 9 = 18, not 6."
+          }
+        },
+        {
+          "key": "C",
+          "content": "18x^7",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先算乘方 (3x^2)^2 = 9x^4，再相乘得 2 · 9 · x^(4+3) = 18x^7。",
+            "en-US": "Correct! Evaluate the power first: (3x^2)^2 = 9x^4, then multiply: 2 · 9x^4 · x^3 = 18x^7."
+          }
+        },
+        {
+          "key": "D",
+          "content": "36x^7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPFN-02",
+          "targeted_feedback": {
+            "zh-Hans": "运算顺序要求先算乘方再算乘法，不能先把括号外的 2 乘进底数变成 (6x^2)^2。",
+            "en-US": "Follow order of operations: evaluate (3x^2)^2 BEFORE multiplying by 2; do not combine into (6x^2)^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "18x^7",
+      "variant_generator_hint": "sympy: simplify(c * (a * x**p)**q * x**r) for a,c in [2..4], p,q,r in [2..4]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-002",
+      "concept_guid": "core.math.alg.zero_negative_exponents",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "化简并用正整数指数表示（x ≠ 0，y ≠ 0）：(2x^(-1))^3 · y^0",
+        "zh-Hant-HK": "化簡並以正指數表示（其中 x ≠ 0 且 y ≠ 0）：(2x^(-1))^3 · y^0",
+        "en-US": "Simplify using only positive exponents (x ≠ 0, y ≠ 0): (2x^(-1))^3 · y^0",
+        "en-HK": "Simplify and express with positive indices (x ≠ 0, y ≠ 0): (2x^(-1))^3 · y^0"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-8x^3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-NEGEXP-01",
+          "targeted_feedback": {
+            "zh-Hans": "负指数表示取倒数而非变为负数：x^(-3) = 1/x^3，不是 -x^3。",
+            "en-US": "A negative exponent indicates a reciprocal, not a negative sign: x^(-3) = 1/x^3, not -x^3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "8/x^3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！y^0 = 1，(2x^(-1))^3 = 2^3 · x^(-3) = 8/x^3。",
+            "en-US": "Correct! Since y^0 = 1, (2x^(-1))^3 · 1 = 2^3 · x^(-3) = 8/x^3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-NEGEXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "任何非零数的 0 次幂等于 1（y^0 = 1），而不是 0！",
+            "en-US": "Any nonzero number raised to the 0 power equals 1 (y^0 = 1), not 0."
+          }
+        },
+        {
+          "key": "D",
+          "content": "2/x^3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "括号外的指数 3 同样作用于数字系数 2，2^3 = 8 而非 2。",
+            "en-US": "The outer exponent 3 also applies to the coefficient 2: 2^3 = 8, not 2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{8}{x^3}",
+      "variant_generator_hint": "sympy: simplify((a * x**(-m))**n * y**0) for a in [2..5], m in [1..3], n in [2..4]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-003",
+      "concept_guid": "core.math.num.scientific_notation",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算 (6 × 10^5) × 0.004，并将结果用科学记数法表示。",
+        "zh-Hant-HK": "計算 (6 × 10^5) × 0.004，並以科學記數法表示答案。",
+        "en-US": "Evaluate (6 × 10^5) × 0.004 and write the result in scientific notation.",
+        "en-HK": "Evaluate (6 × 10^5) × 0.004 and express the answer in scientific notation."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2.4 × 10^1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SCI-01",
+          "targeted_feedback": {
+            "zh-Hans": "将 24 × 10^2 规范化为 2.4 时，尾数缩小了 10 倍，指数应加 1 变成 10^3，而非减 1 变成 10^1。",
+            "en-US": "When normalizing 24 × 10^2 to 2.4, the mantissa shrank by 10, so the exponent must INCREASE by 1 to 10^3, not decrease to 10^1."
+          }
+        },
+        {
+          "key": "B",
+          "content": "2.4 × 10^4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SCI-02",
+          "targeted_feedback": {
+            "zh-Hans": "0.004 从 4.0 向左移了 3 位（不是数小数点后的 2 个零），故 0.004 = 4 × 10^(-3)，不是 4 × 10^(-2)。",
+            "en-US": "Count total decimal shifts, not just zeros after the point: 0.004 = 4 × 10^(-3), not 4 × 10^(-2)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "2.4 × 10^(-14)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-01",
+          "targeted_feedback": {
+            "zh-Hans": "10^5 × 10^(-3) 是同底数幂相乘，指数应相加 5 + (-3) = 2，而不是相乘 5 × (-3) = -15。",
+            "en-US": "When multiplying 10^5 · 10^(-3), add the exponents (5 + (-3) = 2) rather than multiplying them (5 × (-3) = -15)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "2.4 × 10^3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！0.004 = 4 × 10^(-3)，相乘得 24 × 10^2 = (2.4 × 10^1) × 10^2 = 2.4 × 10^3。",
+            "en-US": "Correct! (6 × 10^5)(4 × 10^(-3)) = 24 × 10^2 = 2.4 × 10^3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "2.4 \\times 10^{3}",
+      "variant_generator_hint": "Choose digits a,b with 10 <= a*b < 100 and powers p > k >= 2 so (a*10^p) * (b*10^-k) requires renormalization"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-004",
+      "concept_guid": "core.math.alg.square_cube_roots",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算：√(36 + 64) + ∛(-27)",
+        "zh-Hant-HK": "求 √(36 + 64) + ∛(-27) 的值。",
+        "en-US": "Evaluate: √(36 + 64) + ∛(-27)",
+        "en-HK": "Evaluate: √(36 + 64) + ∛(-27)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "7",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！√(36 + 64) = √100 = 10（算术平方根非负），∛(-27) = -3，故 10 + (-3) = 7。",
+            "en-US": "Correct! √(36 + 64) = √100 = 10 (principal root is non-negative) and ∛(-27) = -3, so 10 + (-3) = 7."
+          }
+        },
+        {
+          "key": "B",
+          "content": "7 or -13",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ROOT-01",
+          "targeted_feedback": {
+            "zh-Hans": "符号 √100 表示唯一的非负算术平方根 +10，而不是 ±10。",
+            "en-US": "The radical symbol √100 denotes ONLY the principal (non-negative) root +10, not ±10."
+          }
+        },
+        {
+          "key": "C",
+          "content": "No real value (undefined)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ROOT-02",
+          "targeted_feedback": {
+            "zh-Hans": "负数在实数范围内没有平方根，但有唯一的立方根：(-3)^3 = -27，所以 ∛(-27) = -3。",
+            "en-US": "Negative numbers have real cube roots! Since (-3)^3 = -27, ∛(-27) = -3 is well-defined."
+          }
+        },
+        {
+          "key": "D",
+          "content": "11",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRAD-01",
+          "targeted_feedback": {
+            "zh-Hans": "根号不能分配到加法里！√(36 + 64) = √100 = 10，不是 √36 + √64 = 14。",
+            "en-US": "Radicals do not distribute over addition: √(36 + 64) = √100 = 10, not √36 + √64 = 14."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "7",
+      "variant_generator_hint": "Pick Pythagorean triple (a,b,c) and negative cube -k^3: evaluate sqrt(a^2 + b^2) + cbrt(-k^3) = c - k"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-005",
+      "concept_guid": "core.math.alg.simplifying_radicals",
+      "difficulty_irt": -0.1,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "将 √(16 + 64) 化为最简二次根式。",
+        "zh-Hant-HK": "將 √(16 + 64) 化為最簡根式。",
+        "en-US": "Express √(16 + 64) in simplest radical form.",
+        "en-HK": "Express √(16 + 64) in simplest surd form."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "12",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRAD-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能把根号拆进加法写成 √16 + √64 = 4 + 8 = 12，应先算根号内的和 16 + 64 = 80。",
+            "en-US": "Do not split the square root across addition: add first to get √80, not √16 + √64 = 12."
+          }
+        },
+        {
+          "key": "B",
+          "content": "4√5",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！√(16 + 64) = √80 = √(16 × 5) = 4√5，被开方数 5 不再含完全平方因子。",
+            "en-US": "Correct! √(16 + 64) = √80 = √(16 × 5) = 4√5, with no perfect square factor left inside."
+          }
+        },
+        {
+          "key": "C",
+          "content": "2√20",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRAD-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简未彻底！20 = 4 × 5 仍含完全平方因子 4，继续提出得 2 × 2√5 = 4√5。",
+            "en-US": "Not completely simplified: 20 still has the perfect square factor 4, so 2√20 = 4√5."
+          }
+        },
+        {
+          "key": "D",
+          "content": "±4√5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ROOT-01",
+          "targeted_feedback": {
+            "zh-Hans": "根号符号 √ 默认表示非负算术平方根，不应在结果前加 ± 号。",
+            "en-US": "The radical sign √ represents only the principal (non-negative) square root, so omit ±."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "4\\sqrt{5}",
+      "variant_generator_hint": "Use sqrt(a^2 + (2a)^2) = a*sqrt(5) with composite even a >= 4 so incomplete extraction (a/2)*sqrt(20) exists"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-006",
+      "concept_guid": "core.math.alg.radical_operations_rationalizing",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "化简（分母有理化并合并同类二次根式）：2 / (√5 - √3) + √12",
+        "zh-Hant-HK": "化簡 2 / (√5 - √3) + √12（須作分母有理化並化為最簡根式）。",
+        "en-US": "Simplify completely by rationalizing the denominator: 2 / (√5 - √3) + √12",
+        "en-HK": "Simplify 2 / (√5 - √3) + √12 by rationalizing the denominator."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2√5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RADOP-01",
+          "targeted_feedback": {
+            "zh-Hans": "不同类根式不能把被开方数直接相加！√5 + √3 + √12 不等于 √(5 + 3 + 12) = √20 = 2√5。",
+            "en-US": "Never add radicands of unlike radicals: √5 + √3 + √12 ≠ √(5 + 3 + 12) = 2√5."
+          }
+        },
+        {
+          "key": "B",
+          "content": "√5 + √3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RADOP-02",
+          "targeted_feedback": {
+            "zh-Hans": "对分母 (√5 - √3) 有理化时须上下同乘共轭因式 (√5 + √3)，而非 (√5 - √3)，故第一项化为 √5 + √3 再加 2√3 得 √5 + 3√3。",
+            "en-US": "Multiply top and bottom by the CONJUGATE (√5 + √3), not (√5 - √3): 2/(√5 - √3) = √5 + √3, plus 2√3 gives √5 + 3√3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "√5 + 3√3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！2(√5 + √3)/(5 - 3) + 2√3 = √5 + √3 + 2√3 = √5 + 3√3。",
+            "en-US": "Correct! 2(√5 + √3)/(5 - 3) + 2√3 = √5 + √3 + 2√3 = √5 + 3√3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "√5 + 5√3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRAD-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简 √12 = √(4 × 3) 时，4 移出根号要开方成 2√3，而非 4√3。",
+            "en-US": "Take the square root of the extracted factor in √12 = √(4 × 3): it is 2√3, not 4√3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\sqrt{5} + 3\\sqrt{3}",
+      "variant_generator_hint": "sympy: simplify((p - q)/(sqrt(p) - sqrt(q)) + sqrt(k^2 * q)) with distinct square-free p > q and k >= 2"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-007",
+      "concept_guid": "core.math.alg.rational_exponents",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求值：64^(-2/3)",
+        "zh-Hant-HK": "求 64^(-2/3) 的值。",
+        "en-US": "Evaluate: 64^(-2/3)",
+        "en-HK": "Evaluate: 64^(-2/3)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "1/16",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先由负指数取倒数，分母 3 开立方得 ∛64 = 4，分子 2 平方得 4^2 = 16，故结果为 1/16。",
+            "en-US": "Correct! 64^(-2/3) = 1 / (∛64)^2 = 1 / 4^2 = 1/16."
+          }
+        },
+        {
+          "key": "B",
+          "content": "1/512",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATEXP-01",
+          "targeted_feedback": {
+            "zh-Hans": "分数指数的分子和分母颠倒了！分母 3 才是根指数（开立方），分子 2 是乘方，不是先开平方再立方。",
+            "en-US": "You swapped numerator and denominator: in 64^(-2/3), denominator 3 is the root index (∛64 = 4) and numerator 2 is the power, not (√64)^3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-128/3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RATEXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "分数指数不是把底数和指数直接相乘（64 × (-2/3)），而是先开 3 次方、平方再取倒数。",
+            "en-US": "Do not multiply the base by the exponent (64 × (-2/3)); a rational exponent represents roots and powers."
+          }
+        },
+        {
+          "key": "D",
+          "content": "-16",
+          "is_correct": false,
+          "misconception_id": "M-MATH-NEGEXP-01",
+          "targeted_feedback": {
+            "zh-Hans": "负指数表示取倒数 1/64^(2/3) = 1/16，不会让正底数变成负数 -16。",
+            "en-US": "A negative exponent means taking the reciprocal (1/16), not negating the value to -16."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{1}{16}",
+      "variant_generator_hint": "Use a 6th power base b = k^6 (e.g. 64) with exponent -2/3 so both true value 1/k^4 and swapped 1/k^9 are clean rationals"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-008",
+      "concept_guid": "core.math.alg.radical_equations_extraneous",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解根式方程：√(3x + 1) + 3 = x",
+        "zh-Hant-HK": "解根式方程：√(3x + 1) + 3 = x",
+        "en-US": "Solve the radical equation: √(3x + 1) + 3 = x",
+        "en-HK": "Solve the radical equation: √(3x + 1) + 3 = x"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 8 or x = 1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RADEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "忘记代回原方程验根！把 x = 1 代入左边得 √4 + 3 = 5 ≠ 1，x = 1 虽然是正数但仍是增根，必须舍去。",
+            "en-US": "Always check candidate roots in the original equation: at x = 1, √4 + 3 = 5 ≠ 1, so x = 1 is extraneous even though it is positive."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 5 or x = -2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RADEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能未孤立根式就逐项平方写成 3x + 1 + 9 = x^2！应先移项得 √(3x + 1) = x - 3 再两边平方。",
+            "en-US": "Isolate the radical BEFORE squaring: do not square term-by-term to 3x + 1 + 9 = x^2; write √(3x + 1) = x - 3 first."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 10 or x = -1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SPROD-02",
+          "targeted_feedback": {
+            "zh-Hans": "展开 (x - 3)^2 时尾项 (-3)^2 = +9，不是 -9！写错为 x^2 - 6x - 9 会误导至 x^2 - 9x - 10 = 0。",
+            "en-US": "Check the last term of (x - 3)^2: (-3)^2 = +9, not -9. Using -9 leads to the wrong quadratic x^2 - 9x - 10 = 0."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 8 only",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！移项平方得 x^2 - 9x + 8 = 0，解得 x = 8 或 1；检验知 √(25) + 3 = 8 成立，x = 1 为增根舍去。",
+            "en-US": "Correct! Isolating and squaring gives x^2 - 9x + 8 = 0 => x = 8 or 1; checking confirms x = 8 works while x = 1 is extraneous."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = 8",
+      "variant_generator_hint": "sympy: solve sqrt(k*x + a) + b = x where (2b+k)^2 - 4(b^2-a) and k^2 + 4(a+b^2) are both perfect squares"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-009",
+      "concept_guid": "core.math.alg.exponential_growth_decay",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某实验样本初始质量为 50 克，每小时衰减 20%。下列哪个函数式正确表示 t 小时后剩余的质量 M(t)（单位：克）？",
+        "zh-Hant-HK": "某物質原有質量為 50 克，並每小時衰減 20%。下列哪條公式正確表示 t 小時後的餘下質量 M(t)（以克計）？",
+        "en-US": "A lab sample starts with 50 grams and decays by 20% every hour. Which function models the remaining mass M(t) (in grams) after t hours?",
+        "en-HK": "A substance has an initial mass of 50 g and decays by 20% every hour. Which formula models the remaining mass M(t) (in g) after t hours?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "M(t) = 50 · (0.2)^t",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPFN-01",
+          "targeted_feedback": {
+            "zh-Hans": "每小时衰减 20% 表示每小时“保留” 1 - 20% = 80% = 0.8，衰减因子底数是 0.8 而不是 0.2。",
+            "en-US": "Decaying by 20% means 1 - 0.20 = 80% (0.8) REMAINS each hour; use base 0.8, not 0.2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "M(t) = 50 · (0.8)^t",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！初始值 a = 50，每小时保留因子 b = 1 - 0.2 = 0.8，因此 M(t) = 50 · (0.8)^t。",
+            "en-US": "Correct! With initial amount a = 50 and decay factor b = 1 - 0.2 = 0.8, M(t) = 50 · (0.8)^t."
+          }
+        },
+        {
+          "key": "C",
+          "content": "M(t) = 40^t",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPFN-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能把初始值 50 和底数 0.8 提前相乘合并成 (50 × 0.8)^t = 40^t！当 t = 0 时 40^0 = 1 ≠ 50。",
+            "en-US": "Never combine a · b^t into (ab)^t: 50 · (0.8)^t ≠ 40^t (check t = 0: 40^0 = 1, not 50)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "M(t) = 50(1 - 0.2^t)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "指数不能分配到减法括号里面！(1 - 0.2)^t = 0.8^t，不等于 1 - 0.2^t。",
+            "en-US": "Exponents do not distribute over subtraction: (1 - 0.2)^t = (0.8)^t, not 1 - 0.2^t."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "M(t) = 50(0.8)^t",
+      "variant_generator_hint": "Vary initial mass a in {20, 40, 50, 80, 100} and decay percent r in {10%, 15%, 20%, 25%}"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-010",
+      "concept_guid": "core.math.alg.polynomial_add_sub",
+      "difficulty_irt": -0.5,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "化简 ((2x)^2 + 3x - 5) - (x^2 - 2x + 4)，并写出所得多项式的次数。",
+        "zh-Hant-HK": "化簡 ((2x)^2 + 3x - 5) - (x^2 - 2x + 4)，並指出所得多項式的次數。",
+        "en-US": "Simplify ((2x)^2 + 3x - 5) - (x^2 - 2x + 4) and state the degree of the resulting polynomial.",
+        "en-HK": "Simplify ((2x)^2 + 3x - 5) - (x^2 - 2x + 4) and state the degree of the resulting polynomial."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "3x^2 + x - 1 (degree 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLYAS-01",
+          "targeted_feedback": {
+            "zh-Hans": "减去整个括号 (x^2 - 2x + 4) 时，括号内每一项都要变号：-(-2x) = +2x，-(+4) = -4。",
+            "en-US": "Distribute the minus sign to EVERY term in (x^2 - 2x + 4): -(-2x) = +2x and -(+4) = -4."
+          }
+        },
+        {
+          "key": "B",
+          "content": "3x^2 + 5x - 9 (degree 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLYAS-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简式本身正确，但多项式的次数取最高次项的次数 2，而不是把各项指数相加 2 + 1 = 3。",
+            "en-US": "Your simplified polynomial is right, but degree is the HIGHEST single term's exponent (2), not the sum 2 + 1 = 3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "3x^2 + 5x - 9 (degree 2)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(4x^2 + 3x - 5) - x^2 + 2x - 4 = 3x^2 + 5x - 9，最高次项为 3x^2，故次数为 2。",
+            "en-US": "Correct! 4x^2 + 3x - 5 - x^2 + 2x - 4 = 3x^2 + 5x - 9, which has degree 2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x^2 + 5x - 9 (degree 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "(2x)^2 等于 4x^2 而不是 2x^2，数字系数 2 也要平方。",
+            "en-US": "Remember to square the coefficient in (2x)^2: it equals 4x^2, not 2x^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "3x^2 + 5x - 9",
+      "variant_generator_hint": "sympy: simplify((a*x)**2 + b*x + c - (d*x**2 - e*x + f)) for a in [2..4], d < a^2"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-011",
+      "concept_guid": "core.math.alg.polynomial_multiplication",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "展开并化简：(x - 2)(x^2 + 3x + 4)",
+        "zh-Hant-HK": "展開並化簡：(x - 2)(x^2 + 3x + 4)",
+        "en-US": "Expand and simplify: (x - 2)(x^2 + 3x + 4)",
+        "en-HK": "Expand and simplify: (x - 2)(x^2 + 3x + 4)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x^3 + x^2 - 2x - 8",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！逐项展开 6 个乘积得 x^3 + 3x^2 + 4x - 2x^2 - 6x - 8 = x^3 + x^2 - 2x - 8。",
+            "en-US": "Correct! All 6 products give x^3 + 3x^2 + 4x - 2x^2 - 6x - 8 = x^3 + x^2 - 2x - 8."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x^3 - 2x^2 + 4x - 8",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PMUL-02",
+          "targeted_feedback": {
+            "zh-Hans": "二项式乘三项式不能死套 FOIL！漏乘了中间项 3x 产生的 +3x^2 和 -6x 两项。",
+            "en-US": "FOIL only works for binomial × binomial! You missed multiplying the middle term 3x by both x and -2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x^3 - 8",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PMUL-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能只把首项和尾项相乘！二项式乘三项式在合并同类项前共有 2 × 3 = 6 项乘积。",
+            "en-US": "Do not multiply only the first and last terms: a 2-term by 3-term product generates 6 partial products."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x^3 + x^2 + 10x + 8",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLYAS-01",
+          "targeted_feedback": {
+            "zh-Hans": "展开 -2(x^2 + 3x + 4) 时负号要分配给括号内所有三项：-2x^2 - 6x - 8，而不是 -2x^2 + 6x + 8。",
+            "en-US": "Distribute -2 across all three terms: -2(x^2 + 3x + 4) = -2x^2 - 6x - 8, not -2x^2 + 6x + 8."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x^3 + x^2 - 2x - 8",
+      "variant_generator_hint": "sympy: expand((x - a)*(x**2 + b*x + c)) ensuring b != a and c != a*b so all terms remain nonzero"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-012",
+      "concept_guid": "core.math.alg.special_products",
+      "difficulty_irt": -0.1,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "运用完全平方公式展开并化简：(3a - 4b)^2",
+        "zh-Hant-HK": "運用完全平方恆等式展開並化簡：(3a - 4b)^2",
+        "en-US": "Use a special product identity to expand and simplify: (3a - 4b)^2",
+        "en-HK": "Expand and simplify using an algebraic identity: (3a - 4b)^2"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "9a^2 + 16b^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SPROD-01",
+          "targeted_feedback": {
+            "zh-Hans": "漏掉了中间交叉项 -2(3a)(4b) = -24ab！(a - b)^2 展开有三项而非两项。",
+            "en-US": "Missing the middle cross term -2(3a)(4b) = -24ab! Expanding (a - b)^2 always produces three terms."
+          }
+        },
+        {
+          "key": "B",
+          "content": "9a^2 - 24ab - 16b^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SPROD-02",
+          "targeted_feedback": {
+            "zh-Hans": "尾项 (-4b)^2 = (-4b)(-4b) = +16b^2，负负得正，不是 -16b^2。",
+            "en-US": "The last term is (-4b)^2 = +16b^2, not -16b^2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "3a^2 - 24ab + 4b^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "首项 (3a)^2 = 9a^2、尾项 (-4b)^2 = 16b^2，数字系数 3 和 4 都要平方！",
+            "en-US": "Remember to square the numerical coefficients too: (3a)^2 = 9a^2 and (-4b)^2 = 16b^2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "9a^2 - 24ab + 16b^2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(3a)^2 - 2(3a)(4b) + (-4b)^2 = 9a^2 - 24ab + 16b^2。",
+            "en-US": "Correct! (3a)^2 - 2(3a)(4b) + (4b)^2 = 9a^2 - 24ab + 16b^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "9a^2 - 24ab + 16b^2",
+      "variant_generator_hint": "sympy: expand((p*a - q*b)**2) for coprime integers p, q in [2..6]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-013",
+      "concept_guid": "core.math.alg.factoring_gcf",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "提取最大公因式（首项提负号）分解因式：-6x^6 + 15x^4 - 3x^2",
+        "zh-Hant-HK": "提取最大公因式（並抽出負號）以因式分解：-6x^6 + 15x^4 - 3x^2",
+        "en-US": "Factor out the greatest common factor (with a negative leading coefficient): -6x^6 + 15x^4 - 3x^2",
+        "en-HK": "Factorize by taking out the highest common factor (with a negative sign): -6x^6 + 15x^4 - 3x^2"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-3x^2(2x^4 - 5x^2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FGCF-01",
+          "targeted_feedback": {
+            "zh-Hans": "最后一项 -3x^2 恰好等于公因式，提出后括号内必须保留占位项 +1，不能直接消失！",
+            "en-US": "When an entire term (-3x^2) equals the GCF, keep the placeholder +1 inside the parentheses."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-3x^2(2x^4 - 5x^2 + 1)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！提取最大公因式 -3x^2 后各项变号且指数相减，展开验算恰好得 -6x^6 + 15x^4 - 3x^2。",
+            "en-US": "Correct! Factoring out -3x^2 flips each term's sign, subtracts 2 from each exponent, and leaves +1 for the last term."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-3x^2(2x^4 + 5x^2 - 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FGCF-02",
+          "targeted_feedback": {
+            "zh-Hans": "提出负公因式 -3x^2 后，原式的 +15x^4 和 -3x^2 在括号内应分别变号为 -5x^2 和 +1。",
+            "en-US": "Factoring out a negative (-3x^2) reverses the sign of every term inside: +15x^4 becomes -5x^2 and -3x^2 becomes +1."
+          }
+        },
+        {
+          "key": "D",
+          "content": "-3x^2(2x^3 - 5x^2 + 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-01",
+          "targeted_feedback": {
+            "zh-Hans": "同底数幂相除是指数相减而非相除：x^6 / x^2 = x^(6-2) = x^4，不是 x^(6/2) = x^3。",
+            "en-US": "When dividing powers, SUBTRACT exponents instead of dividing them: x^6 / x^2 = x^4, not x^3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-3x^2(2x^4 - 5x^2 + 1)",
+      "variant_generator_hint": "Choose GCF -g*x^2 with prime-discriminant quadratic in x^2: -g*x^2*(a*x^4 - b*x^2 + 1)"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-014",
+      "concept_guid": "core.math.alg.factoring_trinomials_a1",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "因式分解：x^2 - 5x + 6",
+        "zh-Hant-HK": "因式分解：x^2 - 5x + 6",
+        "en-US": "Factor completely: x^2 - 5x + 6",
+        "en-HK": "Factorize: x^2 - 5x + 6"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(x - 5)(x - 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACTA1-01",
+          "targeted_feedback": {
+            "zh-Hans": "把和与积的条件搞反了！(x - 5)(x - 1) 展开得 x^2 - 6x + 5，而我们需要积为 +6、和为 -5。",
+            "en-US": "You swapped sum and product: (x - 5)(x - 1) = x^2 - 6x + 5, whereas we need product +6 and sum -5."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(x - 6)(x + 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACTA1-02",
+          "targeted_feedback": {
+            "zh-Hans": "常数项 +6 为正、一次项系数 -5 为负，两数必须同为负数！(-6)(+1) = -6 ≠ +6。",
+            "en-US": "Since c = +6 > 0 and b = -5 < 0, both numbers must be negative; (-6)(+1) = -6, not +6."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(x - 2)(x - 3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(-2) + (-3) = -5 且 (-2)(-3) = +6，故分解为 (x - 2)(x - 3)。",
+            "en-US": "Correct! (-2) + (-3) = -5 and (-2)(-3) = +6, giving (x - 2)(x - 3)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(x + 3)(x - 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FGRP-01",
+          "targeted_feedback": {
+            "zh-Hans": "若拆项分组 x^2 - 2x - 3x + 6，从 (-3x + 6) 中须提 -3 得 -3(x - 2)，而非 +3(x - 2)；展开 (x + 3)(x - 2) 得 x^2 + x - 6。",
+            "en-US": "If grouping x^2 - 2x - 3x + 6, factor out -3 (not +3) from (-3x + 6); (x + 3)(x - 2) expands to x^2 + x - 6."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(x - 2)(x - 3)",
+      "variant_generator_hint": "Use x^2 - (p+q)x + pq where p*q and p+q have opposite-sign decoy (e.g., (2,3) vs (-6,+1), or (4,6) vs (-12,+2))"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-015",
+      "concept_guid": "core.math.alg.factoring_trinomials_general",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "彻底因式分解：6x^2 + 10x - 4",
+        "zh-Hant-HK": "徹底因式分解：6x^2 + 10x - 4",
+        "en-US": "Factor completely: 6x^2 + 10x - 4",
+        "en-HK": "Factorize completely: 6x^2 + 10x - 4"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2(3x - 1)(x + 2)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先提公因数 2 得 2(3x^2 + 5x - 2)，再十字相乘分解为 2(3x - 1)(x + 2)。",
+            "en-US": "Correct! Factor out GCF 2 first to get 2(3x^2 + 5x - 2), then factor to 2(3x - 1)(x + 2)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "2(x + 6)(x - 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACTGEN-01",
+          "targeted_feedback": {
+            "zh-Hans": "AC 法找到乘积为 -6、和为 +5 的两数 +6 和 -1 后，应拆中间项 3x^2 + 6x - x - 2 再分组，不能直接填入 (x + 6)(x - 1)！",
+            "en-US": "After finding the AC pair (+6, -1), split 5x into 6x - x and group; do not plug +6 and -1 directly into (x + 6)(x - 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(3x - 1)(2x + 4)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACTGEN-02",
+          "targeted_feedback": {
+            "zh-Hans": "分解未彻底！括号 (2x + 4) 内仍含有公因数 2，应提出得 2(3x - 1)(x + 2)。",
+            "en-US": "Not completely factored: (2x + 4) still has a common factor of 2 that must be factored out."
+          }
+        },
+        {
+          "key": "D",
+          "content": "2(3x + 2)(x + 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACTA1-01",
+          "targeted_feedback": {
+            "zh-Hans": "3x^2 + 5x - 2 的常数项 -2 为负，两常数因子必须异号；(3x + 2)(x + 1) 展开常数项为 +2 而非 -2。",
+            "en-US": "Because the constant term in 3x^2 + 5x - 2 is negative, the factors need opposite signs; (3x + 2)(x + 1) gives +2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "2(3x - 1)(x + 2)",
+      "variant_generator_hint": "sympy: factor(g*(a*x - 1)*(x + d)) with g >= 2, prime a >= 2, d >= 2"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-016",
+      "concept_guid": "core.math.alg.factoring_special_patterns",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在实数范围内彻底因式分解：x^4 - 81",
+        "zh-Hant-HK": "於實數範圍內徹底因式分解：x^4 - 81",
+        "en-US": "Factor completely over the real numbers: x^4 - 81",
+        "en-HK": "Factorize completely over the real numbers: x^4 - 81"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(x^2 + 9)(x^2 - 9)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FSPEC-02",
+          "targeted_feedback": {
+            "zh-Hans": "只分解了一次就停步了！因式 (x^2 - 9) 仍是平方差，可继续分解为 (x + 3)(x - 3)。",
+            "en-US": "Keep going! The factor (x^2 - 9) is still a difference of squares and factors into (x + 3)(x - 3)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(x + 3)^3(x - 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FSPEC-01",
+          "targeted_feedback": {
+            "zh-Hans": "平方和 (x^2 + 9) 在实数范围内不可分解，不能错误写成 (x + 3)^2（展开会多出 +6x）。",
+            "en-US": "The sum of squares (x^2 + 9) is prime over the reals and does NOT equal (x + 3)^2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(x^2 - 9)^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SPROD-01",
+          "targeted_feedback": {
+            "zh-Hans": "把平方差 x^4 - 81 误当成了完全平方 (x^2 - 9)^2，后者展开会多出 -18x^2 且常数项为 +81。",
+            "en-US": "(x^2 - 9)^2 expands to x^4 - 18x^2 + 81, not x^4 - 81; use difference of squares instead."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(x^2 + 9)(x + 3)(x - 3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先得 (x^2 + 9)(x^2 - 9)，再将平方差 (x^2 - 9) 分解为 (x + 3)(x - 3)，而 (x^2 + 9) 实数域不可分解。",
+            "en-US": "Correct! x^4 - 81 = (x^2 + 9)(x^2 - 9) = (x^2 + 9)(x + 3)(x - 3), and x^2 + 9 is irreducible over the reals."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(x^2 + 9)(x + 3)(x - 3)",
+      "variant_generator_hint": "sympy: factor(x**4 - k**4) for integer k in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-017",
+      "concept_guid": "core.math.alg.factoring_by_grouping",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用分组分解法彻底因式分解：x^3 - 2x^2 - 9x + 18",
+        "zh-Hant-HK": "以併項法徹底因式分解：x^3 - 2x^2 - 9x + 18",
+        "en-US": "Factor completely by grouping: x^3 - 2x^2 - 9x + 18",
+        "en-HK": "Factorize completely by grouping terms: x^3 - 2x^2 - 9x + 18"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(x^2 + 9)(x - 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FGRP-01",
+          "targeted_feedback": {
+            "zh-Hans": "第二组 (-9x + 18) 应提取负公因数 -9 得到 -9(x - 2)，而非 +9；(x^2 + 9)(x - 2) 展开一次项是 +9x 而非 -9x。",
+            "en-US": "Factor out -9 (not +9) from (-9x + 18) to match (x - 2): x^2(x - 2) - 9(x - 2)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(x - 2)(x + 3)(x - 3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！分组得 x^2(x - 2) - 9(x - 2) = (x^2 - 9)(x - 2)，再用平方差彻底分解为 (x - 2)(x + 3)(x - 3)。",
+            "en-US": "Correct! Grouping gives (x^2 - 9)(x - 2), which factors completely into (x - 2)(x + 3)(x - 3)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(x - 2)^2(x + 3)(x - 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FGRP-02",
+          "targeted_feedback": {
+            "zh-Hans": "提取公共二项因式 (x - 2) 时只写一次，不是平方 (x - 2)^2！（乘积最高次是 3 次不是 4 次。）",
+            "en-US": "Pull out the shared binomial (x - 2) once, not squared: x^2·u - 9·u = u(x^2 - 9), not u^2(x^2 - 9)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(x^2 - 9)(x - 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FSPEC-02",
+          "targeted_feedback": {
+            "zh-Hans": "分解尚未彻底！括号 (x^2 - 9) 是平方差，需继续分解为 (x + 3)(x - 3)。",
+            "en-US": "Almost there, but (x^2 - 9) is a difference of squares and must be factored into (x + 3)(x - 3)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(x - 2)(x + 3)(x - 3)",
+      "variant_generator_hint": "sympy: expand((x - a)*(x**2 - k**2)) for distinct positive integers a, k in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-018",
+      "concept_guid": "core.math.alg.factoring_sum_diff_cubes",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "因式分解：8x^3 - 27",
+        "zh-Hant-HK": "因式分解：8x^3 - 27",
+        "en-US": "Factor completely: 8x^3 - 27",
+        "en-HK": "Factorize: 8x^3 - 27"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(2x - 3)(4x^2 + 12x + 9)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CUBES-01",
+          "targeted_feedback": {
+            "zh-Hans": "立方差公式二次因式的中间项是 +ab = +(2x)(3) = +6x，不要受完全平方干扰乘以 2 写成 +12x。",
+            "en-US": "In a^3 - b^3 = (a - b)(a^2 + ab + b^2), the middle term is +ab = +6x, NOT +2ab = +12x."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(2x - 3)^3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CUBES-02",
+          "targeted_feedback": {
+            "zh-Hans": "立方差 a^3 - b^3 不等于差的立方 (a - b)^3！取 x = 2 验证：8(8) - 27 = 37，而 (4 - 3)^3 = 1。",
+            "en-US": "Difference of cubes a^3 - b^3 is NOT equal to (a - b)^3 (test x = 2: 37 ≠ 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(2x - 3)(4x^2 + 6x + 9)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！将 8x^3 - 27 看作 (2x)^3 - 3^3，套用立方差公式得 (2x - 3)(4x^2 + 6x + 9)。",
+            "en-US": "Correct! Rewriting as (2x)^3 - 3^3 gives (2x - 3)((2x)^2 + (2x)(3) + 3^2) = (2x - 3)(4x^2 + 6x + 9)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(2x - 3)(2x^2 + 6x + 9)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "二次因式首项是 a^2 = (2x)^2 = 4x^2，系数 2 别忘了平方！",
+            "en-US": "Square the coefficient in a^2 = (2x)^2: the leading term of the trinomial is 4x^2, not 2x^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(2x - 3)(4x^2 + 6x + 9)",
+      "variant_generator_hint": "sympy: factor((p*x)**3 - q**3) for coprime integers p in [2..4], q in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-019",
+      "concept_guid": "core.math.alg.polynomial_long_synthetic_division",
+      "difficulty_irt": 0.5,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求多项式 x^3 - 5x + 6 除以 (x + 2) 所得的商式 Q(x) 与余数 R。",
+        "zh-Hant-HK": "當多項式 x^3 - 5x + 6 除以 (x + 2) 時，求商式 Q(x) 及餘數 R。",
+        "en-US": "Find the quotient Q(x) and remainder R when x^3 - 5x + 6 is divided by (x + 2).",
+        "en-HK": "Find the quotient Q(x) and remainder R when x^3 - 5x + 6 is divided by (x + 2)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Q(x) = x^2 - 2x - 1, R = 8",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！补 0x^2 占位并以 c = -2 计算得商式 x^2 - 2x - 1、余数 8（可验算 P(-2) = -8 + 10 + 6 = 8）。",
+            "en-US": "Correct! Using placeholder 0x^2 and c = -2 yields Q(x) = x^2 - 2x - 1 and R = 8 (check: P(-2) = 8)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Q(x) = x - 7, R = 20",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PDIV-01",
+          "targeted_feedback": {
+            "zh-Hans": "被除式缺少 x^2 项，忘记补 0 占位（把系数错写为 [1, -5, 6] 而非 [1, 0, -5, 6]），导致商式降了一次！",
+            "en-US": "You omitted the 0x^2 placeholder! Write coefficients as [1, 0, -5, 6] so columns stay aligned."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Q(x) = x^2 + 2x - 1, R = 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PDIV-02",
+          "targeted_feedback": {
+            "zh-Hans": "除以 (x + 2) = x - (-2) 时综合除法应取 c = -2，而非 +2。",
+            "en-US": "When dividing by (x + 2) = x - (-2), use c = -2 in synthetic division, not +2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Q(x) = x^2 + 2x - 9, R = 24",
+          "is_correct": false,
+          "misconception_id": "M-MATH-POLYAS-01",
+          "targeted_feedback": {
+            "zh-Hans": "长除法第一步相减 (x^3 + 0x^2) - (x^3 + 2x^2) 时忘记对 +2x^2 变号，应得 -2x^2 而非 +2x^2。",
+            "en-US": "In the first subtraction step of long division, distribute the minus sign to +2x^2: 0x^2 - 2x^2 = -2x^2, not +2x^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "Q(x) = x^2 - 2x - 1,\\; R = 8",
+      "variant_generator_hint": "sympy: div(x**3 + b*x + c, x + k) with missing x^2 term and k in [2..4]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-020",
+      "concept_guid": "core.math.alg.quad_zero_product_factoring",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解一元二次方程：(x - 3)(x - 2) = 6",
+        "zh-Hant-HK": "解一元二次方程：(x - 3)(x - 2) = 6",
+        "en-US": "Solve the quadratic equation: (x - 3)(x - 2) = 6",
+        "en-HK": "Solve the quadratic equation: (x - 3)(x - 2) = 6"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 9 or x = 8",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFACT-01",
+          "targeted_feedback": {
+            "zh-Hans": "零积性质只在右边等于 0 时才成立，右边为 6 时不能直接令 x - 3 = 6 或 x - 2 = 6！",
+            "en-US": "The Zero-Product Property only applies when the right side is 0; you cannot set x - 3 = 6 or x - 2 = 6."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 5 only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFACT-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简为 x^2 - 5x = 0（即 x^2 = 5x）后不能两边同除以 x，否则会丢根 x = 0！应提公因式 x(x - 5) = 0。",
+            "en-US": "Do not divide x^2 = 5x by x — that loses the root x = 0! Factor x(x - 5) = 0 instead."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 0 only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PMUL-01",
+          "targeted_feedback": {
+            "zh-Hans": "展开 (x - 3)(x - 2) 时漏掉了中间项 -3x - 2x = -5x，不能错写成 x^2 + 6 = 6。",
+            "en-US": "Don't drop the middle terms when expanding (x - 3)(x - 2): it equals x^2 - 5x + 6, not x^2 + 6."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 0 or x = 5",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！展开移项得 x^2 - 5x = 0 ⇒ x(x - 5) = 0 ⇒ x = 0 或 x = 5。",
+            "en-US": "Correct! Expanding gives x^2 - 5x + 6 = 6 => x^2 - 5x = 0 => x(x - 5) = 0 => x = 0 or x = 5."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\{0, 5\\}",
+      "variant_generator_hint": "Use (x - p)(x - q) = p*q for distinct positive integers p, q so constant terms cancel to x^2 - (p+q)x = 0"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-021",
+      "concept_guid": "core.math.alg.quad_square_root_method",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用直接开平方法解方程（答案化为最简根式）：3(x - 2)^2 = 36",
+        "zh-Hant-HK": "以取平方根法解方程（答案以最簡根式表示）：3(x - 2)^2 = 36",
+        "en-US": "Solve using the square root method (express in simplest radical form): 3(x - 2)^2 = 36",
+        "en-HK": "Solve by taking square roots (leave answers in simplest surd form): 3(x - 2)^2 = 36"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 2 + 2√3 only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QSQRT-01",
+          "targeted_feedback": {
+            "zh-Hans": "对 (x - 2)^2 = 12 两边开平方时必须加 ± 号，漏掉了负分支 x = 2 - 2√3。",
+            "en-US": "Include ± when taking square roots of both sides of (x - 2)^2 = 12; you lost the root 2 - 2√3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 2 ± 2√3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先两边除以 3 得 (x - 2)^2 = 12，再开方得 x - 2 = ±√12 = ±2√3，故 x = 2 ± 2√3。",
+            "en-US": "Correct! Divide by 3 first: (x - 2)^2 = 12 => x - 2 = ±√12 = ±2√3 => x = 2 ± 2√3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 4 or x = 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QSQRT-02",
+          "targeted_feedback": {
+            "zh-Hans": "系数 3 不在平方括号里面！不能在除以 3 之前直接开方写成 3(x - 2) = ±6。",
+            "en-US": "Isolate the squared expression first by dividing by 3; do not take the square root to get 3(x - 2) = ±6."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 2 ± 4√3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRAD-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简 √12 = √(4 × 3) 时，提出因子 4 要开平方变成 2√3，而不是 4√3。",
+            "en-US": "Take the square root of the extracted factor in √12 = √(4 × 3): it simplifies to 2√3, not 4√3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = 2 \\pm 2\\sqrt{3}",
+      "variant_generator_hint": "Use a*(x - h)^2 = k^2 where k^2/a = m^2*p (square-free p > 1), e.g., 3(x-2)^2 = 36 or 2(x-3)^2 = 16"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-022",
+      "concept_guid": "core.math.alg.quad_completing_the_square",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用配方法将 y = -2x^2 + 12x - 11 化为顶点式 y = a(x - h)^2 + k。",
+        "zh-Hant-HK": "運用配方法把 y = -2x^2 + 12x - 11 化為頂點式 y = a(x - h)^2 + k。",
+        "en-US": "Complete the square to rewrite y = -2x^2 + 12x - 11 in vertex form y = a(x - h)^2 + k.",
+        "en-HK": "Rewrite y = -2x^2 + 12x - 11 in vertex form y = a(x - h)^2 + k by completing the square."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "y = -2(x - 3)^2 - 20",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CTS-01",
+          "targeted_feedback": {
+            "zh-Hans": "在括号内补加 +9 时，括号外乘着系数 -2，实际相当于减去了 18，故括号外必须加回 +18（-11 + 18 = +7），而不是减 9 得 -20。",
+            "en-US": "Adding 9 inside -2(x^2 - 6x + 9) actually subtracts 2 × 9 = 18 overall, so add +18 outside (-11 + 18 = +7), not -9."
+          }
+        },
+        {
+          "key": "B",
+          "content": "y = -2(x - 6)^2 + 61",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CTS-02",
+          "targeted_feedback": {
+            "zh-Hans": "配方时应加一次项系数 -6 一半的平方 (-6/2)^2 = 9，而不是直接平方 (-6)^2 = 36。",
+            "en-US": "Square HALF of the linear coefficient: (-6/2)^2 = 9, not (-6)^2 = 36."
+          }
+        },
+        {
+          "key": "C",
+          "content": "y = -2(x - 3)^2 + 7",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！y = -2(x^2 - 6x) - 11 = -2(x^2 - 6x + 9) - 11 + 18 = -2(x - 3)^2 + 7。",
+            "en-US": "Correct! y = -2(x^2 - 6x + 9) - 11 - (-2)(9) = -2(x - 3)^2 + 7."
+          }
+        },
+        {
+          "key": "D",
+          "content": "y = -2(x + 3)^2 + 7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FGCF-02",
+          "targeted_feedback": {
+            "zh-Hans": "从 -2x^2 + 12x 中提取负系数 -2 时，+12x 除以 -2 应变为 -6x，故括号内是 (x - 3)^2 而非 (x + 3)^2。",
+            "en-US": "When factoring out -2 from -2x^2 + 12x, flip the sign to get -2(x^2 - 6x), yielding (x - 3)^2 rather than (x + 3)^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "y = -2(x - 3)^2 + 7",
+      "variant_generator_hint": "sympy: expand(-a*(x - h)**2 + k) with a in [2..4], h in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-023",
+      "concept_guid": "core.math.alg.quad_formula",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用求根公式解方程 x^2 - 6x = 3，结果化为最简根式。",
+        "zh-Hant-HK": "運用二次公式解方程 x^2 - 6x = 3，並以最簡根式表示答案。",
+        "en-US": "Solve x^2 - 6x = 3 using the quadratic formula. Express the solutions in simplest radical form.",
+        "en-HK": "Solve x^2 - 6x = 3 using the quadratic formula, leaving your answers in simplest surd form."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 3 ± 2√3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！化为 x^2 - 6x - 3 = 0，Δ = 36 + 12 = 48，x = (6 ± 4√3)/2 = 3 ± 2√3。",
+            "en-US": "Correct! Rewrite as x^2 - 6x - 3 = 0 => Δ = 48 => x = (6 ± 4√3)/2 = 3 ± 2√3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 3 ± 4√3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFORM-01",
+          "targeted_feedback": {
+            "zh-Hans": "化简 (6 ± 4√3)/2 时分母 2 必须同时除分子的两项，不能只把 6 除以 2 而漏除 4√3！",
+            "en-US": "Divide BOTH numerator terms by 2 in (6 ± 4√3)/2: 6/2 = 3 AND (4√3)/2 = 2√3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 3 ± √6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFORM-02",
+          "targeted_feedback": {
+            "zh-Hans": "套用公式前必须先移项使右边为 0！x^2 - 6x - 3 = 0 中 c = -3 而非 +3。",
+            "en-US": "Move all terms to one side BEFORE reading coefficients: in x^2 - 6x - 3 = 0, c = -3, not +3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 3 ± 8√3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SRAD-02",
+          "targeted_feedback": {
+            "zh-Hans": "化简 √48 = √(16 × 3) 时，16 移出根号要开方为 4√3（再除以 2 得 2√3），不能写成 16√3。",
+            "en-US": "Take the square root of 16 when simplifying √48 = √(16 × 3) = 4√3 (not 16√3)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = 3 \\pm 2\\sqrt{3}",
+      "variant_generator_hint": "Use x^2 - 2p*x = q where p^2 + q = 4*m^2*r (m >= 2, square-free r) and p^2 - q > 0"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-024",
+      "concept_guid": "core.math.alg.quad_discriminant_roots",
+      "difficulty_irt": 0.8,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "若关于 x 的一元二次方程 kx^2 - 4x = -2 有实数根，求实数 k 的取值范围。",
+        "zh-Hant-HK": "若一元二次方程 kx^2 - 4x = -2 有實根，求實數 k 值的範圍。",
+        "en-US": "For what values of k does the quadratic equation kx^2 - 4x = -2 have real roots?",
+        "en-HK": "If the quadratic equation kx^2 - 4x = -2 has real roots, find the range of values of k."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "k < 2 and k ≠ 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DISC-01",
+          "targeted_feedback": {
+            "zh-Hans": "“有实数根”包含重根情形（Δ = 0），因此条件应为 Δ ≥ 0（k ≤ 2），漏掉了 k = 2！",
+            "en-US": "'Has real roots' includes a repeated root (Δ = 0), so use Δ ≥ 0 (k ≤ 2) rather than Δ > 0."
+          }
+        },
+        {
+          "key": "B",
+          "content": "k ≤ 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DISC-02",
+          "targeted_feedback": {
+            "zh-Hans": "题目明确限定为一元二次方程，因此二次项系数必须满足 k ≠ 0（否则退化为一次方程）！",
+            "en-US": "Because the equation is a QUADRATIC equation, its leading coefficient must satisfy k ≠ 0."
+          }
+        },
+        {
+          "key": "C",
+          "content": "k ≥ -2 and k ≠ 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFORM-02",
+          "targeted_feedback": {
+            "zh-Hans": "求判别式前需先移项化为标准形 kx^2 - 4x + 2 = 0，常数项是 c = +2 而非 -2！",
+            "en-US": "Rearrange to standard form kx^2 - 4x + 2 = 0 before computing Δ: c is +2, not -2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "k ≤ 2 and k ≠ 0",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！化为 kx^2 - 4x + 2 = 0，由 Δ = 16 - 8k ≥ 0 得 k ≤ 2，结合二次方程定义 k ≠ 0。",
+            "en-US": "Correct! Standard form kx^2 - 4x + 2 = 0 gives Δ = 16 - 8k ≥ 0 => k ≤ 2, together with k ≠ 0."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "k \\le 2,\\; k \\ne 0",
+      "variant_generator_hint": "Use k*x^2 - 2p*x = -c with c > 0 dividing p^2 so Δ >= 0 yields k <= p^2/c with k != 0"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-025",
+      "concept_guid": "core.math.alg.quad_standard_vertex_intercept_forms",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求抛物线 y = 2x^2 + 8x + 5 的顶点坐标。",
+        "zh-Hant-HK": "求拋物線 y = 2x^2 + 8x + 5 的頂點坐標。",
+        "en-US": "Find the coordinates of the vertex of the parabola y = 2x^2 + 8x + 5.",
+        "en-HK": "Find the coordinates of the vertex of the parabola y = 2x^2 + 8x + 5."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(2, -3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFORM3-01",
+          "targeted_feedback": {
+            "zh-Hans": "从顶点式 y = 2(x + 2)^2 - 3 读取顶点时，令 x + 2 = 0 得 h = -2，而非 +2。",
+            "en-US": "In vertex form y = 2(x + 2)^2 - 3, the x-coordinate h that makes (x + 2)^2 = 0 is -2, not +2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(-2, -3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！对称轴 x = -8/(2×2) = -2，代入得 y = 2(4) + 8(-2) + 5 = -3，顶点为 (-2, -3)。",
+            "en-US": "Correct! Axis of symmetry x = -8/(2·2) = -2, and y(-2) = 8 - 16 + 5 = -3, so the vertex is (-2, -3)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(-4, 5)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFORM3-02",
+          "targeted_feedback": {
+            "zh-Hans": "对称轴公式是 x = -b/(2a) = -8/4 = -2，分母漏乘了 2（错算成 -b/a = -4）！",
+            "en-US": "The axis of symmetry is x = -b/(2a) = -8/4 = -2; you forgot the factor of 2 in the denominator."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(-2, 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CTS-01",
+          "targeted_feedback": {
+            "zh-Hans": "配方 2(x^2 + 4x + 4) + 5 时括号外应减去 2 × 4 = 8（得 -3），不能只减 4（得 +1）。",
+            "en-US": "When completing the square 2(x^2 + 4x + 4) + 5, subtract 2 × 4 = 8 outside (giving -3), not just 4."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(-2, -3)",
+      "variant_generator_hint": "Use y = a*x^2 + 2*a*h*x + c with a in [2..4], h in [2..4] so vertex is (-h, c - a*h^2)"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-026",
+      "concept_guid": "core.math.alg.quad_parabola_transformations",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "将抛物线 y = x^2 沿竖直方向拉长为原来的 3 倍（开口更窄），再向右平移 4 个单位、向下平移 2 个单位，得到的解析式是？",
+        "zh-Hant-HK": "若將 y = x^2 的圖像沿鉛垂方向拉長至 3 倍（開口更窄），再向右平移 4 單位及向下平移 2 單位，所得圖像的方程為何？",
+        "en-US": "The graph of y = x^2 is vertically stretched by a factor of 3 (making it narrower), shifted 4 units to the right, and shifted 2 units down. What is the new equation?",
+        "en-HK": "The graph of y = x^2 is vertically stretched by a factor of 3 (narrower), translated 4 units to the right, and translated 2 units downwards. Find the resulting equation."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "y = 3(x + 4)^2 - 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRANS-01",
+          "targeted_feedback": {
+            "zh-Hans": "水平平移遵循“左加右减”：向右平移 4 个单位顶点移到 (4, -2)，括号内应为 (x - 4)^2 而非 (x + 4)^2。",
+            "en-US": "Shifting RIGHT 4 units moves the vertex to x = +4, which corresponds to (x - 4)^2, not (x + 4)^2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "y = (1/3)(x - 4)^2 - 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TRANS-02",
+          "targeted_feedback": {
+            "zh-Hans": "|a| 越大抛物线越陡越窄，|a| < 1 反而开口变宽！拉长为 3 倍应取 a = 3 而非 1/3。",
+            "en-US": "A vertical stretch (narrower parabola) requires |a| > 1 (a = 3); multiplying by 1/3 compresses and widens the graph."
+          }
+        },
+        {
+          "key": "C",
+          "content": "y = 3(x - 4)^2 - 2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！竖直拉长 3 倍取 a = 3，右移 4 取 (x - 4)^2，下移 2 取 -2，得 y = 3(x - 4)^2 - 2。",
+            "en-US": "Correct! Vertical stretch by 3 gives a = 3, right 4 gives (x - 4)^2, and down 2 gives -2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "y = (3x - 12)^2 - 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXP-02",
+          "targeted_feedback": {
+            "zh-Hans": "(3x - 12)^2 = (3(x - 4))^2 = 9(x - 4)^2，把 3 放进平方里面实际拉长了 9 倍而不是 3 倍！",
+            "en-US": "Note that (3x - 12)^2 = 9(x - 4)^2: placing 3 inside the square stretches vertically by 3^2 = 9, not 3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "y = 3(x - 4)^2 - 2",
+      "variant_generator_hint": "Vary stretch a in [2..5], right shift h in [2..6], down shift k in [1..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-027",
+      "concept_guid": "core.math.alg.quad_optimization_modeling",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某公司日利润（单位：百元）模型为 P(x) = -(x - 6)^2 + 50，受产能限制产量 x 满足 0 ≤ x ≤ 4。该公司可实现的最大日利润（单位：百元）是多少？",
+        "zh-Hant-HK": "某公司的每日利潤（以百元計）由 P(x) = -(x - 6)^2 + 50 表示，其中產量 x 受限於 0 ≤ x ≤ 4。求該公司可達致的最大每日利潤（以百元計）。",
+        "en-US": "A company's daily profit (in hundreds of dollars) is modeled by P(x) = -(x - 6)^2 + 50, where production x is restricted to 0 ≤ x ≤ 4. What is the maximum achievable daily profit (in hundreds of dollars)?",
+        "en-HK": "A company's daily profit (in hundred dollars) is given by P(x) = -(x - 6)^2 + 50, where production level x satisfies 0 ≤ x ≤ 4. Find the maximum achievable daily profit (in hundred dollars)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "46",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！抛物线开口向下且顶点 x = 6 在 [0, 4] 之外，区间内单调递增，故最大值在右端点 x = 4 处取得：P(4) = -(4 - 6)^2 + 50 = 46。",
+            "en-US": "Correct! Since vertex x = 6 lies outside [0, 4] and P(x) increases on [0, 4], the max occurs at x = 4: P(4) = -(4 - 6)^2 + 50 = 46."
+          }
+        },
+        {
+          "key": "B",
+          "content": "50",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QOPT-02",
+          "targeted_feedback": {
+            "zh-Hans": "忽略了定义域约束 0 ≤ x ≤ 4！最大值 50 在 x = 6 处取得，但 x = 6 超出了产能上限 4。",
+            "en-US": "You ignored the domain restriction 0 ≤ x ≤ 4: the vertex value 50 occurs at x = 6, which is infeasible."
+          }
+        },
+        {
+          "key": "C",
+          "content": "4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QOPT-01",
+          "targeted_feedback": {
+            "zh-Hans": "x = 4 是取得最大利润时的产量，题目问的是最大利润本身 P(4) = 46！",
+            "en-US": "x = 4 is the production level where the maximum occurs; the question asks for the maximum profit P(4) = 46."
+          }
+        },
+        {
+          "key": "D",
+          "content": "14",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QFORM3-01",
+          "targeted_feedback": {
+            "zh-Hans": "把 -(x - 6)^2 + 50 的顶点横坐标误读成了 -6，从而误选左端点 x = 0（P(0) = 14）；实际顶点在 x = +6，区间 [0, 4] 上右端点 x = 4 利润更高。",
+            "en-US": "The vertex of -(x - 6)^2 + 50 is at x = +6 (not -6), so P(x) increases across [0, 4] and achieves its max at x = 4, not x = 0."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "46",
+      "variant_generator_hint": "Use P(x) = -(x - h)^2 + k on 0 <= x <= m with m < h so max is P(m) = k - (h - m)^2, checking P(0) != m"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-028",
+      "concept_guid": "core.math.alg.quad_inequalities",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解一元二次不等式：-x^2 + 10x - 24 < 0",
+        "zh-Hant-HK": "解一元二次不等式：-x^2 + 10x - 24 < 0",
+        "en-US": "Solve the quadratic inequality: -x^2 + 10x - 24 < 0",
+        "en-HK": "Solve the quadratic inequality: -x^2 + 10x - 24 < 0"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "4 < x < 6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QINEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "首项系数 -1 < 0（抛物线开口向下）！不能死背“小于取中间”，先乘 -1 反向得 x^2 - 10x + 24 > 0，解集在两根之外。",
+            "en-US": "Because a = -1 < 0 (opens downward), multiplying by -1 flips the sign to x^2 - 10x + 24 > 0, giving the outside intervals."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x > 6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QINEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "(x - 4)(x - 6) > 0 除了两正相乘（x > 6）外，还有两负相乘（x < 4）同样大于 0！代入 x = 0 检验：-24 < 0 成立。",
+            "en-US": "(x - 4)(x - 6) > 0 also holds when BOTH factors are negative (x < 4)! Test x = 0: -24 < 0 is true."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x < -2 or x > 12",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACTA1-02",
+          "targeted_feedback": {
+            "zh-Hans": "分解 x^2 - 10x + 24 时 c = +24 > 0 且 b = -10 < 0，两因子须同负为 (x - 4)(x - 6)，而非异号 (x - 12)(x + 2)。",
+            "en-US": "In x^2 - 10x + 24, since c > 0 and b < 0, both factors are negative: (x - 4)(x - 6), not (x - 12)(x + 2)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x < 4 or x > 6",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！两边乘 -1 得 x^2 - 10x + 24 > 0 ⇒ (x - 4)(x - 6) > 0 ⇒ x < 4 或 x > 6。",
+            "en-US": "Correct! Multiplying by -1 yields x^2 - 10x + 24 > 0 => (x - 4)(x - 6) > 0 => x < 4 or x > 6."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x < 4 \\text{ or } x > 6",
+      "variant_generator_hint": "Use -(x - r1)(x - r2) < 0 with positive integer roots r1 < r2 such that r1*r2 also has an opposite-sign decoy with sum r1+r2"
+    },
+    {
+      "item_id": "ITEM-MATH-ALG1-029",
+      "concept_guid": "core.math.alg.linear_quadratic_systems",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求直线 y = 2x + 9 与抛物线 y = x^2 + 2x + 5 的所有交点坐标 (x, y)。",
+        "zh-Hant-HK": "求聯立方程 y = x^2 + 2x + 5 及 y = 2x + 9 的所有交點坐標 (x, y)。",
+        "en-US": "Find all intersection points (x, y) of the linear-quadratic system y = x^2 + 2x + 5 and y = 2x + 9.",
+        "en-HK": "Find all points of intersection (x, y) of the simultaneous equations y = x^2 + 2x + 5 and y = 2x + 9."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(-2, 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LQSYS-01",
+          "targeted_feedback": {
+            "zh-Hans": "-2 和 2 都是 x 的解，不能直接拼成一个点 (-2, 2)！必须分别代回 y = 2x + 9 求出各自的 y 坐标。",
+            "en-US": "Both -2 and 2 are x-values, not an (x, y) pair! Substitute each x back into y = 2x + 9 to find its matching y."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(-2, 5) and (2, 13)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！联立得 x^2 + 2x + 5 = 2x + 9 ⇒ x^2 = 4 ⇒ x = ±2，分别代入直线得 (-2, 5) 和 (2, 13)。",
+            "en-US": "Correct! Setting x^2 + 2x + 5 = 2x + 9 gives x^2 = 4 => x = ±2, which pair with y = 2x + 9 to yield (-2, 5) and (2, 13)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "No real intersection points",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LQSYS-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能直接算抛物线 y = x^2 + 2x + 5 自身的判别式（Δ = -16 < 0 只说明不与 x 轴相交）！应先联立消元求 x^2 - 4 = 0 的判别式。",
+            "en-US": "Do not take Δ of the parabola alone (that only tests x-intercepts)! Combine the equations first to get x^2 - 4 = 0."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(2, 13) only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-QSQRT-01",
+          "targeted_feedback": {
+            "zh-Hans": "解 x^2 = 4 时漏掉了负根 x = -2，因此遗漏了第二个交点 (-2, 5)。",
+            "en-US": "When solving x^2 = 4, remember ±2 so you don't lose the second intersection point (-2, 5)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\{(-2, 5),\\; (2, 13)\\}",
+      "variant_generator_hint": "Choose parabola y = x^2 + bx + c with b^2 - 4c < 0 and line y = bx + (c + k^2) so combined equation is x^2 = k^2"
+    }
+  ]
+}

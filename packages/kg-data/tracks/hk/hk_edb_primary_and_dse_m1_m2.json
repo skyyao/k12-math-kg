@@ -1,0 +1,105 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "hk-edb-primary-and-dse-m1-m2",
+  "version": "0.2.0",
+  "region": "HK",
+  "subject": "math",
+  "publisher": "Hong Kong EDB / Oxford / Pearson / Modern",
+  "series_name": "Hong Kong Primary (P1–P6) & HKDSE Extended Modules M1 & M2 (S4–S6)",
+  "edition_year": 2025,
+  "default_locale": "zh-Hant-HK",
+  "supported_locales": ["zh-Hant-HK", "en-HK", "zh-Hans", "en-US"],
+  "grade_band": ["P1", "P2", "P3", "P4", "P5", "P6", "S4", "S5", "S6"],
+  "pacing_tier": "honors_integrated",
+  "i18n_name": {
+    "zh-Hans": "中国香港小学（P1–P6）+ HKDSE 数学延伸部分 M1（微积分与统计）& M2（代数与微积分）",
+    "zh-Hant-HK": "香港小學（P1–P6）+ HKDSE 數學延伸部分 M1（微積分與統計）及 M2（代數與微積分）",
+    "en-US": "Hong Kong Primary (P1–P6) & HKDSE Extended Part M1 & M2",
+    "en-HK": "Hong Kong Primary (P1–P6) & HKDSE Extended Part M1 & M2"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "hk_dse_m1_m2",
+      "i18n_label": {
+        "zh-Hans": "HKDSE 数学延伸单元 M1 / M2 公开试（含 2027 甲部新制）",
+        "zh-Hant-HK": "HKDSE 數學延伸部分 M1 / M2 公開試（含 2027 甲部調整）",
+        "en-US": "HKDSE Mathematics Extended Part M1 / M2 Exam",
+        "en-HK": "HKDSE Mathematics Extended Part (M1 / M2)"
+      },
+      "typical_month": 4,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "HK-PRIMARY",
+      "grade_label": "P1–P6 (小一至小六)",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "香港小学 P1–P6：位值四则、分数小数百分数、简易方程、周界与面积体积",
+        "zh-Hant-HK": "香港小學 P1–P6：位值四則、分數小數百分數、簡易方程、周界與面積體積",
+        "en-US": "HK Primary P1–P6 Core Mathematics",
+        "en-HK": "HK Primary P1–P6 Core Mathematics (EDB KS1–KS2)"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.num.counting_place_value_base10", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "P1-P2" },
+        { "concept_guid": "core.math.num.addition_subtraction_regrouping", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "P2-P3" },
+        { "concept_guid": "core.math.num.multiplication_meaning_fluency", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "P3-P4" },
+        { "concept_guid": "core.math.num.division_remainders_long_div", "target_depth": "standard", "required_styles": ["procedural", "word_problem"], "calculator_policy": "none", "textbook_ref": "P3-P4" },
+        { "concept_guid": "core.math.num.fraction_meaning_equivalence", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "P4" },
+        { "concept_guid": "core.math.num.decimal_place_value_ops", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "P5" },
+        { "concept_guid": "core.math.num.fraction_decimal_percent_convert", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "P6" },
+        { "concept_guid": "core.math.alg.patterns_early_variables", "target_depth": "standard", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "P5-P6" },
+        { "concept_guid": "core.math.geo.area_triangles_parallelograms_trapezoids", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "P5" },
+        { "concept_guid": "core.math.geo.circle_circumference_area", "target_depth": "standard", "required_styles": ["diagram_reasoning"], "calculator_policy": "none", "textbook_ref": "P6" }
+      ]
+    },
+    {
+      "unit_code": "HK-DSE-M1",
+      "grade_label": "S4–S6 (HKDSE M1 微积分与统计)",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "HKDSE M1：二项式展开、求导与极值应用、梯形法则与积分、贝叶斯、二项/几何/正态、CLT 与置信区间",
+        "zh-Hant-HK": "HKDSE M1（微積分與統計）：二項式、微積分與梯形法則、貝葉斯、二項／正態分佈、CLT 與置信區間",
+        "en-US": "HKDSE M1: Binomial, Calculus & Trapezoidal Rule, Bayes, Distributions, CLT & Confidence Intervals",
+        "en-HK": "HKDSE Module 1 (Calculus and Statistics)"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.binomial_theorem_expansion", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "M1 Ch.1" },
+        { "concept_guid": "core.math.calc.derivative_rules_power_prod_quot", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "M1 Calculus" },
+        { "concept_guid": "core.math.calc.chain_rule_implicit_diff", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "M1 Calculus" },
+        { "concept_guid": "core.math.calc.mvt_extrema_concavity_curve_sketch", "target_depth": "ap_dse_extended", "required_styles": ["graphing", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Calculus" },
+        { "concept_guid": "core.math.calc.related_rates_optimization", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Calculus" },
+        { "concept_guid": "core.math.calc.riemann_sums_definite_integral", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Trapezoidal Rule" },
+        { "concept_guid": "core.math.calc.integration_u_substitution", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "M1 Integration" },
+        { "concept_guid": "core.math.stat.bayes_theorem_trees", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Statistics" },
+        { "concept_guid": "core.math.stat.discrete_rv_binomial_geometric", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Statistics" },
+        { "concept_guid": "core.math.stat.normal_distribution_zscore", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Statistics" },
+        { "concept_guid": "core.math.stat.sampling_distributions_clt", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Statistics" },
+        { "concept_guid": "core.math.stat.confidence_intervals", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "scientific", "textbook_ref": "M1 Statistics" }
+      ]
+    },
+    {
+      "unit_code": "HK-DSE-M2",
+      "grade_label": "S4–S6 (HKDSE M2 代数与微积分)",
+      "sequence_order": 3,
+      "i18n_title": {
+        "zh-Hans": "HKDSE M2：数学归纳法、二项式、三角恒等式、极限与分部积分、旋转体体积、矩阵行列式与三维向量",
+        "zh-Hant-HK": "HKDSE M2（代數與微積分）：數學歸納法、複角三角、極限微積分、分部積分、旋轉體體積、矩陣與向量",
+        "en-US": "HKDSE M2: Induction, Binomial, Trig Identities, Calculus, Integration by Parts, Volumes, Matrices & Vectors",
+        "en-HK": "HKDSE Module 2 (Algebra and Calculus)"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.mathematical_induction", "target_depth": "ap_dse_extended", "required_styles": ["two_column_proof"], "calculator_policy": "none", "textbook_ref": "M2 Foundation" },
+        { "concept_guid": "core.math.alg.binomial_theorem_expansion", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "scientific", "textbook_ref": "M2 Foundation" },
+        { "concept_guid": "core.math.alg.sum_diff_double_angle_identities", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "M2 Trigonometry" },
+        { "concept_guid": "core.math.calc.limits_graphical_algebraic", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "M2 Calculus" },
+        { "concept_guid": "core.math.calc.derivative_definition_tangent", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "M2 First Principles" },
+        { "concept_guid": "core.math.calc.integration_parts_partial_fractions", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "M2 Integration" },
+        { "concept_guid": "core.math.calc.integral_area_volume_revolution", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "graphing"], "calculator_policy": "scientific", "textbook_ref": "M2 Volumes" },
+        { "concept_guid": "core.math.alg.matrices_determinants_inverses", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "scientific", "textbook_ref": "M2 Matrices" },
+        { "concept_guid": "core.math.alg.vectors_2d_3d_dot_product", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "diagram_reasoning"], "calculator_policy": "scientific", "textbook_ref": "M2 Vectors" }
+      ]
+    }
+  ]
+}

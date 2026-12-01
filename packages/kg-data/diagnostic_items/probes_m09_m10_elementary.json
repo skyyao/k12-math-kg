@@ -1,0 +1,1147 @@
+{
+  "$schema": "../../kg-schema/schemas/diagnostic_item.schema.json",
+  "bank_id": "wave1_m09_m10_elementary_probes",
+  "version": "0.2.0",
+  "items": [
+    {
+      "item_id": "ITEM-MATH-ELEM-001",
+      "concept_guid": "core.math.num.counting_place_value_base10",
+      "difficulty_irt": -2.2,
+      "estimated_seconds": 20,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "写出“六千零四十二”的标准数字形式，并指出其中数字 6 表示的数值（标准形式；6 的数值）。",
+        "zh-Hant-HK": "以阿拉伯數字寫出「六千零四十二」，並指出其中數字 6 所代表的數值（數字形式；6 的數值）。",
+        "en-US": "Write 'six thousand forty-two' in standard form, and give the place value of the digit 6.",
+        "en-HK": "Write 'six thousand and forty-two' in numerals, and state the value represented by the digit 6."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "642; 600",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PV-02",
+          "targeted_feedback": {
+            "zh-Hans": "漏掉了百位上的占位 0！642 读作“六百四十二”，百位空缺时必须写 0 占位，变成 6,042。",
+            "en-US": "You dropped the placeholder zero in the hundreds place! 642 is six hundred forty-two; write 0 in the empty hundreds column to get 6,042."
+          }
+        },
+        {
+          "key": "B",
+          "content": "6,042; 6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PV-01",
+          "targeted_feedback": {
+            "zh-Hans": "数字写对了，但 6 只是“面值”而不是“位值”！在 6,042 = 6,000 + 40 + 2 中，千位上的 6 表示 6 个千，即 6,000。",
+            "en-US": "The numeral 6,042 is right, but 6 is only its face value. In the thousands place, the digit 6 represents 6,000."
+          }
+        },
+        {
+          "key": "C",
+          "content": "6,042; 6,000",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！6,042 = 6×1,000 + 0×100 + 4×10 + 2×1，百位用 0 占位，千位上的 6 表示 6,000。",
+            "en-US": "Correct! 6,042 = 6,000 + 0 + 40 + 2, with a 0 placeholder in the hundreds place and 6 worth 6,000."
+          }
+        },
+        {
+          "key": "D",
+          "content": "6,420; 6,000",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PV-02",
+          "targeted_feedback": {
+            "zh-Hans": "占位 0 放错了数位！6,420 表示“六千四百二十”，空缺的是百位而非个位，应写作 6,042。",
+            "en-US": "The placeholder zero is in the wrong column: 6,420 is six thousand four hundred twenty. Put 0 in the hundreds place to get 6,042."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "6042;\\ 6000",
+      "variant_generator_hint": "Choose a in [2..9], b in [1..9], c in [1..9] for a*1000 + b*10 + c; distractors omit zero (abc), use face value (a), or shift zero to ones (abc0)"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-002",
+      "concept_guid": "core.math.num.addition_subtraction_regrouping",
+      "difficulty_irt": -1.8,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算：502 - 167",
+        "zh-Hant-HK": "計算：502 - 167",
+        "en-US": "Compute: 502 - 167",
+        "en-HK": "Calculate: 502 - 167"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "335",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！将 502 拆为 400 + 90 + 12，逐位相减得 300 + 30 + 5 = 335（验算：335 + 167 = 502）。",
+            "en-US": "Correct! Regrouping 502 as 400 + 90 + 12 gives (400 - 100) + (90 - 60) + (12 - 7) = 335. Check: 335 + 167 = 502."
+          }
+        },
+        {
+          "key": "B",
+          "content": "345",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ADDSUB-02",
+          "targeted_feedback": {
+            "zh-Hans": "跨零退位时十位忘记再减 1！十位从百位借来 10 个十，分出 1 个十给个位后只剩 9 个十，9 - 6 = 3 而非 4。",
+            "en-US": "When borrowing across zero, the tens place gives 1 ten to the ones place, leaving 9 tens (9 - 6 = 3), not 10 tens (10 - 6 = 4)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "435",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ADDSUB-02",
+          "targeted_feedback": {
+            "zh-Hans": "向百位借了 1 个百后忘记把百位的 5 改写成 4！百位应算 4 - 1 = 3（验算：435 + 167 = 602 ≠ 502）。",
+            "en-US": "After regrouping 1 hundred to the tens place, reduce the hundreds digit from 5 to 4 so 4 - 1 = 3. Check: 435 + 167 = 602, not 502."
+          }
+        },
+        {
+          "key": "D",
+          "content": "465",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ADDSUB-01",
+          "targeted_feedback": {
+            "zh-Hans": "不够减时不能反过来用下面的大数字减上面的小数字（如 7 - 2、6 - 0）！必须向高位退位借一当十。",
+            "en-US": "Do not subtract the smaller digit from the larger digit in each column (7 - 2 and 6 - 0). Regroup from the higher place values instead."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "335",
+      "variant_generator_hint": "Choose A0B - CDE with A > C+1, D > 0, E > B; distractors leave middle 0 as 10, forget borrowing from A, or reverse each column |d1 - d2|"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-003",
+      "concept_guid": "core.math.num.multiplication_meaning_fluency",
+      "difficulty_irt": -1.5,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算：34 × 23",
+        "zh-Hant-HK": "計算：34 × 23",
+        "en-US": "Compute: 34 × 23",
+        "en-HK": "Calculate: 34 × 23"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "170",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MUL-01",
+          "targeted_feedback": {
+            "zh-Hans": "乘以 23 的十位数字 2（即 20）时忘记在末尾补占位 0！34 × 20 = 680 而不是 68，102 + 680 = 782。",
+            "en-US": "You forgot the placeholder zero when multiplying by the tens digit 2 (which is 20): 34 × 20 = 680, not 68, so 102 + 680 = 782."
+          }
+        },
+        {
+          "key": "B",
+          "content": "612",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MUL-02",
+          "targeted_feedback": {
+            "zh-Hans": "只算了 30×20 = 600 和 4×3 = 12，漏掉了两个交叉部分积 30×3 = 90 与 4×20 = 80！四格相加得 782。",
+            "en-US": "You only computed 30×20 + 4×3 = 612, omitting both cross partial products (30×3 = 90 and 4×20 = 80)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "692",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MUL-02",
+          "targeted_feedback": {
+            "zh-Hans": "四格面积模型少算了 30×3 = 90 这一格！完整的四个部分积为 600 + 90 + 80 + 12 = 782。",
+            "en-US": "One cross partial product (30×3 = 90) is missing from the 2×2 area model: 600 + 90 + 80 + 12 = 782."
+          }
+        },
+        {
+          "key": "D",
+          "content": "782",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！34 × 3 = 102，34 × 20 = 680，102 + 680 = 782（四格部分积：600 + 90 + 80 + 12 = 782）。",
+            "en-US": "Correct! 34 × 3 = 102 and 34 × 20 = 680, so 102 + 680 = 782 (area model: 600 + 90 + 80 + 12 = 782)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "782",
+      "variant_generator_hint": "Two-digit (10a+b)*(10c+d) with a,c in [2..5], b,d in [2..7]; distractors: (10a+b)*(c+d), 100ac+bd, 100ac+10bc+bd"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-004",
+      "concept_guid": "core.math.num.division_remainders_long_div",
+      "difficulty_irt": -1.3,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算带余除法：823 ÷ 4（格式：商 R 余数）",
+        "zh-Hant-HK": "計算有餘數除法：823 ÷ 4（格式：商 R 餘數）",
+        "en-US": "Compute the division with remainder: 823 ÷ 4",
+        "en-HK": "Calculate with remainder: 823 ÷ 4"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "25 R 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIV-01",
+          "targeted_feedback": {
+            "zh-Hans": "十位上的 2 不够除以 4 时忘记在商的十位补 0 占位！估算一下：800 ÷ 4 = 200，商不可能是 25。",
+            "en-US": "You forgot to write a 0 placeholder in the tens place when 2 < 4. Estimate first: 800 ÷ 4 = 200, so 25 is way too small."
+          }
+        },
+        {
+          "key": "B",
+          "content": "205 R 3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！4 × 205 + 3 = 820 + 3 = 823，且余数 3 满足 0 ≤ 3 < 4。",
+            "en-US": "Correct! 4 × 205 + 3 = 823, with remainder 3 strictly less than the divisor 4."
+          }
+        },
+        {
+          "key": "C",
+          "content": "204 R 7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIV-02",
+          "targeted_feedback": {
+            "zh-Hans": "余数 7 大于除数 4！余数必须严格小于除数，7 里面还能再分出 1 个 4，商应加 1 得 205 R 3。",
+            "en-US": "The remainder 7 is greater than the divisor 4! One more group of 4 fits inside 7, giving 205 R 3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "250 R 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIV-01",
+          "targeted_feedback": {
+            "zh-Hans": "占位 0 写在了个位而非十位！验算：4 × 250 = 1,000 > 823，正确的商应是 205 R 3。",
+            "en-US": "The zero placeholder belongs in the tens place, not the ones place. Check: 4 × 250 = 1,000, which exceeds 823."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "205\\text{ R }3",
+      "variant_generator_hint": "Dividend d*(100a + c) + r with d in [3..7], a in [1..3], 0 < r < d, tens digit < d; distractors drop middle 0, leave remainder r+d, or swap 0 and c"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-005",
+      "concept_guid": "core.math.num.bar_modeling_word_problems",
+      "difficulty_irt": -0.6,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "小美的弹珠数量比小明的 3 倍多 12 颗，两人一共有 72 颗弹珠。小明有多少颗弹珠？",
+        "zh-Hant-HK": "小美的彈珠數量比小明的 3 倍多 12 粒，兩人合共有 72 粒彈珠。小明有多少粒彈珠？",
+        "en-US": "Maya has 12 more than 3 times as many marbles as Leo. Together they have 72 marbles. How many marbles does Leo have?",
+        "en-HK": "Maya has 12 more than 3 times the number of marbles Leo has. Together they have 72 marbles. How many marbles does Leo have?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "15",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！画条形图：小明占 1 份，小美占 3 份多 12 颗。先减去多余的 12 颗得 4 份 = 72 - 12 = 60，故 1 份（小明）= 60 ÷ 4 = 15 颗（验算：15 + 57 = 72）。",
+            "en-US": "Correct! Leo = 1 unit and Maya = 3 units + 12, so 4 units = 72 - 12 = 60 and 1 unit (Leo) = 60 ÷ 4 = 15. Check: 15 + 57 = 72."
+          }
+        },
+        {
+          "key": "B",
+          "content": "20",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BAR-01",
+          "targeted_feedback": {
+            "zh-Hans": "减去 12 颗得到 60 颗后，忘记把小明自身的 1 份算进总份数！3 份 + 1 份 = 4 份，应除以 4 得 15 而非除以 3。",
+            "en-US": "After subtracting 12 to get 60, remember to include Leo's own 1 unit: 3 + 1 = 4 total units, so divide 60 by 4, not 3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "21",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BAR-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能见到“多 12 颗”就把 12 加到总数 72 里！要让条形图只剩 4 个相等单元，应从总数 72 中减掉多出的 12（得 60），再除以 4。",
+            "en-US": "Do not add 12 just because you see the word 'more'! Remove the extra 12 block from the total of 72 (72 - 12 = 60) before dividing by 4."
+          }
+        },
+        {
+          "key": "D",
+          "content": "28",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BAR-01",
+          "targeted_feedback": {
+            "zh-Hans": "既把多出的 12 颗错加到总数里（72 + 12 = 84），又忘记把小明的 1 份算进总份数（错除以 3 而非 3 + 1 = 4）。先画线段图确认总份数！",
+            "en-US": "Check your bar model: remove the extra 12 from 72 (not add), and divide by all 3 + 1 = 4 units (not 3)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "15",
+      "variant_generator_hint": "Let L = 12*k (or multiple of 3), m = 3, extra = 12*j so (T - extra) and (T + extra) divide cleanly by 4 and 3; correct = (T - extra)/(m+1)"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-006",
+      "concept_guid": "core.math.num.multiples_factors_divisibility_intro",
+      "difficulty_irt": -1.1,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "下列哪个数既是 42 的因数，又是质数？",
+        "zh-Hant-HK": "下列哪一個數既是 42 的因數，又是質數？",
+        "en-US": "Which of the following numbers is BOTH a factor of 42 and a prime number?",
+        "en-HK": "Which of the following numbers is BOTH a factor of 42 and a prime number?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "21",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACMUL-02",
+          "targeted_feedback": {
+            "zh-Hans": "21 虽然是奇数且是 42 的因数，但 21 = 3 × 7（有 4 个因数），是合数而不是质数！并非所有奇数都是质数。",
+            "en-US": "21 is odd and divides 42, but 21 = 3 × 7 (four factors: 1, 3, 7, 21), so it is composite, not prime."
+          }
+        },
+        {
+          "key": "B",
+          "content": "84",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACMUL-01",
+          "targeted_feedback": {
+            "zh-Hans": "混淆了因数与倍数！84 = 42 × 2 是 42 的倍数（且是合数），42 的因数必须能整除 42 且不大于 42。",
+            "en-US": "84 is a MULTIPLE of 42 (42 × 2), not a factor — factors of 42 must divide evenly into 42 and be ≤ 42."
+          }
+        },
+        {
+          "key": "C",
+          "content": "2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！42 ÷ 2 = 21 说明 2 是 42 的因数，且 2 恰好只有 1 和 2 两个因数，是唯一的偶质数。",
+            "en-US": "Correct! 2 divides 42 evenly (42 = 2 × 21), and 2 has exactly two factors (1 and 2), making it the only even prime."
+          }
+        },
+        {
+          "key": "D",
+          "content": "1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FACMUL-02",
+          "targeted_feedback": {
+            "zh-Hans": "1 是 42 的因数，但 1 只有 1 个因数（它自己），而质数必须恰好有 2 个不同的因数，因此 1 既不是质数也不是合数。",
+            "en-US": "1 is a factor of 42, but 1 has only ONE factor (itself). A prime number must have EXACTLY TWO distinct factors, so 1 is not prime."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "2",
+      "variant_generator_hint": "Choose N = 2 * p * q (e.g., 30, 42, 66, 70); correct = 2, distractors = p*q (odd composite factor), 2N (multiple), and 1"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-007",
+      "concept_guid": "core.math.num.fraction_meaning_equivalence",
+      "difficulty_irt": -1.0,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在数轴上 0 和 1 之间均匀画了 3 个内部分点（不含 0 和 1）。紧接在 0 右侧的第一个分点表示哪个分数？它与 1/6 相比哪个更大？",
+        "zh-Hant-HK": "在數線上 0 與 1 之間均勻畫出 3 個內部分點（不包括 0 和 1）。緊接 0 右方的第一個分點代表哪個分數？它與 1/6 相比何者較大？",
+        "en-US": "Three evenly spaced interior tick marks are placed between 0 and 1 on a number line (excluding 0 and 1). What fraction is at the first tick mark to the right of 0, and how does it compare to 1/6?",
+        "en-HK": "Three evenly spaced interior tick marks are drawn between 0 and 1 on a number line (excluding 0 and 1). Which fraction does the first mark to the right of 0 represent, and how does it compare with 1/6?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "1/4; 1/4 < 1/6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQFRAC-01",
+          "targeted_feedback": {
+            "zh-Hans": "分数位置 1/4 找对了，但比较大小时受整数思维误导！把同一整体平均分成 4 份，每份比分成 6 份更大，所以 1/4 > 1/6。",
+            "en-US": "You found 1/4 correctly, but applied whole-number bias: dividing a whole into 4 equal pieces makes each piece LARGER than dividing into 6, so 1/4 > 1/6."
+          }
+        },
+        {
+          "key": "B",
+          "content": "1/3; 1/3 > 1/6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQFRAC-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能只数 3 个内部分点！3 个内部分点把 0 到 1 之间分成了 3 + 1 = 4 个相等的段，因此第一段终点表示 1/4 而非 1/3。",
+            "en-US": "Count equal intervals, not interior tick marks! Three interior marks divide [0, 1] into 4 equal intervals, so the first mark is 1/4, not 1/3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "1/5; 1/5 > 1/6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQFRAC-02",
+          "targeted_feedback": {
+            "zh-Hans": "把端点 0 和 1 也数进去了（共 5 个刻度点）！分母等于 0 到 1 之间的等分段数（4 段），所以第一个分点是 1/4。",
+            "en-US": "You counted all 5 tick marks (including 0 and 1) instead of the 4 equal spaces between 0 and 1. The first mark is 1/4."
+          }
+        },
+        {
+          "key": "D",
+          "content": "1/4; 1/4 > 1/6",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！3 个内部分点把 0 到 1 等分为 4 段，第一个分点是 1/4；分母越小每份越大，故 1/4 = 3/12 > 2/12 = 1/6。",
+            "en-US": "Correct! Three interior tick marks create 4 equal intervals, placing the first mark at 1/4, and 1/4 = 3/12 > 2/12 = 1/6."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{1}{4} > \\frac{1}{6}",
+      "variant_generator_hint": "Place k in [2..5] interior tick marks between 0 and 1 (yielding 1/(k+1)) and compare with 1/(k+3); distractors flip inequality or use 1/k, 1/(k+2)"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-008",
+      "concept_guid": "core.math.num.mixed_improper_fraction_compare",
+      "difficulty_irt": -0.7,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算并化简为最简结果：3 3/8 - 7/8（注：3 3/8 表示带分数三又八分之三）",
+        "zh-Hant-HK": "計算並約至最簡：3 3/8 - 7/8（註：3 3/8 為帶分數三又八分之三）",
+        "en-US": "Compute and simplify: 3 3/8 - 7/8",
+        "en-HK": "Calculate and express in lowest terms: 3 3/8 - 7/8"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "1/4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MIXFRAC-01",
+          "targeted_feedback": {
+            "zh-Hans": "把带分数 3 3/8 误解为乘法 3 × (3/8) = 9/8 了！带分数表示加法 3 + 3/8 = 27/8，再减 7/8 得 20/8 = 2 1/2。",
+            "en-US": "You read 3 3/8 as multiplication 3 × (3/8) = 9/8 (getting 9/8 - 7/8 = 1/4). A mixed number means addition: 3 + 3/8 = 27/8."
+          }
+        },
+        {
+          "key": "B",
+          "content": "2 1/2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！向整数 3 借 1 化成 8/8，得 3 3/8 = 2 11/8，再减 7/8 得 2 4/8 = 2 1/2。",
+            "en-US": "Correct! Borrowing 1 whole as 8/8 turns 3 3/8 into 2 11/8; subtracting 7/8 leaves 2 4/8 = 2 1/2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "2 3/4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MIXFRAC-02",
+          "targeted_feedback": {
+            "zh-Hans": "借位时把 1 个整体错当成了 10/8（变成 2 13/8 - 7/8 = 2 6/8 = 2 3/4）！分母是 8 时，1 个整体等于 8/8，应得 2 11/8 - 7/8 = 2 1/2。",
+            "en-US": "You regrouped 1 whole as 10/8 (getting 2 13/8 - 7/8 = 2 6/8 = 2 3/4). When the denominator is 8, 1 whole equals 8/8, not 10/8."
+          }
+        },
+        {
+          "key": "D",
+          "content": "3 1/2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ADDSUB-01",
+          "targeted_feedback": {
+            "zh-Hans": "3/8 不够减 7/8 时不能反过来算 7/8 - 3/8 = 4/8 而不向整数 3 借位！差必须小于 3 3/8。",
+            "en-US": "Do not reverse the fractions to compute 7/8 - 3/8 without borrowing from 3. Notice 3 1/2 is larger than 3 3/8!"
+          }
+        }
+      ],
+      "symbolic_answer_latex": "2\\frac{1}{2}",
+      "variant_generator_hint": "Compute w a/d - b/d with d = 8 or 6, a < b < d, w*a > b so M-MATH-MIXFRAC-01 gives positive (w*a - b)/d and borrowing 10/d gives (w-1) (10+a-b)/d"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-009",
+      "concept_guid": "core.math.num.decimal_place_value_ops",
+      "difficulty_irt": -0.5,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算 0.12 ÷ 0.4 的商，并比较这个商与 0.25 的大小。",
+        "zh-Hant-HK": "計算 0.12 ÷ 0.4 的商，並比較這個商與 0.25 的大小。",
+        "en-US": "Compute the quotient 0.12 ÷ 0.4, and compare it with 0.25.",
+        "en-HK": "Calculate 0.12 ÷ 0.4 and compare the quotient with 0.25."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "0.3; 0.3 > 0.25",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！被除数与除数同乘 10 得 1.2 ÷ 4 = 0.3；把 0.3 写成 0.30 与 0.25 比较，十分位 3 > 2，故 0.3 > 0.25。",
+            "en-US": "Correct! Multiplying both numbers by 10 gives 1.2 ÷ 4 = 0.3, and 0.30 > 0.25 because 3 tenths > 2 tenths."
+          }
+        },
+        {
+          "key": "B",
+          "content": "0.3; 0.3 < 0.25",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DEC-01",
+          "targeted_feedback": {
+            "zh-Hans": "商 0.3 算对了，但比较小数不能按“位数越多越大”！0.3 = 0.30，比 0.25 更大。",
+            "en-US": "The quotient 0.3 is right, but longer decimals are not automatically larger: 0.3 = 0.30 > 0.25."
+          }
+        },
+        {
+          "key": "C",
+          "content": "0.03; 0.03 < 0.25",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DEC-02",
+          "targeted_feedback": {
+            "zh-Hans": "把除数 0.4 扩大 10 倍变成 4 时，忘记把被除数 0.12 也同步扩大 10 倍变成 1.2！应算 1.2 ÷ 4 = 0.3 而非 0.12 ÷ 4 = 0.03。",
+            "en-US": "When you shifted 0.4 right by 1 place to 4, you forgot to shift 0.12 right by 1 place to 1.2: 1.2 ÷ 4 = 0.3, not 0.03."
+          }
+        },
+        {
+          "key": "D",
+          "content": "3; 3 > 0.25",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DEC-02",
+          "targeted_feedback": {
+            "zh-Hans": "被除数和除数移动的小数位数必须相同！把 0.12 移两位得 12 时，0.4 也要移两位得 40，12 ÷ 40 = 0.3 而非 12 ÷ 4 = 3。",
+            "en-US": "Both numbers must shift by the SAME number of places: shifting 0.12 by 2 places gives 12, so 0.4 shifts by 2 places to 40, and 12 ÷ 40 = 0.3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "0.3 > 0.25",
+      "variant_generator_hint": "Choose (0.01*k*d) / (0.1*d) = 0.1*k (k in [3..6]) compared against 0.01*(10*(k-1)+5); distractors flip comparison or mis-shift decimal"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-010",
+      "concept_guid": "core.math.num.fraction_decimal_percent_convert",
+      "difficulty_irt": -0.4,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "将分数 3/50 分别化为小数和百分数。",
+        "zh-Hant-HK": "把分數 3/50 分別化為小數和百分數。",
+        "en-US": "Convert the fraction 3/50 into both a decimal and a percent.",
+        "en-HK": "Express the fraction 3/50 as a decimal and as a percentage."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "0.6; 6%",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FDP-01",
+          "targeted_feedback": {
+            "zh-Hans": "6% 是正确的，但 6% = 6/100 = 0.06，小数点要左移两位！0.6 等于 60% 而不是 6%。",
+            "en-US": "6% is right, but 6% = 6/100 = 0.06 (shift 2 places left). Notice 0.6 equals 60%, not 6%."
+          }
+        },
+        {
+          "key": "B",
+          "content": "3.5; 350%",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FDP-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能把分子 3 和分母 50 直接拼成 3.50！分数线代表除法，3/50 = 3 ÷ 50 = 0.06 = 6%，远小于 1。",
+            "en-US": "Do not concatenate numerator 3 and denominator 50 into 3.50. Divide 3 ÷ 50 = 0.06 = 6% (much smaller than 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "0.06; 0.6%",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FDP-01",
+          "targeted_feedback": {
+            "zh-Hans": "小数 0.06 算对了，但小数化百分数要乘以 100（小数点右移两位），0.06 × 100% = 6%，而非只移一位的 0.6%。",
+            "en-US": "0.06 is right, but converting a decimal to a percent multiplies by 100 (shift 2 places right): 0.06 = 6%, not 0.6%."
+          }
+        },
+        {
+          "key": "D",
+          "content": "0.06; 6%",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！分子分母同乘 2 得 3/50 = 6/100 = 0.06 = 6%。",
+            "en-US": "Correct! Scaling by 2/2 gives 3/50 = 6/100 = 0.06 = 6%."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "0.06;\\ 6\\%",
+      "variant_generator_hint": "Choose n/50 (n in [1..4]) or n/25 (n in [1..2]) yielding single-digit percents p%; distractors use 0.p, n.d concatenation, or 0.p%"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-011",
+      "concept_guid": "core.math.num.unit_conversion_measurement",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一名油漆工用 1.5 小时刷完了面积为 2 m^2 的墙面。将面积换算为 cm^2，并将时间换算为几小时几分钟（h / min）。",
+        "zh-Hant-HK": "一名油漆工人用 1.5 小時粉刷完面積為 2 m^2 的牆壁。把面積換算為 cm^2，並把時間換算為多少小時多少分鐘（h / min）。",
+        "en-US": "A painter takes 1.5 hours to paint a 2 m^2 wall. Convert the area to cm^2 and the time to hours and minutes (h / min).",
+        "en-HK": "A painter takes 1.5 hours to paint a 2 m^2 wall. Convert the area into cm^2 and express the time in hours and minutes (h / min)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "200 cm^2; 1 h 30 min",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNIT-01",
+          "targeted_feedback": {
+            "zh-Hans": "面积换算错用了长度进率 100！1 m^2 = 100 cm × 100 cm = 10,000 cm^2，所以 2 m^2 = 20,000 cm^2。",
+            "en-US": "You used the linear factor 100 for area! Since 1 m^2 = (100 cm)^2 = 10,000 cm^2, 2 m^2 = 20,000 cm^2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "20,000 cm^2; 1 h 50 min",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNIT-02",
+          "targeted_feedback": {
+            "zh-Hans": "时间是 60 进制而不是 100 进制！0.5 小时等于 0.5 × 60 = 30 分钟，不是 50 分钟。",
+            "en-US": "Hours and minutes are base-60, not base-10: 0.5 hours = 0.5 × 60 = 30 minutes, not 50 minutes."
+          }
+        },
+        {
+          "key": "C",
+          "content": "20,000 cm^2; 1 h 30 min",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！2 m^2 = 2 × 100^2 cm^2 = 20,000 cm^2，且 1.5 h = 1 h + 0.5 × 60 min = 1 h 30 min。",
+            "en-US": "Correct! 2 m^2 = 2 × 10,000 = 20,000 cm^2, and 1.5 h = 1 h + 0.5 × 60 min = 1 h 30 min."
+          }
+        },
+        {
+          "key": "D",
+          "content": "2,000 cm^2; 1 h 30 min",
+          "is_correct": false,
+          "misconception_id": "M-MATH-UNIT-01",
+          "targeted_feedback": {
+            "zh-Hans": "1 m^2 等于 100 × 100 = 10,000 cm^2，而不是 1,000 cm^2，因此 2 m^2 = 20,000 cm^2。",
+            "en-US": "1 m^2 = 100 × 100 = 10,000 cm^2 (not 1,000 cm^2), so 2 m^2 = 20,000 cm^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "20000\\text{ cm}^2;\\ 1\\text{ h }30\\text{ min}",
+      "variant_generator_hint": "Area A in [2..5] m^2 -> A*10000 cm^2; time t in {1.5, 2.5, 1.25} h -> hours + round(frac*60) min; distractors use A*100, A*1000, or base-10 minutes"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-012",
+      "concept_guid": "core.math.alg.patterns_early_variables",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "当 x = 4 时，求使等式 2x + 7 = n + 3 成立的数 n。",
+        "zh-Hant-HK": "當 x = 4 時，求使等式 2x + 7 = n + 3 成立的數 n。",
+        "en-US": "When x = 4, what value of n makes the equation 2x + 7 = n + 3 true?",
+        "en-HK": "When x = 4, find the value of n such that 2x + 7 = n + 3."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "15",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VAR-01",
+          "targeted_feedback": {
+            "zh-Hans": "你把左边算出的 15 直接填进了 n，忽略了右边的 + 3！等号表示左右平衡：n + 3 = 15，所以 n = 12。",
+            "en-US": "You put the left-hand total (15) directly into n, ignoring '+ 3'. The '=' sign means both sides balance: n + 3 = 15, so n = 12."
+          }
+        },
+        {
+          "key": "B",
+          "content": "12",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！2x 表示 2 × x = 2 × 4 = 8，左边 8 + 7 = 15，故右边 n + 3 = 15 得 n = 12。",
+            "en-US": "Correct! 2x means 2 × 4 = 8, so the left side is 8 + 7 = 15, and n + 3 = 15 gives n = 12."
+          }
+        },
+        {
+          "key": "C",
+          "content": "20",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VAR-02",
+          "targeted_feedback": {
+            "zh-Hans": "把 2x 错算成了 x^2 = 4^2 = 16！2x 表示 2 × x = 8，而不是 x × x。",
+            "en-US": "You evaluated 2x as x^2 = 4^2 = 16 instead of 2 × 4 = 8. Remember 2x means 2 times x, not x squared."
+          }
+        },
+        {
+          "key": "D",
+          "content": "28",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VAR-02",
+          "targeted_feedback": {
+            "zh-Hans": "当 x = 4 时，2x 表示乘法 2 × 4 = 8，不能把数字 2 和 4 直接拼成两位数 24！",
+            "en-US": "When x = 4, 2x means 2 × 4 = 8, NOT concatenating digits to make 24 (which gave 24 + 7 - 3 = 28)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "12",
+      "variant_generator_hint": "Solve 2*x + a = n + b for x in [3..6], a > b >= 2; distractors: 2x+a (operational '='), x^2+a-b (2x vs x^2), (20+x)+a-b (concatenation)"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-013",
+      "concept_guid": "core.math.geo.angle_measurement_protractor",
+      "difficulty_irt": -1.2,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用量角器量一个锐角：一条边对准内圈 0° 刻度线，另一条边经过的刻度线在内圈标示 35°、外圈标示 145°。如果把两条射线都画长到原来的 2 倍，这个角是多少度？",
+        "zh-Hant-HK": "用量角器量度一個銳角：一條邊對準內圈 0° 刻度線，另一條邊經過的刻度線在內圈標示 35°、外圈標示 145°。若把兩條射線都延長至原來的 2 倍，這個角是多少度？",
+        "en-US": "An acute angle is measured with a protractor: one ray aligns with 0° on the inner scale, and the other ray crosses the mark labeled 35° (inner) and 145° (outer). If both rays are extended to twice their length, what is the measure of the angle?",
+        "en-HK": "An acute angle is measured with a protractor: one arm aligns with 0° on the inner scale, and the other arm passes through the mark showing 35° (inner) and 145° (outer). If both arms are drawn twice as long, what is the size of the angle?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "35°",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！该角是锐角且起始边对准内圈 0°，因此读内圈 35°；角的大小只与张开程度有关，拉长射线度数不变。",
+            "en-US": "Correct! Since the angle is acute and starts at 0° on the inner scale, it measures 35°; extending the rays never changes the angle's measure."
+          }
+        },
+        {
+          "key": "B",
+          "content": "145°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROT-01",
+          "targeted_feedback": {
+            "zh-Hans": "读错内外圈刻度了！题目说明这是一个锐角（小于 90°）且对准内圈 0°，应读内圈的 35° 而非外圈的 145°。",
+            "en-US": "You read the wrong protractor scale: an acute angle must be less than 90°, so follow the inner scale from 0° to 35°, not 145°."
+          }
+        },
+        {
+          "key": "C",
+          "content": "70°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROT-02",
+          "targeted_feedback": {
+            "zh-Hans": "把角的两边画长 2 倍并不会让角度变成 2 倍！角的大小只取决于两边张开的程度，仍然是 35°。",
+            "en-US": "Doubling the length of the rays does NOT double the angle measure. Angle size depends only on the opening between the rays, which stays 35°."
+          }
+        },
+        {
+          "key": "D",
+          "content": "55°",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROT-01",
+          "targeted_feedback": {
+            "zh-Hans": "量角应从起始边对准的 0° 开始读数，而不是用 90° - 35° = 55°！从内圈 0° 到内圈 35° 正好是 35°。",
+            "en-US": "Read directly from the 0° baseline rather than subtracting from 90° (90° - 35° = 55°). From 0° to 35° on the inner scale is 35°."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "35^\\circ",
+      "variant_generator_hint": "Choose acute angle theta in {25, 30, 35, 40}; distractors: 180-theta (wrong scale), 2*theta (ray length), 90-theta (from 90 deg mark)"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-014",
+      "concept_guid": "core.math.geo.2d_shapes_symmetry_classification",
+      "difficulty_irt": -0.9,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "图形 P 是一个旋转了 45° 的 4 cm × 4 cm 正方形；图形 Q 是一个 3 cm × 7 cm 的长方形。下列说法正确的是？",
+        "zh-Hant-HK": "圖形 P 是一個旋轉了 45° 的 4 cm × 4 cm 正方形；圖形 Q 是一個 3 cm × 7 cm 的長方形。下列哪項描述正確？",
+        "en-US": "Shape P is a 4 cm × 4 cm square rotated 45°, and Shape Q is a 3 cm × 7 cm rectangle. Which statement is true?",
+        "en-HK": "Shape P is a 4 cm × 4 cm square rotated by 45°, and Shape Q is a 3 cm × 7 cm rectangle. Which statement is true?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "P is a rhombus, not a square; Q has 2 lines of symmetry",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SHAPE-01",
+          "targeted_feedback": {
+            "zh-Hans": "旋转 45° 不会改变边长和直角！P 依然四边相等且四个角都是 90°，所以它仍是正方形（也是特殊的菱形和长方形）。",
+            "en-US": "Rotating a shape by 45° does not change its side lengths or 90° angles: P is still a square (as well as a rhombus and a rectangle)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "P is both a square and a rectangle; Q has 4 lines of symmetry",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SHAPE-02",
+          "targeted_feedback": {
+            "zh-Hans": "对 P 的判断正确，但长宽不等的长方形 Q（3 cm × 7 cm）沿对角线对折后顶点无法重合！它只有横竖 2 条对称轴，而不是 4 条。",
+            "en-US": "Your classification of P is right, but a non-square 3 × 7 rectangle does NOT fold onto itself along its diagonals — it has only 2 lines of symmetry, not 4."
+          }
+        },
+        {
+          "key": "C",
+          "content": "P is a square, not a rectangle; Q has 2 lines of symmetry",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SHAPE-01",
+          "targeted_feedback": {
+            "zh-Hans": "长方形的定义是“四个角都是直角的四边形”，正方形满足四个角都是直角，所以每个正方形都是特殊的长方形！",
+            "en-US": "A rectangle is any quadrilateral with 4 right angles. Because a square has 4 right angles, EVERY square is also a rectangle."
+          }
+        },
+        {
+          "key": "D",
+          "content": "P is both a square and a rectangle; Q has 2 lines of symmetry",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！旋转不改变图形属性，正方形属于长方形的子类；而邻边不等的长方形只有 2 条对边中点连线作为对称轴。",
+            "en-US": "Correct! Rotation preserves square properties, every square is a rectangle, and a non-square rectangle has exactly 2 lines of symmetry."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{Square} \\subset \\text{Rectangle};\\ \\text{axes}(Q) = 2",
+      "variant_generator_hint": "Vary square side length, rotation angle (30/45 deg), and non-square rectangle dimensions a != b"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-015",
+      "concept_guid": "core.math.geo.perimeter_area_rectangles",
+      "difficulty_irt": -1.0,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "把两个完全相同的 5 cm × 5 cm 正方形沿一条边拼成一个 10 cm × 5 cm 的长方形（无重叠）。拼成后的长方形周长 P 和面积 A 分别是多少？",
+        "zh-Hant-HK": "把兩個完全相同的 5 cm × 5 cm 正方形沿一條邊拼成一個 10 cm × 5 cm 的長方形（不重疊）。拼成後的長方形周界 P 與面積 A 分別是多少？",
+        "en-US": "Two identical 5 cm × 5 cm squares are joined edge-to-edge without overlap to form a 10 cm × 5 cm rectangle. What are the perimeter P and area A of the rectangle?",
+        "en-HK": "Two identical 5 cm × 5 cm squares are joined edge-to-edge without overlapping to form a 10 cm × 5 cm rectangle. Find the perimeter P and area A of the rectangle."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "P = 40 cm, A = 50 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERIM-02",
+          "targeted_feedback": {
+            "zh-Hans": "你把两个正方形的周长直接相加（20 + 20 = 40），把内部拼接隐藏的 2 条公共边也算进去了！外围周长 P = 2×(10 + 5) = 30 cm。",
+            "en-US": "Adding 20 + 20 = 40 includes the two interior glued edges! Perimeter counts only the outer boundary: P = 2(10 + 5) = 30 cm."
+          }
+        },
+        {
+          "key": "B",
+          "content": "P = 30 cm, A = 50 cm^2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！外围周长 P = 2 × (10 + 5) = 30 cm（或 40 - 2×5 = 30 cm），面积 A = 10 × 5 = 50 cm^2。",
+            "en-US": "Correct! Outer perimeter P = 2(10 + 5) = 30 cm (losing two 5 cm interior edges from 40 cm), and area A = 10 × 5 = 50 cm^2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "P = 35 cm, A = 50 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERIM-02",
+          "targeted_feedback": {
+            "zh-Hans": "两个正方形贴合在一起时，每个正方形都藏起了 1 条 5 cm 的边，共减少 2 条边（40 - 10 = 30 cm），而不是只减 1 条边！",
+            "en-US": "When two squares join along a 5 cm edge, EACH square loses one 5 cm side from the outer boundary (40 - 2×5 = 30 cm, not 40 - 5 = 35 cm)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "P = 50 cm, A = 30 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERIM-01",
+          "targeted_feedback": {
+            "zh-Hans": "把周长与面积弄反了！周长是外围一圈的长度 2×(10 + 5) = 30 cm，面积是内部覆盖的大小 10 × 5 = 50 cm^2。",
+            "en-US": "Perimeter and area are swapped! Perimeter is the 1D boundary 2(10 + 5) = 30 cm, and area is the 2D interior 10 × 5 = 50 cm^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "P = 30\\text{ cm},\\ A = 50\\text{ cm}^2",
+      "variant_generator_hint": "Two s x s squares (s in [3..9]) joined to form 2s x s rectangle: P = 6s, A = 2s^2; distractors: P = 8s, P = 7s, swapped (P, A)"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-016",
+      "concept_guid": "core.math.geo.area_triangles_parallelograms_trapezoids",
+      "difficulty_irt": -0.6,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个等腰三角形的底边长为 12 cm，两条斜边（腰）长均为 10 cm，底边对应的垂直高为 8 cm。求该三角形的面积。",
+        "zh-Hant-HK": "一個等腰三角形的底邊長為 12 cm，兩條斜邊（腰）長均為 10 cm，對應底邊的垂直高為 8 cm。求該三角形的面積。",
+        "en-US": "An isosceles triangle has a base of 12 cm, two slanted sides of 10 cm each, and a perpendicular height of 8 cm to the base. What is its area?",
+        "en-HK": "An isosceles triangle has a base of 12 cm, two slanted sides each of length 10 cm, and a perpendicular height of 8 cm. Find the area of the triangle."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "60 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-AREATRI-01",
+          "targeted_feedback": {
+            "zh-Hans": "错把斜边（腰）长 10 cm 当成高代入了公式（1/2 × 12 × 10 = 60）！面积公式中的高必须与底边垂直，应用 h = 8 cm。",
+            "en-US": "You used the slanted side (10 cm) instead of the perpendicular height (8 cm): (1/2)(12)(10) = 60. Use the 90° altitude h = 8 cm."
+          }
+        },
+        {
+          "key": "B",
+          "content": "96 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-AREATRI-02",
+          "targeted_feedback": {
+            "zh-Hans": "底和高选对了，但算三角形面积忘记除以 2！12 × 8 = 96 是两个全等三角形拼成的平行四边形面积，单个三角形面积为 96 ÷ 2 = 48 cm^2。",
+            "en-US": "You forgot to divide by 2! 12 × 8 = 96 is the area of a full parallelogram made of two triangles; one triangle has area 96 ÷ 2 = 48 cm^2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "48 cm^2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！用底边 12 cm 与对应的垂直高 8 cm：S = 1/2 × 12 × 8 = 48 cm^2。",
+            "en-US": "Correct! Using the base (12 cm) and perpendicular height (8 cm): A = (1/2) × 12 × 8 = 48 cm^2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "32 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERIM-01",
+          "targeted_feedback": {
+            "zh-Hans": "12 + 10 + 10 = 32 是三角形的周长（单位 cm），不是面积！求三角形面积应用 S = 1/2 × 底 × 垂直高 = 48 cm^2。",
+            "en-US": "12 + 10 + 10 = 32 is the PERIMETER (cm), not the area! Compute area using A = (1/2) × base × perpendicular height = 48 cm^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "48\\text{ cm}^2",
+      "variant_generator_hint": "Isosceles triangle from doubled Pythagorean triple (a, h, s) with base b = 2a, slant = s, height = h: A = a*h; distractors = a*s, 2*a*h, 2a+2s"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-017",
+      "concept_guid": "core.math.geo.circle_circumference_area",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个圆环的外圆直径为 14 cm，内圆直径为 8 cm。求该圆环的面积（结果保留 π）。",
+        "zh-Hant-HK": "一個圓環的外圓直徑為 14 cm，內圓直徑為 8 cm。求該圓環的面積（答案以 π 表示）。",
+        "en-US": "A flat ring (annulus) has an outer diameter of 14 cm and an inner diameter of 8 cm. What is the area of the ring in terms of π?",
+        "en-HK": "A circular ring has an outer diameter of 14 cm and an inner diameter of 8 cm. Find the area of the ring in terms of π."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "33π cm^2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先由直径除以 2 得外半径 R = 7 cm、内半径 r = 4 cm，再算圆环面积 π(R^2 - r^2) = π(49 - 16) = 33π cm^2。",
+            "en-US": "Correct! Halving the diameters gives R = 7 cm and r = 4 cm, so the ring area is π(7^2 - 4^2) = π(49 - 16) = 33π cm^2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "132π cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CIRC0-01",
+          "targeted_feedback": {
+            "zh-Hans": "题目给的是直径 14 cm 和 8 cm，不能直接代入 π(R^2 - r^2)！必须先除以 2 求得半径 R = 7、r = 4，再算 π(7^2 - 4^2) = 33π。",
+            "en-US": "14 cm and 8 cm are DIAMETERS, not radii! Halve them first to get R = 7 and r = 4, giving π(7^2 - 4^2) = 33π instead of 132π."
+          }
+        },
+        {
+          "key": "C",
+          "content": "9π cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CIRC0-02",
+          "targeted_feedback": {
+            "zh-Hans": "圆环面积等于大圆面积减去小圆面积 πR^2 - πr^2 = 49π - 16π = 33π，不能把半径先相减再平方算成 π(7 - 4)^2 = 9π！",
+            "en-US": "Annulus area is outer area minus inner area: π(7^2 - 4^2) = 33π, NOT π(7 - 4)^2 = 9π."
+          }
+        },
+        {
+          "key": "D",
+          "content": "6π cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CIRC0-01",
+          "targeted_feedback": {
+            "zh-Hans": "混淆了周长公式 2πr 与面积公式 πr^2！14π - 8π = 6π 是两个圆周长之差，求面积必须用 πR^2 - πr^2 = 33π cm^2。",
+            "en-US": "You computed the difference of circumferences (2πR - 2πr = 6π) instead of areas (πR^2 - πr^2 = 33π cm^2)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "33\\pi\\text{ cm}^2",
+      "variant_generator_hint": "Annulus with diameters 2R, 2r (R - r >= 3 to avoid collision between (R-r)^2 and 2(R-r)): correct = pi*(R^2-r^2); distractors: 4*pi*(R^2-r^2), pi*(R-r)^2, 2*pi*(R-r)"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-018",
+      "concept_guid": "core.math.geo.3d_nets_surface_area",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一个正四棱锥的底面是边长为 6 cm 的正方形，锥体垂直高为 4 cm，每个等腰三角形侧面的斜高为 5 cm。求该棱锥的表面积（含底面）。",
+        "zh-Hant-HK": "一個直立正四角錐的底面是邊長為 6 cm 的正方形，垂直高為 4 cm，每個三角形側面的斜高為 5 cm。求該角錐的總表面面積。",
+        "en-US": "A right square pyramid has a 6 cm × 6 cm square base, a vertical height of 4 cm, and a slant height of 5 cm on each triangular face. What is its total surface area?",
+        "en-HK": "A right pyramid has a square base of side 6 cm, a vertical height of 4 cm, and a slant height of 5 cm for each triangular lateral face. Find its total surface area."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "84 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SA-01",
+          "targeted_feedback": {
+            "zh-Hans": "算四个三角形侧面面积时误用了内部垂直高 4 cm（36 + 4 × 1/2 × 6 × 4 = 84）！侧面三角形的高应是斜高 5 cm。",
+            "en-US": "You used the interior vertical height (4 cm) instead of the slant height (5 cm) on the triangular faces, getting 36 + 48 = 84 instead of 36 + 60 = 96."
+          }
+        },
+        {
+          "key": "B",
+          "content": "48 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SA-02",
+          "targeted_feedback": {
+            "zh-Hans": "混淆了表面积与体积！1/3 × 6 × 6 × 4 = 48 是该四棱锥的体积（cm^3），表面积应将展开图中的 1 个正方形底面与 4 个三角形侧面相加得 96 cm^2。",
+            "en-US": "(1/3)(6)(6)(4) = 48 is the VOLUME (cm^3), not the surface area! Unfold the net to add 1 square base (36) + 4 triangular faces (60) = 96 cm^2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "156 cm^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-AREATRI-02",
+          "targeted_feedback": {
+            "zh-Hans": "计算 4 个三角形侧面面积时忘记乘以 1/2（算成了 36 + 4×6×5 = 156）！每个三角形侧面面积为 1/2 × 6 × 5 = 15 cm^2，总表面积为 96 cm^2。",
+            "en-US": "You forgot the 1/2 factor for the 4 triangular faces (36 + 4×30 = 156). Each triangle has area (1/2)(6)(5) = 15 cm^2, giving 36 + 60 = 96 cm^2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "96 cm^2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！正方形底面积 6 × 6 = 36 cm^2，加上 4 个三角形侧面积 4 × (1/2 × 6 × 5) = 60 cm^2，总表面积为 96 cm^2。",
+            "en-US": "Correct! Square base = 6 × 6 = 36 cm^2 plus 4 triangular faces = 4 × (1/2)(6)(5) = 60 cm^2, for a total surface area of 96 cm^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "96\\text{ cm}^2",
+      "variant_generator_hint": "Right square pyramid with base b = 2a, height h, slant l from Pythagorean triple (a, h, l): SA = b^2 + 2*b*l; distractors: b^2 + 2*b*h, (1/3)*b^2*h, b^2 + 4*b*l"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-019",
+      "concept_guid": "core.math.geo.volume_prisms_cylinders_cones_spheres",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "分别求下列两个几何体的体积（结果保留 π）：(1) 底面半径 r = 3 cm、高 h = 5 cm 的圆锥；(2) 半径 r = 6 cm 的球体。",
+        "zh-Hant-HK": "分別求以下兩個立體的體積（答案以 π 表示）：(1) 底半徑 r = 3 cm、高 h = 5 cm 的直立圓錐；(2) 半徑 r = 6 cm 的球體。",
+        "en-US": "Find the volumes (in terms of π) of: (1) a cone with radius r = 3 cm and height h = 5 cm, and (2) a sphere with radius r = 6 cm.",
+        "en-HK": "Find the volumes (in terms of π) of: (1) a right circular cone of base radius r = 3 cm and height h = 5 cm, and (2) a sphere of radius r = 6 cm."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "45π cm^3; 288π cm^3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VOL-01",
+          "targeted_feedback": {
+            "zh-Hans": "球体体积 288π 正确，但算圆锥体积时忘记乘以 1/3！45π 是同底等高圆柱的体积，圆锥体积应为 1/3 × 45π = 15π cm^3。",
+            "en-US": "The sphere volume (288π) is right, but you forgot the 1/3 factor for the cone: 45π is the full cylinder, so the cone is (1/3)(45π) = 15π cm^3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "15π cm^3; 288π cm^3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！圆锥体积 V = 1/3 × π × 3^2 × 5 = 15π cm^3；球体体积 V = 4/3 × π × 6^3 = 4/3 × 216π = 288π cm^3。",
+            "en-US": "Correct! Cone V = (1/3)π(3^2)(5) = 15π cm^3, and sphere V = (4/3)π(6^3) = (4/3)(216π) = 288π cm^3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "15π cm^3; 48π cm^3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VOL-02",
+          "targeted_feedback": {
+            "zh-Hans": "圆锥体积 15π 正确，但球体体积公式错把 r^3 算成了 r^2（4/3 × π × 6^2 = 48π）！体积是三维立方量，应用 r^3 = 6^3 = 216 得 288π cm^3。",
+            "en-US": "The cone (15π) is right, but you used r^2 instead of r^3 for the sphere: (4/3)π(6^2) = 48π. Volume is cubic, so use 6^3 = 216 to get 288π cm^3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "15π cm^3; 144π cm^3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VOL-02",
+          "targeted_feedback": {
+            "zh-Hans": "圆锥体积 15π 正确，但 4π × 6^2 = 144π 是球的表面积公式（cm^2）而非球体积公式！球体积为 4/3 × π × 6^3 = 288π cm^3。",
+            "en-US": "4π(6^2) = 144π uses the sphere SURFACE AREA formula (4πr^2) instead of the sphere volume formula (4/3)πr^3 = 288π cm^3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "15\\pi\\text{ cm}^3;\\ 288\\pi\\text{ cm}^3",
+      "variant_generator_hint": "Cone (r1 multiple of 3, h1) and sphere (r2 = 6 or 9, avoiding r2 = 3 where 4*pi*r^2 == (4/3)*pi*r^3); distractors omit 1/3 on cone or use (4/3)pi*r2^2 / 4*pi*r2^2"
+    },
+    {
+      "item_id": "ITEM-MATH-ELEM-020",
+      "concept_guid": "core.math.geo.rigid_transformations_symmetry",
+      "difficulty_irt": 0.5,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知点 P(5, 2)，分别求：(1) 点 P 关于 x 轴反射后的像点坐标；(2) 点 P 绕原点逆时针旋转 90° 后的像点坐标。",
+        "zh-Hant-HK": "已知點 P(5, 2)，分別求：(1) 點 P 沿 x 軸反射後的像點坐標；(2) 點 P 繞原點逆時針旋轉 90° 後的像點坐標。",
+        "en-US": "Given point P(5, 2), find: (1) its image after reflecting across the x-axis, and (2) its image after rotating 90° counterclockwise about the origin.",
+        "en-HK": "Given the point P(5, 2), find: (1) its image under reflection in the x-axis, and (2) its image under an anticlockwise rotation of 90° about the origin."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(-5, 2); (-2, 5)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RIGID-01",
+          "targeted_feedback": {
+            "zh-Hans": "旋转像点 (-2, 5) 正确，但关于 x 轴反射时错把 x 变号了！跨越水平的 x 轴是上下翻折，x 不变、y 变相反数，应为 (5, -2)。",
+            "en-US": "The rotation (-2, 5) is right, but reflecting across the horizontal x-axis flips up-to-down, negating y (not x) to give (5, -2)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(5, -2); (-5, 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RIGID-02",
+          "targeted_feedback": {
+            "zh-Hans": "反射像点 (5, -2) 正确，但绕原点逆时针旋转 90° 时忘记互换 x 与 y 坐标！法则为 (x, y) → (-y, x)，所以 (5, 2) 变为 (-2, 5)。",
+            "en-US": "The reflection (5, -2) is right, but a 90° CCW rotation about the origin must SWAP x and y via (x, y) -> (-y, x), giving (-2, 5), not (-5, 2)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(5, -2); (-2, 5)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！关于 x 轴反射 (x, y) → (x, -y) 得 (5, -2)；绕原点逆时针旋转 90° (x, y) → (-y, x) 得 (-2, 5)。",
+            "en-US": "Correct! Reflection across the x-axis sends (x, y) -> (x, -y) = (5, -2), and 90° CCW rotation sends (x, y) -> (-y, x) = (-2, 5)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(5, -2); (2, -5)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RIGID-02",
+          "targeted_feedback": {
+            "zh-Hans": "反射像点 (5, -2) 正确，但 (2, -5) 是顺时针旋转 90° 的结果！从第一象限 (5, 2) 逆时针旋转 90° 应转到第二象限 (-2, 5)。",
+            "en-US": "(2, -5) is a 90° CLOCKWISE rotation! Rotating (5, 2) 90° counterclockwise moves it from Quadrant I into Quadrant II at (-2, 5)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(5, -2);\\ (-2, 5)",
+      "variant_generator_hint": "Choose P(x, y) with x > y > 0 (e.g., (5,2), (4,1), (6,3)): x-axis reflect -> (x,-y), 90 deg CCW -> (-y,x); distractors: (-x,y) reflect, (-x,y) or (y,-x) rotate"
+    }
+  ]
+}

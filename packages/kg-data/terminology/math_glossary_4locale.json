@@ -1,7 +1,11 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Canonical 4-locale mathematical terminology bridge across Mainland China (zh-Hans), Hong Kong Traditional Chinese (zh-Hant-HK), US English (en-US), and Hong Kong EMI English (en-HK).",
   "entries": [
+    { "id": "directed_numbers", "zh-Hans": "有理数 / 正负数", "zh-Hant-HK": "有向數", "en-US": "Integers / Signed Numbers", "en-HK": "Directed Numbers" },
+    { "id": "place_value", "zh-Hans": "位值制", "zh-Hant-HK": "位值", "en-US": "Place Value", "en-HK": "Place Value" },
+    { "id": "bar_model", "zh-Hans": "线段图 / 条形图", "zh-Hant-HK": "線段圖 / 條形圖", "en-US": "Tape Diagram / Bar Model", "en-HK": "Bar Model" },
+    { "id": "composite_number", "zh-Hans": "合数", "zh-Hant-HK": "合成數", "en-US": "Composite Number", "en-HK": "Composite Number" },
     { "id": "pythagorean_theorem", "zh-Hans": "勾股定理", "zh-Hant-HK": "畢氏定理", "en-US": "Pythagorean Theorem", "en-HK": "Pythagoras' Theorem" },
     { "id": "factoring", "zh-Hans": "因式分解", "zh-Hant-HK": "因式分解", "en-US": "Factoring", "en-HK": "Factorization" },
     { "id": "gcf", "zh-Hans": "最大公因数", "zh-Hant-HK": "最大公因數 (HCF)", "en-US": "Greatest Common Factor (GCF)", "en-HK": "Highest Common Factor (HCF)" },
@@ -16,6 +20,17 @@
     { "id": "iqr", "zh-Hans": "四分位距", "zh-Hant-HK": "四分位數間距", "en-US": "Interquartile Range (IQR)", "en-HK": "Interquartile Range (IQR)" },
     { "id": "vieta", "zh-Hans": "根与系数的关系（韦达定理）", "zh-Hant-HK": "根與係數的關係", "en-US": "Sum & Product of Roots (Vieta's Formulas)", "en-HK": "Sum and Product of Roots" },
     { "id": "remainder_theorem", "zh-Hans": "余式定理", "zh-Hant-HK": "餘式定理", "en-US": "Polynomial Remainder Theorem", "en-HK": "Remainder Theorem" },
-    { "id": "logarithm", "zh-Hans": "对数", "zh-Hant-HK": "對數", "en-US": "Logarithm", "en-HK": "Logarithm" }
+    { "id": "logarithm", "zh-Hans": "对数", "zh-Hant-HK": "對數", "en-US": "Logarithm", "en-HK": "Logarithm" },
+    { "id": "radian", "zh-Hans": "弧度制", "zh-Hant-HK": "弧度制", "en-US": "Radian Measure", "en-HK": "Radian Measure" },
+    { "id": "mathematical_induction", "zh-Hans": "数学归纳法", "zh-Hant-HK": "數學歸納法", "en-US": "Mathematical Induction", "en-HK": "Mathematical Induction" },
+    { "id": "determinant", "zh-Hans": "行列式", "zh-Hant-HK": "行列式", "en-US": "Determinant", "en-HK": "Determinant" },
+    { "id": "chain_rule", "zh-Hans": "复合函数求导法则（链式法则）", "zh-Hant-HK": "連鎖法則", "en-US": "Chain Rule", "en-HK": "Chain Rule" },
+    { "id": "integration_by_parts", "zh-Hans": "分部积分法", "zh-Hant-HK": "分部積分法", "en-US": "Integration by Parts", "en-HK": "Integration by Parts" },
+    { "id": "trapezoidal_rule", "zh-Hans": "梯形求积法", "zh-Hant-HK": "梯形法則", "en-US": "Trapezoidal Rule", "en-HK": "Trapezoidal Rule" },
+    { "id": "central_limit_theorem", "zh-Hans": "中心极限定理", "zh-Hant-HK": "中央極限定理", "en-US": "Central Limit Theorem (CLT)", "en-HK": "Central Limit Theorem" },
+    { "id": "confidence_interval", "zh-Hans": "置信区间", "zh-Hant-HK": "置信區間", "en-US": "Confidence Interval", "en-HK": "Confidence Interval" },
+    { "id": "hypothesis_testing", "zh-Hans": "假设检验", "zh-Hant-HK": "假設檢驗", "en-US": "Hypothesis Testing", "en-HK": "Hypothesis Testing" },
+    { "id": "normal_distribution", "zh-Hans": "正态分布", "zh-Hant-HK": "正態分佈", "en-US": "Normal Distribution", "en-HK": "Normal Distribution" },
+    { "id": "binomial_distribution", "zh-Hans": "二项分布", "zh-Hant-HK": "二項分佈", "en-US": "Binomial Distribution", "en-HK": "Binomial Distribution" }
   ]
 }

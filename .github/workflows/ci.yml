@@ -1,4 +1,4 @@
-name: K-12 Math KG CI
+name: K-12 Math KG & Platform CI
 
 on:
   push:
@@ -21,11 +21,28 @@ jobs:
       - name: Install strict validation & test dependencies
         run: pip install jsonschema pytest
 
-      - name: Run strict Knowledge Graph CI validator
-        run: python3 packages/kg-pipeline/validate.py --strict-schema
+      - name: Run strict Knowledge Graph CI validator (100% probe coverage)
+        run: python3 packages/kg-pipeline/validate.py --strict-schema --require-full-probe-coverage
 
-      - name: Run pipeline unit tests
+      - name: Run KG pipeline unit tests
         run: pytest -v
 
       - name: Verify graph analytics & manifest freshness
         run: python3 packages/kg-pipeline/analyze.py --check-only
+
+  test-learning-engine-and-web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Learning Engine (FSRS / BKT / KST / Interleaver) unit tests
+        run: node --test packages/learning-engine/tests/*.test.mjs
+
+      - name: Run k12.kai.sarl Web MVP E2E tests
+        run: node --test apps/web/tests/*.test.mjs

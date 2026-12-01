@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>k12.kai.sarl — Traceable K-12 Math Mastery (CN / HK / US)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">K12</div>
+      <div>
+        <div class="brand-name">k12.kai.sarl</div>
+        <div class="brand-sub" id="brand-subtitle">Traceable K-12 Math Mastery · CN / HK / US</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div id="learner-selector-wrap" class="hidden">
+        <select id="learner-selector" style="width:auto; padding:6px 10px; font-size:13px;"></select>
+      </div>
+      <div class="locale-switcher" id="locale-switcher" role="group" aria-label="Language Selector">
+        <button class="locale-btn active" data-locale="en-US">EN (US)</button>
+        <button class="locale-btn" data-locale="zh-Hans">简体中文</button>
+        <button class="locale-btn" data-locale="zh-Hant-HK">繁體 (香港)</button>
+        <button class="locale-btn" data-locale="en-HK">EN (HK)</button>
+      </div>
+      <button id="logout-btn" class="btn btn-sm hidden">Sign Out</button>
+    </div>
+  </header>
+
+  <nav id="main-nav" class="nav-tabs hidden"></nav>
+
+  <main id="app-root" class="container">
+    <div class="card" style="text-align:center; padding:48px;">Loading k12.kai.sarl...</div>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

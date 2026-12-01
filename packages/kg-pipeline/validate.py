@@ -512,6 +512,7 @@ def validate_repository(repo_root: Path, strict_schema: bool = False) -> Validat
 
     # Layer 3c: Validate Diagnostic Items
     item_ids = set()
+    covered_concepts = set()
     total_items = 0
     for itf in item_files:
         try:
@@ -532,6 +533,8 @@ def validate_repository(repo_root: Path, strict_schema: bool = False) -> Validat
             cg = item.get("concept_guid")
             if cg not in concepts_by_guid:
                 report.errors.append(f"{i_ctx}: unknown concept_guid '{cg}'")
+            else:
+                covered_concepts.add(cg)
             check_locale_text(item.get("i18n_stem"), f"{i_ctx}.i18n_stem", report)
 
             if item.get("item_type") == "mcq_diagnostic":
@@ -571,6 +574,7 @@ def validate_repository(repo_root: Path, strict_schema: bool = False) -> Validat
         "misconceptions": len(misconceptions_by_id),
         "tracks": len(track_files),
         "diagnostic_items": total_items,
+        "probe_covered_concepts": len(covered_concepts),
     }
     return report
 
@@ -588,16 +592,28 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Require `jsonschema` Draft 2020-12 library to be installed and enforced.",
     )
+    parser.add_argument(
+        "--require-full-probe-coverage",
+        action="store_true",
+        help="Fail CI if any canonical concept lacks an Eedi diagnostic probe.",
+    )
     args = parser.parse_args(argv)
 
     report = validate_repository(args.repo_root, strict_schema=args.strict_schema)
     s = report.stats
+    cov = s.get("probe_covered_concepts", 0)
+    tot = s.get("concepts", 0)
+    cov_pct = (cov / tot * 100.0) if tot else 0.0
+    if args.require_full_probe_coverage and cov < tot:
+        report.errors.append(
+            f"Diagnostic probe coverage is {cov}/{tot} ({cov_pct:.1f}%), expected 100%"
+        )
     print("=== k12-math-kg CI Validation Summary ===")
     print(
-        f"Modules: {s.get('modules', 0)} | Concepts: {s.get('concepts', 0)} | "
+        f"Modules: {s.get('modules', 0)} | Concepts: {tot} | "
         f"Edges: {s.get('edges', 0)} (hard={s.get('hard_edges', 0)}, soft={s.get('soft_edges', 0)}) | "
         f"Misconceptions: {s.get('misconceptions', 0)} | Tracks: {s.get('tracks', 0)} | "
-        f"Diagnostic Items: {s.get('diagnostic_items', 0)}"
+        f"Diagnostic Items: {s.get('diagnostic_items', 0)} (Coverage: {cov}/{tot} = {cov_pct:.1f}%)"
     )
     if report.warnings:
         print(f"\nWarnings ({len(report.warnings)}):")

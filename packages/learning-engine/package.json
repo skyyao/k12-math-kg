@@ -1,0 +1,14 @@
+{
+  "name": "@k12-math-kg/learning-engine",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Zero-dependency Graph-Aware FSRS v5, Calibrated BKT, KST Adaptive Diagnostic, Rohrer Interleaved Planner, and Event-Sourced Open Learner Model engine.",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}

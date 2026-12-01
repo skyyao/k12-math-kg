@@ -25,7 +25,8 @@
         "en-HK": { "title": "Adjacent Angles on a Straight Line, Angles at a Point & Vertically Opposite Angles", "summary": "Apply angle relations (adj. ∠s on st. line, ∠s at a pt., vert. opp. ∠s) to solve angle problems.", "key_terms": ["vertically opposite angles", "adjacent angles on a straight line", "supplementary"] }
       },
       "prerequisites": [
-        { "target_guid": "core.math.alg.one_two_step_linear_eq", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "由角和关系列线性方程求解 x", "en-US": "Solving algebraic angle relationships uses linear equations." } }
+        { "target_guid": "core.math.alg.one_two_step_linear_eq", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "由角和关系列线性方程求解 x", "en-US": "Solving algebraic angle relationships uses linear equations." } },
+        { "target_guid": "core.math.geo.angle_measurement_protractor", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "余角、补角与对顶角推理建立在角的分类与度量基础之上", "en-US": "Builds directly on acute/right/straight angle concepts." } }
       ],
       "misconceptions": [
         {
@@ -727,7 +728,8 @@
         "en-HK": { "title": "Arc Lengths & Areas of Sectors", "summary": "Calculate arc length, sector area, and perimeter of a sector from central angles and radii.", "key_terms": ["arc length", "sector area", "sector perimeter"] }
       },
       "prerequisites": [
-        { "target_guid": "core.math.num.ratios_proportions", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "弧长与扇形面积本质是圆心角占整圆的比例", "en-US": "Directly applies proportional fraction θ/360 of full circumference and area." } }
+        { "target_guid": "core.math.num.ratios_proportions", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "弧长与扇形面积本质是圆心角占整圆的比例", "en-US": "Directly applies proportional fraction θ/360 of full circumference and area." } },
+        { "target_guid": "core.math.geo.circle_circumference_area", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "弧长与扇形面积分别截取整圆周长 2πr 与面积 πr^2 的一部分", "en-US": "Arc length and sector area take fractional slices of 2πr and πr^2." } }
       ],
       "misconceptions": [
         {

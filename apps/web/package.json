@@ -1,0 +1,11 @@
+{
+  "name": "@k12-math-kg/web",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "k12.kai.sarl — Traceable Tri-Region (CN/HK/US) K-12 Math Learning & Review Platform powered by k12-math-kg, Graph-Aware FSRS/BKT/KST, and Gemini Socratic Tutor.",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}

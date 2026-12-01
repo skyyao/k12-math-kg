@@ -1,13 +1,16 @@
 {
   "name": "k12-math-kg",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Tri-Region (CN / HK / US-CA) Four-Locale K-12 Math Knowledge Graph & Schema",
+  "description": "Full K-12 Tri-Region (CN / HK / US-CA) Four-Locale Math Knowledge Graph, Graph-Aware FSRS/BKT/KST Learning Engine, and k12.kai.sarl Web MVP",
   "scripts": {
-    "validate": "python3 packages/kg-pipeline/validate.py",
+    "validate": "python3 packages/kg-pipeline/validate.py --require-full-probe-coverage",
     "analyze": "python3 packages/kg-pipeline/analyze.py",
-    "test": "python3 -m unittest discover -s packages/kg-pipeline/tests -v",
-    "check:all": "npm run validate && npm run test && npm run analyze"
+    "test:kg": "python3 -m unittest discover -s packages/kg-pipeline/tests -v",
+    "test:engine": "node --test packages/learning-engine/tests/*.test.mjs",
+    "test:web": "node --test apps/web/tests/*.test.mjs",
+    "start:web": "node apps/web/src/main.mjs",
+    "check:all": "npm run validate && npm run test:kg && npm run analyze && npm run test:engine && npm run test:web"
   },
   "license": "MIT"
 }

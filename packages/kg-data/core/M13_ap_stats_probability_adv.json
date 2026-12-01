@@ -1,0 +1,477 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M13_ap_stats_probability_adv",
+  "domain": "STAT",
+  "version": "0.2.0",
+  "i18n_title": {
+    "zh-Hans": "高中概率统计与 AP Statistics / HKDSE M1 统计推断全系",
+    "zh-Hant-HK": "高中概率統計與 AP Statistics / HKDSE M1 統計推斷",
+    "en-US": "AP Statistics & Senior Probability / Statistical Inference",
+    "en-HK": "HKDSE M1 & AP Statistics: Distributions, CLT, Intervals & Inference"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.stat.experimental_design_bias",
+      "domain": "STAT",
+      "subdomain": "data_collection",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE)", "US_STD": "G11-G12 (AP Stats)", "US_ACC": "G10-G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "随机抽样（分层/整群）、随机对照实验与偏差/混杂变量识别", "summary": "区分抽样调查（可推广至总体）与随机分组实验（可推断因果），辨别幸存者/志愿回应偏差与混杂变量。", "key_terms": ["分层抽样", "随机对照实验", "混杂变量", "抽样偏差"] },
+        "zh-Hant-HK": { "title": "抽樣方法、隨機對照實驗與抽樣偏差", "summary": "分辨簡單隨機、分層與整群抽樣，區分觀察性研究與隨機實驗的因果推論邊界。", "key_terms": ["分層抽樣", "隨機對照實驗", "偏差"] },
+        "en-US": { "title": "Sampling Methods, Experimental Design & Confounding Bias", "summary": "Distinguish random sampling (generalizes to population) from random assignment (establishes causation); contrast stratified vs. cluster sampling and spot confounding.", "key_terms": ["stratified vs cluster", "random assignment", "confounding", "voluntary response bias"] },
+        "en-HK": { "title": "Sampling Techniques, Experimental Design & Bias", "summary": "Evaluate bias in sampling methods and distinguish observational studies from randomized experiments.", "key_terms": ["stratified sampling", "random assignment", "bias"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.scatter_linear_regression_residuals", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "深入辨析相关性与实验因果推断的区别", "en-US": "Formalizes why observational correlation cannot prove causation." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-EXPDSG-01",
+          "i18n_label": {
+            "zh-Hans": "把“加大样本量”误认为可以消除抽样偏差（实际大样本只会减小随机方差，无法修补有偏抽样！）",
+            "zh-Hant-HK": "誤以為增加樣本量能消除抽樣偏差（大樣本僅減小變異而無法修正系統偏差）",
+            "en-US": "Believing a larger sample size fixes selection/voluntary-response bias (it only reduces variability, NOT bias!)",
+            "en-HK": "Thinking larger biased samples become unbiased"
+          },
+          "wrong_example": "An online voluntary poll of 50,000 readers is unbiased because n = 50,000 is huge",
+          "right_example": "A huge biased sample just gives a very precise WRONG answer; unbiasedness requires RANDOM selection",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果你用一把永远多称 2 公斤的坏秤称 10,000 次取平均，系统误差 2 公斤会消失吗？",
+            "en-US": "If a bathroom scale is always 5 lbs too high and you weigh yourself 10,000 times, does the 5-lb bias go away?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-EXPDSG-02",
+          "i18n_label": {
+            "zh-Hans": "混淆“分层抽样（每层都抽一部分）”与“整群抽样（随机挑几个群全调查）”",
+            "zh-Hant-HK": "混淆分層抽樣（每層抽樣）與整群抽樣（隨機選數群作全面調查）",
+            "en-US": "Confusing stratified sampling (some from EVERY group) with cluster sampling (ALL from SOME groups)",
+            "en-HK": "Swapping definitions of stratified and cluster sampling"
+          },
+          "wrong_example": "Randomly picking 3 classrooms and surveying every student in them is stratified sampling",
+          "right_example": "ALL from SOME groups = CLUSTER sampling; SOME from EVERY group = STRATIFIED sampling",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "我们是从“每个年级各抽 10 人”，还是“随机抽 3 个班，班里所有人全问”？",
+            "en-US": "Did we sample SOME students from EVERY group (stratified), or ALL students from SOME groups (cluster)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-3.3" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-STAT-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-DS1" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.stat.bayes_theorem_trees",
+      "domain": "STAT",
+      "subdomain": "probability",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G11 (选择性必修)", "HK": "S5 (M1 核心)", "US_STD": "G12 (AP Stats)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "全概率公式、贝叶斯定理与条件概率树状图", "summary": "利用树状图与列联表计算全概率 P(B) = Σ P(A_i)P(B|A_i) 及逆概率 P(A|B)，纠正基础率谬误（如罕见病检测）。", "key_terms": ["全概率公式", "贝叶斯定理", "基础率谬误", "树状图"] },
+        "zh-Hant-HK": { "title": "全概率公式與貝葉斯定理（M1 核心）", "summary": "運用樹形圖計算全概率與逆條件概率 P(A|B)，解決醫療篩檢與次品溯源問題。", "key_terms": ["貝葉斯定理", "全概率公式", "條件概率"] },
+        "en-US": { "title": "Law of Total Probability & Bayes' Theorem", "summary": "Invert conditional probabilities P(A|B) = P(B|A)P(A)/P(B) via tree diagrams and two-way tables, overcoming base-rate neglect.", "key_terms": ["Bayes' Theorem", "Law of Total Probability", "base-rate fallacy", "tree diagram"] },
+        "en-HK": { "title": "Total Probability & Bayes' Theorem (M1)", "summary": "Apply Bayes' Theorem via tree diagrams to find posterior probabilities given observed test outcomes.", "key_terms": ["Bayes' Theorem", "posterior probability", "tree diagram"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.basic_compound_probability", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "直接基于条件概率定义与乘法公式", "en-US": "Directly applies conditional probability and tree multiplication." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-BAYES-01",
+          "i18n_label": {
+            "zh-Hans": "混淆 P(阳性|患病) 与 P(患病|阳性)（检察官谬误 / 逆向条件概率混淆）",
+            "zh-Hant-HK": "混淆 P(A|B) 與 P(B|A)（忽略基礎患病率直接等同逆條件概率）",
+            "en-US": "Confusion of the inverse: equating P(Disease | Positive) with P(Positive | Disease)",
+            "en-HK": "Treating P(A|B) as equal to P(B|A) and neglecting prior base rates"
+          },
+          "wrong_example": "Test is 99% accurate (P(+|D) = 0.99) => if you test positive, you have a 99% chance of having the disease",
+          "right_example": "If disease prevalence is 0.1%, false positives outnumber true positives => P(D|+) is under 10%!",
+          "root_prereq_guid": "core.math.stat.basic_compound_probability",
+          "socratic_probe": {
+            "zh-Hans": "假设 10,000 人里只有 10 人真患病，假阳性率 1% 会让约 100 名健康人也检出阳性：所有 110 个阳性里真患病只占几分之几？",
+            "en-US": "Out of 10,000 people, 10 are sick (10 true positives) and 9,990 are healthy (~100 false positives): what fraction of positives are actually sick?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-BAYES-02",
+          "i18n_label": {
+            "zh-Hans": "把互斥事件（不可能同时发生）与独立事件（互不影响）画等号",
+            "zh-Hant-HK": "混淆互斥事件與獨立事件",
+            "en-US": "Confusing mutually exclusive (disjoint) events with independent events",
+            "en-HK": "Thinking disjoint events with positive probability can be independent"
+          },
+          "wrong_example": "A and B are mutually exclusive, so P(A ∩ B) = P(A)·P(B)",
+          "right_example": "If A and B are mutually exclusive (with P(A), P(B) > 0), knowing A happened forces P(B|A) = 0 ≠ P(B) => STRONGLY DEPENDENT!",
+          "root_prereq_guid": "core.math.stat.basic_compound_probability",
+          "socratic_probe": {
+            "zh-Hans": "如果 A 和 B 互斥（不能同时发生），一旦我知道 A 发生了，B 发生的概率瞬间变成多少？这叫互不影响吗？",
+            "en-US": "If A and B cannot both happen, and I tell you A just happened, what is P(B | A)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-4.5" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-PROB-2" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-STAT-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.stat.discrete_rv_binomial_geometric",
+      "domain": "STAT",
+      "subdomain": "distributions",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (M1 核心)", "US_STD": "G12 (AP Stats)", "US_ACC": "G10-G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "离散随机变量期望方差、二项分布 B(n,p) 与几何分布", "summary": "计算离散随机变量 E(X) 与 Var(X)（含独立变量和差方差恒相加），检验 BINS 条件并求解二项与几何分布概率。", "key_terms": ["数学期望", "二项分布", "几何分布", "独立方差相加"] },
+        "zh-Hant-HK": { "title": "離散隨機變數、二項分佈與幾何分佈（M1 核心）", "summary": "計算 E(X)、Var(X) 及獨立隨機變數線性組合之方差，應用二項分佈與幾何分佈求解概率。", "key_terms": ["隨機變數", "二項分佈", "幾何分佈", "期望值"] },
+        "en-US": { "title": "Discrete Random Variables, Binomial & Geometric Distributions", "summary": "Compute mean/SD of discrete random variables and independent combinations (Var(X ± Y) = Var(X) + Var(Y)), check BINS, and compute Binomial/Geometric probabilities.", "key_terms": ["expected value", "Binomial distribution", "Geometric distribution", "BINS conditions"] },
+        "en-HK": { "title": "Discrete Random Variables, Binomial & Geometric Distributions (M1)", "summary": "Evaluate expectation, variance, and Binomial/Geometric probabilities verifying independence and constant p.", "key_terms": ["expectation", "Binomial distribution", "Geometric distribution"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.disc.permutations_combinations", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "二项分布概率 P(X=k)=C(n,k)p^k(1-p)^(n-k) 依赖组合数", "en-US": "Binomial formula uses C(n, k) to count success arrangements." } },
+        { "target_guid": "core.math.stat.variance_standard_deviation", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "推广数据方差到概率分布方差", "en-US": "Generalizes sample variance to theoretical distribution variance." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-BINOMD-01",
+          "i18n_label": {
+            "zh-Hans": "计算两独立随机变量之差 X - Y 的方差时错把方差相减（实际方差恒相加！）或直接把标准差相加",
+            "zh-Hant-HK": "計算 Var(X - Y) 時錯把兩方差相減，或直接將標準差相加",
+            "en-US": "Subtracting variances for Var(X - Y) instead of ADDING variances, or adding standard deviations directly",
+            "en-HK": "Writing Var(X - Y) = Var(X) - Var(Y) or SD(X + Y) = SD(X) + SD(Y)"
+          },
+          "wrong_example": "Var(X - Y) = Var(X) - Var(Y); SD(X + Y) = SD(X) + SD(Y)",
+          "right_example": "For independent X, Y: Var(X - Y) = Var(X) + Var(Y) (uncertainty ALWAYS adds!); SD = √(Var X + Var Y)",
+          "root_prereq_guid": "core.math.stat.variance_standard_deviation",
+          "socratic_probe": {
+            "zh-Hans": "两个同样不稳定的选手分数相减，分差的波动性会互相抵消变成 0，还是叠加得更不确定？",
+            "en-US": "If two independent measurements each have random error, does subtracting them erase uncertainty or compound it?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-BINOMD-02",
+          "i18n_label": {
+            "zh-Hans": "把二项分布（固定试验次数 n）与几何分布（一直试到首次成功）混淆，或二项概率漏乘 C(n,k)",
+            "zh-Hant-HK": "混淆二項分佈（固定次數 n）與幾何分佈（直至首次成功），或二項公式漏乘 C(n, k)",
+            "en-US": "Omitting C(n, k) in Binomial probability, or confusing Binomial (fixed n) with Geometric (trials until 1st success)",
+            "en-HK": "Confusing Binomial and Geometric setups or omitting the combination coefficient"
+          },
+          "wrong_example": "P(exactly 2 heads in 5 flips) = (0.5)^2 (0.5)^3",
+          "right_example": "Must multiply by C(5, 2) = 10 ways to pick WHICH 2 flips are heads => 10(0.5)^5 = 10/32",
+          "root_prereq_guid": "core.math.disc.permutations_combinations",
+          "socratic_probe": {
+            "zh-Hans": "(0.5)^2(0.5)^3 只是“前两次正面、后三次反面”这一种顺序的概率，5 次里有几种不同位置放这 2 次正面？",
+            "en-US": "(0.5)^2(0.5)^3 is only the probability of HHTTT specifically — how many different orders have 2 heads in 5 flips?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-4.10" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-PROB-3" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-STAT-2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.stat.normal_distribution_zscore",
+      "domain": "STAT",
+      "subdomain": "distributions",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (M1 核心)", "US_STD": "G11-G12 (AP Stats)", "US_ACC": "G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "正态分布、68-95-99.7 经验法则与标准化 z 分数", "summary": "将任意正态分布 N(μ, σ^2) 通过 z = (x - μ)/σ 标准化为 N(0, 1)，熟练正求区间概率与由百分位反求临界值。", "key_terms": ["正态分布", "标准分 z", "68-95-99.7法则", "百分位反查"] },
+        "zh-Hant-HK": { "title": "正態分佈、經驗法則與標準分 z（M1 核心）", "summary": "以 z = (x - μ)/σ 將正態變數標準化並查表求概率，及由上/下尾百分位反求數值。", "key_terms": ["正態分佈", "標準分 z", "標準化"] },
+        "en-US": { "title": "Normal Distribution, Empirical Rule (68-95-99.7) & z-Scores", "summary": "Standardize values via z = (x - μ)/σ to compare across distributions, compute left/right/between tail areas, and invert percentiles to raw scores.", "key_terms": ["Normal distribution", "z-score", "68-95-99.7 rule", "percentile"] },
+        "en-HK": { "title": "Normal Distribution & Standard Score z (M1)", "summary": "Standardize Normal random variables to N(0, 1) and evaluate direct and inverse probability problems.", "key_terms": ["Normal distribution", "standard score", "inverse normal"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.variance_standard_deviation", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "z 分数即偏离均值的标准差倍数", "en-US": "z-scores measure distance from mean in standard deviation units." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-NORM-01",
+          "i18n_label": {
+            "zh-Hans": "把 z 分数公式写反为 (μ - x)/σ 或混淆查表左尾面积 P(Z < z) 与右尾面积 P(Z > z)",
+            "zh-Hant-HK": "標準分公式顛倒正負號，或把查表左尾概率直接當作右尾「大於」概率",
+            "en-US": "Reversing z = (μ - x)/σ or reporting left-tail area when asked for P(X > x) (forgetting 1 - p)",
+            "en-HK": "Reporting left-tail table probability directly for right-tail 'greater than' queries"
+          },
+          "wrong_example": "z = +1.5 => P(Z > 1.5) = 0.9332",
+          "right_example": "Sketch first! Right tail above +1.5 is SMALL: P(Z > 1.5) = 1 - 0.9332 = 0.0668",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "画个钟形曲线：z = +1.5 在均值右边很远的地方，比它还大的右尾面积应该是超过 93% 还是不到 7%？",
+            "en-US": "Sketch the bell curve: is the tail to the RIGHT of z = +1.5 more than 90% of the curve, or less than 10%?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-NORM-02",
+          "i18n_label": {
+            "zh-Hans": "把题目给的方差 σ^2 直接当标准差 σ 代入 z = (x - μ)/σ（忘记开平方！）",
+            "zh-Hant-HK": "將題目記法 N(μ, σ^2) 中的方差 σ^2 誤當標準差 σ 代入（忘記開方）",
+            "en-US": "Plugging variance σ^2 directly into z = (x - μ)/σ without taking √(σ^2)",
+            "en-HK": "Confusing variance with standard deviation in N(μ, σ^2) notation"
+          },
+          "wrong_example": "X ~ N(50, 16) => z for x=58 is (58 - 50)/16 = 0.5",
+          "right_example": "σ^2 = 16 => σ = √16 = 4 => z = (58 - 50)/4 = 2.0",
+          "root_prereq_guid": "core.math.stat.variance_standard_deviation",
+          "socratic_probe": {
+            "zh-Hans": "在记号 N(50, 16) 中，第二个参数 16 是标准差还是方差 σ^2？",
+            "en-US": "In N(50, 16), check whether 16 is σ or σ^2 — what is the standard deviation?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-1.10" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-PROB-4" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-STAT-3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.stat.sampling_distributions_clt",
+      "domain": "STAT",
+      "subdomain": "inference",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "大学先修", "HK": "S6 (M1 核心)", "US_STD": "G12 (AP Stats)", "US_ACC": "G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "样本均值/比例的抽样分布与中心极限定理 (CLT)", "summary": "区分总体分布、单个样本分布与统计量抽样分布；掌握样本均值标准误 σ/√n 及大样本 (n ≥ 30) 下 CLT 趋近正态规律。", "key_terms": ["抽样分布", "中心极限定理 CLT", "标准误 σ/√n"] },
+        "zh-Hant-HK": { "title": "抽樣分佈與中央極限定理 (CLT, M1 核心)", "summary": "分辨總體分佈與樣本均值抽樣分佈，掌握標準誤 σ/√n 及 n ≥ 30 時中央極限定理之近似正態性。", "key_terms": ["抽樣分佈", "中央極限定理", "標準誤"] },
+        "en-US": { "title": "Sampling Distributions & the Central Limit Theorem (CLT)", "summary": "Distinguish population vs. sample vs. sampling distribution; compute SD of x̄ (σ/√n) and p̂ (√(p(1-p)/n)) and apply CLT conditions (n ≥ 30; np, n(1-p) ≥ 10).", "key_terms": ["sampling distribution", "Central Limit Theorem", "standard error", "10% condition"] },
+        "en-HK": { "title": "Sampling Distribution of Sample Mean & Central Limit Theorem (M1)", "summary": "Apply X̄ ~ N(μ, σ^2/n) exactly for Normal populations and approximately for n ≥ 30 via CLT.", "key_terms": ["sampling distribution", "Central Limit Theorem", "standard error"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.normal_distribution_zscore", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "抽样分布概率计算直接套用正态标准化", "en-US": "Sampling-distribution probabilities use Normal standardization." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CLT-01",
+          "i18n_label": {
+            "zh-Hans": "求样本均值 x̄ 的概率时忘记把总体标准差 σ 除以 √n（直接用 σ 代替 σ/√n）",
+            "zh-Hant-HK": "求樣本均值 x̄ 概率時漏除以 √n，錯用 σ 而非 σ/√n",
+            "en-US": "Using population SD σ instead of σ/√n when computing P(x̄ > k) for a sample mean of size n",
+            "en-HK": "Forgetting √n in the standard error of the sample mean"
+          },
+          "wrong_example": "n = 25, μ = 100, σ = 10 => z for x̄ = 104 is (104 - 100)/10 = 0.4",
+          "right_example": "SD(x̄) = 10 / √25 = 2 => z = (104 - 100)/2 = 2.0",
+          "root_prereq_guid": "core.math.stat.normal_distribution_zscore",
+          "socratic_probe": {
+            "zh-Hans": "题目问的是“单个人的分数 > 104”，还是“25 人的平均分 > 104”？25 人的平均分波动更小，标准误该除以什么？",
+            "en-US": "Is the question about ONE individual scoring > 104, or the AVERAGE of 25 individuals > 104?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CLT-02",
+          "i18n_label": {
+            "zh-Hans": "误以为中心极限定理表示“样本量 n 变大时，原始样本数据的直方图本身会变成正态分布”",
+            "zh-Hant-HK": "誤以為大樣本會令原始樣本數據本身變成正態分佈（實為樣本均值 x̄ 的抽樣分佈趨近正態）",
+            "en-US": "Thinking CLT makes the distribution of individual sample data look Normal (it makes the SAMPLING DISTRIBUTION of x̄ Normal!)",
+            "en-HK": "Confusing the distribution of raw sample observations with the sampling distribution of x̄"
+          },
+          "wrong_example": "Taking n = 500 from a skewed income distribution makes the 500 incomes normally distributed",
+          "right_example": "The 500 raw incomes stay skewed (mirroring the population); it is the distribution of REPEATED SAMPLE MEANS x̄ that becomes Normal!",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果全国收入分布是严重右偏的，抽 500 个人的真实收入画图，它会变成对称钟形，还是继续像总体一样右偏？谁才变正态？",
+            "en-US": "If population incomes are strongly right-skewed, will a large sample of 500 individuals look skewed or bell-shaped? What actually becomes bell-shaped?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-5.7" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-STAT-4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.stat.confidence_intervals",
+      "domain": "STAT",
+      "subdomain": "inference",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "大学先修", "HK": "S6 (M1 核心)", "US_STD": "G12 (AP Stats)", "US_ACC": "G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "总体均值与比例的置信区间估计（z 区间 / t 区间与样本量规划）", "summary": "构造“点估计 ± 临界值 × 标准误”置信区间，准确区分 σ 已知(z)与未知(t)，严谨解读置信水平与置信区间含义及误差限缩放规律。", "key_terms": ["置信区间", "边际误差 ME", "t分布与自由度", "样本量规划"] },
+        "zh-Hant-HK": { "title": "總體均值與比例的置信區間（M1 / AP Stats）", "summary": "構建點估計 ± 臨界值 × 標準誤之置信區間，準確闡釋 95% 置信度含義及計算滿足誤差限之最小樣本量。", "key_terms": ["置信區間", "邊際誤差", "自由度"] },
+        "en-US": { "title": "Confidence Intervals for Proportions (z) & Means (t)", "summary": "Construct and interpret confidence intervals (estimate ± critical value × SE), verify Random/10%/Normal conditions, and size n for a target margin of error.", "key_terms": ["confidence interval", "margin of error", "t-distribution", "degrees of freedom"] },
+        "en-HK": { "title": "Point & Interval Estimation (Confidence Intervals, M1)", "summary": "Construct z/t confidence intervals for population mean and proportion and interpret confidence levels accurately.", "key_terms": ["confidence interval", "margin of error", "point estimate"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.sampling_distributions_clt", "strength": "hard", "encompassing_weight": 0.5, "rationale": { "zh-Hans": "边际误差由抽样分布标准误与临界值乘积决定", "en-US": "Margin of error builds directly on sampling distribution standard errors." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CI-01",
+          "i18n_label": {
+            "zh-Hans": "把 95% 置信区间误解读为“95% 的样本数据落在该区间内”或“固定真实参数 μ 有 95% 概率在变动”",
+            "zh-Hant-HK": "誤把 95% 置信區間解讀為「95% 原始數據落於此區間內」",
+            "en-US": "Interpreting a 95% CI as '95% of all individuals fall inside this interval' instead of capturing the population parameter μ",
+            "en-HK": "Confusing confidence in the interval method capturing μ with the proportion of raw observations"
+          },
+          "wrong_example": "95% CI (68, 72) means 95% of students scored between 68 and 72",
+          "right_example": "We are 95% confident that the interval (68, 72) captures the TRUE POPULATION MEAN μ",
+          "root_prereq_guid": "core.math.stat.sampling_distributions_clt",
+          "socratic_probe": {
+            "zh-Hans": "置信区间估计的是单个个体的分布范围，还是总体平均数 μ 这一个未知参数？",
+            "en-US": "Is a confidence interval estimating where individual students score, or where the TRUE POPULATION MEAN μ lies?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CI-02",
+          "i18n_label": {
+            "zh-Hans": "认为把误差限 ME 减半只需把样本量 n 翻倍（实际因为 √n 需要把样本量扩大 4 倍！）",
+            "zh-Hant-HK": "誤以為把邊際誤差減半只需將樣本量加倍（實因 √n 須增至 4 倍）",
+            "en-US": "Thinking cutting margin of error in half requires 2× sample size instead of 4× sample size",
+            "en-HK": "Forgetting the inverse-square-root law (ME ∝ 1/√n) when planning sample size"
+          },
+          "wrong_example": "To cut margin of error in half, double n",
+          "right_example": "Since ME ∝ 1/√n, halving ME requires multiplying n by 2^2 = 4!",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "公式里分母是 √n：要让 √n 变成原来的 2 倍，n 必须变成原来的几倍？",
+            "en-US": "Since n sits inside √n in the denominator, what must you multiply n by to double √n?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-6.2" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-7.2" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-STAT-5" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.stat.hypothesis_testing_z_t",
+      "domain": "STAT",
+      "subdomain": "inference",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "大学先修", "HK": "大学先修", "US_STD": "G12 (AP Stats)", "US_ACC": "G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "显著性假设检验（z/t 检验）、p 值严谨解读与第一/二类错误", "summary": "设定 H0 与 Ha、检验条件、计算检验统计量与 p 值，严格区分“拒绝 H0 / 无法拒绝 H0”（永不说“证明 H0 成立”），并分析两类错误与检验效能 Power。", "key_terms": ["零假设与备择假设", "p值解读", "第一类与第二类错误", "检验效能 Power"] },
+        "zh-Hant-HK": { "title": "顯著性假設檢驗（z/t 檢驗）、p 值與兩類錯誤（AP Stats）", "summary": "建立零假設與備擇假設、計算統計量與 p 值作統計決策，準確辨析第一類／第二類錯誤與檢驗效能。", "key_terms": ["零假設", "p 值", "第一類錯誤", "檢驗效能"] },
+        "en-US": { "title": "Hypothesis Testing (z & t Tests), p-Values & Type I/II Errors", "summary": "Execute 4-step significance tests (State, Plan, Do, Conclude), interpret p-values strictly assuming H0 is true, and analyze Type I/II errors and Power.", "key_terms": ["null hypothesis", "p-value", "Type I error", "Type II error", "statistical power"] },
+        "en-HK": { "title": "Significance Testing (z & t), p-Values & Decision Errors", "summary": "Conduct formal hypothesis tests, interpret p-values accurately, and evaluate Type I/II error trade-offs.", "key_terms": ["hypothesis test", "p-value", "Type I error", "power"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.confidence_intervals", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "双侧假设检验与置信区间呈严格对偶关系", "en-US": "Two-sided tests correspond directly to whether H0 lies inside the (1 - α) CI." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-HTEST-01",
+          "i18n_label": {
+            "zh-Hans": "把 p 值误解读为“零假设 H0 为真的概率”（经典统计谬误！）",
+            "zh-Hant-HK": "將 p 值錯誤解讀為「零假設 H0 為真的概率」",
+            "en-US": "Interpreting p-value as P(H0 is true) instead of P(data this extreme or more | H0 is true)",
+            "en-HK": "Confusing P(Data | H0) with P(H0 | Data)"
+          },
+          "wrong_example": "p = 0.03 means there is a 3% chance that H0 is true",
+          "right_example": "ASSUMING H0 is true, there is a 3% chance of getting a sample statistic at least as extreme as ours purely by random chance",
+          "root_prereq_guid": "core.math.stat.bayes_theorem_trees",
+          "socratic_probe": {
+            "zh-Hans": "算 p 值时我们是先假设谁为真？所以条件概率的竖线后面是 H0 还是样本数据？",
+            "en-US": "Which statement did we ASSUME true to build the null sampling distribution? That goes AFTER the conditional bar!"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-HTEST-02",
+          "i18n_label": {
+            "zh-Hans": "当 p > α 时下结论说“接受/证明了零假设 H0 成立”，或用样本统计量 x̄/p̂ 写进假设里",
+            "zh-Hant-HK": "p > α 時誤寫「證明 H0 成立」，或誤以樣本統計量 x̄ 取代總體參數 μ 寫假設",
+            "en-US": "Claiming 'we accept/prove H0' when p > α, or writing hypotheses in terms of sample x̄ instead of population μ",
+            "en-HK": "Accepting H0 as proven rather than failing to reject H0, or using sample stats in H0/Ha"
+          },
+          "wrong_example": "H0: x̄ = 50; p = 0.24 > 0.05 => we proved H0 is true",
+          "right_example": "H0: μ = 50 (population parameter!); p = 0.24 > 0.05 => fail to reject H0 (insufficient convincing evidence for Ha)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "法庭上“证据不足宣告无罪”等于证明被告绝对清白吗？假设检验的对象是已知样本均值 x̄ 还是未知总体均值 μ？",
+            "en-US": "In a trial, does 'not guilty due to insufficient evidence' prove innocence? And are hypotheses about known x̄ or unknown μ?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-6.4" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-7.5" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.stat.chi_square_tests",
+      "domain": "STAT",
+      "subdomain": "inference",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "evaluate",
+      "typical_grade_span": { "CN": "G11 (独立性检验)", "HK": "大学先修", "US_STD": "G12 (AP Stats)", "US_ACC": "G11 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "卡方检验：独立性检验（列联表）与拟合优度检验", "summary": "计算期望频数 E = (行和×列和)/总计与 χ^2 = Σ(O-E)^2/E，检验全部期望频数 ≥ 5，并区分同质性检验与独立性检验。", "key_terms": ["卡方检验", "独立性检验", "列联表", "拟合优度"] },
+        "zh-Hant-HK": { "title": "卡方檢驗：獨立性檢驗與擬合優度檢驗", "summary": "由列聯表計算期望頻數與 χ^2 統計量、自由度 (r-1)(c-1)，判斷分類變數間之關聯性。", "key_terms": ["卡方檢驗", "列聯表", "自由度"] },
+        "en-US": { "title": "Chi-Square Tests: Goodness-of-Fit, Homogeneity & Independence", "summary": "Compute expected counts and χ^2 = Σ(O - E)^2 / E, verify all expected counts ≥ 5, determine degrees of freedom, and distinguish GOF, homogeneity, and independence.", "key_terms": ["chi-square", "expected count", "goodness of fit", "test for independence"] },
+        "en-HK": { "title": "Chi-Square Goodness-of-Fit & Independence Tests", "summary": "Perform chi-square tests on categorical counts and contingency tables checking expected-count conditions.", "key_terms": ["chi-square test", "contingency table", "expected count"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.stat.hypothesis_testing_z_t", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "复用完整四步假设检验逻辑与 p 值决策", "en-US": "Applies the 4-step significance test framework to categorical tables." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CHISQ-01",
+          "i18n_label": {
+            "zh-Hans": "检验大样本条件时误检查“观测频数 O ≥ 5”（实际必须检查“期望频数 E ≥ 5”！）或拿百分比代替原始频数算 χ^2",
+            "zh-Hant-HK": "誤檢驗觀測頻數 ≥ 5 而非期望頻數 ≥ 5，或直接拿百分比代入 χ^2 公式",
+            "en-US": "Checking OBSERVED counts ≥ 5 instead of EXPECTED counts ≥ 5, or plugging percentages instead of raw counts into χ^2",
+            "en-HK": "Checking observed rather than expected counts for the large-counts condition"
+          },
+          "wrong_example": "An observed cell has O = 3, so chi-square condition fails (even though E = 6.2 ≥ 5)",
+          "right_example": "Condition applies strictly to ALL EXPECTED counts E ≥ 5, and χ^2 MUST use raw counts (not percents!)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "大样本近似条件要求的是观测值 O ≥ 5，还是零假设下的期望频数 E ≥ 5？",
+            "en-US": "Does the chi-square large-counts condition check OBSERVED counts or EXPECTED counts?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CHISQ-02",
+          "i18n_label": {
+            "zh-Hans": "拟合优度检验的自由度错用总样本量 n - 1（实为类别数 k - 1）",
+            "zh-Hant-HK": "擬合優度檢驗自由度錯用總樣本量 n - 1 而非類別數 k - 1",
+            "en-US": "Using sample size n - 1 instead of (number of categories k - 1) for chi-square GOF degrees of freedom",
+            "en-HK": "Confusing sample size n with category count k in df = k - 1"
+          },
+          "wrong_example": "Rolling a 6-sided die 120 times => df = 120 - 1 = 119",
+          "right_example": "6 categories (faces) => df = 6 - 1 = 5",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "骰子有 6 个面（类别），知道前 5 个面的频数和总数 120，第 6 个面就唯一确定了——自由度是 5 还是 119？",
+            "en-US": "A die has 6 face categories: once 5 counts and the total 120 are known, the 6th is fixed — so is df = 5 or 119?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-8.3" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-STATS-8.5" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-STAT-3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    }
+  ]
+}

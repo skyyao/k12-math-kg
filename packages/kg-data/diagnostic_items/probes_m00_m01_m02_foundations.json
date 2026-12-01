@@ -1,0 +1,1774 @@
+{
+  "$schema": "../../kg-schema/schemas/diagnostic_item.schema.json",
+  "bank_id": "wave1_m00_m01_m02_foundations_probes",
+  "version": "0.2.0",
+  "items": [
+    {
+      "item_id": "ITEM-MATH-FND-001",
+      "concept_guid": "core.math.num.integer_operations",
+      "difficulty_irt": -1.2,
+      "estimated_seconds": 20,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算：-6 - (-2) + (-9)",
+        "zh-Hant-HK": "計算有向數：-6 - (-2) + (-9)",
+        "en-US": "Evaluate: -6 - (-2) + (-9)",
+        "en-HK": "Evaluate the directed number expression: -6 - (-2) + (-9)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-17",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-02",
+          "targeted_feedback": {
+            "zh-Hans": "减去负数 -(-2) 应转化为加上它的相反数 +2，而不是直接减 2。再算 -6 + 2 + (-9)。",
+            "en-US": "Subtracting a negative (-(-2)) becomes adding +2, not subtracting 2. Recompute -6 + 2 + (-9)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-13",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！-6 - (-2) + (-9) = -6 + 2 - 9 = -4 + (-9) = -13。",
+            "en-US": "Correct! -6 - (-2) + (-9) = -6 + 2 - 9 = -4 + (-9) = -13."
+          }
+        },
+        {
+          "key": "C",
+          "content": "13",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": {
+            "zh-Hans": "“负负得正”仅适用于乘除法！两个负数相加 -4 + (-9) 仍是负数 -13，不是 +13。",
+            "en-US": "'Two negatives make a positive' applies to multiplication/division, NOT addition: -4 + (-9) = -13, not +13."
+          }
+        },
+        {
+          "key": "D",
+          "content": "-5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": {
+            "zh-Hans": "-6 - (-2) = -6 + 2 = -4，而不是 +4。不要因为出现两个负号就把整体结果当成正数。",
+            "en-US": "-6 - (-2) equals -6 + 2 = -4, not +4. Two negative signs do not make -6 + 2 positive."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-13",
+      "variant_generator_hint": "sympy: -a - (-b) + (-c) for integers a > b > 0, c > 0"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-002",
+      "concept_guid": "core.math.num.fraction_operations",
+      "difficulty_irt": -1.0,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算并化为最简分数：(1/2 + 1/4) ÷ (3/2)",
+        "zh-Hant-HK": "計算並化簡至最簡分數：(1/2 + 1/4) ÷ (3/2)",
+        "en-US": "Evaluate and simplify to lowest terms: (1/2 + 1/4) ÷ (3/2)",
+        "en-HK": "Evaluate and express in simplest form: (1/2 + 1/4) ÷ (3/2)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2/9",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FRAC-01",
+          "targeted_feedback": {
+            "zh-Hans": "分数相加不能分子分母直接分别相加！1/2 + 1/4 应先通分为 2/4 + 1/4 = 3/4，而非 2/6。",
+            "en-US": "Do not add numerators and denominators straight across: 1/2 + 1/4 = 2/4 + 1/4 = 3/4, not 2/6."
+          }
+        },
+        {
+          "key": "B",
+          "content": "2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FRAC-02",
+          "targeted_feedback": {
+            "zh-Hans": "分数除法应把除数 3/2 取倒数乘以 2/3，而不是把被除数 3/4 倒成 4/3。",
+            "en-US": "In (3/4) ÷ (3/2), invert the divisor (3/2 -> 2/3), not the dividend 3/4."
+          }
+        },
+        {
+          "key": "C",
+          "content": "1/2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先通分得 1/2 + 1/4 = 3/4，再乘除数的倒数：(3/4) × (2/3) = 6/12 = 1/2。",
+            "en-US": "Correct! 1/2 + 1/4 = 3/4, then (3/4) ÷ (3/2) = (3/4) × (2/3) = 1/2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "9/8",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FRAC-02",
+          "targeted_feedback": {
+            "zh-Hans": "除以 3/2 忘记取倒数了！应算 (3/4) × (2/3)，而不是直接算 (3/4) × (3/2)。",
+            "en-US": "You multiplied by 3/2 instead of its reciprocal 2/3. Divide by multiplying by the divisor's reciprocal."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{1}{2}",
+      "variant_generator_hint": "sympy: (Rational(1, a) + Rational(1, 2*a)) / Rational(3, a) for a in [2..6]"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-003",
+      "concept_guid": "core.math.num.prime_factorization_gcf_lcm",
+      "difficulty_irt": -1.1,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用质因数分解的形式表示 24 和 36 的最大公因数（GCF）：",
+        "zh-Hant-HK": "以質因數連乘式表示 24 與 36 的最大公因數 (HCF)：",
+        "en-US": "Express the greatest common factor (GCF) of 24 and 36 as a product of prime factors:",
+        "en-HK": "Express the highest common factor (HCF) of 24 and 36 as a product of prime factors:"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2^2 × 3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！24 = 2^3 × 3，36 = 2^2 × 3^2，取公共质因数的最小指数得 GCF = 2^2 × 3 = 12。",
+            "en-US": "Correct! Since 24 = 2^3 × 3 and 36 = 2^2 × 3^2, taking the smallest shared prime powers gives 2^2 × 3 = 12."
+          }
+        },
+        {
+          "key": "B",
+          "content": "2^3 × 3^2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PRIME-01",
+          "targeted_feedback": {
+            "zh-Hans": "2^3 × 3^2 = 72 是最小公倍数（LCM），不是最大公因数！求 GCF 应取公共质因数的较小指数。",
+            "en-US": "2^3 × 3^2 = 72 is the LCM, not the GCF. For GCF, choose the smallest exponent of each shared prime."
+          }
+        },
+        {
+          "key": "C",
+          "content": "4 × 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PRIME-02",
+          "targeted_feedback": {
+            "zh-Hans": "数值虽为 12，但 4 是合数尚未分解彻底，必须继续分解为 2^2，写作 2^2 × 3。",
+            "en-US": "4 is composite, not prime. Factor 4 completely into 2^2 to get 2^2 × 3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "1 × 2^2 × 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PRIME-02",
+          "targeted_feedback": {
+            "zh-Hans": "1 不是质数（质数必须恰好有两个正因数），质因数分解中不应包含 1。",
+            "en-US": "1 is NOT a prime number, so it must not appear in a prime factorization."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "2^2 \\times 3",
+      "variant_generator_hint": "sympy: factorint(gcd(2^a * 3^b, 2^c * 3^d)) with a > c >= 2 and d > b >= 1"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-004",
+      "concept_guid": "core.math.num.order_of_operations",
+      "difficulty_irt": -0.9,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "按混合运算顺序计算：-3^2 - 18 ÷ 3 × 2",
+        "zh-Hant-HK": "按混合運算次序計算：-3^2 - 18 ÷ 3 × 2",
+        "en-US": "Evaluate using the order of operations: -3^2 - 18 ÷ 3 × 2",
+        "en-HK": "Evaluate using BODMAS: -3^2 - 18 ÷ 3 × 2"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PEMDAS-01",
+          "targeted_feedback": {
+            "zh-Hans": "-3^2 没有括号，指数 2 只作用于 3，所以 -3^2 = -(3^2) = -9，而非 +9。",
+            "en-US": "Without parentheses, the exponent applies only to 3: -3^2 = -(3^2) = -9, not +9."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-12",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PEMDAS-02",
+          "targeted_feedback": {
+            "zh-Hans": "乘除同级应从左到右依次计算：18 ÷ 3 × 2 = 6 × 2 = 12，而不是先算 3 × 2 = 6 再做 18 ÷ 6。",
+            "en-US": "Division and multiplication have equal priority and go left-to-right: 18 ÷ 3 × 2 = 6 × 2 = 12, not 18 ÷ 6 = 3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "21",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": {
+            "zh-Hans": "最后一步 -9 - 12 = -9 + (-12) 应得 -21，两负数相加不能套用“负负得正”。",
+            "en-US": "In the final step, -9 - 12 = -9 + (-12) = -21; adding two negatives stays negative."
+          }
+        },
+        {
+          "key": "D",
+          "content": "-21",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先算乘方得 -9，再从左到右算 18 ÷ 3 × 2 = 12，最后 -9 - 12 = -21。",
+            "en-US": "Correct! -3^2 = -9, then 18 ÷ 3 × 2 = 6 × 2 = 12, giving -9 - 12 = -21."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-21",
+      "variant_generator_hint": "sympy: -(a**2) - (b*c*d)//b * e for integers a in [2..5], c,d,e in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-005",
+      "concept_guid": "core.math.num.absolute_value_number_line",
+      "difficulty_irt": -0.8,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算：-|-5| + (-|3|)",
+        "zh-Hant-HK": "計算：-|-5| + (-|3|)",
+        "en-US": "Evaluate: -|-5| + (-|3|)",
+        "en-HK": "Evaluate: -|-5| + (-|3|)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ABS-02",
+          "targeted_feedback": {
+            "zh-Hans": "绝对值外的负号不能与里面的负号直接抵消！应先算 |-5| = 5，再添外面的负号得 -5。",
+            "en-US": "Do not cancel an outside minus sign with the negative inside absolute value bars: -|-5| = -(5) = -5, not +5."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-8",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！|-5| = 5 且 |3| = 3，故原式 = -5 + (-3) = -8。",
+            "en-US": "Correct! Since |-5| = 5 and |3| = 3, -|-5| + (-|3|) = -5 + (-3) = -8."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ABS-01",
+          "targeted_feedback": {
+            "zh-Hans": "绝对值表示到原点的非负距离，不是“取相反数”！|3| = 3（而非 -3），所以 -|3| = -3。",
+            "en-US": "Absolute value means distance from 0, NOT taking the opposite: |3| = 3 (not -3), so -|3| = -3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "8",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": {
+            "zh-Hans": "化简为 -5 + (-3) 后，两个负数相加结果应为 -8，不能按“负负得正”算成 +8。",
+            "en-US": "After simplifying to -5 + (-3), adding two negative numbers yields -8, not +8."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-8",
+      "variant_generator_hint": "sympy: -abs(-a) + (-abs(b)) for positive integers a, b in [2..9]"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-006",
+      "concept_guid": "core.math.num.rational_irrational_numbers",
+      "difficulty_irt": -0.7,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "下列各数中，哪一个是无理数？",
+        "zh-Hant-HK": "下列哪一個數是無理數？",
+        "en-US": "Which of the following numbers is an irrational number?",
+        "en-HK": "Which of the following numbers is irrational?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "√16",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REAL-01",
+          "targeted_feedback": {
+            "zh-Hans": "并非带根号的数都是无理数！√16 = 4 = 4/1，是整数也是有理数。",
+            "en-US": "Not every radical is irrational: √16 simplifies to the integer 4, which is rational."
+          }
+        },
+        {
+          "key": "B",
+          "content": "0.666... (repeating)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REAL-02",
+          "targeted_feedback": {
+            "zh-Hans": "无限循环小数都可以写成分数！0.666... = 2/3，因此是有理数，不是无理数。",
+            "en-US": "Every repeating decimal is rational: 0.666... = 2/3, a ratio of two integers."
+          }
+        },
+        {
+          "key": "C",
+          "content": "√10",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！10 不是完全平方数，√10 是无限不循环小数，不能写成两整数之比，故为无理数。",
+            "en-US": "Correct! Since 10 is not a perfect square, √10 is non-terminating and non-repeating, hence irrational."
+          }
+        },
+        {
+          "key": "D",
+          "content": "22/7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-REAL-01",
+          "targeted_feedback": {
+            "zh-Hans": "22/7 只是圆周率 π 的近似值，它本身已经是两整数 22 与 7 的比，因此是有理数。",
+            "en-US": "22/7 is only a rational approximation of π; as an explicit ratio of integers p/q, 22/7 is rational."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\sqrt{10}",
+      "variant_generator_hint": "Pick one non-square integer inside sqrt vs one perfect square, one p/q fraction (22/7), and one repeating decimal"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-007",
+      "concept_guid": "core.math.num.ratios_proportions",
+      "difficulty_irt": -0.6,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某班男生与女生人数之比为 3 : 5。若全班共有 40 名学生，男生有多少名？",
+        "zh-Hant-HK": "某班男生與女生人數的比為 3 : 5。若全班共有 40 名學生，求男生人數。",
+        "en-US": "In a class, the ratio of boys to girls is 3 : 5. If there are 40 students in total, how many boys are in the class?",
+        "en-HK": "The ratio of boys to girls in a class is 3 : 5. If there are 40 students in total, find the number of boys."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "15",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！全班共 3 + 5 = 8 份，每份 40 ÷ 8 = 5 人，男生占 3 份即 3 × 5 = 15 人。",
+            "en-US": "Correct! Total parts = 3 + 5 = 8, so boys make up (3/8) × 40 = 15 students."
+          }
+        },
+        {
+          "key": "B",
+          "content": "24",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROP-02",
+          "targeted_feedback": {
+            "zh-Hans": "3 : 5 是“男生:女生”（部分对部分），不是“男生:全班”！全班总份数是 3 + 5 = 8，而非 5。",
+            "en-US": "3 : 5 is part-to-part (boys to girls), NOT part-to-whole. Divide by total parts 3 + 5 = 8, not 5."
+          }
+        },
+        {
+          "key": "C",
+          "content": "35",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROP-01",
+          "targeted_feedback": {
+            "zh-Hans": "解比例 3/8 = x/40 必须用乘法缩放（×5），不能用加法（8 + 32 = 40，就算 3 + 32 = 35）！",
+            "en-US": "Solve 3/8 = x/40 by multiplicative scaling (×5), not by adding 32 to both numerator and denominator."
+          }
+        },
+        {
+          "key": "D",
+          "content": "38",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PROP-01",
+          "targeted_feedback": {
+            "zh-Hans": "既把 3:5 当成了部分与整体，又用加法（5 + 35 = 40，故 3 + 35 = 38）代替乘法缩放。应算 (3/8) × 40 = 15。",
+            "en-US": "Avoid additive scaling on 3/5 = x/40 (5 + 35 = 40 => 3 + 35 = 38). Use total parts 8 and scale by ×5 to get 15."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "15",
+      "variant_generator_hint": "sympy: a * k for ratio a:b with total (a+b)*k, choosing k divisible by b so (a/b)*total is an integer"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-008",
+      "concept_guid": "core.math.num.percent_change",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一件商品先涨价 20%，再在新价基础上降价 20%，最终售价为 96 元。这件商品的原价是多少元？",
+        "zh-Hant-HK": "一件貨品先加價 20%，再按新價減價 20%，最終售價為 96 元，求原價（元）。",
+        "en-US": "An item's price is first increased by 20% and then decreased by 20%. If the final price is $96, what was the original price (in dollars)?",
+        "en-HK": "The price of an item is increased by 20% and then decreased by 20% to a final price of $96. Find the original price (in dollars)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "96",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PCT-01",
+          "targeted_feedback": {
+            "zh-Hans": "先涨 20% 再降 20% 不会回到原价！第二次降价以涨后的新价为基数，总倍数为 1.2 × 0.8 = 0.96。",
+            "en-US": "A +20% increase followed by a -20% decrease does NOT cancel to 0%; the combined multiplier is 1.20 × 0.80 = 0.96."
+          }
+        },
+        {
+          "key": "B",
+          "content": "99.84",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PCT-02",
+          "targeted_feedback": {
+            "zh-Hans": "由 0.96P = 96 求原价 P 时应除以 0.96（96 ÷ 0.96 = 100），而不是乘以 1.04（96 × 1.04 = 99.84）。",
+            "en-US": "To undo a net 4% decrease (0.96P = 96), divide 96 by 0.96 (= 100) rather than multiplying by 1.04."
+          }
+        },
+        {
+          "key": "C",
+          "content": "92.16",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PCT-02",
+          "targeted_feedback": {
+            "zh-Hans": "逆向还原原价时不能用 96 × 1.20 × 0.80！应将 96 依次除以 0.80 和 1.20，得 96 ÷ 0.96 = 100。",
+            "en-US": "Reversing +20% and -20% requires dividing by (1.20 × 0.80), not multiplying 96 by 1.20 × 0.80."
+          }
+        },
+        {
+          "key": "D",
+          "content": "100",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！设原价为 P，则 P × 1.20 × 0.80 = 0.96P = 96，解得 P = 96 ÷ 0.96 = 100。",
+            "en-US": "Correct! P × 1.20 × 0.80 = 0.96P = 96, so P = 96 / 0.96 = 100."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "100",
+      "variant_generator_hint": "sympy: P with final = P*(1+r)*(1-r) for r in [0.1, 0.2, 0.25, 0.3]"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-009",
+      "concept_guid": "core.math.alg.distributive_property",
+      "difficulty_irt": -0.7,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "去括号并化简：-4 - 2(3x + 5)",
+        "zh-Hant-HK": "展開並化簡：-4 - 2(3x + 5)",
+        "en-US": "Expand and simplify: -4 - 2(3x + 5)",
+        "en-HK": "Expand and simplify: -4 - 2(3x + 5)"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-6x + 6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIST-02",
+          "targeted_feedback": {
+            "zh-Hans": "把 -2 分配进括号时，(-2) × (+5) 应为 -10 而非 +10，因此常数项是 -4 - 10 = -14。",
+            "en-US": "When distributing -2 across (3x + 5), (-2)(+5) = -10, not +10, giving -4 - 10 = -14."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-6x + 1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIST-01",
+          "targeted_feedback": {
+            "zh-Hans": "分配律要乘括号里的每一项！你只把 -2 乘了 3x，漏乘了常数项 +5。",
+            "en-US": "Distribute -2 to EVERY term inside parentheses; do not forget to multiply +5 by -2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-6x - 14",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！展开得 -4 - 6x - 10，合并常数项得 -6x - 14。",
+            "en-US": "Correct! Expanding gives -4 - 6x - 10 = -6x - 14."
+          }
+        },
+        {
+          "key": "D",
+          "content": "-6x + 14",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": {
+            "zh-Hans": "去括号得 -4 - 6x - 10 没错，但合并常数项 -4 + (-10) = -14，不能套用“负负得正”变成 +14。",
+            "en-US": "Your expansion -4 - 6x - 10 is right, but -4 + (-10) = -14, not +14."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-6x - 14",
+      "variant_generator_hint": "sympy: expand(-a - b*(c*x + d)) for positive integers a,b,c,d in [2..6]"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-010",
+      "concept_guid": "core.math.alg.combining_like_terms",
+      "difficulty_irt": -0.7,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "化简代数式：3x + 2(x - 4) + 5",
+        "zh-Hant-HK": "化簡代數式：3x + 2(x - 4) + 5",
+        "en-US": "Simplify the expression: 3x + 2(x - 4) + 5",
+        "en-HK": "Simplify the algebraic expression: 3x + 2(x - 4) + 5"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "5x^2 - 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIKE-02",
+          "targeted_feedback": {
+            "zh-Hans": "合并同类项只把系数相加、指数保持不变！3x + 2x = 5x，不是 5x^2。",
+            "en-US": "When adding like terms, add coefficients and keep the exponent unchanged: 3x + 2x = 5x, not 5x^2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "5x - 3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！展开得 3x + 2x - 8 + 5，分别合并同类项得 5x - 3。",
+            "en-US": "Correct! 3x + 2x - 8 + 5 simplifies to 5x - 3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "2x",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIKE-01",
+          "targeted_feedback": {
+            "zh-Hans": "5x 与常数项 -3 不是同类项，不能再合并成 2x！代 x = 1 验证：5(1) - 3 = 2，而 x = 2 时 5(2) - 3 = 7 ≠ 4。",
+            "en-US": "5x and the constant -3 are unlike terms and cannot be combined into 2x."
+          }
+        },
+        {
+          "key": "D",
+          "content": "5x + 1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIST-01",
+          "targeted_feedback": {
+            "zh-Hans": "展开 2(x - 4) 时漏乘了 -4！应为 2x - 8，再加 5 得常数项 -3，而不是 +1。",
+            "en-US": "Remember to multiply -4 by 2 when expanding 2(x - 4): 2x - 8 + 5 = 2x - 3, not 2x + 1."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "5x - 3",
+      "variant_generator_hint": "sympy: simplify(a*x + b*(x - c) + d) with b*c > d > c"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-011",
+      "concept_guid": "core.math.alg.one_two_step_linear_eq",
+      "difficulty_irt": -0.8,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解一元一次方程：9x + 2 = -1",
+        "zh-Hant-HK": "解一元一次方程：9x + 2 = -1",
+        "en-US": "Solve for x: 9x + 2 = -1",
+        "en-HK": "Solve the linear equation: 9x + 2 = -1"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = -3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-02",
+          "targeted_feedback": {
+            "zh-Hans": "9x = -3 两边同除以系数 9 得 x = -3/9 = -1/3，不要除反成 9 ÷ (-3) = -3！",
+            "en-US": "From 9x = -3, divide both sides by 9 to get x = -3/9 = -1/3, not 9 ÷ (-3) = -3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 1/9",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "+2 移到等号右边要变号为 -2：9x = -1 - 2 = -3，而不是 -1 + 2 = 1。",
+            "en-US": "Subtract 2 from both sides: 9x = -1 - 2 = -3, not -1 + 2 = 1."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 1/3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": {
+            "zh-Hans": "移项后右边是 -1 - 2 = -1 + (-2) = -3（不是 +3），故 x = -1/3。",
+            "en-US": "Check the sign: -1 - 2 = -3 (not +3), so x = -3/9 = -1/3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = -1/3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！两边减 2 得 9x = -3，再同除以 9 得 x = -3/9 = -1/3。代回验算：9(-1/3) + 2 = -1。",
+            "en-US": "Correct! Subtracting 2 gives 9x = -3, and dividing by 9 yields x = -1/3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = -\\frac{1}{3}",
+      "variant_generator_hint": "sympy: solve(k*a*x + b - (-c), x) where b + c = a and k in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-012",
+      "concept_guid": "core.math.alg.multistep_linear_eq",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解方程：(x + 1)/2 - (x - 3)/4 = 2",
+        "zh-Hant-HK": "解多步線性方程：(x + 1)/2 - (x - 3)/4 = 2",
+        "en-US": "Solve for x: (x + 1)/2 - (x - 3)/4 = 2",
+        "en-HK": "Solve the linear equation: (x + 1)/2 - (x - 3)/4 = 2"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！两边同乘 4 得 2(x + 1) - (x - 3) = 8 => x + 5 = 8 => x = 3。",
+            "en-US": "Correct! Multiplying by 4 gives 2(x + 1) - (x - 3) = 8 => x + 5 = 8 => x = 3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = -3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "去分母同乘 4 时，等号右边的常数项 2 也要乘 4 变成 8，不能保持为 2！",
+            "en-US": "When multiplying both sides by 4 to clear fractions, multiply the constant 2 on the RHS by 4 as well (to get 8)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 9",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "减号后的分子 (x - 3) 带有隐形括号！去分母后是 -(x - 3) = -x + 3，而不是 -x - 3。",
+            "en-US": "Treat the fraction bar as grouping parentheses: -(x - 3) expands to -x + 3, not -x - 3."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 13",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "化简至 x + 5 = 8 正确，但移项时应为 x = 8 - 5 = 3，而不是 8 + 5 = 13。",
+            "en-US": "From x + 5 = 8, subtract 5 from 8 to get x = 3, rather than adding 5."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = 3",
+      "variant_generator_hint": "sympy: solve((x + a)/2 - (x - b)/4 - c, x) for positive integers a, b, c"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-013",
+      "concept_guid": "core.math.alg.linear_eq_solution_types",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "判断下列两个方程的解：(I) 4x = 0；(II) x/2 + 3 = (x + 6)/2",
+        "zh-Hant-HK": "判斷下列兩條方程的解：(I) 4x = 0；(II) x/2 + 3 = (x + 6)/2",
+        "en-US": "Determine the solutions to both equations: (I) 4x = 0; (II) x/2 + 3 = (x + 6)/2",
+        "en-HK": "Determine the solution type of each equation: (I) 4x = 0; (II) x/2 + 3 = (x + 6)/2"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(I) No solution; (II) Infinitely many solutions",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SOLTYPE-01",
+          "targeted_feedback": {
+            "zh-Hans": "4x = 0 的解是 x = 0（唯一有效实数解），不是“无解”！只有形如 0x = 4 才是无解。",
+            "en-US": "4x = 0 has one valid solution, x = 0 — do not confuse x = 0 with 'no solution'."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(I) x = 0; (II) x = 6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SOLTYPE-02",
+          "targeted_feedback": {
+            "zh-Hans": "方程 (II) 去分母化简为 x + 6 = x + 6，即恒等式 6 = 6，意味着全体实数都是解，而非仅有 x = 6。",
+            "en-US": "Equation (II) simplifies to the identity 6 = 6, which holds for ALL real numbers, not just x = 6."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(I) x = 0; (II) Infinitely many solutions",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(I) 解得唯一解 x = 0；(II) 两边同乘 2 得 x + 6 = x + 6（恒等式），故有无穷多解。",
+            "en-US": "Correct! (I) yields the unique solution x = 0, and (II) clears to x + 6 = x + 6, an identity with infinitely many solutions."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(I) x = 0; (II) No solution",
+          "is_correct": false,
+          "misconception_id": "M-MATH-MEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "给方程 (II) 两边同乘 2 去分母时，别漏乘常数项 3！乘 2 后是 x + 6 = x + 6（恒等式），而不是 x + 3 = x + 6。",
+            "en-US": "When multiplying (II) by 2, remember to multiply 3 by 2 as well: x + 6 = x + 6 (identity), not x + 3 = x + 6."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{(I) } x = 0;\\ \\text{(II) } \\mathbb{R}",
+      "variant_generator_hint": "Pair a*x = 0 with x/k + b = (x + k*b)/k for integers a, k, b >= 2"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-014",
+      "concept_guid": "core.math.alg.literal_equations",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知公式 ax + y = bx + c（其中 a ≠ b），用含 a、b、c、y 的式子表示 x。",
+        "zh-Hant-HK": "把 x 變為公式 ax + y = bx + c（其中 a ≠ b）的主項。",
+        "en-US": "Solve the literal equation ax + y = bx + c for x (assume a ≠ b).",
+        "en-HK": "Make x the subject of the formula ax + y = bx + c (where a ≠ b)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = (bx + c - y) / a",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIT-01",
+          "targeted_feedback": {
+            "zh-Hans": "等号右边仍然残留目标字母 x！应先把所有含 x 的项移到同一边并提取公因式：x(a - b) = c - y。",
+            "en-US": "The target variable x still appears on the right side. Collect all x-terms on one side and factor: x(a - b) = c - y."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = (c - y) / (a - b)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！移项得 ax - bx = c - y，提取公因式得 x(a - b) = c - y，同除以 (a - b) 得 x = (c - y)/(a - b)。",
+            "en-US": "Correct! Collecting terms gives x(a - b) = c - y, so x = (c - y) / (a - b)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = c / (a - b) - y",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIT-02",
+          "targeted_feedback": {
+            "zh-Hans": "两边同除以 (a - b) 时，整个右边 (c - y) 都要除以 (a - b)，不能只除 c 而漏除 -y！",
+            "en-US": "Divide the ENTIRE expression (c - y) by (a - b), not just the term c."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = (c + y) / (a - b)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "把左边的 +y 移到右边时要变号为 -y，所以分子是 c - y，不是 c + y。",
+            "en-US": "Subtracting y from both sides gives c - y in the numerator, not c + y."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "x = \\frac{c - y}{a - b}",
+      "variant_generator_hint": "sympy: solve(Eq(a*x + y, b*x + c), x) with varied variable names"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-015",
+      "concept_guid": "core.math.alg.linear_word_problems",
+      "difficulty_irt": -0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "比某数 x 的 2 倍少 7 的数等于 19，求 x + 5 的值。",
+        "zh-Hant-HK": "比某數 x 的 2 倍少 7 的數等於 19，求 x + 5 的值。",
+        "en-US": "Seven less than twice a number x is 19. What is the value of x + 5?",
+        "en-HK": "7 less than twice a number x is 19. Find the value of x + 5."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "13",
+          "is_correct": false,
+          "misconception_id": "M-MATH-WP-02",
+          "targeted_feedback": {
+            "zh-Hans": "你正确求出了 x = 13，但请回看题目最后一句：问的是 x + 5，不是 x！",
+            "en-US": "You solved x = 13 correctly, but check what the question asks for: x + 5 = 18, not x."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-WP-01",
+          "targeted_feedback": {
+            "zh-Hans": "“比 2x 少 7（7 less than 2x）”应列为 2x - 7 = 19，而不是 7 - 2x = 19！",
+            "en-US": "'Seven less than twice x' translates to 2x - 7 = 19, NOT 7 - 2x = 19."
+          }
+        },
+        {
+          "key": "C",
+          "content": "11",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "解 2x - 7 = 19 时，移项应得 2x = 19 + 7 = 26（x = 13），而非 19 - 7 = 12。",
+            "en-US": "When solving 2x - 7 = 19, add 7 to 19 to get 2x = 26 (x = 13), not 19 - 7 = 12."
+          }
+        },
+        {
+          "key": "D",
+          "content": "18",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！列方程 2x - 7 = 19，解得 2x = 26 => x = 13，故 x + 5 = 18。",
+            "en-US": "Correct! 2x - 7 = 19 gives x = 13, so x + 5 = 18."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "18",
+      "variant_generator_hint": "sympy: solve(a*x - b - c, x)[0] + d with (b + c) divisible by a"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-016",
+      "concept_guid": "core.math.alg.linear_inequalities_sign_flip",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "分别解下列两个不等式：(I) 3 - 2x < 11；(II) 2x + 3 < -5",
+        "zh-Hant-HK": "解下列兩條不等式：(I) 3 - 2x < 11；(II) 2x + 3 < -5",
+        "en-US": "Solve both linear inequalities: (I) 3 - 2x < 11; (II) 2x + 3 < -5",
+        "en-HK": "Solve the two inequalities: (I) 3 - 2x < 11; (II) 2x + 3 < -5"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(I) x > -4; (II) x < -4",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(I) -2x < 8 除以负数 -2 需变向得 x > -4；(II) 2x < -8 除以正数 +2 不变向得 x < -4。",
+            "en-US": "Correct! (I) Dividing -2x < 8 by -2 flips the sign to x > -4; (II) dividing 2x < -8 by +2 keeps x < -4."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(I) x < -4; (II) x < -4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "在 (I) 中由 -2x < 8 两边同除以负数 -2 时忘记反转不等号！代 x = 0 检验：3 < 11 成立，故应为 x > -4。",
+            "en-US": "In (I), dividing -2x < 8 by -2 MUST flip the inequality sign to x > -4. Test x = 0: 3 < 11 is true."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(I) x > -4; (II) x > -4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "在 (II) 中 2x < -8 两边除以的是正数 +2！右边出现负数 -8 并不导致变向，解仍是 x < -4。",
+            "en-US": "In (II), you divided 2x < -8 by POSITIVE +2. A negative number on the RHS does NOT flip the sign; x < -4."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(I) x > -7; (II) x < -1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "移项消去 +3 时两边应同时减去 3，而非加上 3：(I) -2x < 11 - 3 = 8；(II) 2x < -5 - 3 = -8。",
+            "en-US": "Subtract 3 (do not add 3) from both sides first: (I) -2x < 8 and (II) 2x < -8."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{(I) } x > -4;\\ \\text{(II) } x < -4",
+      "variant_generator_hint": "Pair b - a*x < b + a*k with a*x + b < b - a*k for positive integers a, b, k"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-017",
+      "concept_guid": "core.math.alg.compound_inequalities",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解复合不等式：-6 < 2x + 4 ≤ 12",
+        "zh-Hant-HK": "解複合不等式：-6 < 2x + 4 ≤ 12",
+        "en-US": "Solve the compound inequality: -6 < 2x + 4 ≤ 12",
+        "en-HK": "Solve the compound linear inequality: -6 < 2x + 4 ≤ 12"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-3 < x ≤ 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CINEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "三段连写不等式同时减 4 时，最左边 -6 也要减 4 变成 -10，不能漏掉左边！",
+            "en-US": "Subtract 4 from ALL THREE parts of the inequality: -6 - 4 = -10 on the left, not -6."
+          }
+        },
+        {
+          "key": "B",
+          "content": "All real numbers",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CINEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "连写不等式表示“且（交集 AND）”，而非“或（并集 OR）”！x > -5 且 x ≤ 4 的交集是 -5 < x ≤ 4。",
+            "en-US": "A chained inequality means AND (intersection), not OR (union). Intersecting x > -5 and x ≤ 4 gives -5 < x ≤ 4."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-5 < x ≤ 4",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！三段同减 4 得 -10 < 2x ≤ 8，再同除以正数 2 得 -5 < x ≤ 4。",
+            "en-US": "Correct! Subtracting 4 across all three parts gives -10 < 2x ≤ 8, then dividing by 2 yields -5 < x ≤ 4."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x < -5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "由 -10 < 2x ≤ 8 同除以正数 +2 时，不要因为 -10 是负数而反转左不等号！应保持 -5 < x ≤ 4。",
+            "en-US": "Dividing -10 < 2x ≤ 8 by positive +2 does NOT flip the left sign despite -10 being negative."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-5 < x \\le 4",
+      "variant_generator_hint": "sympy: solve_univariate_inequality for -a < 2*x + b <= c with even a, b, c"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-018",
+      "concept_guid": "core.math.alg.absolute_value_equations",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解绝对值方程：|2x - 3| + 4 = 11",
+        "zh-Hant-HK": "解絕對值方程：|2x - 3| + 4 = 11",
+        "en-US": "Solve the absolute value equation: |2x - 3| + 4 = 11",
+        "en-HK": "Solve: |2x - 3| + 4 = 11"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 5 or x = -6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ABSEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "必须先移项孤立绝对值得到 |2x - 3| = 7，再拆成 ±7 两支！不能未孤立就写 2x - 3 + 4 = -11。",
+            "en-US": "Isolate the absolute value FIRST (|2x - 3| = 7) before splitting into ±7; do not set 2x - 3 + 4 = -11."
+          }
+        },
+        {
+          "key": "B",
+          "content": "x = 5 or x = -2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！孤立得 |2x - 3| = 7，拆两支 2x - 3 = 7 得 x = 5，2x - 3 = -7 得 x = -2。",
+            "en-US": "Correct! Isolating gives |2x - 3| = 7, so 2x - 3 = 7 (x = 5) or 2x - 3 = -7 (x = -2)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 5 only",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ABSEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "遗漏了负分支！满足 |u| = 7 的 u 除了 +7 还有 -7，由 2x - 3 = -7 可得另一解 x = -2。",
+            "en-US": "Don't forget the negative case: 2x - 3 = -7 gives a second valid solution, x = -2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "x = 9 or x = -6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "把 +4 移到等号右边时应减 4：|2x - 3| = 11 - 4 = 7，而不是 11 + 4 = 15。",
+            "en-US": "Subtract 4 from 11 when isolating the absolute value: |2x - 3| = 7, not 15."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\{-2, 5\\}",
+      "variant_generator_hint": "sympy: solve(Abs(a*x - b) + c - d, x) with d > c and (d - c ± b) divisible by a"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-019",
+      "concept_guid": "core.math.alg.absolute_value_inequalities",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "解下列两个绝对值不等式：(I) |x - 2| > 5；(II) |x - 2| > -5",
+        "zh-Hant-HK": "解下列兩條絕對值不等式：(I) |x - 2| > 5；(II) |x - 2| > -5",
+        "en-US": "Solve both absolute value inequalities: (I) |x - 2| > 5; (II) |x - 2| > -5",
+        "en-HK": "Solve the two absolute value inequalities: (I) |x - 2| > 5; (II) |x - 2| > -5"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(I) -3 < x < 7; (II) All real numbers",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ABSINEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "|x - 2| > 5 表示到 2 的距离大于 5（在两边，取并集 OR）：x < -3 或 x > 7，不是夹在中间！",
+            "en-US": "|x - 2| > 5 means distance from 2 is GREATER than 5 (outside rays, OR): x < -3 or x > 7, not between -3 and 7."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(I) x < -3 or x > 7; (II) No solution",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ABSINEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "对于 (II)，绝对值恒满足 |x - 2| ≥ 0，而任何非负数永远大于 -5，因此解集是全体实数，不是无解！",
+            "en-US": "For (II), |x - 2| ≥ 0 is ALWAYS greater than -5, so the solution is all real numbers (only |u| < -5 has no solution)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(I) x > 7; (II) All real numbers",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ABSEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "在 (I) 中遗漏了负分支 x - 2 < -5！距离 2 大于 5 的点在左边还有 x < -3。",
+            "en-US": "In (I), you missed the negative branch x - 2 < -5, which gives x < -3 in addition to x > 7."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(I) x < -3 or x > 7; (II) All real numbers",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(I) 拆成 x - 2 < -5 或 x - 2 > 5 得 x < -3 或 x > 7；(II) 因 |x - 2| ≥ 0 > -5 恒成立，解为全体实数。",
+            "en-US": "Correct! (I) splits into x < -3 or x > 7; (II) holds for all real numbers because |x - 2| ≥ 0 > -5 always."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{(I) } x < -3 \\text{ or } x > 7;\\ \\text{(II) } \\mathbb{R}",
+      "variant_generator_hint": "Pair |x - a| > c with |x - a| > -c for integers a in [-5..5], c in [2..8]"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-020",
+      "concept_guid": "core.math.alg.linear_inequalities_two_var",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "下列哪项正确描述了二元一次不等式 3x - 2y > 6 在平面直角坐标系中的解集区域？",
+        "zh-Hant-HK": "下列哪一項正確描述二元一次不等式 3x - 2y > 6 的圖像區域？",
+        "en-US": "Which description correctly represents the graph of the inequality 3x - 2y > 6?",
+        "en-HK": "Which of the following correctly describes the shaded region of 3x - 2y > 6?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Dashed line y = (3/2)x - 3, shaded below",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！化简得 -2y > -3x + 6 => y < (3/2)x - 3，严格不等号用虚线，且涂直线下方（原点 (0,0) 不满足 0 > 6）。",
+            "en-US": "Correct! Solving for y flips the sign to y < (3/2)x - 3: strict inequality uses a dashed line, shaded below."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Dashed line y = (3/2)x - 3, shaded above",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INEQ2V-01",
+          "targeted_feedback": {
+            "zh-Hans": "不要一看到原式有 > 就涂上方！因为 y 的系数 -2 为负，解出 y 后变为 y < (3/2)x - 3，应涂下方（代 (0,0) 得 0 > 6 为假）。",
+            "en-US": "Don't shade above just because '>' appears: dividing by -2 flips it to y < (3/2)x - 3, so shade below (test (0,0): 0 > 6 is false)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Solid line y = (3/2)x - 3, shaded below",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INEQ2V-02",
+          "targeted_feedback": {
+            "zh-Hans": "原不等式是严格不等号 >（不含等号），边界直线上的点不属于解集，必须画虚线而非实线。",
+            "en-US": "Because '>' is strict, boundary points are excluded and the line must be dashed, not solid."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Dashed line y = 3x + 6, shaded below",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SLINT-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能直接从 3x - 2y > 6 读出斜率 3 和截距 6！必须先解出 y 得到边界直线 y = (3/2)x - 3。",
+            "en-US": "Isolate y first before reading slope and intercept: 3x - 2y = 6 rearranges to y = (3/2)x - 3, not y = 3x + 6."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "y < \\frac{3}{2}x - 3",
+      "variant_generator_hint": "ax - by > c with positive a, b, c and b | c so y < (a/b)x - c/b has integer y-intercept"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-021",
+      "concept_guid": "core.math.alg.cartesian_plane_distance_midpoint",
+      "difficulty_irt": -0.6,
+      "estimated_seconds": 25,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "在平面直角坐标系中，求连接点 A(-6, 1) 与点 B(-2, 9) 的线段的中点坐标。",
+        "zh-Hant-HK": "求直角坐標系中連接 A(-6, 1) 與 B(-2, 9) 兩點線段的中點坐標。",
+        "en-US": "Find the midpoint of the line segment joining A(-6, 1) and B(-2, 9).",
+        "en-HK": "Find the mid-point of the line segment joining A(-6, 1) and B(-2, 9)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(2, 4)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COORD-01",
+          "targeted_feedback": {
+            "zh-Hans": "中点公式是求两坐标的平均值（相加除以 2），不是相减除以 2！应算 ((-6 + (-2))/2, (1 + 9)/2)。",
+            "en-US": "The midpoint formula AVERAGES coordinates by adding and dividing by 2, not subtracting."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(5, -4)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COORD-02",
+          "targeted_feedback": {
+            "zh-Hans": "你把横纵坐标 (x, y) 顺序写反了！中点的 x 坐标是 -4，y 坐标是 5，应写作 (-4, 5)。",
+            "en-US": "Watch the ordered-pair order (x, y): the x-coordinate is -4 and the y-coordinate is 5, giving (-4, 5)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(-4, 5)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！中点为 ((-6 + (-2))/2, (1 + 9)/2) = (-8/2, 10/2) = (-4, 5)。",
+            "en-US": "Correct! Midpoint = ((-6 + (-2))/2, (1 + 9)/2) = (-4, 5)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(4, 5)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-01",
+          "targeted_feedback": {
+            "zh-Hans": "计算横坐标平均时，-6 + (-2) = -8（不是 +8），除以 2 应得 -4，故中点是 (-4, 5)。",
+            "en-US": "Check the x-average: -6 + (-2) = -8 (not +8), so (-8)/2 = -4, giving (-4, 5)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(-4, 5)",
+      "variant_generator_hint": "sympy: ((x1+x2)/2, (y1+y2)/2) with negative even x1, x2 and unequal midpoint coordinates"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-022",
+      "concept_guid": "core.math.alg.function_definition_notation",
+      "difficulty_irt": -0.4,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知函数 f(x) = x^2 + 3，下列哪项陈述是正确的？",
+        "zh-Hant-HK": "已知函數 f(x) = x^2 + 3，下列哪一項陳述正確？",
+        "en-US": "Given f(x) = x^2 + 3, which of the following statements is true?",
+        "en-HK": "Given f(x) = x^2 + 3, which of the following statements is correct?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "f is not a function because x = -2 and x = 2 give the same output 7",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FUNC-02",
+          "targeted_feedback": {
+            "zh-Hans": "不同的输入对应同一个输出（多对一）完全符合函数定义！函数只要求每个输入恰好对应唯一输出。",
+            "en-US": "Many-to-one mappings ARE valid functions: each input x has exactly one output, even if two inputs share y = 7."
+          }
+        },
+        {
+          "key": "B",
+          "content": "f(-2) = f(2) = 7, and f is a valid function",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(-2)^2 + 3 = 7 且 2^2 + 3 = 7，每个输入 x 都有唯一输出，因此 f 是合法函数。",
+            "en-US": "Correct! Both (-2)^2 + 3 and 2^2 + 3 equal 7, and every input x yields a unique output."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Since f(2) = 7, dividing both sides by 2 gives f = 3.5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FUNC-01",
+          "targeted_feedback": {
+            "zh-Hans": "f(2) 表示把输入 2 代入函数规则 f 后的输出值，不是字母 f 乘以 2，不能两边同除以 2！",
+            "en-US": "f(2) is function notation (output of rule f at input 2), NOT f multiplied by 2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Since f(2) = 7, the point (7, 2) lies on the graph of y = f(x)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-COORD-02",
+          "targeted_feedback": {
+            "zh-Hans": "图像上的点是有序数对 (输入, 输出) = (x, f(x))，因此对应点是 (2, 7) 而非 (7, 2)。",
+            "en-US": "Graph points are written as (input, output) = (x, f(x)), so f(2) = 7 gives the point (2, 7), not (7, 2)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "f(-2) = f(2) = 7",
+      "variant_generator_hint": "Use even quadratic f(x) = x^2 + c with c in [1..6] and evaluate at ±a"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-023",
+      "concept_guid": "core.math.alg.slope_rate_of_change",
+      "difficulty_irt": -0.5,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求经过点 P(-1, 2) 和点 Q(3, 10) 的直线的斜率。",
+        "zh-Hant-HK": "求通過 P(-1, 2) 與 Q(3, 10) 兩點的直線斜率。",
+        "en-US": "Find the slope of the line passing through P(-1, 2) and Q(3, 10).",
+        "en-HK": "Find the slope of the straight line passing through P(-1, 2) and Q(3, 10)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "1/2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SLOPE-01",
+          "targeted_feedback": {
+            "zh-Hans": "斜率公式分子分母颠倒了！斜率是 Δy/Δx = (10 - 2)/(3 - (-1)) = 8/4 = 2，而不是 Δx/Δy。",
+            "en-US": "Slope is rise over run (Δy / Δx), not run over rise: (10 - 2)/(3 - (-1)) = 8/4 = 2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SLOPE-02",
+          "targeted_feedback": {
+            "zh-Hans": "分子分母两点相减顺序必须一致！若分子用 10 - 2（Q 减 P），分母也须用 3 - (-1) = 4，而不是 -1 - 3 = -4。",
+            "en-US": "Keep subtraction order consistent in numerator and denominator: (10 - 2)/(3 - (-1)) = 8/4 = 2, not 8/(-4)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INT-02",
+          "targeted_feedback": {
+            "zh-Hans": "检查分母：3 - (-1) = 3 + 1 = 4（而不是 3 - 1 = 2），因此斜率是 8/4 = 2。",
+            "en-US": "Check the denominator: 3 - (-1) = 3 + 1 = 4 (not 3 - 1 = 2), so the slope is 8/4 = 2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！m = (10 - 2) / (3 - (-1)) = 8 / 4 = 2。",
+            "en-US": "Correct! m = (10 - 2) / (3 - (-1)) = 8 / 4 = 2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "2",
+      "variant_generator_hint": "sympy: (y2 - y1)/(x2 - x1) with x1 < 0 < x2 and integer slope m >= 2"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-024",
+      "concept_guid": "core.math.alg.slope_intercept_form",
+      "difficulty_irt": -0.3,
+      "estimated_seconds": 30,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求一次函数所对应直线 4x + 2y = 10 的斜率和 y 轴截距。",
+        "zh-Hant-HK": "求直線 4x + 2y = 10 所代表線性函數的斜率及 y 截距。",
+        "en-US": "Find the slope and y-intercept of the line 4x + 2y = 10.",
+        "en-HK": "Find the slope and y-intercept of the straight line 4x + 2y = 10."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "slope = -2, y-intercept = 5",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！化为斜截式得 2y = -4x + 10 => y = -2x + 5，故斜率为 -2，y 轴截距为 5。",
+            "en-US": "Correct! Solving for y gives y = -2x + 5, so slope = -2 and y-intercept = 5."
+          }
+        },
+        {
+          "key": "B",
+          "content": "slope = 4, y-intercept = 10",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SLINT-02",
+          "targeted_feedback": {
+            "zh-Hans": "必须先解出 y 化为斜截式 y = mx + b！不能直接把一般式 4x + 2y = 10 中的 4 和 10 当作斜率与截距。",
+            "en-US": "Isolate y into slope-intercept form first; do not read 4 and 10 directly from 4x + 2y = 10."
+          }
+        },
+        {
+          "key": "C",
+          "content": "slope = 5, y-intercept = -2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SLINT-01",
+          "targeted_feedback": {
+            "zh-Hans": "在 y = 5 - 2x 中，斜率是 x 的系数 -2（而非排在最前面的常数 5），y 轴截距才是常数项 5。",
+            "en-US": "In y = 5 - 2x, the slope is the coefficient of x (-2), not the leading constant 5."
+          }
+        },
+        {
+          "key": "D",
+          "content": "slope = -2, y-intercept = 10",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIT-02",
+          "targeted_feedback": {
+            "zh-Hans": "由 2y = -4x + 10 两边同除以 2 时，常数项 10 也要除以 2 得到 5，不能漏除！",
+            "en-US": "When dividing 2y = -4x + 10 by 2, divide BOTH -4x and 10 by 2 to get y = -2x + 5."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "m = -2,\\ b = 5",
+      "variant_generator_hint": "a*x + b*y = c with positive a, b, c divisible by b and a/b != c/b"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-025",
+      "concept_guid": "core.math.alg.point_slope_standard_forms",
+      "difficulty_irt": 0.0,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一条直线的斜率为 2，且经过点 (-3, 4)。求这条直线的 x 轴截距。",
+        "zh-Hant-HK": "一直線斜率為 2 且通過點 (-3, 4)，求該直線的 x 截距。",
+        "en-US": "A line has slope 2 and passes through the point (-3, 4). What is the x-intercept of the line?",
+        "en-HK": "A straight line has slope 2 and passes through (-3, 4). Find the x-intercept of the line."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "10",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PSFORM-02",
+          "targeted_feedback": {
+            "zh-Hans": "10 是令 x = 0 求得的 y 轴截距！求 x 轴截距应令 y = 0，解 0 = 2x + 10 得 x = -5。",
+            "en-US": "10 is the y-intercept (found by setting x = 0). For the x-intercept, set y = 0 in y = 2x + 10 to get -5."
+          }
+        },
+        {
+          "key": "B",
+          "content": "1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PSFORM-01",
+          "targeted_feedback": {
+            "zh-Hans": "将负横坐标 -3 代入点斜式 y - 4 = 2(x - x1) 时，x - (-3) 应为 x + 3，而非 x - 3！",
+            "en-US": "Check the sign in point-slope form: y - 4 = 2(x - (-3)) = 2(x + 3), not 2(x - 3)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-5",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由点斜式 y - 4 = 2(x + 3) 得 y = 2x + 10，令 y = 0 解得 x 轴截距为 -5。",
+            "en-US": "Correct! Point-slope form gives y - 4 = 2(x + 3) => y = 2x + 10; setting y = 0 gives x = -5."
+          }
+        },
+        {
+          "key": "D",
+          "content": "5",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "令 y = 0 得 2x + 10 = 0 后，移项应为 2x = -10 => x = -5，不要忘记变号！",
+            "en-US": "From 2x + 10 = 0, subtracting 10 gives 2x = -10 => x = -5, not +5."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-5",
+      "variant_generator_hint": "sympy: solve(m*(x - x1) + y1, x) with x1 < 0, y1 > 0, m > 0 and y1 divisible by m"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-026",
+      "concept_guid": "core.math.alg.parallel_perpendicular_lines",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求垂直于直线 y = (1/2)x + 3 且经过点 (4, -1) 的直线方程。",
+        "zh-Hant-HK": "求垂直於直線 y = (1/2)x + 3 且通過點 (4, -1) 的直線方程。",
+        "en-US": "Find the equation of the line perpendicular to y = (1/2)x + 3 that passes through (4, -1).",
+        "en-HK": "Find the equation of the straight line perpendicular to y = (1/2)x + 3 passing through (4, -1)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "y = 2x - 9",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERP-01",
+          "targeted_feedback": {
+            "zh-Hans": "垂直直线的斜率互为负倒数（m1·m2 = -1）！与 1/2 垂直的斜率应为 -2，你只取了倒数 2 而忘了变号。",
+            "en-US": "Perpendicular slopes are OPPOSITE reciprocals (m1·m2 = -1): perpendicular to 1/2 is -2, not +2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "y = -2x + 7",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！垂直斜率为 m = -2，代入点斜式 y - (-1) = -2(x - 4) 得 y = -2x + 7。",
+            "en-US": "Correct! The perpendicular slope is -2, and y - (-1) = -2(x - 4) simplifies to y = -2x + 7."
+          }
+        },
+        {
+          "key": "C",
+          "content": "y = -2x + 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PERP-02",
+          "targeted_feedback": {
+            "zh-Hans": "不能直接照抄原直线的 y 截距 +3！把 (4, -1) 代入 y = -2x + 3 得 -5 ≠ -1，需用点 (4, -1) 重求截距。",
+            "en-US": "Do not reuse the original y-intercept (+3). Substitute (4, -1) into y = -2x + b to find b = 7."
+          }
+        },
+        {
+          "key": "D",
+          "content": "y = -2x + 9",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PSFORM-01",
+          "targeted_feedback": {
+            "zh-Hans": "把 (4, -1) 代入点斜式时应写 y - (-1) = y + 1 = -2(x - 4)，而不是 y - 1 = -2(x - 4)！",
+            "en-US": "Watch the negative y-coordinate in point-slope form: y - (-1) = y + 1 = -2(x - 4), giving y = -2x + 7."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "y = -2x + 7",
+      "variant_generator_hint": "Perpendicular to y = (1/k)x + c through (x0, y0) with y0 < 0"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-027",
+      "concept_guid": "core.math.alg.systems_graphing_meaning",
+      "difficulty_irt": 0.1,
+      "estimated_seconds": 35,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "判断下列两个二元一次方程组的解：(I) y = 3x - 2 与 2y = 6x - 4；(II) y = x + 1 与 y = -x + 5",
+        "zh-Hant-HK": "判斷下列兩組聯立二元一次方程的解：(I) y = 3x - 2 與 2y = 6x - 4；(II) y = x + 1 與 y = -x + 5",
+        "en-US": "Determine the solution of each linear system: (I) y = 3x - 2 and 2y = 6x - 4; (II) y = x + 1 and y = -x + 5",
+        "en-HK": "Determine the solution to each pair of simultaneous equations: (I) y = 3x - 2 and 2y = 6x - 4; (II) y = x + 1 and y = -x + 5"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(I) No solution; (II) (2, 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSG-01",
+          "targeted_feedback": {
+            "zh-Hans": "在 (I) 中将 2y = 6x - 4 同除以 2 得 y = 3x - 2，两直线斜率和截距都相同（重合），因此是无穷多解，不是无解！",
+            "en-US": "Equal slopes do NOT always mean no solution: dividing 2y = 6x - 4 by 2 yields the EXACT same line y = 3x - 2 (infinitely many solutions)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(I) Infinitely many solutions; (II) x = 2",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSG-02",
+          "targeted_feedback": {
+            "zh-Hans": "二元方程组的解是两条直线的交点坐标，必须写成完整的有序数对 (2, 3)，不能只写 x = 2。",
+            "en-US": "The solution to a 2-variable linear system is an ordered pair (x, y) = (2, 3), not just x = 2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(I) One solution; (II) (2, 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SLINT-02",
+          "targeted_feedback": {
+            "zh-Hans": "2y = 6x - 4 的斜率不是 6！先两边除以 2 化为 y = 3x - 2，可见两条直线完全重合，有无穷多解。",
+            "en-US": "The slope of 2y = 6x - 4 is NOT 6; dividing by 2 gives y = 3x - 2, identical to the first line."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(I) Infinitely many solutions; (II) (2, 3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(I) 两式表示同一条重合直线，有无穷多解；(II) 两直线相交于唯一交点 (2, 3)。",
+            "en-US": "Correct! (I) represents coinciding lines (infinitely many solutions), and (II) intersects at (2, 3)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{(I) } \\infty;\\ \\text{(II) } (2, 3)",
+      "variant_generator_hint": "Pair coinciding system (y = m*x + b, k*y = k*m*x + k*b) with clean integer intersection system"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-028",
+      "concept_guid": "core.math.alg.systems_substitution",
+      "difficulty_irt": 0.2,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用代入消元法解二元一次方程组：2x - y = -3 且 5x - 2y = 1",
+        "zh-Hant-HK": "用代入法解聯立二元一次方程：2x - y = -3 與 5x - 2y = 1",
+        "en-US": "Solve the linear system by substitution: 2x - y = -3 and 5x - 2y = 1",
+        "en-HK": "Solve the simultaneous equations by the method of substitution: 2x - y = -3 and 5x - 2y = 1"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(7, 17)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由第一式得 y = 2x + 3，带括号代入第二式得 5x - 2(2x + 3) = 1 => x - 6 = 1 => x = 7, y = 17。",
+            "en-US": "Correct! Isolating y = 2x + 3 and substituting into 5x - 2(2x + 3) = 1 gives x = 7, y = 17."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(-2, -1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSSUB-02",
+          "targeted_feedback": {
+            "zh-Hans": "将 y = 2x + 3 代入 5x - 2y = 1 时必须加括号写成 5x - 2(2x + 3) = 1，不能漏掉括号写成 5x - 4x + 3 = 1！",
+            "en-US": "Put parentheses around the substituted expression: 5x - 2(2x + 3) = 1, NOT 5x - 4x + 3 = 1."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(-5, -7)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DIST-02",
+          "targeted_feedback": {
+            "zh-Hans": "展开 5x - 2(2x + 3) = 1 时，(-2) × (+3) = -6 而非 +6！正确式子是 x - 6 = 1 => x = 7。",
+            "en-US": "When distributing -2 across (2x + 3), (-2)(+3) = -6, not +6, yielding x - 6 = 1 => x = 7."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Infinitely many solutions",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSSUB-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能把从第一式解出的 y = 2x + 3 代回第一式自己（那永远会得到 -3 = -3）！必须代入另一条方程 5x - 2y = 1。",
+            "en-US": "Do not substitute y = 2x + 3 back into the SAME equation 2x - y = -3; substitute it into the SECOND equation 5x - 2y = 1."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(7, 17)",
+      "variant_generator_hint": "sympy: solve([a*x - y + b, (2*a + 1)*x - 2*y - c], [x, y]) for positive integers a, b, c"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-029",
+      "concept_guid": "core.math.alg.systems_elimination",
+      "difficulty_irt": 0.3,
+      "estimated_seconds": 40,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用加减消元法解二元一次方程组：x + y = 10 且 2x - 3y = 5",
+        "zh-Hant-HK": "用消元法解聯立二元一次方程：x + y = 10 與 2x - 3y = 5",
+        "en-US": "Solve the linear system by elimination: x + y = 10 and 2x - 3y = 5",
+        "en-HK": "Solve the simultaneous equations by the method of elimination: x + y = 10 and 2x - 3y = 5"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(9, 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSELIM-02",
+          "targeted_feedback": {
+            "zh-Hans": "将方程 x + y = 10 乘以 2 配平系数时，等号右边的 10 也要乘以 2 变成 20，不能仍是 10！",
+            "en-US": "When multiplying x + y = 10 by 2, multiply the RHS constant 10 by 2 as well (2x + 2y = 20, not 10)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(25, -15)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSELIM-01",
+          "targeted_feedback": {
+            "zh-Hans": "用 (2x + 2y = 20) 减去 (2x - 3y = 5) 时，2y - (-3y) = 5y，而不是 2y - 3y = -y！",
+            "en-US": "When subtracting (2x - 3y = 5) from (2x + 2y = 20), compute 2y - (-3y) = +5y, NOT -y."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(7, 3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！第一式乘 2 得 2x + 2y = 20，减去第二式得 5y = 15 => y = 3，回代得 x = 7。",
+            "en-US": "Correct! Scaling gives 2x + 2y = 20; subtracting 2x - 3y = 5 yields 5y = 15 => y = 3, then x = 7."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(13, 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EQ1-01",
+          "targeted_feedback": {
+            "zh-Hans": "求得 y = 3 后代入 x + 3 = 10，移项应得 x = 10 - 3 = 7，而不是 10 + 3 = 13。",
+            "en-US": "After finding y = 3, substitute into x + 3 = 10 and subtract 3 to get x = 7, not 13."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(7, 3)",
+      "variant_generator_hint": "sympy: solve([x + y - 5*k, 2*x - 3*y - 5*m], [x, y]) with k > m > 0"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-030",
+      "concept_guid": "core.math.alg.systems_word_problems",
+      "difficulty_irt": 0.4,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一艘船顺流行驶 36 km 用时 3 小时，逆流行驶 24 km 用时 4 小时。设船在静水中的速度为 b km/h，水流速度为 c km/h，下列哪个方程组正确建模了该问题？",
+        "zh-Hant-HK": "一艘船順流行駛 36 km 需時 3 小時，逆流行駛 24 km 需時 4 小時。設靜水船速為 b km/h、水流速度為 c km/h，哪一組聯立二元一次方程正確描述此情境？",
+        "en-US": "A boat travels 36 km downstream in 3 hours and 24 km upstream in 4 hours. Letting b (km/h) be the boat's speed in still water and c (km/h) be the current's speed, which system of equations models this situation?",
+        "en-HK": "A boat travels 36 km downstream in 3 hours and 24 km upstream in 4 hours. Let b km/h be the speed of the boat in still water and c km/h be the speed of the current. Which pair of simultaneous equations correctly models this?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "b + c = 36 and b - c = 24",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSWP-01",
+          "targeted_feedback": {
+            "zh-Hans": "量纲不一致！b + c 的单位是速度 (km/h)，而 36 是路程 (km)，必须按“时间 × 速度 = 路程”乘以对应时间 3 和 4。",
+            "en-US": "Watch your units: (b + c) is speed (km/h) while 36 is distance (km). Multiply each speed by its travel time (3 hr and 4 hr)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "3(b + c) = 36 and 4(b - c) = 24",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！顺流速度为 b + c、逆流速度为 b - c，由“时间 × 速度 = 路程”得 3(b + c) = 36 且 4(b - c) = 24（解得 b = 9, c = 3）。",
+            "en-US": "Correct! Distance = time × rate gives 3(b + c) = 36 downstream and 4(b - c) = 24 upstream (solving to b = 9, c = 3)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "3(b + c) = 36 and b + c = 12",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSWP-02",
+          "targeted_feedback": {
+            "zh-Hans": "这两条方程是同一条顺流条件的等价变形，完全没有用到逆流信息，无法唯一解出 b 和 c！",
+            "en-US": "Both equations restate the exact same downstream condition; you need a second independent equation for the upstream trip."
+          }
+        },
+        {
+          "key": "D",
+          "content": "3(b + c) = 36 and 4(c - b) = 24",
+          "is_correct": false,
+          "misconception_id": "M-MATH-WP-01",
+          "targeted_feedback": {
+            "zh-Hans": "逆流行驶时船速应大于水速，减法顺序是 b - c，而不是 c - b！",
+            "en-US": "Check the subtraction order for upstream speed: the boat moves against the current at rate (b - c), not (c - b)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\begin{cases} 3(b+c)=36 \\\\ 4(b-c)=24 \\end{cases}",
+      "variant_generator_hint": "Choose still-water speed b > current speed c > 0 and times t1, t2; d1 = t1*(b+c), d2 = t2*(b-c)"
+    },
+    {
+      "item_id": "ITEM-MATH-FND-031",
+      "concept_guid": "core.math.alg.systems_linear_inequalities",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "下列哪个点位于二元一次不等式组 x - y < 1 且 x + y ≤ 7 的可行域（解集）内？",
+        "zh-Hant-HK": "下列哪一點屬於聯立二元一次不等式 x - y < 1 與 x + y ≤ 7 的可行區域（解集）？",
+        "en-US": "Which point belongs to the feasible region (solution set) of the system of inequalities x - y < 1 and x + y ≤ 7?",
+        "en-HK": "Which of the following points lies in the feasible region of the system x - y < 1 and x + y ≤ 7?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(4, 3)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSINEQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "交点 (4, 3) 落在第一条严格不等式对应的虚线 x - y = 1 上：4 - 3 = 1 不严格小于 1，因此该顶点不包含在解集内！",
+            "en-US": "Corner vertex (4, 3) lies on the dashed boundary x - y = 1: since 4 - 3 = 1 is NOT strictly less than 1, it is excluded."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(5, 5)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SYSINEQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "不等式组要求所有约束同时满足（交集），而非只满足其中一条！(5, 5) 虽满足 5 - 5 < 1，但 5 + 5 = 10 > 7 不满足第二条。",
+            "en-US": "A solution must satisfy ALL inequalities (intersection), not just one: (5, 5) fails x + y ≤ 7 since 5 + 5 = 10."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(3, 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-INEQ2V-01",
+          "targeted_feedback": {
+            "zh-Hans": "不要看到 x - y < 1 有 < 就误涂直线 y = x - 1 下方！化简得 y > x - 1，代 (3, 1) 得 3 - 1 = 2 < 1 为假。",
+            "en-US": "Beware the negative y-coefficient: x - y < 1 rearranges to y > x - 1 (above the line); (3, 1) gives 3 - 1 = 2 < 1 (false)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(2, 4)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！代入检验：2 - 4 = -2 < 1 成立，且 2 + 4 = 6 ≤ 7 成立，两条约束同时满足。",
+            "en-US": "Correct! Testing (2, 4): 2 - 4 = -2 < 1 (true) and 2 + 4 = 6 ≤ 7 (true)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(2, 4)",
+      "variant_generator_hint": "System x - y < c1 and x + y <= c2 with integer vertex ((c1+c2)/2, (c2-c1)/2); place distractors at vertex, union-only, and wrong-side of x - y < c1"
+    }
+  ]
+}

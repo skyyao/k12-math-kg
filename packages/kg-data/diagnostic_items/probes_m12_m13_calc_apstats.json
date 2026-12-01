@@ -1,0 +1,1375 @@
+{
+  "$schema": "../../kg-schema/schemas/diagnostic_item.schema.json",
+  "bank_id": "wave1_m12_m13_calc_apstats_probes",
+  "version": "0.2.0",
+  "items": [
+    {
+      "item_id": "ITEM-MATH-CALC-001",
+      "concept_guid": "core.math.calc.limits_graphical_algebraic",
+      "difficulty_irt": 0.6,
+      "estimated_seconds": 45,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知分段函数 f(x) = (x^2 - 9) / (x - 3)（当 x ≠ 3），且 f(3) = 10。求极限 lim_{x→3} f(x)。",
+        "zh-Hant-HK": "設分段函數 f(x) = (x^2 - 9) / (x - 3)（當 x ≠ 3），且 f(3) = 10。求極限 lim_{x→3} f(x)。",
+        "en-US": "Let f(x) = (x^2 - 9) / (x - 3) for x ≠ 3, and f(3) = 10. Evaluate lim_{x→3} f(x).",
+        "en-HK": "Given f(x) = (x^2 - 9) / (x - 3) for x ≠ 3 and f(3) = 10, find lim_{x→3} f(x)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Does Not Exist (because direct substitution yields 0/0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIM-01",
+          "targeted_feedback": {
+            "zh-Hans": "得到 0/0 是不定型而非立刻“极限不存在”！分子可分解为 (x - 3)(x + 3)，约去公因式 (x - 3) 后再取极限。",
+            "en-US": "Getting 0/0 is an indeterminate form, NOT automatically DNE! Factor (x - 3)(x + 3), cancel (x - 3), and then evaluate."
+          }
+        },
+        {
+          "key": "B",
+          "content": "6",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！当 x ≠ 3 时 f(x) = (x - 3)(x + 3)/(x - 3) = x + 3，故 lim_{x→3} f(x) = 3 + 3 = 6，与孤立点值 f(3) = 10 无关。",
+            "en-US": "Correct! For x ≠ 3, f(x) = x + 3, so lim_{x→3} f(x) = 6 regardless of the isolated point value f(3) = 10."
+          }
+        },
+        {
+          "key": "C",
+          "content": "10",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONT-02",
+          "targeted_feedback": {
+            "zh-Hans": "10 是点值 f(3)，但极限只看 x 趋近 3 附近（x ≠ 3）的趋势！此函数在 x = 3 处有可去间断点，极限值不等于 f(3)。",
+            "en-US": "10 is the function value f(3), not the limit! Limits depend only on x near 3 (x ≠ 3); here f has a removable hole with lim = 6 ≠ f(3)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "+∞ (because the denominator approaches 0)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIM-02",
+          "targeted_feedback": {
+            "zh-Hans": "分母趋于 0 仅在分子趋于非零常数 k (k/0) 时才产生无穷极限；本题是 0/0 不定型，零因子 (x - 3) 可约去。",
+            "en-US": "A zero denominator yields ±∞ only for k/0 with k ≠ 0. Here numerator and denominator both approach 0 (0/0), so factor and cancel (x - 3)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "6",
+      "variant_generator_hint": "sympy: limit((x**2 - a**2)/(x - a), x, a) = 2*a with piecewise f(a) = k != 2*a for a in [2..7]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-002",
+      "concept_guid": "core.math.calc.limits_infinity_lhopital",
+      "difficulty_irt": 1.1,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "计算极限之和：lim_{x→-∞} [√(9x^2 + 4) / x] + lim_{x→1} [(x^2 + 1) / (x + 1)]。",
+        "zh-Hant-HK": "求以下兩項極限之和：lim_{x→-∞} [√(9x^2 + 4) / x] + lim_{x→1} [(x^2 + 1) / (x + 1)]。",
+        "en-US": "Evaluate the sum of limits: lim_{x→-∞} [√(9x^2 + 4) / x] + lim_{x→1} [(x^2 + 1) / (x + 1)].",
+        "en-HK": "Evaluate: lim_{x→-∞} [√(9x^2 + 4) / x] + lim_{x→1} [(x^2 + 1) / (x + 1)]."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LHOP-02",
+          "targeted_feedback": {
+            "zh-Hans": "当 x → -∞ 时 x < 0，√(9x^2) = |3x| = -3x 而非 +3x！分子为正、分母为负，第一项极限是 -3，所以结果应为 -3 + 1 = -2。",
+            "en-US": "As x → -∞, x is negative, so √(9x^2) = |3x| = -3x, NOT +3x! Positive over negative gives -3, so the sum is -3 + 1 = -2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "-1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LHOP-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能对第二项盲目套用洛必达法则！直接代入 x = 1 得 (1 + 1)/(1 + 1) = 1（不是 0/0 不定型），洛必达法则不适用。",
+            "en-US": "L'Hôpital's Rule is illegal on the second limit! Direct substitution at x = 1 gives 2/2 = 1 (not 0/0), so differentiating to get 2/1 = 2 is invalid."
+          }
+        },
+        {
+          "key": "C",
+          "content": "-2",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！x → -∞ 时 √(9x^2 + 4)/x = -√(9 + 4/x^2) → -3；第二项直接代入得 (1 + 1)/(1 + 1) = 1，故和为 -3 + 1 = -2。",
+            "en-US": "Correct! For x < 0, √(9x^2 + 4)/x = -√(9 + 4/x^2) → -3, and direct substitution gives (1 + 1)/(1 + 1) = 1, totaling -3 + 1 = -2."
+          }
+        },
+        {
+          "key": "D",
+          "content": "Does Not Exist",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIM-01",
+          "targeted_feedback": {
+            "zh-Hans": "无穷远处的 ∞/(-∞) 不定型并不意味着极限不存在！分子分母同除以 x（注意 x < 0 时 x = -√(x^2)）即可求得有限值 -3。",
+            "en-US": "The indeterminate form ∞/(-∞) does not imply DNE! Divide numerator and denominator by x (using √(x^2) = -x for x < 0) to get -3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-2",
+      "variant_generator_hint": "sympy: limit(sqrt(a**2*x**2 + b)/x, x, -oo) + limit((x**2 + c)/(x + c), x, 1) for a in [2..5], b, c in [1..6]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-003",
+      "concept_guid": "core.math.calc.continuity_ivt",
+      "difficulty_irt": 0.9,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "设 f(x) = 1 / (x - 2) 定义在 [0, 4] 上（满足 f(0) = -1/2 < 0 且 f(4) = 1/2 > 0），另设分段函数 g(x) = 2x + 1（当 x ≠ 1），g(1) = 7。下列结论正确的是？",
+        "zh-Hant-HK": "設函數 f(x) = 1 / (x - 2) 定義於 [0, 4]（f(0) = -1/2 < 0 而 f(4) = 1/2 > 0），另設 g(x) = 2x + 1（當 x ≠ 1）且 g(1) = 7。下列哪項陳述正確？",
+        "en-US": "Consider f(x) = 1 / (x - 2) on [0, 4] (so f(0) = -1/2 < 0 and f(4) = 1/2 > 0), and g(x) = 2x + 1 for x ≠ 1 with g(1) = 7. Which statement is TRUE?",
+        "en-HK": "Let f(x) = 1 / (x - 2) on [0, 4] (where f(0) = -1/2 < 0 and f(4) = 1/2 > 0), and let g(x) = 2x + 1 for x ≠ 1 with g(1) = 7. Which statement is true?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "By IVT, f(x) = 0 has at least one root in (0, 4) because f(0) < 0 < f(4)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONT-01",
+          "targeted_feedback": {
+            "zh-Hans": "介值定理 (IVT) 要求函数在整个闭区间 [0, 4] 上连续！f(x) = 1/(x - 2) 在 x = 2 ∈ [0, 4] 处无定义且有垂直渐近线，实际上 1/(x - 2) = 0 根本无实根。",
+            "en-US": "IVT requires continuity on ALL of [0, 4]! Here f(x) = 1/(x - 2) has a vertical asymptote at x = 2 ∈ [0, 4], and 1/(x - 2) = 0 has no solution."
+          }
+        },
+        {
+          "key": "B",
+          "content": "g(x) is continuous at x = 1 because lim_{x→1^-} g(x) = lim_{x→1^+} g(x) = 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CONT-02",
+          "targeted_feedback": {
+            "zh-Hans": "左右极限相等只能说明极限存在（等于 3），连续性还必须验证 lim_{x→1} g(x) = g(1)；此处 3 ≠ 7，故 g 在 x = 1 不连续。",
+            "en-US": "Equal one-sided limits only prove the limit exists (3). Continuity also requires lim_{x→1} g(x) = g(1), which fails since 3 ≠ 7."
+          }
+        },
+        {
+          "key": "C",
+          "content": "lim_{x→1} g(x) does not exist because g(1) = 7 ≠ 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIM-01",
+          "targeted_feedback": {
+            "zh-Hans": "孤立点值 g(1) = 7 不会破坏极限的存在性！当 x 从左右两侧趋近 1 时 g(x) 都趋近 3，所以 lim_{x→1} g(x) = 3 确实存在。",
+            "en-US": "An isolated dot g(1) = 7 does not destroy the limit! Both left and right limits equal 3, so lim_{x→1} g(x) = 3 exists."
+          }
+        },
+        {
+          "key": "D",
+          "content": "IVT does not apply to f on [0, 4], and g has a removable discontinuity at x = 1",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！f 在 x = 2 处不连续故不能套用 IVT；g 在 x = 1 处极限为 3 但点值 g(1) = 7 ≠ 3，属于可去间断点。",
+            "en-US": "Correct! f is discontinuous at x = 2 ∈ [0, 4] so IVT cannot be applied, and g has lim_{x→1} g(x) = 3 ≠ g(1) = 7, a removable discontinuity."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{IVT invalid on } f; \\text{ removable discontinuity at } x = 1",
+      "variant_generator_hint": "Vary asymptote c in (a, b) for f(x) = 1/(x - c) and removable hole height g(d) != L"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-004",
+      "concept_guid": "core.math.calc.derivative_definition_tangent",
+      "difficulty_irt": 0.8,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "考虑函数 f(x) = x^2 在点 (3, 9) 处的切线，以及函数 g(x) = |x - 3| 在 x = 3 处的可导性。下列结论正确的是？",
+        "zh-Hant-HK": "考慮曲線 y = f(x) = x^2 於點 (3, 9) 的切線方程，以及函數 g(x) = |x - 3| 於 x = 3 的可微性。下列何者正確？",
+        "en-US": "Consider the tangent line to f(x) = x^2 at (3, 9) and the differentiability of g(x) = |x - 3| at x = 3. Which statement is TRUE?",
+        "en-HK": "Consider the tangent to y = f(x) = x^2 at (3, 9) and the differentiability of g(x) = |x - 3| at x = 3. Which statement is correct?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "The tangent to f at (3, 9) is y - 9 = 6(x - 3), and g is continuous but not differentiable at x = 3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！切线斜率为常数 f'(3) = 2(3) = 6，得 y - 9 = 6(x - 3)；g(x) = |x - 3| 在 x = 3 连续但左右导数分别为 -1 与 +1，形成尖点故不可导。",
+            "en-US": "Correct! The tangent slope is the constant f'(3) = 6, giving y - 9 = 6(x - 3), while g(x) = |x - 3| is continuous at x = 3 with left slope -1 ≠ right slope +1 (a corner)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "The tangent to f at (3, 9) is y - 9 = 2x(x - 3), and g is continuous but not differentiable at x = 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DERDEF-02",
+          "targeted_feedback": {
+            "zh-Hans": "切线是直线，斜率必须是代入 x = 3 后的常数 f'(3) = 6！写成 y - 9 = 2x(x - 3) 展开后会变成抛物线而非切线。",
+            "en-US": "A tangent line is linear and uses the numeric slope f'(3) = 6, NOT the function 2x! Writing 2x(x - 3) produces a parabola, not a line."
+          }
+        },
+        {
+          "key": "C",
+          "content": "The tangent to f at (3, 9) is y - 9 = 6(x - 3), and g'(3) exists because g is continuous at x = 3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DERDEF-01",
+          "targeted_feedback": {
+            "zh-Hans": "“可导必连续”不能反推为“连续必可导”！g(x) = |x - 3| 在 x = 3 处有尖点，左导数 -1 ≠ 右导数 +1，因此连续但不可导。",
+            "en-US": "Differentiability implies continuity, NOT the converse! At the corner x = 3 of |x - 3|, left slope (-1) ≠ right slope (+1), so g'(3) does not exist."
+          }
+        },
+        {
+          "key": "D",
+          "content": "The tangent to f at (3, 9) is y - 9 = 6(x - 3), and g'(3) = 1 from the right-hand difference quotient",
+          "is_correct": false,
+          "misconception_id": "M-MATH-LIM-02",
+          "targeted_feedback": {
+            "zh-Hans": "导数定义为双侧极限 lim_{h→0} |h|/h：左极限为 -1，右极限为 +1，左右不等时不能单取右极限 1 作为导数。",
+            "en-US": "The derivative is a two-sided limit lim_{h→0} |h|/h. Since the left limit (-1) disagrees with the right limit (+1), g'(3) does not exist."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "y - 9 = 6(x - 3)",
+      "variant_generator_hint": "sympy: f(x) = x**2 at (a, a**2) with slope 2*a and g(x) = Abs(x - a) for a in [2..6]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-005",
+      "concept_guid": "core.math.calc.derivative_rules_power_prod_quot",
+      "difficulty_irt": 0.9,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求函数 f(x) = x^2 / e^x 的导数 f'(x)。",
+        "zh-Hant-HK": "求函數 f(x) = x^2 / e^x 的導數 f'(x)。",
+        "en-US": "Find the derivative f'(x) of f(x) = x^2 / e^x.",
+        "en-HK": "Differentiate f(x) = x^2 / e^x with respect to x."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2x / e^x",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PRODRULE-01",
+          "targeted_feedback": {
+            "zh-Hans": "商的导数不能分子分母各自求导直接相除 (u/v)' ≠ u'/v'！请使用商法则 (u'v - uv') / v^2。",
+            "en-US": "You cannot differentiate numerator and denominator separately: (u/v)' ≠ u'/v'! Apply the Quotient Rule (u'v - uv') / v^2."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(2x - x^2) / e^x",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由商法则得 f'(x) = [2x·e^x - x^2·e^x] / (e^x)^2 = (2x - x^2) / e^x。",
+            "en-US": "Correct! By the Quotient Rule, f'(x) = (2x·e^x - x^2·e^x) / (e^x)^2 = (2x - x^2) / e^x."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(x^2 - 2x) / e^x",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PRODRULE-02",
+          "targeted_feedback": {
+            "zh-Hans": "商法则分子减法顺序颠倒了！应为“分母乘分子导 减 分子乘分母导”(u'v - uv')，而非 (uv' - u'v)。",
+            "en-US": "The Quotient Rule numerator order is reversed! It must be (low·d-high - high·d-low) / low^2 = (2x - x^2) / e^x."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(2x + x^2) / e^x",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHAIN-01",
+          "targeted_feedback": {
+            "zh-Hans": "若改写为 x^2·e^(-x) 用乘积法则，对 e^(-x) 求导别忘乘内层导数 -1（得 -e^(-x)），因此中间是减号而非加号。",
+            "en-US": "If rewriting as x^2·e^(-x) for the Product Rule, d/dx(e^(-x)) = -e^(-x) by the Chain Rule, giving a minus sign: (2x - x^2) / e^x."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{2x - x^2}{e^x}",
+      "variant_generator_hint": "sympy: simplify(diff(x**n / exp(x), x)) = (n*x**(n-1) - x**n)/exp(x) for n in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-006",
+      "concept_guid": "core.math.calc.chain_rule_implicit_diff",
+      "difficulty_irt": 1.2,
+      "estimated_seconds": 60,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知隐函数方程 sin(2x) + y^2 = 2y + e^2，求 dy/dx。",
+        "zh-Hant-HK": "運用連鎖法則與隱函數求導，由隱式方程 sin(2x) + y^2 = 2y + e^2 求 dy/dx。",
+        "en-US": "Given the implicit equation sin(2x) + y^2 = 2y + e^2, find dy/dx.",
+        "en-HK": "Using implicit differentiation, find dy/dx for sin(2x) + y^2 = 2y + e^2."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "cos(2x) / [2(1 - y)]",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHAIN-01",
+          "targeted_feedback": {
+            "zh-Hans": "对 sin(2x) 用链式法则求导时漏乘了内层导数 2！d/dx[sin(2x)] = 2cos(2x)，而不是 cos(2x)。",
+            "en-US": "You missed the Chain Rule inner derivative of 2x! d/dx[sin(2x)] = 2cos(2x), not cos(2x)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "cos(2x) + y",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHAIN-02",
+          "targeted_feedback": {
+            "zh-Hans": "对 y^2 关于 x 隐式求导时忘记乘 dy/dx 了！应为 2y·(dy/dx)，与右侧 2(dy/dx) 合并后再解出 dy/dx。",
+            "en-US": "When differentiating y^2 implicitly with respect to x, include dy/dx: 2y(dy/dx), then collect all dy/dx terms."
+          }
+        },
+        {
+          "key": "C",
+          "content": "[cos(2x) - e] / (1 - y)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-PRODRULE-02",
+          "targeted_feedback": {
+            "zh-Hans": "e^2 不含变量 x，是一个常数！常数的导数为 0，不能对 e^2 套用幂法则写成 2e。",
+            "en-US": "e^2 is a constant (independent of x), so d/dx(e^2) = 0, NOT 2e!"
+          }
+        },
+        {
+          "key": "D",
+          "content": "cos(2x) / (1 - y)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！两边对 x 求导得 2cos(2x) + 2y(dy/dx) = 2(dy/dx) + 0，整理得 2(1 - y)(dy/dx) = 2cos(2x)，即 dy/dx = cos(2x)/(1 - y)。",
+            "en-US": "Correct! Differentiating wrt x yields 2cos(2x) + 2y(dy/dx) = 2(dy/dx) + 0, so dy/dx = cos(2x)/(1 - y)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{\\cos(2x)}{1 - y}",
+      "variant_generator_hint": "sympy: idiff(sin(k*x) + y**2 - 2*y - exp(2), y, x) for k in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-007",
+      "concept_guid": "core.math.calc.mvt_extrema_concavity_curve_sketch",
+      "difficulty_irt": 1.3,
+      "estimated_seconds": 65,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "考虑闭区间 [0, 3] 上的函数 f(x) = x^3 - 3x^2 + 3x。下列关于极值、最值与切线的说法正确的是？",
+        "zh-Hant-HK": "考慮閉區間 [0, 3] 上的函數 f(x) = x^3 - 3x^2 + 3x。下列哪項關於極值、全域最值與切線的陳述正確？",
+        "en-US": "Consider f(x) = x^3 - 3x^2 + 3x on the closed interval [0, 3]. Which statement is TRUE?",
+        "en-HK": "Consider f(x) = x^3 - 3x^2 + 3x on [0, 3]. Which statement about its extrema and tangent is true?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "x = 1 is a local extremum because f'(1) = 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXTREMA-01",
+          "targeted_feedback": {
+            "zh-Hans": "f'(x) = 3(x - 1)^2 ≥ 0 在 x = 1 两侧均大于 0，没有发生正负变号！f'(c) = 0 只是必要条件而非充分条件，x = 1 是拐点而非极值点。",
+            "en-US": "Since f'(x) = 3(x - 1)^2 ≥ 0 never changes sign at x = 1, x = 1 is NOT a local extremum! A sign change in f' is required."
+          }
+        },
+        {
+          "key": "B",
+          "content": "The absolute maximum on [0, 3] is f(1) = 1 because x = 1 is the only critical number",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXTREMA-02",
+          "targeted_feedback": {
+            "zh-Hans": "求闭区间全局最值必须检验两个端点！比较候选点：f(0) = 0、f(1) = 1、f(3) = 9，最大值在端点 x = 3 处取得。",
+            "en-US": "Always include interval endpoints in the Candidates Test! Checking f(0) = 0, f(1) = 1, and f(3) = 9 shows the absolute max is 9 at x = 3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "x = 1 is not a local extremum; the absolute minimum is 0 (at x = 0) and the absolute maximum is 9 (at x = 3)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！f'(x) = 3(x - 1)^2 ≥ 0 恒非负且无变号，故 x = 1 非极值点且 f 在 [0, 3] 单调递增，最小值为 f(0) = 0、最大值为 f(3) = 9。",
+            "en-US": "Correct! f'(x) = 3(x - 1)^2 ≥ 0 never changes sign, so x = 1 is not a local extremum and f increases on [0, 3] from min f(0) = 0 to max f(3) = 9."
+          }
+        },
+        {
+          "key": "D",
+          "content": "The tangent line to y = f(x) at (2, 2) is y - 2 = 3(x - 1)^2(x - 2)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-DERDEF-02",
+          "targeted_feedback": {
+            "zh-Hans": "切线斜率必须代入切点 x = 2 得到常数 f'(2) = 3(2 - 1)^2 = 3，切线应为 y - 2 = 3(x - 2)，而不是保留导函数 3(x - 1)^2。",
+            "en-US": "Evaluate f'(2) = 3(2 - 1)^2 = 3 as a constant slope for the tangent line y - 2 = 3(x - 2), rather than keeping the function 3(x - 1)^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\min = 0, \\; \\max = 9",
+      "variant_generator_hint": "sympy: f(x) = (x - c)**3 + c**3 on [0, c + 2] for c in [1..3]; stationary point at c has no sign change"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-008",
+      "concept_guid": "core.math.calc.related_rates_optimization",
+      "difficulty_irt": 1.4,
+      "estimated_seconds": 75,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "一架长 10 米的梯子靠在竖直墙面上。底端以 3 m/s 的速率沿水平地面远离墙脚滑行（dx/dt = 3）。当底端距墙脚 x = 6 米（顶端离地 y = 8 米）的瞬间，求顶端高度的变化率 dy/dt。",
+        "zh-Hant-HK": "一架長 10 米的梯子倚靠在垂直牆壁上，其底端以 3 m/s 的速率沿地面遠離牆腳滑動（dx/dt = 3）。當底端距牆腳 x = 6 米（頂端離地 y = 8 米）的瞬間，求頂端高度的變率 dy/dt。",
+        "en-US": "A 10-meter ladder leans against a vertical wall. Its base slides away from the wall at dx/dt = 3 m/s. At the instant when the base is x = 6 m from the wall (and the top is y = 8 m high), what is dy/dt?",
+        "en-HK": "A 10 m ladder leans against a vertical wall. The foot slides away from the wall at dx/dt = 3 m/s. Find dy/dt at the instant when x = 6 m and y = 8 m."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "-9/4 m/s",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！先对 x^2 + y^2 = 100 关于 t 求导得 2x(dx/dt) + 2y(dy/dt) = 0，再代入 x = 6, y = 8, dx/dt = 3，解得 dy/dt = -(6×3)/8 = -9/4 m/s。",
+            "en-US": "Correct! Differentiating x^2 + y^2 = 100 wrt t first gives 2x(dx/dt) + 2y(dy/dt) = 0; plugging in x = 6, y = 8, dx/dt = 3 yields dy/dt = -18/8 = -9/4 m/s."
+          }
+        },
+        {
+          "key": "B",
+          "content": "9/4 m/s",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RELRAT-02",
+          "targeted_feedback": {
+            "zh-Hans": "梯子顶端正在向下滑落，高度 y 随时间减小，因此变化率 dy/dt 必须带负号（-9/4 m/s）！",
+            "en-US": "The top of the ladder is sliding DOWN, so height y is decreasing — dy/dt must be negative (-9/4 m/s)!"
+          }
+        },
+        {
+          "key": "C",
+          "content": "0 m/s",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RELRAT-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能在求导之前就把瞬时快照值 x = 6, y = 8 代入 x^2 + y^2 = 100！那样变量全变成常数，求导自然只剩 0 = 0。",
+            "en-US": "Do NOT substitute snapshot values x = 6, y = 8 BEFORE taking d/dt! Differentiate x^2 + y^2 = 100 implicitly wrt t first, then substitute."
+          }
+        },
+        {
+          "key": "D",
+          "content": "-3/4 m/s",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHAIN-02",
+          "targeted_feedback": {
+            "zh-Hans": "你对 x^2 求导时忘记按链式法则乘 dx/dt = 3，误算成了 dy/dx = -x/y = -6/8 = -3/4。关于时间 t 求导须为 2x(dx/dt) + 2y(dy/dt) = 0。",
+            "en-US": "You computed dy/dx = -x/y = -3/4 instead of dy/dt! Because both x and y depend on time t, include the Chain Rule factor dx/dt = 3 on x^2."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "-\\frac{9}{4}",
+      "variant_generator_hint": "Pythagorean triples (x, y, L) in {(3,4,5), (6,8,10), (5,12,13)} with integer dx/dt in [1..5]; dy/dt = -(x/y)*(dx/dt)"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-009",
+      "concept_guid": "core.math.calc.riemann_sums_definite_integral",
+      "difficulty_irt": 1.1,
+      "estimated_seconds": 65,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "设 f(x) = x^2 - 4x + 3，已知 f(0) = 3, f(1) = 0, f(2) = -1, f(3) = 0。用 n = 3 等分梯形法则近似 ∫_0^3 f(x) dx，所得近似值是多少？它是过估还是低估？",
+        "zh-Hant-HK": "設 f(x) = x^2 - 4x + 3，已知 f(0) = 3, f(1) = 0, f(2) = -1, f(3) = 0。利用 n = 3 個等寬子區間的梯形法則估算定積分 ∫_0^3 f(x) dx，其近似值及過估／低估判斷何者正確？",
+        "en-US": "Let f(x) = x^2 - 4x + 3, with f(0) = 3, f(1) = 0, f(2) = -1, and f(3) = 0. Using the Trapezoidal Rule with n = 3 equal subintervals on [0, 3], what is the approximation of ∫_0^3 f(x) dx, and is it an overestimate or an underestimate?",
+        "en-HK": "For f(x) = x^2 - 4x + 3 with f(0) = 3, f(1) = 0, f(2) = -1, f(3) = 0, estimate ∫_0^3 f(x) dx using the trapezoidal rule with 3 equal subintervals, and state whether it is an overestimate or underestimate."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "2.5, and it is an overestimate because f''(x) = 2 > 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RIEM-01",
+          "targeted_feedback": {
+            "zh-Hans": "定积分是有向净面积，x 轴下方的 f(2) = -1 必须保留负号，不能取绝对值 |f(2)| = 1 算成总几何面积！",
+            "en-US": "A definite integral measures signed net area! Keep the negative value f(2) = -1 rather than taking |f(2)| = 1."
+          }
+        },
+        {
+          "key": "B",
+          "content": "0.5, and it is an overestimate because f''(x) = 2 > 0 (concave up)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！Δx = 1，T_3 = (1/2)[3 + 2(0) + 2(-1) + 0] = 0.5（精确值为 0）；且 f''(x) = 2 > 0（向上凹），梯形顶边弦位于曲线上方，故为过估。",
+            "en-US": "Correct! With Δx = 1, T_3 = (1/2)[3 + 2(0) + 2(-1) + 0] = 0.5 (exact integral is 0). Since f''(x) = 2 > 0 (concave up), secant tops lie above the curve, giving an overestimate."
+          }
+        },
+        {
+          "key": "C",
+          "content": "0.5, and over/underestimation cannot be determined because f is not monotonic on [0, 3]",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RIEM-02",
+          "targeted_feedback": {
+            "zh-Hans": "左右黎曼和看单调性，但梯形法则的过估/低估由凹凸性 f''(x) 的符号决定！本题 f''(x) = 2 > 0 恒成立，必为过估。",
+            "en-US": "Monotonicity governs Left/Right Riemann sums, whereas CONCAVITY (sign of f'') governs the Trapezoidal Rule! Here f''(x) = 2 > 0 everywhere, guaranteeing an overestimate."
+          }
+        },
+        {
+          "key": "D",
+          "content": "0.5 + C, and it is an overestimate because f''(x) = 2 > 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FTC-02",
+          "targeted_feedback": {
+            "zh-Hans": "定积分 ∫_0^3 f(x) dx 的值是一个确定的实数，不需要也不应该加不定积分常数 + C！",
+            "en-US": "A definite integral ∫_0^3 f(x) dx evaluates to a specific real number — never attach an indefinite integration constant + C to it."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "0.5",
+      "variant_generator_hint": "sympy: quadratic f(x) = (x - r1)*(x - r2) on [0, r2] with n equal subintervals; compare T_n to integrate(f, (x, 0, r2))"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-010",
+      "concept_guid": "core.math.calc.ftc_antiderivatives",
+      "difficulty_irt": 1.3,
+      "estimated_seconds": 55,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "分别求变上限积分的导数 d/dx [∫_2^(x^3) sin(t) dt] 以及不定积分 ∫ (1/x) dx。",
+        "zh-Hant-HK": "利用微積分基本定理 (FTC)，求變上限積分之導數 d/dx [∫_2^(x^3) sin(t) dt] 及不定積分 ∫ (1/x) dx。",
+        "en-US": "Find both d/dx [∫_2^(x^3) sin(t) dt] and the indefinite integral ∫ (1/x) dx.",
+        "en-HK": "Evaluate d/dx [∫_2^(x^3) sin(t) dt] and find the indefinite integral ∫ (1/x) dx."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "sin(x^3)  and  ln|x| + C",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FTC-01",
+          "targeted_feedback": {
+            "zh-Hans": "对变上限积分求导时，上限是复合函数 x^3，用 FTC 第一部分必须再乘上限导数 d/dx(x^3) = 3x^2！",
+            "en-US": "When applying FTC Part 1 with upper limit g(x) = x^3, you must multiply by the Chain Rule factor g'(x) = 3x^2!"
+          }
+        },
+        {
+          "key": "B",
+          "content": "3x^2 sin(x^3)  and  ln|x|",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FTC-02",
+          "targeted_feedback": {
+            "zh-Hans": "不定积分 ∫ (1/x) dx 代表全体原函数族，绝对不能漏写积分常数 + C！",
+            "en-US": "An indefinite integral represents a family of antiderivatives — never omit the constant of integration + C!"
+          }
+        },
+        {
+          "key": "C",
+          "content": "sin(3x^2)  and  ln|x| + C",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHAIN-01",
+          "targeted_feedback": {
+            "zh-Hans": "链式法则是 f'(g(x))·g'(x)，不要把 g'(x) = 3x^2 塞进 sin(...) 括号里！括号内应保持原上限 x^3，3x^2 乘在外面。",
+            "en-US": "Chain Rule gives f'(g(x))·g'(x), not f'(g'(x))! Keep x^3 inside sin(x^3) and multiply by 3x^2 outside."
+          }
+        },
+        {
+          "key": "D",
+          "content": "3x^2 sin(x^3)  and  ln|x| + C",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 FTC 第一部分与链式法则得 sin(x^3)·3x^2 = 3x^2 sin(x^3)；且 ∫ (1/x) dx = ln|x| + C。",
+            "en-US": "Correct! FTC Part 1 + Chain Rule gives sin(x^3)·3x^2 = 3x^2 sin(x^3), and ∫ (1/x) dx = ln|x| + C."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "3x^2 \\sin(x^3), \\; \\ln|x| + C",
+      "variant_generator_hint": "sympy: diff(integrate(sin(t), (t, a, x**k)), x) = k*x**(k-1)*sin(x**k) for k in [2..5]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-011",
+      "concept_guid": "core.math.calc.integration_u_substitution",
+      "difficulty_irt": 1.4,
+      "estimated_seconds": 60,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用换元积分法计算定积分：∫_0^(π/6) cos(3x) dx。",
+        "zh-Hant-HK": "利用代換積分法計算定積分：∫_0^(π/6) cos(3x) dx。",
+        "en-US": "Evaluate the definite integral using u-substitution: ∫_0^(π/6) cos(3x) dx.",
+        "en-HK": "Evaluate ∫_0^(π/6) cos(3x) dx using integration by substitution."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "1/3",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！令 u = 3x, du = 3 dx（即 dx = du/3），上下限同步由 x ∈ [0, π/6] 换为 u ∈ [0, π/2]，得 (1/3)[sin u]_0^(π/2) = 1/3。",
+            "en-US": "Correct! With u = 3x, dx = du/3, and updated limits u ∈ [0, π/2], the integral is (1/3)[sin u]_0^(π/2) = 1/3."
+          }
+        },
+        {
+          "key": "B",
+          "content": "1/6",
+          "is_correct": false,
+          "misconception_id": "M-MATH-USUB-01",
+          "targeted_feedback": {
+            "zh-Hans": "你换成新变量 u 后忘记把上下限从 x 换为 u！把旧限 π/6 直接代入 (1/3)sin(u) 得 1/6，实际 u(π/6) = 3(π/6) = π/2。",
+            "en-US": "You plugged the original x-limit π/6 into (1/3)sin(u) without updating the limits! Since u = 3x, the upper limit becomes u = π/2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "3",
+          "is_correct": false,
+          "misconception_id": "M-MATH-USUB-02",
+          "targeted_feedback": {
+            "zh-Hans": "把求导（乘 3）和积分（除以 3）弄反了！由 du = 3 dx 得 dx = (1/3)du，验证：d/dx[3sin(3x)] = 9cos(3x) ≠ cos(3x)。",
+            "en-US": "You multiplied by 3 instead of dividing by 3! Since du = 3 dx gives dx = (1/3)du, check by differentiating: d/dx[3sin(3x)] = 9cos(3x)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHAIN-01",
+          "targeted_feedback": {
+            "zh-Hans": "换元 u = 3x 时漏掉了微分变换 du = 3 dx 中的内层导数因子 3，直接把 dx 当成 du 积分了！",
+            "en-US": "You omitted the inner derivative factor 3 in du = 3 dx, treating dx as du. Dividing by 3 gives 1/3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\frac{1}{3}",
+      "variant_generator_hint": "sympy: integrate(cos(k*x), (x, 0, pi/(2*k))) = 1/k for k in [2..6]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-012",
+      "concept_guid": "core.math.calc.integration_parts_partial_fractions",
+      "difficulty_irt": 1.8,
+      "estimated_seconds": 85,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用分部积分法求不定积分 ∫ x^2 e^x dx，并写出对有理分式 x^2 / (x^2 - 1) 积分前的正确部分分式分解形式。",
+        "zh-Hant-HK": "以分部積分法求不定積分 ∫ x^2 e^x dx，並寫出有理分式 x^2 / (x^2 - 1) 積分前的正確部分分式拆項形式。",
+        "en-US": "Evaluate ∫ x^2 e^x dx using integration by parts, and identify the proper partial-fraction decomposition form for x^2 / (x^2 - 1).",
+        "en-HK": "Find ∫ x^2 e^x dx by integration by parts, and state the correct partial-fraction form for x^2 / (x^2 - 1)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "(x^2 - 2x - 2)e^x + C  and  1 + A/(x - 1) + B/(x + 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-IBP-01",
+          "targeted_feedback": {
+            "zh-Hans": "第二次分部积分时在减号后漏加了括号！x^2 e^x - [2x e^x - 2e^x] 展开后最后一项负负得正，应为 +2e^x。",
+            "en-US": "You dropped parentheses after the minus sign on the second round of IBP! x^2 e^x - [2x e^x - 2e^x] expands to (x^2 - 2x + 2)e^x + C."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(x^2 - 2x + 2)e^x + C  and  A/(x - 1) + B/(x + 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-IBP-02",
+          "targeted_feedback": {
+            "zh-Hans": "x^2 / (x^2 - 1) 分子与分母次数相等（均为 2 次），是假分式！裂项前必须先做多项式长除法得到 1 + 1/(x^2 - 1)。",
+            "en-US": "x^2 / (x^2 - 1) is an improper rational function (deg 2 ≥ deg 2)! Perform polynomial long division first to get 1 + 1/(x^2 - 1)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(x^2 - 2x + 2)e^x + C  and  1 + A/(x - 1) + B/(x + 1)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！两次分部积分得 x^2 e^x - [2x e^x - 2e^x] + C = (x^2 - 2x + 2)e^x + C；假分式先长除得 1 + A/(x - 1) + B/(x + 1)（其中 A = 1/2, B = -1/2）。",
+            "en-US": "Correct! Repeated IBP gives x^2 e^x - [2x e^x - 2e^x] + C = (x^2 - 2x + 2)e^x + C, and long division yields 1 + A/(x - 1) + B/(x + 1)."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(x^2 - 2x + 2)e^x  and  1 + A/(x - 1) + B/(x + 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-FTC-02",
+          "targeted_feedback": {
+            "zh-Hans": "不定积分 ∫ x^2 e^x dx 结果漏写了积分常数 + C！",
+            "en-US": "Don't forget the constant of integration + C on the indefinite integral ∫ x^2 e^x dx!"
+          }
+        }
+      ],
+      "symbolic_answer_latex": "(x^2 - 2x + 2)e^x + C",
+      "variant_generator_hint": "sympy: integrate(x**2 * exp(a*x), x) and apart(x**2 / (x**2 - b**2)) for a in [1..3], b in [1..4]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-013",
+      "concept_guid": "core.math.calc.integral_area_volume_revolution",
+      "difficulty_irt": 1.6,
+      "estimated_seconds": 75,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "由曲线 y = √x 与直线 y = x 在区间 [0, 1] 上围成的平面区域绕水平直线 y = -1 旋转一周。哪个定积分给出该旋转体的精确体积？",
+        "zh-Hant-HK": "由曲線 y = √x 與直線 y = x 於 [0, 1] 所圍成的區域繞水平直線 y = -1 旋轉一周。下列哪個定積分代表所得旋轉體體積？",
+        "en-US": "The region bounded by y = √x and y = x on [0, 1] is revolved around the horizontal line y = -1. Which definite integral gives the exact volume of the solid?",
+        "en-HK": "The region enclosed by y = √x and y = x on [0, 1] is revolved about the line y = -1. Which integral represents the volume of the solid of revolution?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "π ∫_0^1 (√x - x)^2 dx",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VOLREV-01",
+          "targeted_feedback": {
+            "zh-Hans": "垫圈法截面面积是外圆减内圆 π(R^2 - r^2)，而不是 π(R - r)^2！请分别先将外半径与内半径平方再相减。",
+            "en-US": "Washer cross-sectional area is π(R^2 - r^2), NOT π(R - r)^2! Square the outer and inner radii separately before subtracting."
+          }
+        },
+        {
+          "key": "B",
+          "content": "π ∫_0^1 [ (√x + 1)^2 - (x + 1)^2 ] dx",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！在 [0, 1] 上 √x ≥ x > -1，外半径 R(x) = √x - (-1) = √x + 1，内半径 r(x) = x - (-1) = x + 1，故 V = π ∫_0^1 [(√x + 1)^2 - (x + 1)^2] dx（精确值为 π/2）。",
+            "en-US": "Correct! On [0, 1], √x ≥ x > -1, so R(x) = √x - (-1) = √x + 1 and r(x) = x + 1, yielding V = π ∫_0^1 [(√x + 1)^2 - (x + 1)^2] dx = π/2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "π ∫_0^1 [ (√x)^2 - x^2 ] dx",
+          "is_correct": false,
+          "misconception_id": "M-MATH-VOLREV-02",
+          "targeted_feedback": {
+            "zh-Hans": "旋转轴是 y = -1 而非 x 轴（y = 0）！外半径与内半径必须加上曲线到 y = -1 的距离：R = √x - (-1) = √x + 1，r = x + 1。",
+            "en-US": "The axis of revolution is y = -1, not the x-axis! Shift both radii relative to y = -1: R = √x + 1 and r = x + 1."
+          }
+        },
+        {
+          "key": "D",
+          "content": "π ∫_0^1 [ (x + 1)^2 - (√x + 1)^2 ] dx",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RIEM-01",
+          "targeted_feedback": {
+            "zh-Hans": "取 x = 1/4 检查：√(1/4) = 1/2 > 1/4，在 (0, 1) 上 √x 在上方、x 在下方！把外内半径写反会导致定积分算出负体积 -π/2。",
+            "en-US": "Test x = 1/4: √(1/4) = 1/2 > 1/4, so y = √x is the outer curve on [0, 1]. Swapping R and r yields a negative integral (-π/2)."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\pi \\int_0^1 \\left((\\sqrt{x} + 1)^2 - (x + 1)^2\\right) dx",
+      "variant_generator_hint": "sympy: pi * integrate((sqrt(x) + c)**2 - (x + c)**2, (x, 0, 1)) for axis y = -c with c in [1..4]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-014",
+      "concept_guid": "core.math.calc.differential_equations_slope_fields",
+      "difficulty_irt": 1.7,
+      "estimated_seconds": 75,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "用分离变量法求微分方程初值问题的特解：dy/dx = y cos(2x)，满足初始条件 y(0) = -3。",
+        "zh-Hant-HK": "利用分離變數法解初值微分方程：dy/dx = y cos(2x)，其中 y(0) = -3。",
+        "en-US": "Solve the separable initial-value problem: dy/dx = y cos(2x), with y(0) = -3.",
+        "en-HK": "Solve the differential equation dy/dx = y cos(2x) subject to the initial condition y(0) = -3."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "y = e^((1/2)sin(2x)) - 4",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ODE-01",
+          "targeted_feedback": {
+            "zh-Hans": "把 e^((1/2)sin(2x) + C) 错拆成了 e^((1/2)sin(2x)) + C！由指数法则应为乘性常数 A·e^((1/2)sin(2x))，代入 y(0) = -3 得 A = -3。",
+            "en-US": "e^((1/2)sin(2x) + C) equals e^C · e^((1/2)sin(2x)) = A·e^((1/2)sin(2x)), NOT e^((1/2)sin(2x)) + C! Check dy/dx on your answer."
+          }
+        },
+        {
+          "key": "B",
+          "content": "y = 3 e^((1/2)sin(2x))",
+          "is_correct": false,
+          "misconception_id": "M-MATH-ODE-02",
+          "targeted_feedback": {
+            "zh-Hans": "由 |y| = 3e^((1/2)sin(2x)) 去绝对值时漏取了负分支！代入 x = 0 检查：3e^0 = +3 ≠ -3，应取负号得 y = -3e^((1/2)sin(2x))。",
+            "en-US": "When removing absolute value bars from |y| = 3e^((1/2)sin(2x)), choose the negative branch so y(0) = -3 (not +3)!"
+          }
+        },
+        {
+          "key": "C",
+          "content": "y = -3 e^(2 sin(2x))",
+          "is_correct": false,
+          "misconception_id": "M-MATH-USUB-02",
+          "targeted_feedback": {
+            "zh-Hans": "对右边积分 ∫ cos(2x) dx 时乘了 2 而不是除以 2！正确原函数应为 (1/2)sin(2x) + C。",
+            "en-US": "Integrating cos(2x) divides by 2 via u-substitution: ∫ cos(2x) dx = (1/2)sin(2x) + C, not 2sin(2x) + C."
+          }
+        },
+        {
+          "key": "D",
+          "content": "y = -3 e^((1/2)sin(2x))",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！分离变量得 dy/y = cos(2x) dx => ln|y| = (1/2)sin(2x) + C => y = A e^((1/2)sin(2x))；代入 y(0) = -3 得 A = -3。",
+            "en-US": "Correct! Separating gives ∫ dy/y = ∫ cos(2x) dx => ln|y| = (1/2)sin(2x) + C => y = A e^((1/2)sin(2x)), and y(0) = -3 gives A = -3."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "y = -3 e^{\\frac{1}{2}\\sin(2x)}",
+      "variant_generator_hint": "sympy: dsolve(Eq(y(x).diff(x), y(x)*cos(k*x)), ics={y(0): y0}) for k in [2..4], y0 in [-5..-2]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-015",
+      "concept_guid": "core.math.calc.improper_integrals_series_convergence",
+      "difficulty_irt": 2.2,
+      "estimated_seconds": 75,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "判断下列级数与反常积分的敛散性：(I) ∑_{n=1}^∞ (1 / √n)  与  (II) ∫_{-1}^1 (1 / x^2) dx。",
+        "zh-Hant-HK": "判斷以下無窮級數與瑕積分的收斂或發散性：(I) ∑_{n=1}^∞ (1 / √n)  及  (II) ∫_{-1}^1 (1 / x^2) dx。",
+        "en-US": "Determine the convergence or divergence of: (I) ∑_{n=1}^∞ (1 / √n)  and  (II) ∫_{-1}^1 (1 / x^2) dx.",
+        "en-HK": "Determine whether each of the following converges or diverges: (I) ∑_{n=1}^∞ (1 / √n)  and  (II) ∫_{-1}^1 (1 / x^2) dx."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Both (I) and (II) diverge",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！(I) 是 p = 1/2 ≤ 1 的 p-级数故发散；(II) 在内部瑕点 x = 0 处发散（lim_{a→0^+} [-1/x]_a^1 = +∞），故两者均发散。",
+            "en-US": "Correct! (I) is a p-series with p = 1/2 ≤ 1 (diverges), and (II) has an interior vertical asymptote at x = 0 where lim_{a→0^+} [-1/x]_a^1 = +∞ (diverges)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "(I) converges because lim_{n→∞} (1 / √n) = 0, and (II) diverges",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SERIES-01",
+          "targeted_feedback": {
+            "zh-Hans": "通项趋于 0 只是级数收敛的必要条件而非充分条件！第 n 项检验只能判发散，(I) 属于 p = 1/2 ≤ 1 的发散 p-级数。",
+            "en-US": "The nth-Term Test can NEVER prove convergence! Even though 1/√n → 0, ∑ 1/n^(1/2) diverges as a p-series with p = 1/2 ≤ 1."
+          }
+        },
+        {
+          "key": "C",
+          "content": "(I) diverges, and (II) converges to -2 by applying [-1/x]_{-1}^1",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SERIES-02",
+          "targeted_feedback": {
+            "zh-Hans": "1/x^2 在区间内部 x = 0 处有垂直渐近线，不能直接跨越瑕点套用 FTC！正函数 1/x^2 > 0 的积分不可能是 -2，拆开取单侧极限即知发散。",
+            "en-US": "1/x^2 is discontinuous at x = 0 ∈ [-1, 1], so FTC cannot be applied blindly! A strictly positive integrand cannot integrate to -2; splitting at 0 shows it diverges."
+          }
+        },
+        {
+          "key": "D",
+          "content": "(I) diverges, and (II) converges to 2 by taking the positive magnitude |-2| since 1/x^2 > 0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-RIEM-01",
+          "targeted_feedback": {
+            "zh-Hans": "对错误套用 FTC 算出的 -2 取绝对值并不能修复瑕点发散！在 x = 0 附近 ∫_0^1 (1/x^2) dx = lim_{a→0^+} (1/a - 1) = +∞。",
+            "en-US": "Flipping the invalid FTC result -2 to |-2| = 2 does not fix the interior asymptote! The integral ∫_0^1 (1/x^2) dx diverges to +∞."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{Both diverge}",
+      "variant_generator_hint": "Vary p in (0, 1] for sum 1/n^p and even power 2k >= 2 for improper integral int_{-a}^{a} 1/x^(2k) dx"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-016",
+      "concept_guid": "core.math.calc.taylor_maclaurin_series",
+      "difficulty_irt": 2.5,
+      "estimated_seconds": 90,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "求函数 f(x) = ln(1 + x) 在 x = 0 处的 3 次麦克劳林多项式 T_3(x)，以及其完整麦克劳林级数 ∑_{n=1}^∞ [(-1)^(n-1) x^n / n] 的精确收敛区间。",
+        "zh-Hant-HK": "求函數 f(x) = ln(1 + x) 於 x = 0 處的三次麥克勞林多項式 T_3(x)，以及其麥克勞林級數 ∑_{n=1}^∞ [(-1)^(n-1) x^n / n] 的精確收斂區間。",
+        "en-US": "Find the 3rd-degree Maclaurin polynomial T_3(x) for f(x) = ln(1 + x) centered at x = 0, and the exact interval of convergence of its Maclaurin series ∑_{n=1}^∞ [(-1)^(n-1) x^n / n].",
+        "en-HK": "Find the degree-3 Maclaurin polynomial T_3(x) for f(x) = ln(1 + x), together with the exact interval of convergence of ∑_{n=1}^∞ [(-1)^(n-1) x^n / n]."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "T_3(x) = x - x^2/2 + x^3/3,  Interval of convergence: (-1, 1)",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TAYLOR-01",
+          "targeted_feedback": {
+            "zh-Hans": "比值判别法得到 |x| < 1 后必须单独检验两个端点！代入 x = 1 得到交错调和级数 ∑ (-1)^(n-1)/n 收敛，故右端点 1 应包含在区间内。",
+            "en-US": "Always test both endpoints after the Ratio Test gives |x| < 1! At x = 1, the Alternating Harmonic Series converges, so x = 1 must be included."
+          }
+        },
+        {
+          "key": "B",
+          "content": "T_3(x) = x - x^2 + 2x^3,  Interval of convergence: (-1, 1]",
+          "is_correct": false,
+          "misconception_id": "M-MATH-TAYLOR-02",
+          "targeted_feedback": {
+            "zh-Hans": "泰勒系数忘记除以阶乘 n! 了！f''(0) = -1 应除 2! 得 -x^2/2，f'''(0) = 2 应除 3! = 6 得 +x^3/3。",
+            "en-US": "You forgot to divide each derivative by n! Since f''(0) = -1 and f'''(0) = 2, the terms are (-1/2!)x^2 = -x^2/2 and (2/3!)x^3 = +x^3/3."
+          }
+        },
+        {
+          "key": "C",
+          "content": "T_3(x) = x - x^2/2 + x^3/3,  Interval of convergence: (-1, 1]",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 f^(n)(0)/n! 得 T_3(x) = x - x^2/2 + x^3/3；端点检验得 x = 1（交错调和级数）收敛、x = -1（负调和级数）发散，故收敛区间为 (-1, 1]。",
+            "en-US": "Correct! T_3(x) = x - x^2/2 + x^3/3; endpoint checks show convergence at x = 1 (Alternating Harmonic) and divergence at x = -1 (-Harmonic), giving (-1, 1]."
+          }
+        },
+        {
+          "key": "D",
+          "content": "T_3(x) = x - x^2/2 + x^3/3,  Interval of convergence: [-1, 1]",
+          "is_correct": false,
+          "misconception_id": "M-MATH-SERIES-01",
+          "targeted_feedback": {
+            "zh-Hans": "代入左端点 x = -1 得到 -∑ (1/n)（负调和级数），虽然通项 1/n → 0 但调和级数发散，因此不能包含端点 x = -1！",
+            "en-US": "At x = -1, the series becomes -∑ (1/n), the negative Harmonic Series, which diverges even though 1/n → 0. Exclude x = -1!"
+          }
+        }
+      ],
+      "symbolic_answer_latex": "T_3(x) = x - \\frac{x^2}{2} + \\frac{x^3}{3}, \\; (-1, 1]",
+      "variant_generator_hint": "sympy: series(log(1 + x/R), x, 0, 4) for R in [1..4] with interval (-R, R]"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-017",
+      "concept_guid": "core.math.stat.experimental_design_bias",
+      "difficulty_irt": 0.7,
+      "estimated_seconds": 50,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某校校长想估计全校 40 个班级的学生满意度，提出两种方案：方案一在校园官网发布自愿填写问卷并回收 3,000 份；方案二随机抽取 6 个班并调查这 6 个班里的全体学生。下列评价正确的是？",
+        "zh-Hant-HK": "某校校長擬估算全校 40 個班別的學生滿意度，提出兩項抽樣方案：方案一於學校網站發放自願填寫問卷並收集 3,000 份回應；方案二隨機選出 6 個班別並向該 6 班的全體學生進行調查。下列哪項評價正確？",
+        "en-US": "A principal wants to estimate student satisfaction across 40 homerooms. Method 1 posts a voluntary online survey link and collects 3,000 responses. Method 2 randomly selects 6 homerooms and surveys every student in those 6 homerooms. Which evaluation is TRUE?",
+        "en-HK": "To estimate student satisfaction across 40 classes, Method 1 uses a voluntary online poll gathering 3,000 responses, while Method 2 randomly chooses 6 classes and surveys every student in them. Which statement is correct?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Method 1 still suffers from voluntary response bias despite n = 3,000, and Method 2 is cluster sampling",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！加大样本量只能减小随机波动而不能消除自愿回应偏差；方案二“随机挑若干群、每群全员调查”属于整群抽样。",
+            "en-US": "Correct! Increasing n reduces variability but never fixes voluntary response bias; selecting ALL individuals from SOME randomly chosen groups is cluster sampling."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Method 1 is unbiased because n = 3,000 is large enough to cancel selection bias, and Method 2 is cluster sampling",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPDSG-01",
+          "targeted_feedback": {
+            "zh-Hans": "大样本无法消除系统性抽样偏差！3,000 份自愿回应依然偏向意见极端的人群，只是让错误估计更集中而已。",
+            "en-US": "A huge sample size NEVER eliminates selection/voluntary response bias! It only makes a biased estimate more precise around the wrong value."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Method 1 suffers from voluntary response bias, and Method 2 is stratified sampling",
+          "is_correct": false,
+          "misconception_id": "M-MATH-EXPDSG-02",
+          "targeted_feedback": {
+            "zh-Hans": "混淆了整群抽样与分层抽样！分层抽样是“每个班各抽一部分人”，而“随机选 6 个班并调查班里全部学生”是整群抽样。",
+            "en-US": "You swapped cluster and stratified sampling! Stratified samples SOME from EVERY group; surveying ALL students from SOME chosen classes is cluster sampling."
+          }
+        },
+        {
+          "key": "D",
+          "content": "By the Central Limit Theorem, Method 1's 3,000 individual satisfaction scores must be approximately Normal",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CLT-02",
+          "targeted_feedback": {
+            "zh-Hans": "中心极限定理描述的是反复抽样下样本均值 x̄ 的抽样分布，并不会把 3,000 条原始个体数据的分布变成正态分布！",
+            "en-US": "CLT makes the sampling distribution of sample means x̄ Normal (under random sampling) — it NEVER forces raw individual scores to become Normal."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{Voluntary response bias; cluster sampling}",
+      "variant_generator_hint": "Vary setting (school homerooms, city blocks, factory batches) and swap between cluster vs stratified scenarios"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-018",
+      "concept_guid": "core.math.stat.bayes_theorem_trees",
+      "difficulty_irt": 1.5,
+      "estimated_seconds": 80,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某疾病在人群中的患病率为 P(D) = 0.04。一种筛查检测的灵敏度为 P(+ | D) = 0.80，健康人的假阳性率为 P(+ | D^c) = 0.10。若随机抽取一人检测呈阳性，关于后验概率 P(D | +) 以及事件 D 与 D^c 关系的说法正确的是？",
+        "zh-Hant-HK": "某疾病於人群中的患病率為 P(D) = 0.04。篩檢測試的靈敏度為 P(+ | D) = 0.80，健康人士的假陽性率為 P(+ | D^c) = 0.10。若隨機抽取一人呈陽性，下列關於 P(D | +) 及事件 D 與 D^c 關係的陳述何者正確？",
+        "en-US": "A disease has prevalence P(D) = 0.04 in a population. A screening test has sensitivity P(+ | D) = 0.80 and false-positive rate P(+ | D^c) = 0.10. If a randomly selected person tests positive, which statement about P(D | +) and the events D and D^c is TRUE?",
+        "en-HK": "A disease affects 4% of a population (P(D) = 0.04). A test has P(+ | D) = 0.80 and P(+ | D^c) = 0.10. Given a positive test result, which statement about P(D | +) and events D, D^c is correct?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "P(D | +) = 0.80, and D and D^c are dependent",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BAYES-01",
+          "targeted_feedback": {
+            "zh-Hans": "混淆了逆向条件概率！0.80 是 P(+ | D) 而非 P(D | +)。结合 4% 基础患病率与全概率公式，P(+) = 0.032 + 0.096 = 0.128，故 P(D | +) = 0.032/0.128 = 0.25。",
+            "en-US": "Confusion of the inverse! 0.80 is P(+ | D), not P(D | +). By Bayes' Theorem, P(D | +) = (0.04×0.80)/(0.04×0.80 + 0.96×0.10) = 0.032/0.128 = 0.25."
+          }
+        },
+        {
+          "key": "B",
+          "content": "P(D | +) = 0.25, and D and D^c are independent because they are mutually exclusive",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BAYES-02",
+          "targeted_feedback": {
+            "zh-Hans": "把互斥与独立混淆了！D 与 D^c 互斥且概率均大于 0，一旦知道 D 发生则 P(D^c | D) = 0 ≠ 0.96，因此它们强相关（不独立）。",
+            "en-US": "Never equate mutually exclusive with independent! Since P(D) > 0 and P(D^c) > 0, knowing D occurred forces P(D^c | D) = 0 ≠ 0.96, so they are dependent."
+          }
+        },
+        {
+          "key": "C",
+          "content": "P(D | +) = 0.25, and D and D^c are mutually exclusive (hence dependent)",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！P(D ∩ +) = 0.032，P(D^c ∩ +) = 0.096，故 P(D | +) = 0.032 / 0.128 = 0.25；且互斥的非零概率事件必不独立。",
+            "en-US": "Correct! P(D | +) = 0.032 / (0.032 + 0.096) = 0.032 / 0.128 = 0.25, and disjoint events with positive probability cannot be independent."
+          }
+        },
+        {
+          "key": "D",
+          "content": "P(D | +) = 0.90 (since P(D^c | +) = P(+ | D^c) = 0.10), and D and D^c are dependent",
+          "is_correct": false,
+          "misconception_id": "M-MATH-HTEST-01",
+          "targeted_feedback": {
+            "zh-Hans": "这是经典的检察官/p 值谬误！假阳性率 P(+ | D^c) = 0.10 不等于 P(D^c | +)。健康人群基数大（96%），假阳性占所有阳性的 75%，故 P(D | +) = 0.25。",
+            "en-US": "That is the classic inverse/p-value fallacy! P(+ | D^c) = 0.10 is NOT P(D^c | +). Because 96% are healthy, false positives make up 75% of all positives, so P(D | +) = 0.25."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "0.25",
+      "variant_generator_hint": "python: choose rational p_d, sens, fpr so (p_d*sens)/(p_d*sens + (1-p_d)*fpr) is a clean fraction like 1/4, 1/5, 1/12"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-019",
+      "concept_guid": "core.math.stat.discrete_rv_binomial_geometric",
+      "difficulty_irt": 1.4,
+      "estimated_seconds": 70,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "已知 X 与 Y 为相互独立的随机变量，标准差分别为 σ_X = 3、σ_Y = 4；另设随机变量 B ~ Binomial(n = 4, p = 0.2)。求标准差 SD(X - Y) 与概率 P(B = 1)。",
+        "zh-Hant-HK": "已知 X 與 Y 為相互獨立的隨機變數，其標準差分別為 σ_X = 3 及 σ_Y = 4；另設 B ~ Binomial(n = 4, p = 0.2)。求標準差 SD(X - Y) 與二項分佈概率 P(B = 1)。",
+        "en-US": "Let X and Y be independent random variables with standard deviations σ_X = 3 and σ_Y = 4, and let B ~ Binomial(n = 4, p = 0.2). Find SD(X - Y) and P(B = 1).",
+        "en-HK": "Given independent random variables X, Y with σ_X = 3 and σ_Y = 4, and B ~ B(4, 0.2), find SD(X - Y) and P(B = 1)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "SD(X - Y) = 1  and  P(B = 1) = 0.4096",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BINOMD-01",
+          "targeted_feedback": {
+            "zh-Hans": "独立随机变量之差的方差恒相加而非相减，且不能直接加减标准差！应先算 Var(X - Y) = 3^2 + 4^2 = 25，再开方得 5。",
+            "en-US": "Variances ALWAYS ADD for independent X - Y, and you cannot subtract standard deviations! Var(X - Y) = 3^2 + 4^2 = 25, so SD = 5."
+          }
+        },
+        {
+          "key": "B",
+          "content": "SD(X - Y) = 5  and  P(B = 1) = 0.4096",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！Var(X - Y) = 3^2 + 4^2 = 25 => SD(X - Y) = 5；P(B = 1) = C(4, 1)(0.2)^1(0.8)^3 = 4 × 0.2 × 0.512 = 0.4096。",
+            "en-US": "Correct! SD(X - Y) = √(3^2 + 4^2) = 5, and P(B = 1) = C(4, 1)(0.2)^1(0.8)^3 = 4(0.1024) = 0.4096."
+          }
+        },
+        {
+          "key": "C",
+          "content": "SD(X - Y) = 5  and  P(B = 1) = 0.1024",
+          "is_correct": false,
+          "misconception_id": "M-MATH-BINOMD-02",
+          "targeted_feedback": {
+            "zh-Hans": "二项分布公式漏乘了组合数 C(4, 1) = 4！0.2 × 0.8^3 = 0.1024 只是“第 1 次成功、后 3 次失败”一种排列的概率。",
+            "en-US": "You omitted the binomial coefficient C(4, 1) = 4! (0.2)(0.8)^3 = 0.1024 accounts for only ONE specific ordering of the 1 success."
+          }
+        },
+        {
+          "key": "D",
+          "content": "SD(X - Y) = 25  and  P(B = 1) = 0.4096",
+          "is_correct": false,
+          "misconception_id": "M-MATH-NORM-02",
+          "targeted_feedback": {
+            "zh-Hans": "25 是方差 Var(X - Y)！题目求的是标准差 SD(X - Y)，最后一步别忘开平方 √25 = 5。",
+            "en-US": "25 is the VARIANCE Var(X - Y)! Remember to take the square root to obtain the standard deviation SD(X - Y) = √25 = 5."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{SD}(X-Y) = 5, \\; P(B=1) = 0.4096",
+      "variant_generator_hint": "Use Pythagorean pairs (3,4)->5, (5,12)->13, (6,8)->10 for (sigma_X, sigma_Y) and Binomial(n, p) with n in [3..5], p in {0.1, 0.2, 0.25}"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-020",
+      "concept_guid": "core.math.stat.normal_distribution_zscore",
+      "difficulty_irt": 1.1,
+      "estimated_seconds": 60,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某考试成绩服从正态分布 X ~ N(μ = 60, σ^2 = 25)（其中 25 为方差）。从一个 n = 4 人的学习小组中随机抽取一名学生的个体成绩 X。已知标准正态累积概率 Φ(0.4) = 0.6554、Φ(2) = 0.9772、Φ(4) = 0.99997，求 P(X > 70)。",
+        "zh-Hant-HK": "某考試成績服從正態分佈 X ~ N(μ = 60, σ^2 = 25)（當中 25 為方差）。從一個 n = 4 人的學習小組中隨機抽取一名學生的個別成績 X。已知標準正態累積概率 Φ(0.4) = 0.6554、Φ(2) = 0.9772 及 Φ(4) = 0.99997，求 P(X > 70)。",
+        "en-US": "Exam scores follow the Normal distribution X ~ N(μ = 60, σ^2 = 25) (where 25 is the variance). From a study group of n = 4 students, one individual score X is chosen at random. Given Φ(0.4) = 0.6554, Φ(2) = 0.9772, and Φ(4) = 0.99997, find P(X > 70).",
+        "en-HK": "Exam marks follow X ~ N(60, 25) (variance = 25). One individual mark X is randomly selected from a group of n = 4 students. Given Φ(0.4) = 0.6554, Φ(2) = 0.9772, and Φ(4) = 0.99997, find P(X > 70)."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "0.9772",
+          "is_correct": false,
+          "misconception_id": "M-MATH-NORM-01",
+          "targeted_feedback": {
+            "zh-Hans": "0.9772 是左尾概率 P(Z < 2)！题目要求右尾“大于 70”的概率，应计算 1 - Φ(2) = 1 - 0.9772 = 0.0228。",
+            "en-US": "0.9772 is the left-tail area P(Z < 2)! For the right-tail probability P(X > 70), compute 1 - Φ(2) = 1 - 0.9772 = 0.0228."
+          }
+        },
+        {
+          "key": "B",
+          "content": "0.3446",
+          "is_correct": false,
+          "misconception_id": "M-MATH-NORM-02",
+          "targeted_feedback": {
+            "zh-Hans": "在记号 N(60, 25) 中，25 是方差 σ^2 而非标准差 σ！先开方得 σ = √25 = 5，故 z = (70 - 60)/5 = 2，而不是 (70 - 60)/25 = 0.4。",
+            "en-US": "In N(60, 25), 25 is the variance σ^2, not σ! Take σ = √25 = 5 so z = (70 - 60)/5 = 2, not 0.4."
+          }
+        },
+        {
+          "key": "C",
+          "content": "0.00003",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CLT-01",
+          "targeted_feedback": {
+            "zh-Hans": "题目问的是单个学生的成绩 X > 70，而不是 4 人平均分 x̄ > 70！个体分布的标准差就是 σ = 5，不应除以 √4。",
+            "en-US": "The query is about ONE individual score X, not the sample mean x̄ of 4 students! Use σ = 5 without dividing by √4."
+          }
+        },
+        {
+          "key": "D",
+          "content": "0.0228",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 σ^2 = 25 得 σ = 5，标准化 z = (70 - 60)/5 = 2.0，故右尾概率 P(X > 70) = 1 - Φ(2) = 1 - 0.9772 = 0.0228。",
+            "en-US": "Correct! σ = √25 = 5 gives z = (70 - 60)/5 = 2.0, and the right-tail probability is P(Z > 2) = 1 - 0.9772 = 0.0228."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "0.0228",
+      "variant_generator_hint": "python: X ~ N(mu, sigma^2) with sigma in {4, 5, 6, 8}, query x = mu + 2*sigma, provide Phi(2), Phi(2/sigma), Phi(2*sqrt(n))"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-021",
+      "concept_guid": "core.math.stat.sampling_distributions_clt",
+      "difficulty_irt": 1.5,
+      "estimated_seconds": 75,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某市家庭年收入分布严重右偏，总体均值 μ = 60,000，总体标准差 σ = 18,000。现随机抽取 n = 36 户家庭计算样本均值 x̄。已知 Φ(2) = 0.9772、Φ(1/3) = 0.6306，求近似概率 P(x̄ > 66,000) 并判断这 36 户原始样本收入的分布形状。",
+        "zh-Hant-HK": "某市家庭年收入分佈嚴重右偏，總體均值 μ = 60,000，總體標準差 σ = 18,000。現隨機抽取 n = 36 戶家庭並計算樣本均值 x̄。已知 Φ(2) = 0.9772 及 Φ(1/3) = 0.6306，應用中央極限定理 (CLT) 估算 P(x̄ > 66,000) 並判斷這 36 戶原始樣本收入的分佈形狀。",
+        "en-US": "Household incomes in a city are strongly right-skewed with μ = $60,000 and σ = $18,000. A random sample of n = 36 households is drawn. Given Φ(2) = 0.9772 and Φ(1/3) = 0.6306, find the approximate probability P(x̄ > $66,000) and describe the expected shape of the 36 raw sample incomes.",
+        "en-HK": "City household incomes are strongly right-skewed with mean μ = $60,000 and SD σ = $18,000. For a random sample of n = 36 households (with Φ(2) = 0.9772 and Φ(1/3) = 0.6306), estimate P(x̄ > $66,000) via the Central Limit Theorem and state the expected shape of the 36 raw observations."
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "P(x̄ > 66,000) ≈ 0.0228, and the 36 raw sample incomes are still expected to be right-skewed",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！由 CLT（n = 36 ≥ 30），x̄ ~ N(60,000, (18,000/√36)^2)，SE = 3,000，z = 6,000/3,000 = 2 => P(x̄ > 66,000) = 1 - 0.9772 = 0.0228；而 36 户原始数据仍镜像总体呈右偏。",
+            "en-US": "Correct! By CLT (n = 36 ≥ 30), SE(x̄) = 18,000/√36 = 3,000, giving z = 2 and P(Z > 2) = 0.0228; meanwhile, the 36 raw observations still mirror the right-skewed population."
+          }
+        },
+        {
+          "key": "B",
+          "content": "P(x̄ > 66,000) ≈ 0.3694, and the 36 raw sample incomes are still expected to be right-skewed",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CLT-01",
+          "targeted_feedback": {
+            "zh-Hans": "计算样本均值 x̄ 的标准误时忘记除以 √n = √36 = 6！直接用 σ = 18,000 会错算出 z = 1/3 和 0.3694。",
+            "en-US": "You forgot to divide σ by √n = √36 = 6 when standardizing the sample mean x̄! Using σ directly gave z = 1/3 instead of z = 2."
+          }
+        },
+        {
+          "key": "C",
+          "content": "P(x̄ > 66,000) ≈ 0.0228, and the 36 raw sample incomes will themselves be approximately Normal by CLT",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CLT-02",
+          "targeted_feedback": {
+            "zh-Hans": "中心极限定理让“样本均值 x̄ 的抽样分布”趋近正态，绝不会让单个样本里 36 户原始收入本身变成对称正态！",
+            "en-US": "CLT makes the SAMPLING DISTRIBUTION of x̄ approximately Normal — the raw distribution of the 36 individual incomes remains right-skewed like the population."
+          }
+        },
+        {
+          "key": "D",
+          "content": "P(x̄ > 66,000) ≈ 0.9772, and the 36 raw sample incomes are still expected to be right-skewed",
+          "is_correct": false,
+          "misconception_id": "M-MATH-NORM-01",
+          "targeted_feedback": {
+            "zh-Hans": "0.9772 是左尾概率 P(Z < 2)，求右尾“大于 66,000”必须用 1 - 0.9772 = 0.0228！",
+            "en-US": "0.9772 is the left-tail probability P(Z < 2). For P(x̄ > 66,000), take the right tail: 1 - 0.9772 = 0.0228."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "0.0228",
+      "variant_generator_hint": "python: choose square n >= 36 (36, 49, 64), sigma divisible by sqrt(n), target xbar = mu + 2*sigma/sqrt(n)"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-022",
+      "concept_guid": "core.math.stat.confidence_intervals",
+      "difficulty_irt": 1.6,
+      "estimated_seconds": 75,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "从某总体随机抽取 n = 100 名学生，测得样本均值 x̄ = 75，并构造出总体均值 μ 的 95% 置信区间为 (72, 78)（边际误差 ME = 3，假设 σ 已知）。下列哪项对区间含义的解读以及将边际误差减半（ME = 1.5）所需最小样本量 n 的计算均正确？",
+        "zh-Hant-HK": "從某總體隨機抽取 n = 100 名學生，得樣本均值 x̄ = 75，並構建出總體均值 μ 的 95% 置信區間為 (72, 78)（邊際誤差 ME = 3，設 σ 已知）。下列哪項對置信區間的解讀及將邊際誤差減半（ME = 1.5）所需最小樣本量 n 均正確？",
+        "en-US": "A random sample of n = 100 students gives x̄ = 75 and a 95% confidence interval (72, 78) (margin of error ME = 3, σ known) for the population mean μ. Which option correctly interprets this interval AND gives the minimum sample size n needed to cut the margin of error in half (to 1.5) at the same 95% confidence level?",
+        "en-HK": "Based on a random sample of n = 100 students (x̄ = 75, known σ), a 95% confidence interval for the population mean μ is (72, 78) (margin of error = 3). Which statement accurately interprets the interval and gives the required sample size n to halve the margin of error?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "95% of all students in the population scored between 72 and 78; halving ME requires n = 400",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CI-01",
+          "targeted_feedback": {
+            "zh-Hans": "置信区间估计的是总体平均数 μ 这一个未知参数，而不是描述 95% 个体学生分数的分布范围！",
+            "en-US": "A confidence interval estimates the unknown population mean μ, NOT the range containing 95% of individual student scores!"
+          }
+        },
+        {
+          "key": "B",
+          "content": "We are 95% confident that (72, 78) captures the true population mean μ; halving ME requires n = 200",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CI-02",
+          "targeted_feedback": {
+            "zh-Hans": "由于 ME = z*(σ/√n) 与 1/√n 成正比，把 ME 减半需要让 √n 扩大 2 倍，因此样本量必须扩大 2^2 = 4 倍（n = 400），而非翻倍到 200！",
+            "en-US": "Because ME ∝ 1/√n, cutting ME in half requires multiplying n by 2^2 = 4 (giving n = 400), NOT doubling n to 200!"
+          }
+        },
+        {
+          "key": "C",
+          "content": "We are 95% confident that (72, 78) captures the true population mean μ; halving ME requires n = 400",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！置信区间针对固定未知总体参数 μ；由 ME ∝ 1/√n 可知将误差限缩小为 1/2 需将样本量增至 4 × 100 = 400。",
+            "en-US": "Correct! The 95% CI targets the true population mean μ, and halving ME via ME ∝ 1/√n requires 4 × 100 = 400 observations."
+          }
+        },
+        {
+          "key": "D",
+          "content": "We are 95% confident that (72, 78) captures the sample mean x̄ = 75; halving ME requires n = 400",
+          "is_correct": false,
+          "misconception_id": "M-MATH-HTEST-02",
+          "targeted_feedback": {
+            "zh-Hans": "样本均值 x̄ = 75 是已知的区间中点，100% 落在 (72, 78) 内！统计推断的目标永远是未知的总体参数 μ，而非样本统计量 x̄。",
+            "en-US": "The sample mean x̄ = 75 is already known with 100% certainty to be the midpoint of (72, 78)! Statistical inference targets the unknown population parameter μ."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "n = 400",
+      "variant_generator_hint": "Vary base sample size n0 in {50, 100, 150, 200} and reduction factor k in {2, 3} => required n = k^2 * n0"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-023",
+      "concept_guid": "core.math.stat.hypothesis_testing_z_t",
+      "difficulty_irt": 2.0,
+      "estimated_seconds": 80,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "某电池厂商声称电池平均续航为 μ = 50 小时。消费者组织随机抽测 n = 36 节电池（样本均值 x̄ = 49.2），在显著性水平 α = 0.05 下检验 H_0: μ = 50 对 H_a: μ < 50，算得 p = 0.12。下列对 p 值的解读与假设检验结论均严谨正确的是？",
+        "zh-Hant-HK": "某電池製造商聲稱電池平均續航時間為 μ = 50 小時。消費者組織隨機抽樣檢驗 n = 36 枚電池（樣本均值 x̄ = 49.2），於顯著性水平 α = 0.05 下進行假設檢驗 H_0: μ = 50 對 H_a: μ < 50，求得 p 值為 0.12。下列哪項對 p 值的解讀及檢驗結論正確？",
+        "en-US": "A manufacturer claims its batteries have a mean lifetime of μ = 50 hours. A consumer group tests H_0: μ = 50 versus H_a: μ < 50 at α = 0.05 using a random sample of n = 36 batteries (x̄ = 49.2) and obtains a p-value of 0.12. Which interpretation and conclusion are statistically valid?",
+        "en-HK": "A battery maker claims μ = 50 hours. Testing H_0: μ = 50 against H_a: μ < 50 at α = 0.05 with a random sample of n = 36 batteries (x̄ = 49.2) gives p = 0.12. Which interpretation of the p-value and conclusion is valid?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "There is a 12% probability that H_0 (μ = 50) is true; fail to reject H_0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-HTEST-01",
+          "targeted_feedback": {
+            "zh-Hans": "不能把 p 值解读为“H_0 为真的概率”！p 值是在“假定 H_0 为真”的条件下，抽到像当前一样或更极端样本结果的概率 P(Data | H_0)。",
+            "en-US": "Never interpret a p-value as P(H_0 is true)! It is the conditional probability P(sample this extreme or more | H_0 is true)."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Assuming μ = 50 is true, there is a 12% chance of getting x̄ ≤ 49.2 purely by random chance; since p > 0.05, fail to reject H_0",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！p = 0.12 表示假定 μ = 50 成立时单凭随机抽样出现 x̄ ≤ 49.2 的概率为 12%；因 p = 0.12 > 0.05，无法拒绝 H_0（尚无充分证据支持 μ < 50）。",
+            "en-US": "Correct! Assuming μ = 50 is true, random sampling yields x̄ ≤ 49.2 with probability 0.12; since 0.12 > 0.05, we fail to reject H_0 (insufficient convincing evidence for μ < 50)."
+          }
+        },
+        {
+          "key": "C",
+          "content": "Assuming μ = 50 is true, there is a 12% chance of getting x̄ ≤ 49.2 by random chance; since p > 0.05, we have proven H_0: μ = 50 is true",
+          "is_correct": false,
+          "misconception_id": "M-MATH-HTEST-02",
+          "targeted_feedback": {
+            "zh-Hans": "当 p > α 时只能得出“无法拒绝 H_0（证据不足）”，绝不能说“证明或接受 H_0 成立”！",
+            "en-US": "When p > α, we FAIL TO REJECT H_0 (insufficient evidence for H_a) — a hypothesis test NEVER proves H_0 is true!"
+          }
+        },
+        {
+          "key": "D",
+          "content": "Assuming μ = 50 is true, 12% of individual batteries last 49.2 hours or less; fail to reject H_0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CLT-02",
+          "targeted_feedback": {
+            "zh-Hans": "p 值计算基于 36 节电池的“样本均值 x̄ 的抽样分布”，而不是描述单节个体电池寿命 ≤ 49.2 小时的比例！",
+            "en-US": "The p-value comes from the sampling distribution of the sample mean x̄ (for n = 36), NOT the proportion of individual batteries lasting ≤ 49.2 hours."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\text{Fail to reject } H_0 \\; (p = 0.12 > 0.05)",
+      "variant_generator_hint": "Vary alpha in {0.01, 0.05}, p-value > alpha (e.g. 0.08..0.24), and one-sided vs two-sided alternative"
+    },
+    {
+      "item_id": "ITEM-MATH-CALC-024",
+      "concept_guid": "core.math.stat.chi_square_tests",
+      "difficulty_irt": 2.1,
+      "estimated_seconds": 85,
+      "item_type": "mcq_diagnostic",
+      "i18n_stem": {
+        "zh-Hans": "将一枚四面骰子抛掷 n = 40 次，在 α = 0.05 下用卡方拟合优度检验验证骰子是否均匀（H_0：四面概率均为 0.25）。观测频数依次为 4, 12, 14, 10（对应有效检验的 p ≈ 0.133）。下列关于条件检验、χ^2 统计量、自由度 df 及结论的表述完全正确的是？",
+        "zh-Hant-HK": "把一枚四面骰子投擲 n = 40 次，於 α = 0.05 下以卡方擬合優度檢驗測試骰子是否均勻（H_0：各面概率均為 0.25）。四個面的觀測頻數依次為 4, 12, 14, 10（有效檢驗對應 p ≈ 0.133）。下列關於大樣本條件、χ^2 統計量、自由度 df 及結論的陳述何者完全正確？",
+        "en-US": "A 4-sided die is rolled n = 40 times to test fairness (H_0: each face has probability 0.25) using a Chi-Square Goodness-of-Fit test at α = 0.05. The observed counts for faces 1–4 are 4, 12, 14, and 10 (giving p ≈ 0.133 for the valid test). Which summary is completely TRUE?",
+        "en-HK": "A 4-sided die is rolled n = 40 times to perform a chi-square goodness-of-fit test of fairness (H_0: p_i = 0.25 for all faces) at α = 0.05. Observed counts are 4, 12, 14, 10 (p ≈ 0.133 for the valid test). Which statement is completely correct?"
+      },
+      "options": [
+        {
+          "key": "A",
+          "content": "Large-counts condition fails (observed O_1 = 4 < 5); χ^2 = 5.6, df = 3, do not run test",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHISQ-01",
+          "targeted_feedback": {
+            "zh-Hans": "卡方检验的大样本条件检查的是全部“期望频数 E ≥ 5”，而不是观测频数 O ≥ 5！本题每个面的期望频数均为 E = 40 × 0.25 = 10 ≥ 5，条件满足。",
+            "en-US": "The chi-square large-counts condition requires all EXPECTED counts E ≥ 5, NOT observed counts! Here every E = 40(0.25) = 10 ≥ 5, so the condition is met."
+          }
+        },
+        {
+          "key": "B",
+          "content": "Condition met (all E = 10 ≥ 5); χ^2 = 5.6, df = 39, fail to reject H_0",
+          "is_correct": false,
+          "misconception_id": "M-MATH-CHISQ-02",
+          "targeted_feedback": {
+            "zh-Hans": "拟合优度检验的自由度是“类别数减 1”即 df = k - 1 = 4 - 1 = 3，不是总样本量 n - 1 = 39！",
+            "en-US": "For a Chi-Square Goodness-of-Fit test, df = (number of categories) - 1 = 4 - 1 = 3, NOT n - 1 = 39!"
+          }
+        },
+        {
+          "key": "C",
+          "content": "Condition met (all E = 10 ≥ 5); χ^2 = 5.6, df = 3, proving the die is fair",
+          "is_correct": false,
+          "misconception_id": "M-MATH-HTEST-02",
+          "targeted_feedback": {
+            "zh-Hans": "p ≈ 0.133 > 0.05 只表明没有充分证据拒绝 H_0，不能下结论说“证明了骰子绝对均匀”！",
+            "en-US": "Since p ≈ 0.133 > 0.05, we fail to reject H_0 (insufficient evidence the die is unfair) — we NEVER claim to have proven H_0!"
+          }
+        },
+        {
+          "key": "D",
+          "content": "Condition met (all E = 10 ≥ 5); χ^2 = 5.6, df = 3, fail to reject H_0",
+          "is_correct": true,
+          "misconception_id": null,
+          "targeted_feedback": {
+            "zh-Hans": "正确！所有期望频数 E = 10 ≥ 5；χ^2 = (36 + 4 + 16 + 0)/10 = 5.6，自由度 df = 4 - 1 = 3；因 p ≈ 0.133 > 0.05，无法拒绝 H_0。",
+            "en-US": "Correct! All expected counts are E = 10 ≥ 5, χ^2 = (36 + 4 + 16 + 0)/10 = 5.6, df = 4 - 1 = 3, and p ≈ 0.133 > 0.05 leads to failing to reject H_0."
+          }
+        }
+      ],
+      "symbolic_answer_latex": "\\chi^2 = 5.6, \\; \\text{df} = 3",
+      "variant_generator_hint": "python: uniform k-category GOF with n = 10*k, one observed count in [2..4] (< 5) while all E = 10 >= 5; compute sum((o-10)**2/10) and df = k - 1"
+    }
+  ]
+}

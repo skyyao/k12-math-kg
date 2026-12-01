@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../kg-schema/schemas/track.schema.json",
+  "track_id": "us-ap-precalc-calc-bc-stats",
+  "version": "0.2.0",
+  "region": "US",
+  "subject": "math",
+  "publisher": "College Board AP / Stewart / Larson / The Practice of Statistics",
+  "series_name": "US Upper School & BISV AP Track (AP Precalc, AP Calc AB/BC, AP Statistics)",
+  "edition_year": 2025,
+  "default_locale": "en-US",
+  "supported_locales": ["en-US", "zh-Hans", "zh-Hant-HK"],
+  "grade_band": ["G9", "G10", "G11", "G12"],
+  "pacing_tier": "honors_integrated",
+  "i18n_name": {
+    "zh-Hans": "美国高中与 BISV 高阶 AP 轨（AP Precalc / AP Calc AB & BC / AP Stats）",
+    "zh-Hant-HK": "美國高中及 BISV AP 軌（AP Precalc / AP Calc AB & BC / AP Stats）",
+    "en-US": "US High School & BISV AP Track (AP Precalculus, AP Calculus AB/BC, AP Statistics)",
+    "en-HK": "US AP Track (Precalculus, Calculus AB/BC & Statistics)"
+  },
+  "exam_milestones": [
+    {
+      "milestone_id": "ap_exam_may",
+      "i18n_label": {
+        "zh-Hans": "College Board AP 五月全球统考",
+        "zh-Hant-HK": "College Board AP 五月全球大考",
+        "en-US": "College Board AP Exams (May)",
+        "en-HK": "College Board AP Examinations (May)"
+      },
+      "typical_month": 5,
+      "cumulative": true
+    }
+  ],
+  "units": [
+    {
+      "unit_code": "AP-PRECALC",
+      "grade_label": "G9 (BISV) / G11 (Std)",
+      "sequence_order": 1,
+      "i18n_title": {
+        "zh-Hans": "AP Precalculus：三角函数、恒等式、圆锥曲线、极坐标、向量与矩阵",
+        "zh-Hant-HK": "AP Precalculus：三角函數、恆等式、圓錐曲線、極坐標、向量與矩陣",
+        "en-US": "AP Precalculus: Trig, Identities, Conics, Polar/Parametric, Vectors & Matrices",
+        "en-HK": "AP Precalculus: Trig, Conics, Polar, Vectors & Matrices"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.alg.radians_unit_circle", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "AP Precalc Unit 3" },
+        { "concept_guid": "core.math.alg.trig_graphs_amplitude_period", "target_depth": "ap_dse_extended", "required_styles": ["graphing", "word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Precalc Unit 3" },
+        { "concept_guid": "core.math.alg.inverse_trig_functions", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Precalc Unit 3" },
+        { "concept_guid": "core.math.alg.pythagorean_trig_identities", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Precalc Unit 3" },
+        { "concept_guid": "core.math.alg.sum_diff_double_angle_identities", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Precalc Unit 3" },
+        { "concept_guid": "core.math.alg.solving_trig_equations", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Precalc Unit 3" },
+        { "concept_guid": "core.math.geo.law_of_sines_cosines", "target_depth": "honors", "required_styles": ["diagram_reasoning", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "Precalc Trig" },
+        { "concept_guid": "core.math.geo.conics_circles_ellipses", "target_depth": "honors", "required_styles": ["graphing", "procedural"], "calculator_policy": "none", "textbook_ref": "AP Precalc Unit 4" },
+        { "concept_guid": "core.math.geo.conics_parabolas_hyperbolas", "target_depth": "honors", "required_styles": ["graphing", "procedural"], "calculator_policy": "none", "textbook_ref": "AP Precalc Unit 4" },
+        { "concept_guid": "core.math.alg.polar_parametric_equations", "target_depth": "ap_dse_extended", "required_styles": ["graphing", "procedural"], "calculator_policy": "graphing", "textbook_ref": "AP Precalc Unit 4" },
+        { "concept_guid": "core.math.alg.vectors_2d_3d_dot_product", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "word_problem"], "calculator_policy": "scientific", "textbook_ref": "AP Precalc Unit 4" },
+        { "concept_guid": "core.math.alg.matrices_determinants_inverses", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "graphing", "textbook_ref": "AP Precalc Unit 4" }
+      ]
+    },
+    {
+      "unit_code": "AP-CALC-AB-BC",
+      "grade_label": "G10-G11 (BISV) / G12 (Std)",
+      "sequence_order": 2,
+      "i18n_title": {
+        "zh-Hans": "AP Calculus AB & BC：极限、导数应用、积分技术、微分方程与泰勒级数",
+        "zh-Hant-HK": "AP Calculus AB & BC：極限、導數應用、積分技巧、微分方程與泰勒級數",
+        "en-US": "AP Calculus AB & BC: Limits, Differentiation, Integration, ODEs & Infinite Series",
+        "en-HK": "AP Calculus AB & BC Full Syllabus"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.calc.limits_graphical_algebraic", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 1" },
+        { "concept_guid": "core.math.calc.limits_infinity_lhopital", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 1 & 4" },
+        { "concept_guid": "core.math.calc.continuity_ivt", "target_depth": "ap_dse_extended", "required_styles": ["parametric_discussion"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 1" },
+        { "concept_guid": "core.math.calc.derivative_definition_tangent", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 2" },
+        { "concept_guid": "core.math.calc.derivative_rules_power_prod_quot", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 2" },
+        { "concept_guid": "core.math.calc.chain_rule_implicit_diff", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 3" },
+        { "concept_guid": "core.math.calc.mvt_extrema_concavity_curve_sketch", "target_depth": "ap_dse_extended", "required_styles": ["graphing", "parametric_discussion"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 5" },
+        { "concept_guid": "core.math.calc.related_rates_optimization", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Calc Unit 4 & 5" },
+        { "concept_guid": "core.math.calc.riemann_sums_definite_integral", "target_depth": "ap_dse_extended", "required_styles": ["graphing", "word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Calc Unit 6" },
+        { "concept_guid": "core.math.calc.ftc_antiderivatives", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "graphing"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 6" },
+        { "concept_guid": "core.math.calc.integration_u_substitution", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Calc Unit 6" },
+        { "concept_guid": "core.math.calc.integration_parts_partial_fractions", "target_depth": "ap_dse_extended", "required_styles": ["procedural"], "calculator_policy": "none", "textbook_ref": "AP Calc BC Unit 6" },
+        { "concept_guid": "core.math.calc.integral_area_volume_revolution", "target_depth": "ap_dse_extended", "required_styles": ["graphing", "word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Calc Unit 8" },
+        { "concept_guid": "core.math.calc.differential_equations_slope_fields", "target_depth": "ap_dse_extended", "required_styles": ["graphing", "procedural"], "calculator_policy": "graphing", "textbook_ref": "AP Calc Unit 7" },
+        { "concept_guid": "core.math.calc.improper_integrals_series_convergence", "target_depth": "ap_dse_extended", "required_styles": ["parametric_discussion"], "calculator_policy": "none", "textbook_ref": "AP Calc BC Unit 10" },
+        { "concept_guid": "core.math.calc.taylor_maclaurin_series", "target_depth": "ap_dse_extended", "required_styles": ["procedural", "parametric_discussion"], "calculator_policy": "graphing", "textbook_ref": "AP Calc BC Unit 10" }
+      ]
+    },
+    {
+      "unit_code": "AP-STATS",
+      "grade_label": "G11-G12",
+      "sequence_order": 3,
+      "i18n_title": {
+        "zh-Hans": "AP Statistics：实验设计、概率分布、CLT、置信区间、假设检验与卡方",
+        "zh-Hant-HK": "AP Statistics：實驗設計、概率分佈、CLT、置信區間、假設檢驗與卡方",
+        "en-US": "AP Statistics: Experimental Design, Distributions, CLT, Intervals, z/t & Chi-Square Inference",
+        "en-HK": "AP Statistics Full Syllabus"
+      },
+      "concept_mappings": [
+        { "concept_guid": "core.math.stat.experimental_design_bias", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "none", "textbook_ref": "AP Stats Unit 3" },
+        { "concept_guid": "core.math.stat.bayes_theorem_trees", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Stats Unit 4" },
+        { "concept_guid": "core.math.stat.discrete_rv_binomial_geometric", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Stats Unit 4" },
+        { "concept_guid": "core.math.stat.normal_distribution_zscore", "target_depth": "ap_dse_extended", "required_styles": ["word_problem", "graphing"], "calculator_policy": "graphing", "textbook_ref": "AP Stats Unit 1" },
+        { "concept_guid": "core.math.stat.sampling_distributions_clt", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Stats Unit 5" },
+        { "concept_guid": "core.math.stat.confidence_intervals", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Stats Unit 6 & 7" },
+        { "concept_guid": "core.math.stat.hypothesis_testing_z_t", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Stats Unit 6 & 7" },
+        { "concept_guid": "core.math.stat.chi_square_tests", "target_depth": "ap_dse_extended", "required_styles": ["word_problem"], "calculator_policy": "graphing", "textbook_ref": "AP Stats Unit 8" }
+      ]
+    }
+  ]
+}

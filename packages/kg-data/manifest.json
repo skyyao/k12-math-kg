@@ -1,17 +1,17 @@
 {
   "$schema": "../kg-schema/schemas/manifest.schema.json",
   "schema_version": "0.1.0",
-  "kg_version": "0.1.0",
-  "generated_at": "2026-11-30T20:43:47Z",
+  "kg_version": "0.2.0",
+  "generated_at": "2026-12-01T00:47:56Z",
   "summary": {
-    "total_concepts": 96,
-    "total_edges": 152,
-    "hard_edges": 132,
-    "soft_edges": 20,
-    "total_misconceptions": 192,
-    "total_tracks": 6,
-    "total_diagnostic_items": 8,
-    "max_dag_depth": 11,
+    "total_concepts": 154,
+    "total_edges": 244,
+    "hard_edges": 213,
+    "soft_edges": 31,
+    "total_misconceptions": 308,
+    "total_tracks": 10,
+    "total_diagnostic_items": 162,
+    "max_dag_depth": 21,
     "regions_covered": [
       "CN",
       "HK",
@@ -21,8 +21,8 @@
   "files": [
     {
       "path": "core/M00_prealgebra_foundations.json",
-      "sha256": "fa4f376b7c62d3ef27681042d1d2a5daf535c5d1a40d4c034d6cff523270cb02",
-      "bytes": 38374
+      "sha256": "f4d1cfb99d7033cbfc17b067222a4615139b6b55ffb24be58c2df9500d0ff061",
+      "bytes": 39924
     },
     {
       "path": "core/M01_linear_equations_inequalities.json",
@@ -51,8 +51,8 @@
     },
     {
       "path": "core/M06_geometry_foundations_proofs.json",
-      "sha256": "27906df8e4360a6b86736e146191bed7e95b6ff171f6ec60e38e66ae922b978b",
-      "bytes": 63350
+      "sha256": "b71068b345af736e4230dd6c6a85a1c4b9813f8bad9a5e436bff67af2983ac83",
+      "bytes": 63956
     },
     {
       "path": "core/M07_algebra2_bridge.json",
@@ -65,14 +65,69 @@
       "bytes": 36695
     },
     {
+      "path": "core/M09_elementary_k5_number_ops.json",
+      "sha256": "011d82929d56efc4ee86386d8da547288d62fd57c6bbb3f0796e04a39f579d85",
+      "bytes": 49436
+    },
+    {
+      "path": "core/M10_elementary_k5_geometry_measurement.json",
+      "sha256": "7da0c69c5ddaa6dd4370dd334ca1338aafadb9eb887998527e3e03be246fb309",
+      "bytes": 34069
+    },
+    {
+      "path": "core/M11_trigonometry_precalculus.json",
+      "sha256": "d850731ba176d0f97ebbddf6585ac4f0301164e564e288043d769674067bca7b",
+      "bytes": 65621
+    },
+    {
+      "path": "core/M12_calculus_ab_bc_m1m2.json",
+      "sha256": "fafe511c1a199397c5ca5bb7c29b22f8a023413ebc997097751b0b2eb1ea62a9",
+      "bytes": 77342
+    },
+    {
+      "path": "core/M13_ap_stats_probability_adv.json",
+      "sha256": "0ad94165f2a2376a6a7309cafdd966fa1a84c1f9c492a81b4edabf7d3acd9c65",
+      "bytes": 38395
+    },
+    {
+      "path": "diagnostic_items/probes_m00_m01_m02_foundations.json",
+      "sha256": "bbae6402584d193d07028f10c1f7776a80808c5ef457c97f563a0b65fe9f54e7",
+      "bytes": 80914
+    },
+    {
+      "path": "diagnostic_items/probes_m03_m04_m05_alg1_quad.json",
+      "sha256": "fade48bb31658148d476e39e7c873b01fe693c6c40aa25cd2ae039fc69be9f33",
+      "bytes": 76471
+    },
+    {
+      "path": "diagnostic_items/probes_m06_m07_geo_alg2.json",
+      "sha256": "48b9e8d72a195067a361b8e6516b297bcdc41af4fa3e79d1d66527ea0861095b",
+      "bytes": 89671
+    },
+    {
+      "path": "diagnostic_items/probes_m08_m11_stats_precalc.json",
+      "sha256": "d056cbd7fe67e9120f70be757e2c17d4bcfd5ecb5df9d3012fcb61d3d530f220",
+      "bytes": 70969
+    },
+    {
+      "path": "diagnostic_items/probes_m09_m10_elementary.json",
+      "sha256": "93e65d5a5140df60f71d6d4092950f629307d3906196a527bd3196b1a18bfd1e",
+      "bytes": 60915
+    },
+    {
+      "path": "diagnostic_items/probes_m12_m13_calc_apstats.json",
+      "sha256": "2eeb457eb5f56f863a3bbb180f17299e4aa92d78a2b29d84564380f553f1c11f",
+      "bytes": 83760
+    },
+    {
       "path": "diagnostic_items/wave0_diagnostic_probes.json",
       "sha256": "0b03d54d7a5b8c18a9ef7b4a108c543dc4cf6f8e148e00f8a8e795f5438fe0cd",
       "bytes": 17572
     },
     {
       "path": "terminology/math_glossary_4locale.json",
-      "sha256": "7ebf889fd7de70205afea3dbe223a24f18e5ecb367d24722be3ca762e4708ebb",
-      "bytes": 2594
+      "sha256": "8a1457db6dae7e35416afbf0f618d00db333937618a3bfaba4ec3ea0fa71296f",
+      "bytes": 4911
     },
     {
       "path": "tracks/cn/cn_bnu_junior_high_g7_g9.json",
@@ -85,9 +140,24 @@
       "bytes": 12839
     },
     {
+      "path": "tracks/cn/cn_pep_k6_and_senior_high.json",
+      "sha256": "84cfaf20d1f508bac6dc888a73da88fceab302a35154c15c2cbcc1d7dfc0c239",
+      "bytes": 10307
+    },
+    {
       "path": "tracks/hk/hk_edb_pearson_s1_s4.json",
       "sha256": "849bed174d5fd80e3e40e4f0c49e3940c108022f036596d592561e99b85a0e72",
       "bytes": 9341
+    },
+    {
+      "path": "tracks/hk/hk_edb_primary_and_dse_m1_m2.json",
+      "sha256": "6b906e502f9e6f2249b5e74d8ddd41c3db766f6cd0c2f2bc65030d69da7600dd",
+      "bytes": 9896
+    },
+    {
+      "path": "tracks/us/us_ap_precalc_calc_bc_stats.json",
+      "sha256": "116f3d310005e8f9fab085fbe04eabab9a6ea3b5f24573eb6c236d8a93931e32",
+      "bytes": 10817
     },
     {
       "path": "tracks/us/us_ca_big_ideas_alg1_geo_alg2.json",
@@ -103,6 +173,11 @@
       "path": "tracks/us/us_ca_cusd_cpm_cc3_alg1.json",
       "sha256": "d8a4b9247fd66db976a1fddf61994db93691432dad2a8042ec067e54d3382484",
       "bytes": 5205
+    },
+    {
+      "path": "tracks/us/us_ca_k5_elementary_singapore_im.json",
+      "sha256": "71f714bed964b25350019e3fde64218796feb4a23bfd12ac29b581212e0e1814",
+      "bytes": 6062
     }
   ]
 }

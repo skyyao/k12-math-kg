@@ -1,0 +1,844 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M11_trigonometry_precalculus",
+  "domain": "ALG",
+  "version": "0.2.0",
+  "i18n_title": {
+    "zh-Hans": "Precalculus：单位圆三角、恒等式、圆锥曲线、向量矩阵、二项式与归纳法",
+    "zh-Hant-HK": "高中預備微積分：單位圓三角、恆等式、圓錐曲線、向量矩陣與數學歸納法",
+    "en-US": "Precalculus: Unit Circle Trig, Identities, Conics, Vectors, Matrices & Induction",
+    "en-HK": "Senior Trigonometry, Conics, Vectors, Matrices, Binomial & Induction (DSE / M2)"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.alg.radians_unit_circle",
+      "domain": "ALG",
+      "subdomain": "trigonometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE / M2)", "US_STD": "G11-G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "弧度制、任意角与单位圆三角函数定义（四象限符号）", "summary": "熟练进行角度与弧度互化（π = 180°），利用单位圆 (cos θ, sin θ)、参考角与四象限符号求任意特殊角精确三角值。", "key_terms": ["弧度制", "单位圆", "参考角", "终边相同角"] },
+        "zh-Hant-HK": { "title": "弧度制、任意角與單位圓三角函數（CAST 法則）", "summary": "互換角度與弧度，利用單位圓坐標 (cos θ, sin θ)、參考角及 CAST 象限正負法則求任意角三角比。", "key_terms": ["弧度", "單位圓", "CAST 法則", "參考角"] },
+        "en-US": { "title": "Radian Measure & the Unit Circle", "summary": "Convert degrees and radians (π rad = 180°), locate coterminal/reference angles, and evaluate exact trig values on the unit circle (cos θ, sin θ).", "key_terms": ["radians", "unit circle", "reference angle", "ASTC quadrants"] },
+        "en-HK": { "title": "Radian Measure & Unit Circle Trigonometry", "summary": "Convert between degrees and radians and evaluate exact trig ratios for any angle via reference angles and CAST rule.", "key_terms": ["radian", "unit circle", "CAST rule", "reference angle"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.right_triangle_trig", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "单位圆将锐角三角比推广至任意实数角", "en-US": "Generalizes right-triangle trig to all real angles." } },
+        { "target_guid": "core.math.geo.circle_basics_arcs_sectors", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "弧度定义为弧长与半径之比 θ = s/r", "en-US": "Radian measure is defined directly as arc length divided by radius." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-UNITC-01",
+          "i18n_label": {
+            "zh-Hans": "单位圆坐标把 (cos θ, sin θ) 记反成 (sin θ, cos θ)",
+            "zh-Hant-HK": "把單位圓上點坐標 (cos θ, sin θ) 記反成 (sin θ, cos θ)",
+            "en-US": "Swapping x and y on the unit circle as (sin θ, cos θ) instead of (cos θ, sin θ)",
+            "en-HK": "Confusing x = cos θ with y = sin θ on the unit circle"
+          },
+          "wrong_example": "At 0 rad point (1, 0) => sin(0) = 1, cos(0) = 0",
+          "right_example": "Alphabetical order (c before s, x before y): x = cos θ, y = sin θ => cos(0) = 1, sin(0) = 0",
+          "root_prereq_guid": "core.math.geo.right_triangle_trig",
+          "socratic_probe": {
+            "zh-Hans": "在单位圆直角三角形中，邻边水平在 x 轴、对边竖直在 y 轴，那么 cos(邻/斜) 对应 x 还是 y？",
+            "en-US": "In a unit-circle right triangle, is the adjacent side horizontal (x) or vertical (y)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-UNITC-02",
+          "i18n_label": {
+            "zh-Hans": "求第二/三/四象限角三角值时漏加象限负号，或误把参考角取成与 y 轴夹角",
+            "zh-Hant-HK": "求參考角時誤取與 y 軸夾角，或忘按象限加上負號",
+            "en-US": "Measuring reference angles from the y-axis instead of the x-axis, or dropping quadrant signs",
+            "en-HK": "Taking reference angles relative to the y-axis instead of the horizontal x-axis"
+          },
+          "wrong_example": "cos(120°) = +1/2",
+          "right_example": "120° is in QII (x < 0), reference angle = 180° - 120° = 60° => cos(120°) = -1/2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "120° 落在第几象限？该象限内点的横坐标 x（即 cos）是正还是负？",
+            "en-US": "Which quadrant does 120° lie in, and is the x-coordinate positive or negative there?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-TF.A.2" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-3.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-TRIG-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.trig_graphs_amplitude_period",
+      "domain": "ALG",
+      "subdomain": "trigonometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE)", "US_STD": "G11-G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "正弦/余弦/正切函数图像：振幅、周期 T=2π/|ω| 与相位平移", "summary": "分析 y = A sin(ω(x - φ)) + k 的振幅 |A|、周期、中线与相位平移，建模周期波动现象。", "key_terms": ["振幅", "最小正周期", "相位平移", "五点作图法"] },
+        "zh-Hant-HK": { "title": "三角函數圖像：振幅、周期與相位平移", "summary": "從 y = A sin(B(x - C)) + D 讀出振幅、周期與水平平移，並繪畫正弦、餘弦及正切曲線。", "key_terms": ["振幅", "周期", "相位平移"] },
+        "en-US": { "title": "Graphs of Sine, Cosine & Tangent: Amplitude, Period & Phase Shift", "summary": "Sketch and model periodic phenomena using y = A sin(B(x - C)) + D, extracting amplitude |A|, period 2π/|B| (π/|B| for tan), midline D, and phase shift C.", "key_terms": ["amplitude", "period", "phase shift", "midline"] },
+        "en-HK": { "title": "Graphs of Trigonometric Functions (Amplitude & Period)", "summary": "Determine amplitude, period, midline, and phase shifts of sinusoidal and tangent graphs.", "key_terms": ["amplitude", "period", "midline", "phase shift"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.radians_unit_circle", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "正余弦波形直接由单位圆点纵横坐标随弧度展开而成", "en-US": "Sinusoidal waves unroll the unit circle coordinates over radians." } },
+        { "target_guid": "core.math.alg.quad_parabola_transformations", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "平移与伸缩变换法则完全统一", "en-US": "Reuses general function translation and scaling transformations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TGRAPH-01",
+          "i18n_label": {
+            "zh-Hans": "未提取 ω 就直接从 sin(2x - π/3) 误读相位平移为 π/3（实为 π/6）",
+            "zh-Hant-HK": "未先抽取係數 B 便由 sin(2x - π/3) 誤讀水平平移為 π/3",
+            "en-US": "Reading phase shift as c instead of c/b in sin(bx - c) without factoring out b",
+            "en-HK": "Forgetting to factor out B in sin(Bx - C) before reading the phase shift"
+          },
+          "wrong_example": "y = sin(2x - π/3) has phase shift right π/3",
+          "right_example": "Factor out 2: y = sin(2(x - π/6)) => phase shift is right π/6",
+          "root_prereq_guid": "core.math.alg.factoring_gcf",
+          "socratic_probe": {
+            "zh-Hans": "令 2x - π/3 = 0，波的起点移动到 x 等于多少？",
+            "en-US": "Set 2x - π/3 = 0 to find where the cycle starts: what is x?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TGRAPH-02",
+          "i18n_label": {
+            "zh-Hans": "把正切函数 y = tan(Bx) 的周期误按 2π/|B| 计算（实为 π/|B|）或认为振幅可以为负数",
+            "zh-Hant-HK": "誤把正切函數周期當作 2π/|B|（應為 π/|B|）或將負係數直接寫作負振幅",
+            "en-US": "Using 2π/|B| for tangent period instead of π/|B|, or reporting negative amplitude",
+            "en-HK": "Confusing tangent's period π with sine's period 2π, or giving negative amplitude"
+          },
+          "wrong_example": "y = -3 cos(2x) has amplitude -3; period of tan(x) is 2π",
+          "right_example": "Amplitude is |A| = 3 (always positive; minus causes reflection); period of tan(x) is π",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "振幅是波峰到中线的距离，距离能是负数吗？tan(x) 每隔 π 还是 2π 重复一次？",
+            "en-US": "Since amplitude is a distance from midline to peak, can it be negative?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-TF.B.5" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-3.6" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-TRIG-2" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "coordinate_graph" }
+    },
+    {
+      "guid": "core.math.alg.inverse_trig_functions",
+      "domain": "ALG",
+      "subdomain": "trigonometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10 (选修)", "HK": "S5 (M2)", "US_STD": "G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "反三角函数（arcsin / arccos / arctan）与主值区间", "summary": "理解限制三角函数定义域构造反三角函数的主值区间：arcsin ∈ [-π/2, π/2]、arccos ∈ [0, π]、arctan ∈ (-π/2, π/2)。", "key_terms": ["反三角函数", "主值区间", "arcsin/arccos/arctan"] },
+        "zh-Hant-HK": { "title": "反三角函數與主值區間", "summary": "掌握 arcsin、arccos 與 arctan 的主值範圍及反三角與三角複合求值（如 cos(arcsin x)）。", "key_terms": ["反三角函數", "主值區間"] },
+        "en-US": { "title": "Inverse Trigonometric Functions & Principal Ranges", "summary": "Evaluate arcsin, arccos, and arctan respecting principal ranges, and simplify composite expressions like cos(arcsin(3/5)).", "key_terms": ["arcsin", "arccos", "arctan", "principal range"] },
+        "en-HK": { "title": "Inverse Trigonometric Functions & Principal Values", "summary": "Use restricted ranges for sin^(-1), cos^(-1), and tan^(-1) to evaluate exact and composite values.", "key_terms": ["inverse trig", "principal value"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.radians_unit_circle", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "依赖单位圆各象限特殊角值", "en-US": "Requires unit-circle exact angles and signs." } },
+        { "target_guid": "core.math.alg.inverse_functions", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "因为周期函数非一一对应，必须限制区间才能定义反函数", "en-US": "Domain restriction is required because trig functions are periodic." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-INVTRIG-01",
+          "i18n_label": {
+            "zh-Hans": "直接盲目消去写成 arcsin(sin(5π/6)) = 5π/6（忽视 5π/6 超出 [-π/2, π/2] 主值区间）",
+            "zh-Hant-HK": "直接對銷寫出 arcsin(sin(5π/6)) = 5π/6 而忽略主值範圍限制",
+            "en-US": "Blindly canceling arcsin(sin(θ)) = θ when θ lies outside [-π/2, π/2]",
+            "en-HK": "Canceling sin^(-1)(sin θ) without reducing to the principal range"
+          },
+          "wrong_example": "arcsin(sin(5π/6)) = 5π/6",
+          "right_example": "sin(5π/6) = 1/2 => arcsin(1/2) = π/6 (inside [-π/2, π/2])",
+          "root_prereq_guid": "core.math.alg.inverse_functions",
+          "socratic_probe": {
+            "zh-Hans": "5π/6 落在 arcsin 的输出主值区间 [-π/2, π/2] 里面吗？先算出 sin(5π/6) 等于多少！",
+            "en-US": "Is 5π/6 inside the allowed output range [-π/2, π/2] of arcsin? Evaluate the inside sin(5π/6) first."
+          }
+        },
+        {
+          "misconception_id": "M-MATH-INVTRIG-02",
+          "i18n_label": {
+            "zh-Hans": "把 sin^(-1)(x) 误当成倒数 1/sin(x) = csc(x)",
+            "zh-Hant-HK": "把 sin^(-1)(x) 誤當作倒數 1/sin(x)",
+            "en-US": "Confusing sin^(-1)(x) (inverse sine) with (sin x)^(-1) = csc(x)",
+            "en-HK": "Interpreting sin^(-1)(x) as cosecant instead of arcsine"
+          },
+          "wrong_example": "sin^(-1)(1/2) = 1 / sin(1/2)",
+          "right_example": "sin^(-1)(1/2) = arcsin(1/2) = π/6 (an ANGLE whose sine is 1/2)",
+          "root_prereq_guid": "core.math.alg.inverse_functions",
+          "socratic_probe": {
+            "zh-Hans": "sin^(-1)(1/2) 求的是一个倒数值，还是正弦等于 1/2 的那个角？",
+            "en-US": "Does sin^(-1)(1/2) ask for a reciprocal, or for an ANGLE whose sine is 1/2?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-3.9" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-TRIG-3" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-TRIG-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.pythagorean_trig_identities",
+      "domain": "ALG",
+      "subdomain": "trigonometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE / M2)", "US_STD": "G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "同角三角函数关系与基本恒等式证明", "summary": "熟练运用 sin^2 θ + cos^2 θ = 1、1 + tan^2 θ = sec^2 θ 与 tan θ = sin θ / cos θ 化简与单边证明恒等式。", "key_terms": ["平方关系", "商数关系", "三角恒等式证明"] },
+        "zh-Hant-HK": { "title": "基本三角恆等式（平方關係、倒數與商數關係）", "summary": "運用 sin^2 θ + cos^2 θ ≡ 1 及 sec/csc/cot 定義化簡表達式與單邊證明三角恆等式。", "key_terms": ["三角恆等式", "平方關係"] },
+        "en-US": { "title": "Pythagorean, Quotient & Reciprocal Trig Identities", "summary": "Simplify expressions and verify trigonometric identities using sin^2 θ + cos^2 θ = 1, 1 + tan^2 θ = sec^2 θ, and 1 + cot^2 θ = csc^2 θ.", "key_terms": ["Pythagorean identity", "secant", "cosecant", "identity verification"] },
+        "en-HK": { "title": "Fundamental Trigonometric Identities & Proofs", "summary": "Verify trig identities working independently from one side using Pythagorean and reciprocal identities.", "key_terms": ["trigonometric identity", "sec", "csc", "cot"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.radians_unit_circle", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "单位圆 x^2+y^2=1 直接导出 sin^2+cos^2=1", "en-US": "Directly derived from x^2 + y^2 = 1 on the unit circle." } },
+        { "target_guid": "core.math.alg.rational_expressions_add_sub", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "恒等式化简频繁涉及三角分式通分与因式分解", "en-US": "Verifying identities frequently uses common denominators and factoring." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TID-01",
+          "i18n_label": {
+            "zh-Hans": "证明恒等式时像解方程那样跨等号移项或两边同时平方（循环假设等式已成立）",
+            "zh-Hant-HK": "證明恆等式時跨等號移項或兩邊同乘，犯了預設結論成立之錯",
+            "en-US": "Manipulating both sides across '=' (like solving an equation) when proving an identity",
+            "en-HK": "Cross-multiplying or moving terms across '=' while proving an identity"
+          },
+          "wrong_example": "To prove LHS = RHS, squaring both sides immediately",
+          "right_example": "Start strictly from LHS (or RHS) alone and transform step-by-step until it equals the other side",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "在证明 LHS = RHS 之前我们还不知道它们相等，能两边同时做等式操作吗？应该从哪一边单独变形？",
+            "en-US": "Before the identity is proved, can we assume '=' holds and operate across both sides?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TID-02",
+          "i18n_label": {
+            "zh-Hans": "由 sin^2 θ + cos^2 θ = 1 误推 sin θ + cos θ = 1",
+            "zh-Hant-HK": "由 sin^2 θ + cos^2 θ = 1 誤開方寫成 sin θ + cos θ = 1",
+            "en-US": "Taking square roots term-by-term to claim sin θ + cos θ = 1",
+            "en-HK": "Falsely asserting sin θ + cos θ = 1 from the Pythagorean identity"
+          },
+          "wrong_example": "√(sin^2 θ + cos^2 θ) = sin θ + cos θ = 1",
+          "right_example": "At θ = 45°: sin 45° + cos 45° = √2 ≠ 1",
+          "root_prereq_guid": "core.math.alg.simplifying_radicals",
+          "socratic_probe": {
+            "zh-Hans": "代入 θ = 45° 算一下：sin 45° + cos 45° = √2/2 + √2/2 = √2，等于 1 吗？",
+            "en-US": "Plug in θ = 45°: does sin 45° + cos 45° equal 1?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-TF.C.8" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-TRIG-4" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.sum_diff_double_angle_identities",
+      "domain": "ALG",
+      "subdomain": "trigonometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (M2)", "US_STD": "G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "两角和差公式、二倍角与降幂公式", "summary": "熟练运用 sin(A±B)、cos(A±B)、tan(A±B) 与 sin 2A、cos 2A 三形式及降幂公式求精确值与化简积分被积函数。", "key_terms": ["和差角公式", "二倍角公式", "降幂公式", "辅助角公式"] },
+        "zh-Hant-HK": { "title": "複角公式、二倍角與積化和差（M2）", "summary": "運用 sin(A±B)、cos(A±B) 及二倍角公式求解精確三角比、恆等式及微積分降次化簡。", "key_terms": ["複角公式", "二倍角公式", "降次公式"] },
+        "en-US": { "title": "Sum, Difference, Double-Angle & Power-Reducing Identities", "summary": "Apply angle-addition, double-angle (including all 3 forms of cos 2θ), and power-reducing identities for exact values and calculus preparation.", "key_terms": ["sum and difference identities", "double-angle identity", "power-reducing"] },
+        "en-HK": { "title": "Compound Angle & Double Angle Formulae (M2)", "summary": "Apply compound-angle and double-angle formulae to evaluate exact ratios and simplify expressions.", "key_terms": ["compound angle", "double angle", "half angle"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.pythagorean_trig_identities", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "cos 2A 三种形式互换直接依赖 sin^2+cos^2=1", "en-US": "The three forms of cos 2A follow from substituting sin^2 + cos^2 = 1." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SUMANG-01",
+          "i18n_label": {
+            "zh-Hans": "把函数名当线性系数分配：错写 sin(A + B) = sin A + sin B 或 sin(2x) = 2 sin x",
+            "zh-Hant-HK": "誤把三角函數當線性乘法展開成 sin(A + B) = sin A + sin B 或 sin 2x = 2 sin x",
+            "en-US": "Treating trig functions as linear: writing sin(A + B) = sin A + sin B or sin(2x) = 2 sin x",
+            "en-HK": "Falsely distributing sin/cos over angle addition or pulling factor 2 outside sin(2x)"
+          },
+          "wrong_example": "sin(30° + 60°) = sin 30° + sin 60° = 1/2 + √3/2",
+          "right_example": "sin(90°) = 1 ≠ (1 + √3)/2; use sin A cos B + cos A sin B",
+          "root_prereq_guid": "core.math.alg.function_definition_notation",
+          "socratic_probe": {
+            "zh-Hans": "sin(30° + 60°) = sin 90° = 1，而 sin 30° + sin 60° 大于 1.36，函数名能像分配律那样拆开吗？",
+            "en-US": "sin(30° + 60°) = sin 90° = 1, whereas sin 30° + sin 60° ≈ 1.37 — can you distribute sin over +?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SUMANG-02",
+          "i18n_label": {
+            "zh-Hans": "cos(A + B) 展开时中间符号未反号（错写成 cosA cosB + sinA sinB）",
+            "zh-Hant-HK": "展開 cos(A + B) 時忘記把中間加號反轉成減號",
+            "en-US": "Keeping '+' in cos(A + B) instead of flipping to cos A cos B - sin A sin B",
+            "en-HK": "Sign error in compound cosine formula cos(A ± B)"
+          },
+          "wrong_example": "cos(A + B) = cos A cos B + sin A sin B",
+          "right_example": "cos(A + B) = cos A cos B - sin A sin B (check A = B = 45°: cos 90° = 0)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "令 A = B = 45° 检验：cos 90° = 0，只有中间是加号还是减号时 (1/2) 与 (1/2) 才能相消得 0？",
+            "en-US": "Quick sanity check with A = B = 45°: cos(90°) = 0, so must the middle sign between 1/2 and 1/2 be + or −?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSF-TF.C.9" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-3.12" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-TRIG-5" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-TRIG-2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.solving_trig_equations",
+      "domain": "ALG",
+      "subdomain": "trigonometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE)", "US_STD": "G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "三角方程求解（区间全解、多倍角与二次型换元）", "summary": "在 [0, 2π) 或通解域内找出全部象限解，熟练处理多倍角 sin(2x) = k 周期缩窄与二次型三角方程。", "key_terms": ["三角方程", "区间全解", "多倍角解集", "二次型换元"] },
+        "zh-Hant-HK": { "title": "三角方程求解（0°–360° 全解與通解）", "summary": "運用因式分解、恆等式化同名及象限分析求 [0, 2π) 內全部解及多倍角解集。", "key_terms": ["三角方程", "多倍角", "通解"] },
+        "en-US": { "title": "Solving Trigonometric Equations (Interval & General Solutions)", "summary": "Solve linear, quadratic-type, identity-transformed, and multiple-angle trig equations on [0, 2π) and over all reals (+ 2πk).", "key_terms": ["trig equations", "multiple angle", "general solution"] },
+        "en-HK": { "title": "Solving Trigonometric Equations", "summary": "Find all solutions in [0°, 360°) or [0, 2π) using factoring, identities, and multiple-angle range expansion.", "key_terms": ["trigonometric equations", "multiple angles"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.sum_diff_double_angle_identities", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "常需用二倍角或平方关系化为同名三角函数", "en-US": "Often requires converting mixed trig functions to a single function." } },
+        { "target_guid": "core.math.alg.quad_zero_product_factoring", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "二次型三角方程通过因式分解零积降次", "en-US": "Quadratic-in-trig equations solve via factoring and zero-product." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-TRIGEQ-01",
+          "i18n_label": {
+            "zh-Hans": "解多倍角方程 sin(2x) = 1/2 (0 ≤ x < 2π) 时未将 2x 范围扩大到 [0, 4π) 而漏掉一半解",
+            "zh-Hant-HK": "解多倍角方程 sin(2x) = 1/2 時忘記擴展 2x 範圍至 [0, 4π) 而漏掉一半解",
+            "en-US": "Forgetting to expand the interval for 2x to [0, 4π) before dividing by 2 (losing half the solutions)",
+            "en-HK": "Losing solutions in multiple-angle trig equations by not adjusting the domain for kθ"
+          },
+          "wrong_example": "sin(2x) = 1/2 on [0, 2π) => 2x = π/6, 5π/6 => only x = π/12, 5π/12",
+          "right_example": "0 ≤ 2x < 4π => 2x = π/6, 5π/6, 13π/6, 17π/6 => 4 solutions!",
+          "root_prereq_guid": "core.math.alg.radians_unit_circle",
+          "socratic_probe": {
+            "zh-Hans": "当 x 走满 [0, 2π) 一圈时，2x 实际上走了几圈？应先在哪个区间里找 2x 再除以 2？",
+            "en-US": "As x goes from 0 to 2π, what interval does 2x sweep through?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-TRIGEQ-02",
+          "i18n_label": {
+            "zh-Hans": "方程两边同除以 sin x 或 cos x 导致丢失 sin x = 0 的全部根",
+            "zh-Hant-HK": "方程兩邊同除以 sin x 或 cos x 引致漏根",
+            "en-US": "Dividing both sides of sin x · cos x = sin x by sin x and losing roots where sin x = 0",
+            "en-HK": "Canceling a trig factor instead of factoring it out"
+          },
+          "wrong_example": "2 sin x cos x = sin x => 2 cos x = 1",
+          "right_example": "Move to one side & factor: sin x (2 cos x - 1) = 0 => sin x = 0 OR cos x = 1/2",
+          "root_prereq_guid": "core.math.alg.quad_zero_product_factoring",
+          "socratic_probe": {
+            "zh-Hans": "sin x 可能等于 0 吗？如果移项后提公因式 sin x，会多出哪些有效解？",
+            "en-US": "Could sin x equal 0? What solutions do you find if you move everything to one side and factor?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-3.10" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-TRIG-6" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "set_interval" }
+    },
+    {
+      "guid": "core.math.geo.law_of_sines_cosines",
+      "domain": "GEO",
+      "subdomain": "trigonometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10", "HK": "S5 (HKDSE)", "US_STD": "G11-G12 (Precalc)", "US_ACC": "G8-G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "正弦定理、余弦定理、面积公式 1/2·ab sinC 与 SSA 多解判定", "summary": "将直角三角比推广至任意斜三角形，依据已知边角组合（ASA/AAS/SSA vs SAS/SSS）选用正弦或余弦定理并排查 SSA 模糊两解。", "key_terms": ["正弦定理", "余弦定理", "SSA两解", "海伦与三角面积公式"] },
+        "zh-Hant-HK": { "title": "正弦公式、餘弦公式與任意三角形面積（1/2 ab sin C）", "summary": "於非直角三角形選用正弦或餘弦公式解邊角與三維方位應用，並檢查 SSA 歧義雙解。", "key_terms": ["正弦公式", "餘弦公式", "SSA 歧義"] },
+        "en-US": { "title": "Law of Sines (Ambiguous SSA Case) & Law of Cosines", "summary": "Solve oblique triangles using Law of Sines (testing 0, 1, or 2 solutions in SSA), Law of Cosines (SAS/SSS), and Area = (1/2)ab sin C.", "key_terms": ["Law of Sines", "Law of Cosines", "ambiguous case SSA", "oblique triangle"] },
+        "en-HK": { "title": "Sine Formula, Cosine Formula & Area of Triangle", "summary": "Apply sine and cosine formulae to 2D/3D oblique triangles and resolve SSA ambiguous cases.", "key_terms": ["sine formula", "cosine formula", "ambiguous case"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.right_triangle_trig", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "通过作高拆成两直角三角形导出正余弦定理", "en-US": "Derived by dropping an altitude into right triangles." } },
+        { "target_guid": "core.math.alg.radians_unit_circle", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "钝角余弦为负及 sin(180°-θ)=sin θ 产生 SSA 双解", "en-US": "Obtuse cosines are negative and sin(180° - θ) = sin θ drives the SSA second triangle." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-LAWSIN-01",
+          "i18n_label": {
+            "zh-Hans": "SSA 情形用 sin^(-1) 算出一个锐角 B1 后忘记检验补角 B2 = 180° - B1 是否也能构成三角形",
+            "zh-Hant-HK": "SSA 情況只取計算機給出的銳角而漏檢驗補角 180° - B1 之第二解",
+            "en-US": "Taking only the acute arcsin angle in SSA and missing the second obtuse-angle triangle",
+            "en-HK": "Ignoring the obtuse supplementary angle in SSA sine-formula problems"
+          },
+          "wrong_example": "A = 30°, a = 6, b = 10 => sin B = 5/6 => B = 56.4° only",
+          "right_example": "Check B2 = 180° - 56.4° = 123.6°: since 30° + 123.6° = 153.6° < 180°, BOTH triangles exist!",
+          "root_prereq_guid": "core.math.alg.inverse_trig_functions",
+          "socratic_probe": {
+            "zh-Hans": "正弦值等于 5/6 的角除了锐角 56.4°，还有一个钝角 180° - 56.4° = 123.6°——它和 30° 相加小于 180° 吗？",
+            "en-US": "What obtuse angle has the same sine as 56.4°? Does A + B2 stay under 180°?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-LAWSIN-02",
+          "i18n_label": {
+            "zh-Hans": "余弦定理 c^2 = a^2 + b^2 - 2ab cos C 运算时把 (a^2 + b^2 - 2ab) 先相减再乘 cos C",
+            "zh-Hant-HK": "計算餘弦公式時違反先乘後減，把 a^2 + b^2 先減 2ab 再乘 cos C",
+            "en-US": "Order-of-operations error subtracting 2ab from a^2 + b^2 BEFORE multiplying by cos C",
+            "en-HK": "Computing (a^2 + b^2 - 2ab) × cos C instead of (a^2 + b^2) - (2ab cos C)"
+          },
+          "wrong_example": "c^2 = 5^2 + 6^2 - 2(5)(6) cos 60° = (61 - 60)(0.5) = 0.5",
+          "right_example": "Multiply first: c^2 = 61 - 60(0.5) = 61 - 30 = 31",
+          "root_prereq_guid": "core.math.num.order_of_operations",
+          "socratic_probe": {
+            "zh-Hans": "在 61 - 60·cos(60°) 中，乘法 60·cos(60°) 优先还是减法 61 - 60 优先？",
+            "en-US": "In 61 - 60 cos(60°), does multiplication come before subtraction?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-SRT.D.11" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-TRIG-7" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS9" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.conics_circles_ellipses",
+      "domain": "GEO",
+      "subdomain": "conics",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G11", "HK": "S5 (HKDSE 圆方程)", "US_STD": "G11-G12 (Precalc)", "US_ACC": "G8-G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "圆的标准/一般方程与椭圆标准方程（焦点与离心率）", "summary": "通过配方从一般二次方程提取圆心半径；掌握椭圆 (x-h)^2/a^2 + (y-k)^2/b^2 = 1 的长短轴、焦点 c^2 = a^2 - b^2 与离心率 e = c/a。", "key_terms": ["圆的标准方程", "椭圆", "焦点", "离心率"] },
+        "zh-Hant-HK": { "title": "圓的方程與橢圓標準方程", "summary": "以配方法由圓的一般式求圓心及半徑，並掌握橢圓標準方程的長短軸與焦點關係 c^2 = a^2 - b^2。", "key_terms": ["圓方程", "圓心與半徑", "橢圓"] },
+        "en-US": { "title": "Conic Sections: Equations of Circles & Ellipses", "summary": "Complete the square to graph circles (x - h)^2 + (y - k)^2 = r^2 and ellipses, locating vertices, covertices, foci (c^2 = a^2 - b^2), and eccentricity.", "key_terms": ["equation of circle", "ellipse", "foci", "major axis", "eccentricity"] },
+        "en-HK": { "title": "Equations of Circles & Ellipses", "summary": "Identify centre and radius from circle equations and analyze major/minor axes and foci of ellipses.", "key_terms": ["equation of circle", "ellipse", "foci"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.quad_completing_the_square", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "一般式化标准式需同时对 x 与 y 配方", "en-US": "Converting general conic form to standard form completes the square in both x and y." } },
+        { "target_guid": "core.math.alg.cartesian_plane_distance_midpoint", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "圆与椭圆定义均基于平面两点距离", "en-US": "Both curves are defined as distance loci." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ELLIP-01",
+          "i18n_label": {
+            "zh-Hans": "椭圆求焦点错用 c^2 = a^2 + b^2（与双曲线混淆）或把圆方程右边的 r^2 直接当成半径 r",
+            "zh-Hant-HK": "圓方程誤把右方 r^2 直接當半徑 r，或橢圓焦點錯套 c^2 = a^2 + b^2",
+            "en-US": "Reading r^2 as radius r in circles, or using c^2 = a^2 + b^2 instead of a^2 - b^2 for ellipse foci",
+            "en-HK": "Forgetting to take square root for circle radius, or mixing ellipse and hyperbola focal relations"
+          },
+          "wrong_example": "(x - 2)^2 + (y + 1)^2 = 16 => radius = 16",
+          "right_example": "r^2 = 16 => radius r = 4; for ellipses, foci lie INSIDE vertices so c < a => c^2 = a^2 - b^2",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "椭圆的焦点在椭圆内部还是外部？既然焦点距离 c 小于长半轴 a，那 c^2 应该是 a^2 - b^2 还是 a^2 + b^2？",
+            "en-US": "Are the foci of an ellipse INSIDE or OUTSIDE the vertices? Since c < a, must c^2 equal a^2 - b^2 or a^2 + b^2?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ELLIP-02",
+          "i18n_label": {
+            "zh-Hans": "误以为写在第一个分母下的永远是长半轴平方 a^2（忽略需比较分母大小判断焦点在 x 轴还是 y 轴）",
+            "zh-Hant-HK": "誤以為第一個分母恆為長半軸平方 a^2 而未比較兩個分母大小",
+            "en-US": "Assuming a^2 is always under x^2 instead of identifying whichever denominator is larger",
+            "en-HK": "Failing to compare the two denominators to determine major axis orientation"
+          },
+          "wrong_example": "x^2/9 + y^2/25 = 1 has horizontal major axis with a = 3",
+          "right_example": "25 > 9 lies under y^2 => vertical major axis with a = 5, b = 3",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "比较 x^2/9 + y^2/25 = 1 的两个分母 9 和 25，哪个更大？说明椭圆是横着拉长还是竖着拉长？",
+            "en-US": "Which denominator is larger in x^2/9 + y^2/25 = 1? Does that stretch the ellipse horizontally or vertically?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-GPE.A.3" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-CONIC-1" },
+        { "region": "HK", "framework": "HK-DSE-C", "code": "HK-DSE-MS8" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.geo.conics_parabolas_hyperbolas",
+      "domain": "GEO",
+      "subdomain": "conics",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G11", "HK": "S5-S6 (拓展)", "US_STD": "G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "圆锥曲线：焦点准线抛物线与双曲线及渐近线", "summary": "掌握抛物线 (x-h)^2 = 4p(y-k) 的焦点与准线几何定义，及双曲线标准方程、实虚轴、焦点 c^2 = a^2 + b^2 与渐近线 y = ±(b/a)x。", "key_terms": ["焦点与准线", "双曲线", "渐近线", "实轴与虚轴"] },
+        "zh-Hant-HK": { "title": "圓錐曲線：焦點準線拋物線與雙曲線漸近線", "summary": "掌握拋物線焦點準線方程，及雙曲線的頂點、焦點 c^2 = a^2 + b^2 與漸近線方程。", "key_terms": ["焦點與準線", "雙曲線", "漸近線"] },
+        "en-US": { "title": "Conic Sections: Focus-Directrix Parabolas & Hyperbolas", "summary": "Derive focus and directrix of parabolas from 4p, and graph hyperbolas using vertices, foci (c^2 = a^2 + b^2), and asymptotes.", "key_terms": ["focus", "directrix", "hyperbola", "asymptotes"] },
+        "en-HK": { "title": "Parabolas (Focus-Directrix) & Hyperbolas with Asymptotes", "summary": "Analyze focus/directrix of parabolas and transverse axis, foci, and asymptotes of hyperbolas.", "key_terms": ["focus", "directrix", "hyperbola", "asymptotes"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.conics_circles_ellipses", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "对比椭圆与双曲线中 a、b、c 及开口方向判定差异", "en-US": "Contrasts ellipse vs. hyperbola orientation and focal equations." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-HYP-01",
+          "i18n_label": {
+            "zh-Hans": "判断双曲线开口方向时像椭圆那样看分母大小（实际应看哪一项前面是正号）",
+            "zh-Hant-HK": "判斷雙曲線開口方向時錯看分母大小而非正負號位置",
+            "en-US": "Choosing hyperbola orientation by larger denominator instead of which squared term is POSITIVE",
+            "en-HK": "Determining transverse axis of a hyperbola by denominator size instead of the positive term"
+          },
+          "wrong_example": "y^2/4 - x^2/25 = 1 opens left/right because 25 > 4",
+          "right_example": "The POSITIVE term is y^2 => opens UP/DOWN with a = 2, b = 5 (asymptotes y = ±(2/5)x)",
+          "root_prereq_guid": "core.math.geo.conics_circles_ellipses",
+          "socratic_probe": {
+            "zh-Hans": "令 y = 0 代入 y^2/4 - x^2/25 = 1，得到 -x^2/25 = 1 有实解吗？这说明双曲线交的是 x 轴还是 y 轴？",
+            "en-US": "Set y = 0 in y^2/4 - x^2/25 = 1: can -x^2/25 equal 1? So which axis does the hyperbola cross?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-HYP-02",
+          "i18n_label": {
+            "zh-Hans": "竖直双曲线 (y^2/a^2 - x^2/b^2 = 1) 的渐近线斜率误写为 ±b/a（实为 ±a/b = ±√(y分母/x分母)）",
+            "zh-Hant-HK": "垂直開口雙曲線漸近線斜率錯寫為 ±b/a 而非 ±a/b",
+            "en-US": "Writing asymptote slope ±b/a for a vertical hyperbola instead of ±a/b (always ±√(under y)/√(under x))",
+            "en-HK": "Swapping rise and run in hyperbola asymptote slopes"
+          },
+          "wrong_example": "Asymptotes of y^2/9 - x^2/16 = 1 are y = ±(4/3)x",
+          "right_example": "Set RHS to 0: y^2/9 = x^2/16 => y = ±(3/4)x",
+          "root_prereq_guid": "core.math.alg.slope_rate_of_change",
+          "socratic_probe": {
+            "zh-Hans": "不用死背公式：直接把等号右边的 1 改成 0，解 y^2/9 - x^2/16 = 0 得到 y = ±多少 x？",
+            "en-US": "Instead of memorizing, set y^2/9 - x^2/16 = 0 and solve for y: what is the slope?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSG-GPE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-CONIC-2" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-GEO-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.vectors_2d_3d_dot_product",
+      "domain": "ALG",
+      "subdomain": "vectors_matrices",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G10-G11", "HK": "S5-S6 (M2)", "US_STD": "G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "平面与空间向量、线性运算、模长与数量积（点积）", "summary": "掌握向量分量表示、模长、平行/垂直判定，以及数量积 u·v = |u||v|cos θ = u1v1 + u2v2 求夹角与投影。", "key_terms": ["向量", "模长", "数量积/点积", "向量投影"] },
+        "zh-Hant-HK": { "title": "二維與三維向量、點積與投影（M2）", "summary": "進行向量加減、數乘、模長與點積運算，判定正交性及計算兩向量夾角與投影。", "key_terms": ["向量", "點積", "正交", "投影"] },
+        "en-US": { "title": "2D/3D Vectors, Magnitude, Dot Product & Projections", "summary": "Represent vectors in component/unit-vector form, compute magnitudes and dot products (u·v = |u||v|cos θ), test orthogonality, and project vectors.", "key_terms": ["vector", "magnitude", "dot product", "orthogonal", "projection"] },
+        "en-HK": { "title": "2D & 3D Vectors, Scalar (Dot) Product & Projections (M2)", "summary": "Apply component vector operations, scalar product u·v, orthogonality (u·v = 0), and vector projection.", "key_terms": ["vector", "scalar product", "orthogonal", "projection"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.pythagorean_theorem", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "向量模长直接由分量平方和开方得来", "en-US": "Vector magnitude uses the Pythagorean distance formula." } },
+        { "target_guid": "core.math.geo.law_of_sines_cosines", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "点积夹角公式由余弦定理导出", "en-US": "The dot-product angle formula derives directly from the Law of Cosines." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-VEC-01",
+          "i18n_label": {
+            "zh-Hans": "把两向量的点积 u·v 错写成另一个向量而非标量（纯数）",
+            "zh-Hant-HK": "把兩向量的點積錯寫成向量而非純量（標量）",
+            "en-US": "Writing the dot product of <2, 3> and <4, 5> as a vector <8, 15> instead of the scalar 8 + 15 = 23",
+            "en-HK": "Reporting the scalar product as a component vector instead of summing the products"
+          },
+          "wrong_example": "<2, 3> · <4, 5> = <8, 15>",
+          "right_example": "<2, 3> · <4, 5> = 2(4) + 3(5) = 23 (a SCALAR number)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "数量积（Scalar Product）的结果是一个带方向的向量，还是一个单一的实数？",
+            "en-US": "Why is the dot product also called the SCALAR product? What do we do with 8 and 15?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-VEC-02",
+          "i18n_label": {
+            "zh-Hans": "把向量垂直条件（u·v = 0）与向量平行/共线条件（x1y2 - x2y1 = 0）搞混",
+            "zh-Hant-HK": "混淆向量垂直（點積為零）與向量平行（分量成比例）條件",
+            "en-US": "Confusing orthogonality (u·v = 0) with parallelism (u = kv)",
+            "en-HK": "Mixing up perpendicularity and collinearity conditions for vectors"
+          },
+          "wrong_example": "<2, 4> and <1, 2> are perpendicular because 2/1 = 4/2",
+          "right_example": "<2, 4> = 2<1, 2> are PARALLEL; perpendicular requires 2x + 4y = 0 (e.g., <2, -1>)",
+          "root_prereq_guid": "core.math.alg.parallel_perpendicular_lines",
+          "socratic_probe": {
+            "zh-Hans": "cos 90° 等于 0 还是 1？所以两向量垂直时点积 u·v 应该等于多少？",
+            "en-US": "What is cos(90°)? So what must u · v equal when two vectors are perpendicular?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-VM.A.1" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-4.8" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-VEC-1" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-VEC-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.matrices_determinants_inverses",
+      "domain": "ALG",
+      "subdomain": "vectors_matrices",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11 (选修)", "HK": "S5-S6 (M2 核心)", "US_STD": "G12 (Precalc)", "US_ACC": "G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "矩阵乘法、行列式、逆矩阵与线性方程组矩阵解法", "summary": "掌握矩阵维度匹配与行列点积乘法（AB ≠ BA）、2×2/3×3 行列式、可逆充要条件 det(A) ≠ 0 及 AX = B 求解。", "key_terms": ["矩阵乘法", "行列式", "逆矩阵", "不可交换性"] },
+        "zh-Hant-HK": { "title": "矩陣運算、行列式與逆矩陣（M2 核心）", "summary": "掌握矩陣乘法不可交換性、二階及三階行列式、det(A) ≠ 0 可逆條件及克萊姆法則解聯立方程。", "key_terms": ["矩陣乘法", "行列式", "逆矩陣", "奇異矩陣"] },
+        "en-US": { "title": "Matrix Multiplication, Determinants & Inverse Matrices", "summary": "Multiply compatible matrices (row-by-column, non-commutative), compute determinants, find 2×2 inverses when det(A) ≠ 0, and solve AX = B.", "key_terms": ["matrix multiplication", "determinant", "inverse matrix", "singular matrix"] },
+        "en-HK": { "title": "Matrices, Determinants, Inverses & Systems (M2)", "summary": "Perform matrix multiplication, evaluate 2×2 and 3×3 determinants, invert non-singular matrices, and solve linear systems.", "key_terms": ["matrix", "determinant", "inverse matrix", "non-singular"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.systems_elimination", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "矩阵核心动机是高维线性方程组与线性变换", "en-US": "Matrices encode linear systems and geometric transformations." } },
+        { "target_guid": "core.math.alg.vectors_2d_3d_dot_product", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "矩阵乘法每个元素即前矩阵行向量与后矩阵列向量的点积", "en-US": "Each entry of AB is a row-column dot product." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-MAT-01",
+          "i18n_label": {
+            "zh-Hans": "矩阵乘法错按对应位置逐元素相乘，或误认为 AB 永远等于 BA",
+            "zh-Hant-HK": "矩陣乘法誤按對應元素逐一相乘，或誤以為 AB 恆等於 BA",
+            "en-US": "Multiplying matrices entry-by-entry, or assuming matrix multiplication is commutative (AB = BA)",
+            "en-HK": "Using entrywise multiplication or assuming AB = BA"
+          },
+          "wrong_example": "[[1,2],[3,4]] × [[2,0],[1,3]] = [[2,0],[3,12]]",
+          "right_example": "Row × Column dot products => [[1·2+2·1, 1·0+2·3], [3·2+4·1, 3·0+4·3]] = [[4,6],[10,12]]",
+          "root_prereq_guid": "core.math.alg.vectors_2d_3d_dot_product",
+          "socratic_probe": {
+            "zh-Hans": "矩阵乘法是对应格子直接相乘，还是“左矩阵的一整行”点乘“右矩阵的一整列”？",
+            "en-US": "To get entry (row 1, col 1) of AB, which row of A and which column of B do we dot together?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-MAT-02",
+          "i18n_label": {
+            "zh-Hans": "求 2×2 逆矩阵忘记除以行列式 (ad - bc)，或解 AX = B 时把 A^(-1) 错乘在 B 的右边",
+            "zh-Hant-HK": "求逆矩陣忘除行列式，或解 AX = B 時左右乘順序出錯寫成 X = B A^(-1)",
+            "en-US": "Forgetting 1/det(A) in 2×2 inverse, or right-multiplying AX = B as X = B·A^(-1) instead of A^(-1)·B",
+            "en-HK": "Multiplying on the wrong side when solving AX = B (writing BA^(-1) instead of A^(-1)B)"
+          },
+          "wrong_example": "AX = B => X = B A^(-1)",
+          "right_example": "Left-multiply BOTH sides by A^(-1): A^(-1)AX = A^(-1)B => X = A^(-1)B",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "矩阵乘法不可交换！为了让 A^(-1) 紧挨着 A 消成单位阵 I，必须从左边乘还是右边乘？",
+            "en-US": "Since matrix multiplication is non-commutative, which side must you multiply by A^(-1) so it sits directly next to A?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSN-VM.C.8" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-4.10" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-MAT-1" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-MAT-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.polar_parametric_equations",
+      "domain": "ALG",
+      "subdomain": "polar_parametric",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G11 (选修)", "HK": "S5-S6", "US_STD": "G12 (Precalc/BC)", "US_ACC": "G9-G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "极坐标与参数方程（消参化普通方程与方向性）", "summary": "在极坐标 (r, θ) 与直角坐标 (x = r cos θ, y = r sin θ) 间互化，掌握参数方程消参技巧及参数 t 带来的运动方向与定义域约束。", "key_terms": ["极坐标", "参数方程", "消去参数", "玫瑰线与心形线"] },
+        "zh-Hant-HK": { "title": "極坐標與參數方程", "summary": "互換極坐標與直角坐標，透過消參將參數方程轉為直角方程並保留參數範圍限制。", "key_terms": ["極坐標", "參數方程", "消參"] },
+        "en-US": { "title": "Polar Coordinates & Parametric Equations", "summary": "Convert between polar and rectangular forms (x = r cos θ, y = r sin θ, r^2 = x^2 + y^2) and eliminate parameters while preserving curve orientation and domain.", "key_terms": ["polar coordinates", "parametric equations", "eliminating the parameter"] },
+        "en-HK": { "title": "Polar Coordinates & Parametric Representations", "summary": "Convert polar/Cartesian coordinates and eliminate parameters respecting domain constraints.", "key_terms": ["polar coordinates", "parametric equations"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.radians_unit_circle", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "极坐标转换与三角消参直接依赖单位圆与平方关系", "en-US": "Polar conversion and trigonometric parameter elimination rely on unit circle identities." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-POLAR-01",
+          "i18n_label": {
+            "zh-Hans": "参数方程消参后忘记保留原参数 t 决定的 x, y 取值范围（画出多余分支）",
+            "zh-Hant-HK": "參數方程消去 t 後忘記保留原參數決定的 x、y 範圍限制",
+            "en-US": "Eliminating t from x = √t, y = t + 1 to get y = x^2 + 1 without restricting x ≥ 0",
+            "en-HK": "Losing domain restrictions induced by the parameter t after elimination"
+          },
+          "wrong_example": "x = √t, y = t + 1 => entire parabola y = x^2 + 1",
+          "right_example": "Since x = √t ≥ 0, the curve is ONLY the right half of y = x^2 + 1 (x ≥ 0)",
+          "root_prereq_guid": "core.math.alg.square_cube_roots",
+          "socratic_probe": {
+            "zh-Hans": "x = √t 的值可能是负数吗？那消参后的抛物线左半支存在吗？",
+            "en-US": "Can x = √t ever be negative? Should the left half of the parabola be drawn?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-POLAR-02",
+          "i18n_label": {
+            "zh-Hans": "直角坐标 (-1, -1) 转极坐标时直接取 arctan(1) = π/4 而忽略第三象限（实为 5π/4）",
+            "zh-Hant-HK": "直角坐標轉極坐標時盲取 arctan(y/x) 忽略點所在象限",
+            "en-US": "Using θ = arctan(y/x) blindly without adding π for Quadrant II or III points",
+            "en-HK": "Ignoring quadrant adjustment when finding polar angle θ from tan θ = y/x"
+          },
+          "wrong_example": "(-1, -1) => r = √2, θ = arctan(1) = π/4",
+          "right_example": "(-1, -1) is in QIII => θ = π/4 + π = 5π/4",
+          "root_prereq_guid": "core.math.alg.inverse_trig_functions",
+          "socratic_probe": {
+            "zh-Hans": "点 (-1, -1) 落在第几象限？角度 π/4 指向第几象限？",
+            "en-US": "Which quadrant is (-1, -1) in versus the angle π/4?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-PRECALC-3.13" },
+        { "region": "US", "framework": "US-AP-CED", "code": "AP-CALC-BC-9" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-POLAR-1" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-GEO-2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "equation" }
+    },
+    {
+      "guid": "core.math.alg.binomial_theorem_expansion",
+      "domain": "ALG",
+      "subdomain": "polynomials_advanced",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G11", "HK": "S4-S5 (M1/M2 核心)", "US_STD": "G11-G12 (Precalc)", "US_ACC": "G8-G9 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "二项式定理、帕斯卡/杨辉三角与通项系数求解", "summary": "运用 (a + b)^n = Σ C(n,k) a^(n-k) b^k 展开二项式，利用通项精确求解指定次幂项系数（含常数项）。", "key_terms": ["二项式定理", "通项公式", "二项式系数", "杨辉三角"] },
+        "zh-Hant-HK": { "title": "二項式定理與展開式係數（M1/M2 核心）", "summary": "運用二項式定理展開 (a + b)^n，準確求指定次方項及常數項係數，區分二項式係數與項的係數。", "key_terms": ["二項式定理", "通項", "常數項"] },
+        "en-US": { "title": "The Binomial Theorem & Specific Term Coefficients", "summary": "Expand (a + b)^n via Pascal's Triangle and combinations C(n, k), finding coefficients of targeted powers including negative/fractional powers.", "key_terms": ["Binomial Theorem", "Pascal's Triangle", "general term", "binomial coefficient"] },
+        "en-HK": { "title": "The Binomial Theorem & Coefficient Extraction (M1/M2)", "summary": "Expand (a + b)^n using C(n, r) and extract coefficients of specific powers of x.", "key_terms": ["Binomial Theorem", "general term", "constant term"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.disc.permutations_combinations", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "二项式展开系数直接是组合数 C(n, k)", "en-US": "Binomial coefficients are directly combinations C(n, k)." } },
+        { "target_guid": "core.math.alg.zero_negative_exponents", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "求 (x + 2/x)^6 的常数项依赖负指数合并", "en-US": "Finding constant terms in (x + 2/x)^n combines positive and negative exponents." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-BINOM-01",
+          "i18n_label": {
+            "zh-Hans": "把“二项式系数 C(n,k)”与“该项总系数（含底数里的数字乘方与负号）”混淆",
+            "zh-Hant-HK": "混淆二項式係數 C(n,k) 與該項總係數（忘乘內部數字次方與負號）",
+            "en-US": "Reporting only C(n, k) as the coefficient of x^k while forgetting powers of constants inside (2x - 3)^n",
+            "en-HK": "Forgetting to include a^(n-r) and (-b)^r when finding a term's coefficient"
+          },
+          "wrong_example": "Coefficient of x^2 in (2x - 3)^3 is C(3, 1) = 3",
+          "right_example": "Term is C(3, 1)(2x)^2(-3)^1 = 3 · 4x^2 · (-3) = -36x^2 => coefficient is -36",
+          "root_prereq_guid": "core.math.alg.integer_exponent_laws",
+          "socratic_probe": {
+            "zh-Hans": "在 (2x - 3)^3 的通项 C(3,1)(2x)^2(-3)^1 中，除了 C(3,1)，还有哪两个数字乘方也属于系数？",
+            "en-US": "In C(3, 1)(2x)^2(-3)^1, what numbers multiply together alongside C(3, 1)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-BINOM-02",
+          "i18n_label": {
+            "zh-Hans": "求第 k 项时错把组合下标取 k 而非 k - 1（因计数从 k = 0 开始）",
+            "zh-Hant-HK": "求展開式第 r 項時錯用 C(n, r) 而非 C(n, r - 1)",
+            "en-US": "Off-by-one error: using k instead of k - 1 for the k-th term (since terms index from 0 to n)",
+            "en-HK": "Indexing error confusing the r-th term with the term in b^r"
+          },
+          "wrong_example": "3rd term of (a + b)^5 uses C(5, 3) a^2 b^3",
+          "right_example": "Terms start at r=0 (1st), r=1 (2nd), r=2 (3rd) => C(5, 2) a^3 b^2",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "第 1 项对应的 b 的次数是 0 次方，那么第 3 项对应 b 的几次方？",
+            "en-US": "If the 1st term has b^0 and the 2nd term has b^1, what power of b does the 3rd term have?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-APR.C.5" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-COUNT-3" },
+        { "region": "HK", "framework": "HK-DSE-M1", "code": "HK-M1-BIN-1" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-BIN-1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.alg.mathematical_induction",
+      "domain": "ALG",
+      "subdomain": "proof_methods",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 30,
+      "bloom_level": "create",
+      "typical_grade_span": { "CN": "G11 (选修)", "HK": "S4-S5 (M2 核心)", "US_STD": "G12 (Precalc)", "US_ACC": "G9-G10 (BISV)" },
+      "i18n": {
+        "zh-Hans": { "title": "数学归纳法（奠基步 + 归纳假设 + 递推步）", "summary": "掌握多米诺骨牌逻辑：验证基础情形 P(n0)，假设 P(k) 成立并在证明 P(k+1) 时显式使用归纳假设。", "key_terms": ["数学归纳法", "奠基步", "归纳假设", "递推步"] },
+        "zh-Hant-HK": { "title": "數學歸納法（M2 必考核心）", "summary": "嚴謹完成基本步驟（n = 1）、歸納假設（設 n = k 成立）及顯式代入假設證明 n = k + 1 成立。", "key_terms": ["數學歸納法", "歸納假設", "基本步驟"] },
+        "en-US": { "title": "Proof by Mathematical Induction", "summary": "Prove universal statements for integers n ≥ n0 via Base Case, Inductive Hypothesis P(k), and Inductive Step deriving P(k + 1) explicitly from P(k).", "key_terms": ["mathematical induction", "base case", "inductive hypothesis", "inductive step"] },
+        "en-HK": { "title": "Principle of Mathematical Induction (M2)", "summary": "Construct complete induction proofs for summation and divisibility statements using base case, assumption, and k+1 deduction.", "key_terms": ["mathematical induction", "inductive hypothesis", "divisibility proof"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.arithmetic_geometric_sequences", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "归纳法高频应用对象是数列通项与前 n 项求和公式", "en-US": "Induction frequently proves closed-form sequence and series identities." } },
+        { "target_guid": "core.math.alg.factoring_gcf", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "合并 P(k) 与第 (k+1) 项高度依赖提公因式化简", "en-US": "Combining the inductive hypothesis with the (k+1)-th term relies on factoring common terms." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-IND-01",
+          "i18n_label": {
+            "zh-Hans": "在证明 P(k+1) 时直接把待证的 P(k+1) 等式拿来两边变形（循环论证），而非只从 LHS 出发代入 P(k)",
+            "zh-Hant-HK": "證明 n = k + 1 時直接假定 P(k + 1) 成立作兩邊化簡（循環論證）",
+            "en-US": "Assuming P(k + 1) is true and manipulating both sides instead of deriving RHS from LHS + P(k)",
+            "en-HK": "Circular proof in the k+1 step by assuming P(k+1) instead of working solely from LHS"
+          },
+          "wrong_example": "Writing LHS(k+1) = RHS(k+1) at the top and canceling terms across '='",
+          "right_example": "Start strictly with LHS(k+1) = LHS(k) + term_(k+1), substitute P(k), and algebraically reach RHS(k+1)",
+          "root_prereq_guid": "core.math.alg.pythagorean_trig_identities",
+          "socratic_probe": {
+            "zh-Hans": "在证明 n = k + 1 时，你已经“知道”成立的是 P(k) 还是 P(k + 1)？应该从哪一边单向推导？",
+            "en-US": "During the inductive step, are we ALLOWED to assume P(k) or P(k + 1)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-IND-02",
+          "i18n_label": {
+            "zh-Hans": "省略基础步（Base Case）或误以为验证 n = 1, 2, 3 就等于证明了对所有正整数成立",
+            "zh-Hant-HK": "漏寫基本步驟 n = 1，或誤將歸納假設寫成「設對所有 k 成立」",
+            "en-US": "Omitting the base case (which lets false statements like n = n + 1 pass the inductive step!), or writing 'assume true for ALL k'",
+            "en-HK": "Skipping the base case or assuming the statement holds for all k instead of some fixed k"
+          },
+          "wrong_example": "Assume P(n) is true for all n => then P(n+1) is true",
+          "right_example": "1) Verify base case n = n0; 2) Assume P(k) holds for SOME fixed integer k ≥ n0; 3) Deduce P(k + 1)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果第一块多米诺骨牌根本没推倒（漏掉 Base Case），即使每块都能推倒下一块，整排骨牌会倒吗？",
+            "en-US": "If every domino knocks over the next one, what happens if nobody ever pushes the FIRST domino (base case)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "HSA-SSE.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2017", "code": "CN-HS-IND-1" },
+        { "region": "HK", "framework": "HK-DSE-M2", "code": "HK-M2-IND-1" }
+      ],
+      "symbolic_grading": { "engine": "proof_rubric", "equivalence_mode": "geometric_proof" }
+    }
+  ]
+}

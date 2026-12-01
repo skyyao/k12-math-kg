@@ -117,7 +117,7 @@ def build_manifest(repo_root: Path, concepts: dict[str, dict[str, Any]], tracks:
     return {
         "$schema": "../kg-schema/schemas/manifest.schema.json",
         "schema_version": "0.1.0",
-        "kg_version": "0.1.0",
+        "kg_version": "0.2.0",
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "summary": {
             "total_concepts": len(concepts),
@@ -335,7 +335,7 @@ def generate_html_explorer(
         </div>
         <div class="section">
           <h3>Downstream Concepts Unlocked (Direct: ${{c.metrics.out_degree}} | Total Reach: ${{c.metrics.downstream_reach}})</h3>
-          <div>${{c.metrics.downstream_guids.map(g => `<button class="link-btn" onclick="selectNode('${{g}}')">→ ${{byGuid[g]?.i18n[curLocale].title || g}}</button>`).join('') || '<span style="color:var(--muted)">Frontier leaf node in Wave 0</span>'}}</div>
+          <div>${{c.metrics.downstream_guids.map(g => `<button class="link-btn" onclick="selectNode('${{g}}')">→ ${{byGuid[g]?.i18n[curLocale].title || g}}</button>`).join('') || '<span style="color:var(--muted)">Frontier leaf node</span>'}}</div>
         </div>
         <div class="section">
           <h3>Eedi-Grade Misconceptions (${{c.misconceptions.length}})</h3>

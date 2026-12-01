@@ -1,0 +1,709 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M09_elementary_k5_number_ops",
+  "domain": "NUM",
+  "version": "0.2.0",
+  "i18n_title": {
+    "zh-Hans": "小学 K–5 数感、四则运算、新加坡条形图与分数小数基础",
+    "zh-Hant-HK": "小學 K–5 數感、四則運算、線段圖建模與分數小數基礎",
+    "en-US": "Elementary K–5 Number Sense, Operations, Bar Modeling, Fractions & Decimals",
+    "en-HK": "Primary P1–P6 Number Sense, Operations, Bar Modeling, Fractions & Decimals"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.num.counting_place_value_base10",
+      "domain": "NUM",
+      "subdomain": "place_value",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G1-G2", "HK": "P1-P2", "US_STD": "K-G2", "US_ACC": "K-G1" },
+      "i18n": {
+        "zh-Hans": { "title": "计数、十进制位值制与数的组成", "summary": "理解个、十、百、千等位值及满十进一规则，能在标准形、展开式与数轴间自由转换。", "key_terms": ["十进制", "位值", "展开式", "满十进一"] },
+        "zh-Hant-HK": { "title": "計數、十進位值制與數的組成", "summary": "理解個、十、百、千等位值與滿十進一原則，掌握數字在數位中的實際數值。", "key_terms": ["位值", "十進制", "展開式"] },
+        "en-US": { "title": "Counting & Base-10 Place Value", "summary": "Understand base-10 positional notation, regrouping by tens, expanded form, and comparing multi-digit whole numbers.", "key_terms": ["place value", "base-10", "expanded form", "regrouping"] },
+        "en-HK": { "title": "Counting & Place Value (Base 10)", "summary": "Understand place values of digits in whole numbers, expanded form, and comparing magnitudes.", "key_terms": ["place value", "expanded form", "digit value"] }
+      },
+      "prerequisites": [],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PV-01",
+          "i18n_label": {
+            "zh-Hans": "把数字的“面值”当成“位值”（如认为 345 中的 3 代表 3 而非 300）",
+            "zh-Hant-HK": "把數字表面值誤當實際位值（認為 345 中的 3 代表 3 而非 300）",
+            "en-US": "Confusing face value with place value (saying the 3 in 345 has value 3 instead of 300)",
+            "en-HK": "Confusing digit face value with its positional place value"
+          },
+          "wrong_example": "In 345, the value of 3 is 3",
+          "right_example": "345 = 300 + 40 + 5, so the 3 represents 300",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把 345 拆成百、十、个相加，百位上的 3 表示 3 个什么？",
+            "en-US": "Break 345 into hundreds, tens, and ones: how much is 3 hundreds worth?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PV-02",
+          "i18n_label": {
+            "zh-Hans": "读写中间含 0 的多位数时漏掉占位 0（如把“四千零五”写成 405）",
+            "zh-Hant-HK": "讀寫中間含 0 的數時漏寫佔位 0（如四千零五寫成 405）",
+            "en-US": "Omitting placeholder zeros when writing numbers like 'four thousand five' as 45 or 405",
+            "en-HK": "Dropping zero placeholders when writing multi-digit numbers"
+          },
+          "wrong_example": "Four thousand five = 405",
+          "right_example": "Four thousand five = 4,005 (0 hundreds and 0 tens)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "在千位和个位之间空着哪两个数位？每个空数位需要用什么数字占位？",
+            "en-US": "Which two place-value columns sit between thousands and ones?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "2.NBT.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G1-NUM-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P2-N1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.addition_subtraction_regrouping",
+      "domain": "NUM",
+      "subdomain": "whole_ops",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G1-G3", "HK": "P1-P3", "US_STD": "G1-G3", "US_ACC": "G1-G2" },
+      "i18n": {
+        "zh-Hans": { "title": "多位数进位加法与连续退位减法", "summary": "理解数位对齐、满十进一与跨零连续退位借一当十的算理，熟练完成多位数加减与验算。", "key_terms": ["进位加法", "退位减法", "数位对齐"] },
+        "zh-Hant-HK": { "title": "多位數進位加法與退位減法", "summary": "掌握數位對齊、滿十進一及跨零連續借位減法，並運用加減互逆作驗算。", "key_terms": ["進位加法", "退位減法", "借位"] },
+        "en-US": { "title": "Multi-Digit Addition & Subtraction with Regrouping", "summary": "Add and subtract multi-digit whole numbers fluently using place-value alignment, carrying, and borrowing across zeros.", "key_terms": ["regrouping", "carrying", "borrowing across zeros"] },
+        "en-HK": { "title": "Multi-Digit Addition & Subtraction with Carrying/Borrowing", "summary": "Compute multi-digit sums and differences accurately including regrouping across zeros.", "key_terms": ["carrying", "borrowing", "place-value alignment"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.counting_place_value_base10", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "进位与借位全部基于十进制位值换算", "en-US": "Regrouping exchanges 10 units of one place for 1 unit of the next." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-ADDSUB-01",
+          "i18n_label": {
+            "zh-Hans": "减法“小减大”时直接反过来用大数减小数而不退位（Classic Buggy Rule）",
+            "zh-Hant-HK": "減法「不夠減」時直接反轉用大數減小數而不向高位借位",
+            "en-US": "Subtracting the smaller digit from the larger digit in each column regardless of top/bottom order",
+            "en-HK": "Reversing digits within a column instead of borrowing"
+          },
+          "wrong_example": "52 - 27 = 35 (doing 7 - 2 = 5 in ones column)",
+          "right_example": "52 - 27 = 40 + 12 - 27 = 25",
+          "root_prereq_guid": "core.math.num.counting_place_value_base10",
+          "socratic_probe": {
+            "zh-Hans": "验算一下：35 + 27 等于 52 还是 62？个位 2 不够减 7 时要向十位借 1 变成几？",
+            "en-US": "Check by adding: does 35 + 27 equal 52? When 2 is smaller than 7, where can we regroup 10 from?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-ADDSUB-02",
+          "i18n_label": {
+            "zh-Hans": "跨零连续退位（如 400 - 158）忘记把中间的 0 退成 9",
+            "zh-Hant-HK": "跨零借位（如 400 - 158）時忘記把十位的 0 改作 9",
+            "en-US": "Errors borrowing across zeros (leaving the middle 0 as 10 instead of 9 in 400 - 158)",
+            "en-HK": "Forgetting to reduce the intermediate ten to 9 when borrowing across zeros"
+          },
+          "wrong_example": "400 - 158 = 252",
+          "right_example": "400 = 300 + 90 + 10 => 400 - 158 = 242",
+          "root_prereq_guid": "core.math.num.counting_place_value_base10",
+          "socratic_probe": {
+            "zh-Hans": "十位借来的 10 个十，分出 1 个十给个位之后，十位自己还剩几个十？",
+            "en-US": "After the tens place borrows 10 tens and gives 1 ten to the ones place, how many tens remain?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "4.NBT.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G2-NUM-2" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P2-N2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.multiplication_meaning_fluency",
+      "domain": "NUM",
+      "subdomain": "whole_ops",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G2-G4", "HK": "P2-P4", "US_STD": "G3-G4", "US_ACC": "G2-G3" },
+      "i18n": {
+        "zh-Hans": { "title": "乘法意义、面积阵列模型与多位数竖式乘法", "summary": "通过等组累加与矩形面积阵列理解乘法交换律、结合律与分配律雏形，熟练完成多位数竖式乘法。", "key_terms": ["乘法意义", "面积模型", "竖式乘法", "部分积"] },
+        "zh-Hant-HK": { "title": "乘法概念、面積模型與多位數直式乘法", "summary": "由等量連加與矩形面積模型理解乘法性質，熟練計算兩位及三位數直式乘法。", "key_terms": ["乘法", "面積模型", "部分積"] },
+        "en-US": { "title": "Multiplication Meaning, Area Models & Multi-Digit Products", "summary": "Connect equal groups and rectangular area models to partial products and standard multi-digit multiplication.", "key_terms": ["area model", "partial products", "commutative property"] },
+        "en-HK": { "title": "Multiplication Concepts & Multi-Digit Multiplication", "summary": "Understand multiplication via equal groups and area models, and execute multi-digit vertical multiplication accurately.", "key_terms": ["multiplication", "partial products", "vertical multiplication"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.addition_subtraction_regrouping", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "乘法源于等加且竖式最后需合并部分积", "en-US": "Partial products are summed using multi-digit addition." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-MUL-01",
+          "i18n_label": {
+            "zh-Hans": "两位数竖式乘以十位数字时忘记补占位 0（错位相加）",
+            "zh-Hant-HK": "直式乘以十位數時忘記在個位補 0 佔位",
+            "en-US": "Forgetting the placeholder zero when multiplying by the tens digit in standard multiplication",
+            "en-HK": "Misaligning the second partial product by omitting the trailing zero"
+          },
+          "wrong_example": "24 × 13 => 72 + 24 = 96",
+          "right_example": "24 × 3 = 72 and 24 × 10 = 240 => 72 + 240 = 312",
+          "root_prereq_guid": "core.math.num.counting_place_value_base10",
+          "socratic_probe": {
+            "zh-Hans": "在 24 × 13 里，13 的 1 代表 1 还是 10？24 × 10 等于 24 还是 240？",
+            "en-US": "In 24 × 13, does the digit 1 represent 1 or 10? So what is 24 × 10?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-MUL-02",
+          "i18n_label": {
+            "zh-Hans": "在 23 × 14 中只算 20×10 + 3×4（漏算交叉部分积 20×4 和 3×10）",
+            "zh-Hant-HK": "把 23 × 14 錯拆成 20×10 + 3×4（漏計兩個交叉積）",
+            "en-US": "Multiplying tens by tens and ones by ones only (23 × 14 = 200 + 12 = 212)",
+            "en-HK": "Omitting cross partial products when breaking multi-digit numbers by place value"
+          },
+          "wrong_example": "23 × 14 = (20 × 10) + (3 × 4) = 212",
+          "right_example": "20×10 + 20×4 + 3×10 + 3×4 = 200 + 80 + 30 + 12 = 322",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把 (20 + 3) × (10 + 4) 画成四格面积图，除了 20×10 和 3×4，另外两格分别是几乘几？",
+            "en-US": "Draw a 2×2 area box for (20 + 3) × (10 + 4): which two inner boxes are missing?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "5.NBT.B.5" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G3-NUM-3" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-N1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.division_remainders_long_div",
+      "domain": "NUM",
+      "subdomain": "whole_ops",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G3-G4", "HK": "P3-P4", "US_STD": "G4-G5", "US_ACC": "G3-G4" },
+      "i18n": {
+        "zh-Hans": { "title": "带余除法、多位数长除法与余数语境解读", "summary": "掌握被除数 = 除数×商 + 余数（0 ≤ 余数 < 除数）、商中间/末尾补 0，以及应用题中余数进一或去尾判断。", "key_terms": ["带余除法", "长除法", "商中间补0", "进一法与去尾法"] },
+        "zh-Hant-HK": { "title": "有餘數除法、長除法與餘數應用", "summary": "掌握被除數 = 除數 × 商 + 餘數、商數補零及實際應用題對餘數的進位或捨去判斷。", "key_terms": ["長除法", "商", "餘數"] },
+        "en-US": { "title": "Division, Remainders & Multi-Digit Long Division", "summary": "Execute multi-digit long division with zero placeholders in the quotient, verify via dividend = divisor × quotient + remainder, and interpret remainders in word problems.", "key_terms": ["long division", "quotient", "remainder", "interpreting remainders"] },
+        "en-HK": { "title": "Long Division & Interpreting Remainders", "summary": "Perform long division accurately including zero digits in quotients and interpret remainders contextually.", "key_terms": ["long division", "quotient", "remainder"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.multiplication_meaning_fluency", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "试商与求余依赖乘法口诀与竖式减法", "en-US": "Long division repeatedly estimates products and subtracts." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-DIV-01",
+          "i18n_label": {
+            "zh-Hans": "长除法商中间不够除时忘记写 0 占位（如 618 ÷ 3 = 26）",
+            "zh-Hant-HK": "長除法某數位不夠除時忘記在商數補 0（如 618 ÷ 3 錯計 26）",
+            "en-US": "Omitting a zero placeholder in the quotient when a brought-down digit is smaller than the divisor",
+            "en-HK": "Dropping zero digits in the middle of a quotient during long division"
+          },
+          "wrong_example": "618 ÷ 3 = 26",
+          "right_example": "618 ÷ 3 = 206 (estimate check: 600 ÷ 3 = 200!)",
+          "root_prereq_guid": "core.math.num.counting_place_value_base10",
+          "socratic_probe": {
+            "zh-Hans": "先估算：600 ÷ 3 约等于 200，商 26 合理吗？十位 1 除以 3 商几？",
+            "en-US": "Estimate first: 600 ÷ 3 is 200, so could 618 ÷ 3 be 26?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-DIV-02",
+          "i18n_label": {
+            "zh-Hans": "允许余数大于或等于除数，或误以为 0 可以作除数",
+            "zh-Hant-HK": "得出大於或等於除數的餘數，或誤以為除以 0 等於 0",
+            "en-US": "Stopping with a remainder larger than the divisor, or thinking n ÷ 0 = 0",
+            "en-HK": "Leaving a remainder ≥ divisor, or confusing 0 ÷ n = 0 with undefined n ÷ 0"
+          },
+          "wrong_example": "29 ÷ 4 = 6 R 5; 5 ÷ 0 = 0",
+          "right_example": "29 ÷ 4 = 7 R 1 (remainder must be < 4); division by 0 is UNDEFINED",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "余数 5 里面还能再分出 1 个 4 吗？如果 5 ÷ 0 = 0，反乘 0 × 0 能等于 5 吗？",
+            "en-US": "Can another group of 4 fit inside remainder 5? And if 5 ÷ 0 = 0, would 0 × 0 equal 5?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "5.NBT.B.6" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G4-NUM-2" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-N2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.bar_modeling_word_problems",
+      "domain": "NUM",
+      "subdomain": "problem_solving",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "analyze",
+      "typical_grade_span": { "CN": "G3-G5", "HK": "P3-P5", "US_STD": "G3-G5", "US_ACC": "G2-G4 (Singapore Math)" },
+      "i18n": {
+        "zh-Hans": { "title": "线段图与新加坡条形图建模（和差倍与多步应用题）", "summary": "用等长单元条形图可视化部分-整体与倍数比较关系，在引入代数方程前攻克和倍、差倍、移多补少等经典难题。", "key_terms": ["线段图", "条形图建模", "和差倍问题", "单一量"] },
+        "zh-Hant-HK": { "title": "線段圖與新加坡條形圖建模（和差倍應用題）", "summary": "以條形圖將文字中的倍數、和差與部分整體關係視覺化，找出 1 份單位量解多步應用題。", "key_terms": ["線段圖", "條形圖模型", "和差倍"] },
+        "en-US": { "title": "Singapore Bar Modeling & Tape Diagrams for Multi-Step Problems", "summary": "Represent part-whole and comparison relationships with bar models (tape diagrams) to solve unitary-method multi-step word problems.", "key_terms": ["bar model", "tape diagram", "unitary method", "comparison model"] },
+        "en-HK": { "title": "Bar Modeling & Unitary Method for Word Problems", "summary": "Use bar diagrams to model multi-step comparison and part-whole word problems via unit values.", "key_terms": ["bar model", "unitary method", "comparison"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.division_remainders_long_div", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "求出总份数后需用除法求 1 份单位量", "en-US": "Finding the value of 1 unit relies on division and multiplication." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-BAR-01",
+          "i18n_label": {
+            "zh-Hans": "和倍问题（A 是 B 的 3 倍，和为 48）忘记把 B 自身算作 1 份（错除以 3 而非 3+1=4）",
+            "zh-Hant-HK": "和倍問題漏計較小數本身的 1 份（錯除以 3 而非 4）",
+            "en-US": "Dividing the total by 3 instead of (3 + 1 = 4) units when A is 3 times B",
+            "en-HK": "Forgetting to include the 1 unit of the smaller quantity in sum-multiple problems"
+          },
+          "wrong_example": "A = 3B and A + B = 48 => B = 48 ÷ 3 = 16",
+          "right_example": "A is 3 units + B is 1 unit = 4 units => 1 unit (B) = 48 ÷ 4 = 12, A = 36",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "画出条形图：A 占 3 格，B 占 1 格，两人合起来一共占几格？",
+            "en-US": "In your bar model, if A has 3 equal blocks and B has 1 block, how many total blocks equal 48?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-BAR-02",
+          "i18n_label": {
+            "zh-Hans": "机械套用关键词（见到“多”就加、见到“少”就减）而忽略主语方向",
+            "zh-Hant-HK": "機械死背關鍵字（「多」便加、「少」便減）而忽略比較方向",
+            "en-US": "Keyword-grabbing ('more' means add) even when the known quantity is the larger one",
+            "en-HK": "Adding whenever 'more than' appears without checking which bar is longer"
+          },
+          "wrong_example": "Tom has 20 apples, which is 6 more than Amy => Amy has 20 + 6 = 26",
+          "right_example": "Tom's bar (20) is LONGER by 6 => Amy's bar = 20 - 6 = 14",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "谁的苹果更多？既然 Tom(20) 比 Amy 多，那 Amy 的条应该画得比 20 更长还是更短？",
+            "en-US": "Who has more apples: Tom or Amy? Should Amy's bar be longer or shorter than 20?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "4.OA.A.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G4-PROB-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-N4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.multiples_factors_divisibility_intro",
+      "domain": "NUM",
+      "subdomain": "number_theory_basics",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G5", "HK": "P4", "US_STD": "G4", "US_ACC": "G3-G4" },
+      "i18n": {
+        "zh-Hans": { "title": "因数、倍数与质数/合数启蒙", "summary": "成对寻找一个自然数的全部因数，辨别质数（恰好 2 个因数）、合数及特殊数 1，掌握 2/3/5 倍数特征。", "key_terms": ["因数", "倍数", "质数", "合数"] },
+        "zh-Hant-HK": { "title": "因數、倍數與質數／合成數入門", "summary": "成對列出自然數的全部因數，分辨質數、合成數與 1，並掌握 2、3、5 整除判別。", "key_terms": ["因數", "倍數", "質數", "合成數"] },
+        "en-US": { "title": "Factors, Multiples, Primes & Composites", "summary": "Find all factor pairs of whole numbers, generate multiples, and classify numbers as prime, composite, or neither (0 and 1).", "key_terms": ["factor", "multiple", "prime", "composite"] },
+        "en-HK": { "title": "Factors, Multiples, Prime & Composite Numbers", "summary": "List factor pairs systematically, distinguish factors from multiples, and identify prime and composite numbers.", "key_terms": ["factor", "multiple", "prime number", "composite number"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.division_remainders_long_div", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "因数定义为整除且余数为 0 的除数", "en-US": "A factor divides a number with remainder 0." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FACMUL-01",
+          "i18n_label": {
+            "zh-Hans": "混淆“因数”（≤原数、有限个）与“倍数”（≥原数、无限个）",
+            "zh-Hant-HK": "混淆「因數」（有限個）與「倍數」（無限個）",
+            "en-US": "Confusing factors of 12 (1,2,3,4,6,12) with multiples of 12 (12,24,36,...)",
+            "en-HK": "Listing multiples when asked for factors (or vice versa)"
+          },
+          "wrong_example": "Factors of 6 are 6, 12, 18, 24",
+          "right_example": "Factors of 6 are 1, 2, 3, 6 (finite); Multiples of 6 are 6, 12, 18, 24, ...",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "“因数”能整除 6，12 能整除 6 吗？还是 6 能整除 12？",
+            "en-US": "Can 12 divide evenly INTO 6, or is 12 a MULTIPLE of 6?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FACMUL-02",
+          "i18n_label": {
+            "zh-Hans": "误认为所有奇数都是质数（如把 9、15、21、51、91 当质数）或认为 2 不是质数",
+            "zh-Hant-HK": "誤以為所有單數皆為質數（如誤認 51 或 91 為質數）或忘記 2 是唯一偶質數",
+            "en-US": "Assuming odd numbers like 9, 15, 21, 51 are prime, or excluding 2 because it is even",
+            "en-HK": "Thinking odd numbers are automatically prime or forgetting that 2 is prime"
+          },
+          "wrong_example": "2 is not prime; 51 is prime",
+          "right_example": "2 is the ONLY even prime; 51 = 3 × 17 (sum of digits 5+1=6 is divisible by 3!)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把 51 的各位数字相加：5 + 1 = 6，能被 3 整除吗？",
+            "en-US": "Add the digits of 51: 5 + 1 = 6. Is 51 divisible by 3?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "4.OA.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-NUM-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-N3" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.num.fraction_meaning_equivalence",
+      "domain": "NUM",
+      "subdomain": "fractions",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G3-G5", "HK": "P3-P4", "US_STD": "G3-G4", "US_ACC": "G3" },
+      "i18n": {
+        "zh-Hans": { "title": "分数的等分意义、数轴定位与分数基本性质（等值分数）", "summary": "理解分数既是整体等分也是数轴上的一个数（a ÷ b = a/b），掌握分子分母同乘/除以非零数分数值不变。", "key_terms": ["分数意义", "等值分数", "单位分数", "分数基本性质"] },
+        "zh-Hant-HK": { "title": "分數概念、數線定位與擴分約分", "summary": "理解分數代表等分及數線上的點，掌握分子分母同乘或同除非零數的擴分與約分性質。", "key_terms": ["分數", "擴分", "約分", "等值分數"] },
+        "en-US": { "title": "Fraction Meaning, Number Line & Equivalent Fractions", "summary": "Understand fractions as equal partitions and numbers on the number line, generating equivalent fractions by multiplying/dividing by k/k.", "key_terms": ["unit fraction", "equivalent fractions", "number line"] },
+        "en-HK": { "title": "Meaning of Fractions & Equivalent Fractions", "summary": "Represent fractions on a number line and obtain equivalent fractions by expansion and reduction.", "key_terms": ["equivalent fractions", "unit fraction", "reduction"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.division_remainders_long_div", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "分数 a/b 与等分除法 a ÷ b 互为等价表达", "en-US": "Connects equal sharing division directly to a/b." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-EQFRAC-01",
+          "i18n_label": {
+            "zh-Hans": "认为分母越大的分数数值越大（如认为 1/8 > 1/4）",
+            "zh-Hant-HK": "誤以為分母越大分數越大（如認為 1/8 > 1/4）",
+            "en-US": "Whole-number bias: thinking 1/8 > 1/4 because 8 > 4",
+            "en-HK": "Comparing denominators like whole numbers and concluding 1/8 > 1/4"
+          },
+          "wrong_example": "1/8 > 1/4 because 8 > 4",
+          "right_example": "Splitting one cake into 8 slices makes each slice SMALLER than splitting into 4 => 1/8 < 1/4",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "同一个蛋糕平均切给 8 个人吃，和平均切给 4 个人吃，哪一种每人分到的一块更大？",
+            "en-US": "If one pizza is shared equally among 8 friends versus 4 friends, which slice is bigger?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-EQFRAC-02",
+          "i18n_label": {
+            "zh-Hans": "在数轴上数刻度点而非数等分段数导致把 1/4 标错位置",
+            "zh-Hant-HK": "在數線上數刻度點而非等分段數導致標錯分數位置",
+            "en-US": "Counting tick marks instead of equal intervals between 0 and 1 on the number line",
+            "en-HK": "Miscounting subdivisions on a number line by counting ticks rather than spaces"
+          },
+          "wrong_example": "Drawing 4 tick marks between 0 and 1 (creating 5 intervals) to mark fourths",
+          "right_example": "Four equal intervals between 0 and 1 need only 3 interior tick marks",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "数一数从 0 到 1 之间被分成了几段相等的“小格”，而不是数有几个点！",
+            "en-US": "Count the equal SPACES between 0 and 1, not the tick marks."
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "4.NF.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-FRAC-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-N6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.mixed_improper_fraction_compare",
+      "domain": "NUM",
+      "subdomain": "fractions",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G5", "HK": "P4", "US_STD": "G4", "US_ACC": "G4" },
+      "i18n": {
+        "zh-Hans": { "title": "假分数与带分数互化及多种策略比大小", "summary": "熟练在假分数与带分数间互化，综合运用通分、通分子及以 1/2 或 1 为基准点比较分数大小。", "key_terms": ["假分数", "带分数", "基准点比较"] },
+        "zh-Hant-HK": { "title": "假分數、帶分數互化與分數大小比較", "summary": "熟練互化假分數與帶分數，並運用通分、同分子比較及基準數策略比較分數大小。", "key_terms": ["假分數", "帶分數", "分數比較"] },
+        "en-US": { "title": "Mixed Numbers, Improper Fractions & Fraction Comparison", "summary": "Convert between mixed numbers and improper fractions and compare fractions via common denominators, common numerators, or benchmarks (0, 1/2, 1).", "key_terms": ["mixed number", "improper fraction", "benchmark fraction"] },
+        "en-HK": { "title": "Mixed Numbers, Improper Fractions & Comparing Fractions", "summary": "Convert between mixed numbers and improper fractions and compare fraction magnitudes flexibly.", "key_terms": ["mixed number", "improper fraction", "comparing fractions"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.fraction_meaning_equivalence", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "依赖等值分数与分母等分含义", "en-US": "Builds directly on equivalent fractions and partitioning." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-MIXFRAC-01",
+          "i18n_label": {
+            "zh-Hans": "把带分数 2 3/4 误理解为 2 × (3/4) 而非 2 + 3/4",
+            "zh-Hant-HK": "把帶分數 2 3/4 誤解為 2 × (3/4) 而非 2 + 3/4",
+            "en-US": "Interpreting mixed number 2 3/4 as multiplication 2 × 3/4 instead of addition 2 + 3/4",
+            "en-HK": "Confusing mixed number notation with algebraic multiplication"
+          },
+          "wrong_example": "2 3/4 = (2 × 3)/4 = 6/4",
+          "right_example": "2 3/4 = 2 + 3/4 = 8/4 + 3/4 = 11/4",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "2 又 3/4 块披萨是 2 整块“加”3/4 块，每整块有 4 个 1/4，一共是几个 1/4？",
+            "en-US": "2 and 3/4 pizzas means 2 whole pizzas PLUS 3/4 of a pizza — how many quarters is that in total?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-MIXFRAC-02",
+          "i18n_label": {
+            "zh-Hans": "带分数减法借位时误把借来的 1 当成 10 而非 d/d（如 3 1/4 - 3/4）",
+            "zh-Hant-HK": "帶分數減法向整數借 1 時誤當成 10 而非分母等份",
+            "en-US": "Regrouping 1 whole as 10 parts instead of denominator d parts when subtracting mixed numbers",
+            "en-HK": "Treating 1 borrowed from the whole part as 10 instead of d/d"
+          },
+          "wrong_example": "3 1/4 - 3/4 => borrow 1 => 2 11/4 - 3/4",
+          "right_example": "1 whole = 4/4 => 3 1/4 = 2 5/4 => 2 5/4 - 3/4 = 2 2/4 = 2 1/2",
+          "root_prereq_guid": "core.math.num.fraction_meaning_equivalence",
+          "socratic_probe": {
+            "zh-Hans": "分母是 4 时，1 个完整整体等于多少个 1/4？",
+            "en-US": "When the denominator is 4, how many fourths equal 1 whole?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "4.NF.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-FRAC-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-N6" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.decimal_place_value_ops",
+      "domain": "NUM",
+      "subdomain": "decimals",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G4-G5", "HK": "P4-P5", "US_STD": "G5", "US_ACC": "G4" },
+      "i18n": {
+        "zh-Hans": { "title": "小数位值、小数加减乘除与小数点移位规律", "summary": "理解十分位、百分位、千分位，精准区分加减小数点对齐与乘除按小数位数及除数整数化定位小数点。", "key_terms": ["十分位", "小数乘法", "小数除法", "商不变性质"] },
+        "zh-Hant-HK": { "title": "小數位值與小數四則運算", "summary": "掌握十分位至千分位，準確區分小數加減對齊小數點與小數乘除移位法則。", "key_terms": ["小數位值", "小數乘除", "小數點移位"] },
+        "en-US": { "title": "Decimal Place Value & Operations (+, −, ×, ÷)", "summary": "Compare decimals by place value, align decimal points for addition/subtraction, count decimal places for multiplication, and shift divisors to whole numbers in division.", "key_terms": ["tenths", "hundredths", "decimal operations", "power of 10 shift"] },
+        "en-HK": { "title": "Decimal Place Value & Four Operations on Decimals", "summary": "Perform addition, subtraction, multiplication, and division of decimals accurately with magnitude estimation.", "key_terms": ["decimal place value", "decimal operations"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.division_remainders_long_div", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "小数乘除建立在多位数整数竖式乘除之上", "en-US": "Decimal multiplication and division build on whole-number algorithms." } },
+        { "target_guid": "core.math.num.fraction_meaning_equivalence", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "小数是分母为 10 的幂的十进分数", "en-US": "Decimals are base-10 fractions (tenths, hundredths)." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-DEC-01",
+          "i18n_label": {
+            "zh-Hans": "小数比大小按“小数位数越多越大”的整数思维（如认为 0.25 > 0.4）",
+            "zh-Hant-HK": "比較小數時誤以為位數越多數值越大（認為 0.25 > 0.4）",
+            "en-US": "Longer-is-larger misconception: thinking 0.25 > 0.4 because 25 > 4",
+            "en-HK": "Comparing decimals by digit count rather than place value"
+          },
+          "wrong_example": "0.25 > 0.4 because 25 > 4",
+          "right_example": "0.4 = 0.40 > 0.25 (compare tenths first: 4 tenths > 2 tenths)",
+          "root_prereq_guid": "core.math.num.counting_place_value_base10",
+          "socratic_probe": {
+            "zh-Hans": "把 0.4 写成 0.40（40 美分），和 0.25（25 美分）相比谁更大？",
+            "en-US": "Rewrite 0.4 as $0.40 and compare it with $0.25: which is more money?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-DEC-02",
+          "i18n_label": {
+            "zh-Hans": "小数除法把除数扩大 10 倍变成整数时，忘记把被除数同步扩大 10 倍",
+            "zh-Hant-HK": "小數除法將除數化整時忘記把被除數同步移動相同小數位",
+            "en-US": "Shifting the decimal point in the divisor without shifting the dividend by the same number of places",
+            "en-HK": "Failing to shift both divisor and dividend equally in decimal division"
+          },
+          "wrong_example": "6 ÷ 0.2 = 6 ÷ 2 = 3",
+          "right_example": "6 ÷ 0.2 = 60 ÷ 2 = 30 (how many 0.2s fit inside 6?)",
+          "root_prereq_guid": "core.math.num.fraction_meaning_equivalence",
+          "socratic_probe": {
+            "zh-Hans": "6 元钱能买几块 0.2 元的糖？是 3 块还是 30 块？",
+            "en-US": "How many 20-cent candies ($0.20) can you buy with $6.00 — 3 or 30?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "5.NBT.B.7" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-DEC-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P5-N4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.fraction_decimal_percent_convert",
+      "domain": "NUM",
+      "subdomain": "percentages",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G6", "HK": "P6", "US_STD": "G6", "US_ACC": "G5" },
+      "i18n": {
+        "zh-Hans": { "title": "分数、小数与百分数三向互化", "summary": "熟练在最简分数、小数与百分数之间精确互化，牢记 1/2、1/4、1/5、1/8、1/3 等高频基准值。", "key_terms": ["百分数", "分数小数互化", "基准换算"] },
+        "zh-Hant-HK": { "title": "分數、小數與百分數互化", "summary": "熟練互換分數、小數及百分數（含小於 1% 與大於 100% 數值）並作大小排序。", "key_terms": ["百分數互化", "小數", "分數"] },
+        "en-US": { "title": "Converting Between Fractions, Decimals & Percents", "summary": "Convert fluently among fractions, decimals, and percents (including < 1% and > 100%) and order mixed rational sets.", "key_terms": ["percent", "decimal conversion", "fraction benchmarks"] },
+        "en-HK": { "title": "Interconversion of Fractions, Decimals & Percentages", "summary": "Convert accurately between fractions, decimals, and percentages including values below 1% or above 100%.", "key_terms": ["percentage", "conversion", "benchmarks"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.decimal_place_value_ops", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "百分数与小数互化即乘除 100（移两位小数点）", "en-US": "Percent-decimal conversion multiplies or divides by 100." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-FDP-01",
+          "i18n_label": {
+            "zh-Hans": "把个位百分数（如 5%）错写成 0.5 而非 0.05",
+            "zh-Hant-HK": "把 5% 錯寫成 0.5 而非 0.05",
+            "en-US": "Writing 5% as 0.5 instead of 0.05 (shifting only 1 place instead of 2)",
+            "en-HK": "Confusing 5% (0.05) with 50% (0.5)"
+          },
+          "wrong_example": "5% = 0.5; 0.4% = 0.04",
+          "right_example": "5% = 5/100 = 0.05; 0.4% = 0.4/100 = 0.004",
+          "root_prereq_guid": "core.math.num.decimal_place_value_ops",
+          "socratic_probe": {
+            "zh-Hans": "50% 是一半 0.5，那么 5% 只有 50% 的十分之一，应该是多少？",
+            "en-US": "If 50% is 0.5, what is 5% (one-tenth as big)?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-FDP-02",
+          "i18n_label": {
+            "zh-Hans": "把分数 3/4 直接拼数字写成 3.4 或 34%",
+            "zh-Hant-HK": "把分數 3/4 直接拼數字誤寫成 3.4 或 34%",
+            "en-US": "Concatenating numerator and denominator into a decimal (3/4 = 3.4)",
+            "en-HK": "Reading a/b as a.b instead of dividing a by b"
+          },
+          "wrong_example": "3/4 = 3.4",
+          "right_example": "3/4 = 3 ÷ 4 = 0.75 = 75%",
+          "root_prereq_guid": "core.math.num.fraction_meaning_equivalence",
+          "socratic_probe": {
+            "zh-Hans": "3/4 小于 1 还是大于 3？做除法 3 ÷ 4 等于多少？",
+            "en-US": "Is 3/4 less than 1 or greater than 3? Compute 3 ÷ 4."
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.RP.A.3c" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G6-PCT-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P6-N4" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.num.unit_conversion_measurement",
+      "domain": "NUM",
+      "subdomain": "measurement",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G3-G5", "HK": "P3-P5", "US_STD": "G4-G6", "US_ACC": "G4-G5" },
+      "i18n": {
+        "zh-Hans": { "title": "公制/英制单位换算与面积/体积进率（量纲分析）", "summary": "掌握大单位化小单位乘进率、小化大除进率，重点区分长度（10^1）、面积（10^2）、体积（10^3）换算进率与美制换算。", "key_terms": ["单位换算", "面积进率", "量纲分析"] },
+        "zh-Hant-HK": { "title": "公制與時間單位換算（含面積與體積進率）", "summary": "掌握長度、重量、容量、時間及面積／體積平方立方進率換算。", "key_terms": ["單位換算", "面積進率", "體積進率"] },
+        "en-US": { "title": "Metric & US Customary Unit Conversions (Dimensional Analysis)", "summary": "Convert length, mass, capacity, time, and squared/cubed units using dimensional analysis ratios.", "key_terms": ["unit conversion", "dimensional analysis", "metric vs customary", "square units"] },
+        "en-HK": { "title": "Unit Conversions & Dimensional Scaling", "summary": "Convert accurately between metric units, time units, and squared/cubed area/volume units.", "key_terms": ["unit conversion", "square units", "cubic units"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.decimal_place_value_ops", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "公制换算直接利用乘除 10 的幂", "en-US": "Metric conversions multiply/divide by powers of 10." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-UNIT-01",
+          "i18n_label": {
+            "zh-Hans": "面积/体积换算仍用长度进率（如误以为 1 m^2 = 100 cm^2 而非 10,000 cm^2）",
+            "zh-Hant-HK": "面積或體積換算誤用長度進率（誤認 1 m^2 = 100 cm^2）",
+            "en-US": "Using linear conversion factors for area or volume (1 ft^2 = 12 in^2 instead of 144 in^2)",
+            "en-HK": "Forgetting to square or cube conversion factors for area and volume units"
+          },
+          "wrong_example": "1 m^2 = 100 cm^2; 1 ft^2 = 12 in^2",
+          "right_example": "1 m^2 = (100 cm) × (100 cm) = 10,000 cm^2; 1 ft^2 = 12 × 12 = 144 in^2",
+          "root_prereq_guid": "core.math.num.multiplication_meaning_fluency",
+          "socratic_probe": {
+            "zh-Hans": "边长 1 米的正方形等于边长 100 厘米的正方形，面积 100 × 100 等于多少平方厘米？",
+            "en-US": "A 1 ft × 1 ft square is 12 in × 12 in: how many square inches fit inside?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-UNIT-02",
+          "i18n_label": {
+            "zh-Hans": "时间换算误用十进制（如把 1.5 小时当成 1 小时 50 分钟）",
+            "zh-Hant-HK": "時間換算誤用十進制（把 1.5 小時錯當 1 小時 50 分鐘）",
+            "en-US": "Treating hours and minutes as base-10 (writing 1.5 hours as 1 hr 50 min)",
+            "en-HK": "Using base-10 instead of base-60 for hours and minutes"
+          },
+          "wrong_example": "1.5 hours = 1 hr 50 min",
+          "right_example": "0.5 hr = 0.5 × 60 = 30 min => 1 hr 30 min",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "1 小时是 100 分钟还是 60 分钟？半小时（0.5 小时）是多少分钟？",
+            "en-US": "How many minutes are in 1 hour? So what is half (0.5) of 60 minutes?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "5.MD.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G4-MEAS-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P5-M1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.alg.patterns_early_variables",
+      "domain": "ALG",
+      "subdomain": "algebraic_expressions",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G5", "HK": "P5", "US_STD": "G5-G6", "US_ACC": "G5" },
+      "i18n": {
+        "zh-Hans": { "title": "字母表示数、输入输出规律与简易方程启蒙", "summary": "从具体数值过渡到用字母表示未知量与一般规律，理解等号“左右平衡”而非“算出答案”的本质。", "key_terms": ["字母表示数", "输入输出表", "等号平衡观"] },
+        "zh-Hant-HK": { "title": "代數符號入門與簡易方程啟蒙", "summary": "學習以英文字母代表未知數及規律公式，建立等號代表左右相等的天平概念。", "key_terms": ["代數符號", "未知數", "天平原理"] },
+        "en-US": { "title": "Patterns, Input-Output Rules & Intro to Variables", "summary": "Write algebraic expressions with variables from patterns and verbal rules, understanding '=' as relational equivalence rather than 'compute now'.", "key_terms": ["variable", "algebraic expression", "relational equals sign"] },
+        "en-HK": { "title": "Algebraic Symbols & Early Equations", "summary": "Represent unknown quantities with letters, write simple algebraic expressions, and understand relational equality.", "key_terms": ["algebraic symbol", "unknown", "equality"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.bar_modeling_word_problems", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "把条形图中的“1份未知量”自然抽象为字母 x", "en-US": "Abstracts the '1 unknown unit' of a bar model into variable x." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-VAR-01",
+          "i18n_label": {
+            "zh-Hans": "把等号仅理解为“把左边算出来填在右边”（操作观），导致 8 + 4 = □ + 5 错填 12",
+            "zh-Hant-HK": "誤將等號當作「算出答案」符號，令 8 + 4 = □ + 5 錯填 12",
+            "en-US": "Operational view of '=': filling 8 + 4 = __ + 5 with 12 instead of 7",
+            "en-HK": "Treating '=' as a 'do the operation' arrow instead of balance"
+          },
+          "wrong_example": "8 + 4 = [12] + 5",
+          "right_example": "Left side = 12, so right side □ + 5 = 12 => □ = 7",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "如果方框里填 12，等号右边 12 + 5 = 17，和左边的 12 相等吗？",
+            "en-US": "If you put 12 in the blank, the right side becomes 12 + 5 = 17 — does that balance with 8 + 4?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-VAR-02",
+          "i18n_label": {
+            "zh-Hans": "把 2a 与 a^2 混淆，或认为 3x 在 x=5 时等于拼接的 35",
+            "zh-Hant-HK": "混淆 2a 與 a^2，或當 x = 5 時將 3x 錯讀成十進位拼接數 35",
+            "en-US": "Evaluating 3x at x = 5 as 35 (digit concatenation) instead of 3 × 5 = 15",
+            "en-HK": "Reading juxtaposition 3x as concatenating digits instead of multiplication"
+          },
+          "wrong_example": "When x = 5, 3x = 35",
+          "right_example": "In algebra, 3x means 3 × x => 3 × 5 = 15",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "代数式里把数字和字母挨在一起写（3x），中间省略的是什么运算符号？",
+            "en-US": "In algebra, what operation is hidden between 3 and x in 3x?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.EE.A.2" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-ALG-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P5-A1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    }
+  ]
+}

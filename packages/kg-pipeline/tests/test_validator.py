@@ -151,6 +151,11 @@ class TestValidator(unittest.TestCase):
             self.skipTest("Core KG data not yet populated")
         report = validate_repository(REPO_ROOT)
         self.assertTrue(report.ok, msg="\n".join(report.errors))
+        self.assertEqual(
+            report.stats.get("probe_covered_concepts"),
+            report.stats.get("concepts"),
+            msg="Expected 100% Eedi diagnostic probe coverage across all canonical concepts",
+        )
 
 
 if __name__ == "__main__":

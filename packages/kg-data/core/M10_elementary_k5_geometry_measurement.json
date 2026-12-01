@@ -1,0 +1,478 @@
+{
+  "$schema": "../../kg-schema/schemas/concept.schema.json",
+  "module_id": "M10_elementary_k5_geometry_measurement",
+  "domain": "GEO",
+  "version": "0.2.0",
+  "i18n_title": {
+    "zh-Hans": "小学 K–5 图形分类、面积体积与几何变换基础",
+    "zh-Hant-HK": "小學 K–5 圖形分類、面積體積與幾何變換基礎",
+    "en-US": "Elementary K–5 Shapes, Area, Volume & Transformations",
+    "en-HK": "Primary P1–P6 Shapes, Area, Volume & Geometric Transformations"
+  },
+  "concepts": [
+    {
+      "guid": "core.math.geo.angle_measurement_protractor",
+      "domain": "GEO",
+      "subdomain": "angles_lines",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G4", "HK": "P3-P4", "US_STD": "G4", "US_ACC": "G3-G4" },
+      "i18n": {
+        "zh-Hans": { "title": "角的分类（锐/直/钝/平/周角）与量角器度量", "summary": "辨别锐角、直角、钝角、平角与周角，理解角的大小只与两边张开程度有关而与边长无关。", "key_terms": ["锐角钝角", "平角周角", "量角器"] },
+        "zh-Hant-HK": { "title": "角的分類與量角器度角", "summary": "分辨銳角、直角、鈍角、平角及周角，正確選用內圈或外圈刻度量度角度。", "key_terms": ["銳角", "鈍角", "量角器"] },
+        "en-US": { "title": "Angle Classification & Protractor Measurement", "summary": "Classify acute, right, obtuse, straight, and reflex angles, and measure/sketch angles using the correct protractor scale.", "key_terms": ["acute", "obtuse", "protractor", "angle measure"] },
+        "en-HK": { "title": "Types of Angles & Measuring Angles", "summary": "Classify angles by size and read inner/outer protractor scales accurately.", "key_terms": ["acute angle", "obtuse angle", "reflex angle"] }
+      },
+      "prerequisites": [],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PROT-01",
+          "i18n_label": {
+            "zh-Hans": "读量角器时看错内外圈刻度（把 40° 锐角错读成 140°）",
+            "zh-Hant-HK": "使用量角器時讀錯內外圈刻度（把 40° 銳角讀成 140°）",
+            "en-US": "Reading the wrong protractor scale (e.g., reporting 140° for an obviously acute 40° angle)",
+            "en-HK": "Confusing inner and outer protractor scales without estimating acute vs obtuse"
+          },
+          "wrong_example": "Measuring an acute angle smaller than 90° as 140°",
+          "right_example": "Estimate first: clearly acute (< 90°) => pick 40°, not 140°",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "先用眼睛估算：这个角比 90° 直角小还是大？那 40° 和 140° 哪一个合理？",
+            "en-US": "Before reading the numbers, is this angle smaller or larger than a 90° right corner?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PROT-02",
+          "i18n_label": {
+            "zh-Hans": "误以为把角的两条射线画得更长，角的度数就会变大",
+            "zh-Hant-HK": "誤以為角的兩邊畫得越長，角度就越大",
+            "en-US": "Thinking lengthening the rays of an angle increases its degree measure",
+            "en-HK": "Confusing side length with angle opening size"
+          },
+          "wrong_example": "A 45° angle with 10 cm arms is larger than a 45° angle with 2 cm arms",
+          "right_example": "Angle measure depends ONLY on rotation/opening between the rays, never on arm length",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "用放大镜看一个 90° 的书角，书的边变长了，角会变成超过 90° 吗？",
+            "en-US": "If you look at the 90° corner of a page under a magnifying glass, does the angle become more than 90°?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "4.MD.C.6" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G4-GEO-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-S1" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.2d_shapes_symmetry_classification",
+      "domain": "GEO",
+      "subdomain": "polygons",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 15,
+      "bloom_level": "understand",
+      "typical_grade_span": { "CN": "G4", "HK": "P4", "US_STD": "G4-G5", "US_ACC": "G4" },
+      "i18n": {
+        "zh-Hans": { "title": "平面图形层级分类（正方形也是特殊矩形）与轴对称", "summary": "按边长、平行、直角属性建立三角形与四边形的层级包含关系，准确找出图形全部对称轴。", "key_terms": ["图形分类", "包含关系", "轴对称"] },
+        "zh-Hant-HK": { "title": "平面圖形分類與對稱軸", "summary": "按邊、角及平行性質分類三角形與四邊形，理解正方形屬於長方形與菱形之交集，並找出對稱軸。", "key_terms": ["圖形分類", "對稱軸", "包含關係"] },
+        "en-US": { "title": "2D Shape Hierarchy, Classification & Line Symmetry", "summary": "Classify triangles and quadrilaterals hierarchically (every square is a rectangle and a rhombus) and identify all lines of symmetry.", "key_terms": ["shape hierarchy", "line of symmetry", "inclusive definition"] },
+        "en-HK": { "title": "Classification of 2D Shapes & Axes of Symmetry", "summary": "Understand inclusive hierarchical classification of polygons and count axes of reflectional symmetry.", "key_terms": ["axis of symmetry", "polygon hierarchy"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.angle_measurement_protractor", "strength": "hard", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "图形分类依赖直角、锐角、钝角识别", "en-US": "Requires identifying right, acute, and obtuse angles." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SHAPE-01",
+          "i18n_label": {
+            "zh-Hans": "误认为正方形旋转 45° 后变成“菱形而不是正方形”，或否认正方形也是长方形",
+            "zh-Hant-HK": "誤將旋轉 45° 的正方形當成非正方形，或否認正方形是特殊長方形",
+            "en-US": "Orientation bias: calling a tilted square a 'diamond' (not a square), or denying that a square is a rectangle",
+            "en-HK": "Orientation bias and rejecting inclusive definitions (square ⊂ rectangle)"
+          },
+          "wrong_example": "A square is NOT a rectangle because all four sides are equal",
+          "right_example": "A rectangle requires 4 right angles; a square has 4 right angles (plus equal sides), so EVERY square IS a rectangle",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "长方形的定义只需要“四个角都是直角”，正方形满足四个角都是直角吗？",
+            "en-US": "A rectangle is any quadrilateral with 4 right angles: does a square satisfy that definition?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SHAPE-02",
+          "i18n_label": {
+            "zh-Hans": "误以为一般长方形或平行四边形的对角线也是对称轴",
+            "zh-Hant-HK": "誤以為一般長方形或平行四邊形的對角線是對稱軸",
+            "en-US": "Thinking the diagonal of a non-square rectangle or parallelogram is a line of symmetry",
+            "en-HK": "Assuming diagonals of a rectangle/parallelogram are axes of symmetry"
+          },
+          "wrong_example": "A non-square rectangle has 4 lines of symmetry (including diagonals)",
+          "right_example": "Folding a 2×6 rectangle along its diagonal does NOT align corners; it has only 2 lines of symmetry",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "拿一张 A4 纸沿对角线对折，两个角能完全重合吗？",
+            "en-US": "Fold a sheet of printer paper diagonally: do the opposite corners land on top of each other?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "5.G.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G4-GEO-2" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-S2" }
+      ],
+      "symbolic_grading": { "engine": "mcq_diagnostic", "equivalence_mode": "categorical" }
+    },
+    {
+      "guid": "core.math.geo.perimeter_area_rectangles",
+      "domain": "GEO",
+      "subdomain": "area_perimeter",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G3", "HK": "P4", "US_STD": "G3-G4", "US_ACC": "G3" },
+      "i18n": {
+        "zh-Hans": { "title": "周长与长方形/正方形及组合图形面积", "summary": "区分周长（一维围边长度）与面积（二维单位方格覆盖数），用割补法求 L 形等组合图形面积与周长。", "key_terms": ["周长", "面积", "割补法"] },
+        "zh-Hant-HK": { "title": "周界與長方形／正方形及複合圖形面積", "summary": "清楚分辨周界與面積概念，並用分割法及填補法計算複合圖形面積與周界。", "key_terms": ["周界", "面積", "分割填補法"] },
+        "en-US": { "title": "Perimeter & Area of Rectangles and Rectilinear Figures", "summary": "Distinguish 1D perimeter from 2D area and compute both for rectangles and L-shaped composite figures via decomposition.", "key_terms": ["perimeter", "area", "composite rectilinear figure"] },
+        "en-HK": { "title": "Perimeter & Area of Rectangles and Composite Shapes", "summary": "Apply dissection and subtraction methods to find perimeters and areas of rectangles and composite rectilinear shapes.", "key_terms": ["perimeter", "area", "dissection method"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.num.multiplication_meaning_fluency", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "长方形面积直接对应二维行列阵列乘法", "en-US": "Area of a rectangle is literally the rectangular array multiplication model." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-PERIM-01",
+          "i18n_label": {
+            "zh-Hans": "混淆周长与面积，或误以为周长相等的图形面积必然相等",
+            "zh-Hant-HK": "混淆周界與面積，或誤認周界相等的圖形面積必相等",
+            "en-US": "Assuming figures with equal perimeter must have equal area (or confusing P = 2(l+w) with A = lw)",
+            "en-HK": "Believing equal perimeter implies equal area"
+          },
+          "wrong_example": "A 1×7 rectangle and a 4×4 square both have perimeter 16, so they have the same area",
+          "right_example": "Areas are 7 vs 16! Perimeter does NOT determine area",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "算算 1×7 长方形和 4×4 正方形的周长和面积：周长都是 16，面积分别是几？",
+            "en-US": "Compare a 1×7 rectangle and a 4×4 square: both have perimeter 16, what are their areas?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-PERIM-02",
+          "i18n_label": {
+            "zh-Hans": "求组合图形周长时把内部拼接公共边也错加进去",
+            "zh-Hant-HK": "求複合圖形周界時誤把內部公共邊亦計算在內",
+            "en-US": "Adding interior shared edges when calculating the perimeter of a composite shape",
+            "en-HK": "Including internal dividing segments in outer perimeter"
+          },
+          "wrong_example": "Two 3×3 squares joined side-by-side => perimeter = 12 + 12 = 24",
+          "right_example": "Outer boundary only (3×6 rectangle) => perimeter = 2(3 + 6) = 18",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "两个正方形拼在一起后，中间贴合的那两条边还在图形的“外围边界”上吗？",
+            "en-US": "When two squares are glued along an edge, is that middle seam still part of the OUTER boundary?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "3.MD.C.7" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G3-MEAS-2" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P4-M2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.area_triangles_parallelograms_trapezoids",
+      "domain": "GEO",
+      "subdomain": "area_perimeter",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G5", "HK": "P5", "US_STD": "G6", "US_ACC": "G5" },
+      "i18n": {
+        "zh-Hans": { "title": "平行四边形、三角形与梯形面积（转化割补推导）", "summary": "理解底与对应垂高（垂直距离）的概念，通过倍拼转化为平行四边形导出 S=bh、S=1/2·bh 与 S=1/2·(a+b)h。", "key_terms": ["对应底和高", "三角形面积", "梯形面积"] },
+        "zh-Hant-HK": { "title": "平行四邊形、三角形與梯形面積", "summary": "辨識底與對應垂直高，運用公式計算平行四邊形、三角形及梯形面積。", "key_terms": ["對應底和高", "三角形面積", "梯形面積"] },
+        "en-US": { "title": "Area of Parallelograms, Triangles & Trapezoids", "summary": "Derive and apply A = bh, A = (1/2)bh, and A = (1/2)(b1 + b2)h using perpendicular altitude to the matching base.", "key_terms": ["perpendicular height", "altitude", "trapezoid area"] },
+        "en-HK": { "title": "Areas of Parallelograms, Triangles & Trapeziums", "summary": "Apply area formulas using perpendicular heights corresponding to the chosen bases.", "key_terms": ["perpendicular height", "trapezium area"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.perimeter_area_rectangles", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "全部面积公式均由剪切拼补回长方形推出", "en-US": "All three formulas derive by shearing/doubling into rectangles." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-AREATRI-01",
+          "i18n_label": {
+            "zh-Hans": "错把斜边（侧边长）当成垂直高代入面积公式",
+            "zh-Hant-HK": "誤把斜邊長度當作垂直高代入面積公式",
+            "en-US": "Multiplying base by the slanted side length instead of the perpendicular height",
+            "en-HK": "Using slant side instead of perpendicular height in area formulas"
+          },
+          "wrong_example": "Parallelogram base 10, slant side 6, height 5 => Area = 10 × 6 = 60",
+          "right_example": "Height must be PERPENDICULAR (90°) to the base => Area = 10 × 5 = 50",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "量身高时你得站直垂直于地面还是斜着躺？底和高之间必须成多少度角？",
+            "en-US": "When measuring height, must the height segment meet the base at a 90° angle or at a slant?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-AREATRI-02",
+          "i18n_label": {
+            "zh-Hans": "算三角形或梯形面积时忘记除以 2",
+            "zh-Hant-HK": "計算三角形或梯形面積時忘記除以 2",
+            "en-US": "Forgetting the factor of 1/2 in triangle and trapezoid area formulas",
+            "en-HK": "Omitting ÷ 2 when computing triangle or trapezium area"
+          },
+          "wrong_example": "Triangle base 8, height 5 => Area = 8 × 5 = 40",
+          "right_example": "Two identical triangles form a parallelogram of area 40 => one triangle = 40 / 2 = 20",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "8 × 5 是几个这样的三角形拼成的平行四边形面积？求一个三角形要再做什么？",
+            "en-US": "8 × 5 gives the area of a full parallelogram made of TWO copies of this triangle — what is ONE triangle?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.G.A.1" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-GEO-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P5-M2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "numeric" }
+    },
+    {
+      "guid": "core.math.geo.circle_circumference_area",
+      "domain": "GEO",
+      "subdomain": "circles",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G6", "HK": "P6", "US_STD": "G7", "US_ACC": "G6" },
+      "i18n": {
+        "zh-Hans": { "title": "圆周率 π、圆周长 C = 2πr 与圆面积 S = πr^2", "summary": "理解 π 为任意圆周长与直径之比，精准区分直径与半径，灵活求解圆、半圆及圆环面积与周长。", "key_terms": ["圆周率", "圆周长", "圆面积", "圆环面积"] },
+        "zh-Hant-HK": { "title": "圓周率 π、圓周與圓面積", "summary": "理解圓周率定義，準確分辨半徑與直徑，計算圓、半圓及圓環的周界與面積。", "key_terms": ["圓周率", "圓周", "圓面積", "半圓周界"] },
+        "en-US": { "title": "Circle Circumference (2πr) & Area (πr^2)", "summary": "Interpret π = C/d, distinguish radius vs. diameter, and compute exact (in terms of π) and approximate circumference, area, and annulus area.", "key_terms": ["circumference", "radius", "diameter", "area of circle"] },
+        "en-HK": { "title": "Circumference & Area of Circles", "summary": "Compute exact and approximate circumference and area of circles, semi-circles, and rings.", "key_terms": ["circumference", "area of circle", "diameter"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.area_triangles_parallelograms_trapezoids", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "将圆等分扇形拼成近似平行四边形导出 πr · r = πr^2", "en-US": "Slicing a circle into sectors approximates a parallelogram of base πr and height r." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-CIRC0-01",
+          "i18n_label": {
+            "zh-Hans": "已知直径 d 直接代进 πr^2 而不先除以 2 求半径，或混淆 2πr 与 πr^2",
+            "zh-Hant-HK": "已知直徑 d 直接代入 πr^2 而忘除以 2，或混淆圓周與面積公式",
+            "en-US": "Plugging diameter d directly into A = πr^2 without halving, or confusing 2πr with πr^2",
+            "en-HK": "Using diameter instead of radius in πr^2, or mixing up C and A formulas"
+          },
+          "wrong_example": "Diameter = 10 => Area = π(10)^2 = 100π",
+          "right_example": "Radius r = 10 / 2 = 5 => Area = π(5)^2 = 25π",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "题目给的是从一头穿到另一头的直径 10，公式 πr^2 里的 r 是半径还是直径？",
+            "en-US": "Does 10 represent the diameter or the radius r needed in πr^2?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-CIRC0-02",
+          "i18n_label": {
+            "zh-Hans": "求半圆周长只算 πr 漏加直径 2r，或把圆环面积 π(R^2 - r^2) 错算成 π(R - r)^2",
+            "zh-Hant-HK": "半圓周界漏加直徑 d，或圓環面積錯計成 π(R - r)^2",
+            "en-US": "Forgetting + d for semicircle perimeter, or computing ring area as π(R - r)^2 instead of π(R^2 - r^2)",
+            "en-HK": "Omitting diameter in semicircle perimeter or writing π(R - r)^2 for annulus area"
+          },
+          "wrong_example": "Ring R=5, r=3 => Area = π(5 - 3)^2 = 4π",
+          "right_example": "Outer circle minus inner circle = 25π - 9π = 16π",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "圆环是大圆挖掉小圆：大圆面积 25π，小圆面积 9π，相减等于多少？",
+            "en-US": "What is the outer circle area (25π) minus the inner hole area (9π)?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "7.G.B.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G6-CIRC-1" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P6-M2" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.geo.3d_nets_surface_area",
+      "domain": "GEO",
+      "subdomain": "solid_geometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G5-G6", "HK": "P5-S1", "US_STD": "G6-G7", "US_ACC": "G5-G6" },
+      "i18n": {
+        "zh-Hans": { "title": "立体图形展开图与表面积（柱体/锥体/无盖情境）", "summary": "将长方体、棱柱、圆柱与棱锥展开为二维平面图求全部暴露面面积之和，精准处理无盖水箱、烟囱等扣面问题。", "key_terms": ["展开图", "表面积", "侧面积", "无盖扣面"] },
+        "zh-Hant-HK": { "title": "立體圖形摺紙圖樣與表面面積", "summary": "藉立體摺紙圖樣計算角柱、圓柱及角錐之總表面面積，並辨識開口容器少計的面。", "key_terms": ["摺紙圖樣", "總表面面積", "曲面面積"] },
+        "en-US": { "title": "3D Nets & Surface Area of Prisms, Cylinders & Pyramids", "summary": "Unfold 3D solids into 2D nets to sum face areas systematically, distinguishing total surface area from lateral area.", "key_terms": ["3D net", "surface area", "lateral area", "slant height"] },
+        "en-HK": { "title": "Nets & Total Surface Area of Solids", "summary": "Compute lateral and total surface areas of prisms, cylinders, and pyramids via 2D nets.", "key_terms": ["net", "total surface area", "lateral surface area"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.area_triangles_parallelograms_trapezoids", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "每个展开面都是基本平面图形面积", "en-US": "Each unfolded face is a rectangle, triangle, or trapezoid." } },
+        { "target_guid": "core.math.geo.circle_circumference_area", "strength": "soft", "encompassing_weight": 0.3, "rationale": { "zh-Hans": "圆柱侧面展开长方形的长等于底面圆周长 2πr", "en-US": "Cylinder lateral surface unrolls to a rectangle of width 2πr." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-SA-01",
+          "i18n_label": {
+            "zh-Hans": "计算棱锥侧面积时误用锥体垂直高 h 代替侧面斜高 l",
+            "zh-Hant-HK": "計算角錐側面面積時誤用垂直高而非側面斜高",
+            "en-US": "Using the vertical height of a pyramid instead of the slant height for triangular lateral faces",
+            "en-HK": "Confusing perpendicular height with slant height on pyramid faces"
+          },
+          "wrong_example": "Square pyramid base 6, height 4 => each triangle face area = (1/2)(6)(4) = 12",
+          "right_example": "Slant height l = √(4^2 + 3^2) = 5 => each face = (1/2)(6)(5) = 15",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "垂直高 h 藏在棱锥正中心内部，斜着的三角形侧面的高应该沿着哪里量？",
+            "en-US": "The vertical height sits inside the pyramid; which slanted segment is actually the altitude of a triangular face?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-SA-02",
+          "i18n_label": {
+            "zh-Hans": "混淆表面积（二维贴纸大小）与体积（三维装水多少），或把长方体表面积只加 3 个面漏乘 2",
+            "zh-Hant-HK": "計算長方體表面面積只加三面而漏乘 2，或混淆表面面積與體積",
+            "en-US": "Summing only 3 distinct faces of a rectangular prism without multiplying by 2",
+            "en-HK": "Omitting opposite faces in rectangular prism surface area"
+          },
+          "wrong_example": "Box 2×3×4 => SA = 2·3 + 3·4 + 2·4 = 26",
+          "right_example": "Box has 6 faces (3 opposite pairs) => SA = 2(6 + 12 + 8) = 52",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "一个封闭长方体盒子一共有几个面？你刚算了几个面？",
+            "en-US": "How many faces does a closed rectangular box have in total?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "6.G.A.4" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G5-GEO-2" },
+        { "region": "HK", "framework": "HK-EDB-KS2", "code": "HK-P6-M3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.geo.volume_prisms_cylinders_cones_spheres",
+      "domain": "GEO",
+      "subdomain": "solid_geometry",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 25,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G5-G6", "HK": "P5-S3", "US_STD": "G5 / G8", "US_ACC": "G5-G7" },
+      "i18n": {
+        "zh-Hans": { "title": "柱体（V=Sh）、锥体（V=1/3·Sh）与球体（V=4/3·πr^3）体积", "summary": "统一掌握所有直柱体 V = 底面积 × 高，同底等高锥体为柱体 1/3，以及球体体积与组合/排水体积问题。", "key_terms": ["柱体体积", "圆锥体积 1/3", "球体体积", "排水法"] },
+        "zh-Hant-HK": { "title": "柱體、錐體與球體體積公式", "summary": "運用底面積乘高求柱體體積、1/3 倍關係求角錐與圓錐體積，及 4/3·πr^3 求球體體積。", "key_terms": ["體積", "圓錐", "球體"] },
+        "en-US": { "title": "Volume of Prisms, Cylinders, Cones, Pyramids & Spheres", "summary": "Apply V = Bh for prisms/cylinders, V = (1/3)Bh for cones/pyramids, and V = (4/3)πr^3 for spheres.", "key_terms": ["volume", "prism", "cylinder", "cone", "sphere"] },
+        "en-HK": { "title": "Volumes of Prisms, Cylinders, Pyramids, Cones & Spheres", "summary": "Calculate volumes of regular solids and composite 3D objects using exact formulas.", "key_terms": ["volume", "cylinder", "cone", "sphere"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.geo.3d_nets_surface_area", "strength": "soft", "encompassing_weight": 0.25, "rationale": { "zh-Hans": "辨清底面形状与垂直高度", "en-US": "Requires identifying base area B and perpendicular height h." } },
+        { "target_guid": "core.math.geo.circle_circumference_area", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "圆柱/圆锥底面积为 πr^2", "en-US": "Cylinder and cone bases use circle area πr^2." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-VOL-01",
+          "i18n_label": {
+            "zh-Hans": "算圆锥或棱锥体积时忘记乘 1/3",
+            "zh-Hant-HK": "計算圓錐或角錐體積時忘記乘以 1/3",
+            "en-US": "Forgetting the 1/3 factor in cone and pyramid volume formulas",
+            "en-HK": "Omitting 1/3 when calculating pyramid or cone volumes"
+          },
+          "wrong_example": "Cone r=3, h=5 => V = π(3^2)(5) = 45π",
+          "right_example": "Cone is 1/3 of the matching cylinder => V = (1/3)π(9)(5) = 15π",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "45π 是整个圆柱体的体积，同底等高的尖顶圆锥占圆柱体积的几分之几？",
+            "en-US": "45π is the volume of the full cylinder — what fraction of a cylinder does a pointed cone fill?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-VOL-02",
+          "i18n_label": {
+            "zh-Hans": "球体体积 V = (4/3)πr^3 误把 r^3 写成 r^2（与球表面积 4πr^2 混淆）",
+            "zh-Hant-HK": "球體體積公式錯把 r^3 寫成 r^2（與球表面面積 4πr^2 混淆）",
+            "en-US": "Using r^2 instead of r^3 in sphere volume (confusing volume with surface area 4πr^2)",
+            "en-HK": "Using r^2 instead of r^3 in sphere volume formula"
+          },
+          "wrong_example": "Sphere r = 3 => V = (4/3)π(3^2) = 12π",
+          "right_example": "Volume is 3D (cubic units) => V = (4/3)π(3^3) = 36π",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "体积是三维的（立方厘米 cm^3），公式里半径 r 应该是二次方还是三次方？",
+            "en-US": "Volume is measured in CUBIC units (cm^3): must the radius r be squared or cubed?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.G.C.9" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G6-VOL-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS3" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "algebraic" }
+    },
+    {
+      "guid": "core.math.geo.rigid_transformations_symmetry",
+      "domain": "GEO",
+      "subdomain": "transformations",
+      "version": "0.2.0",
+      "estimated_mastery_minutes": 20,
+      "bloom_level": "apply",
+      "typical_grade_span": { "CN": "G7-G9", "HK": "S1", "US_STD": "G8", "US_ACC": "G7" },
+      "i18n": {
+        "zh-Hans": { "title": "坐标平面刚体变换（平移/反射/旋转）与位似缩放", "summary": "掌握坐标变换规则：平移 (x+a, y+b)、关于坐标轴反射、绕原点旋转 90°/180°（保形全等）及中心位似缩放 (kx, ky)（相似）。", "key_terms": ["平移", "轴对称反射", "旋转", "位似缩放"] },
+        "zh-Hant-HK": { "title": "坐標平面變換（平移、反射、旋轉）與放大縮小", "summary": "運用坐標變換法則求平移、反射及繞原點旋轉後之像點，分辨保距全等變換與相似放大縮小。", "key_terms": ["平移", "反射", "旋轉", "放大縮小"] },
+        "en-US": { "title": "Coordinate Rigid Transformations & Dilations", "summary": "Apply coordinate rules for translations, reflections, and rotations (preserving congruence) versus dilations (kx, ky) (preserving similarity).", "key_terms": ["rigid motion", "translation", "reflection", "rotation", "dilation"] },
+        "en-HK": { "title": "Transformations in the Coordinate Plane", "summary": "Find images under translations, reflections across axes, rotations about the origin, and enlargements/reductions.", "key_terms": ["translation", "reflection", "rotation", "enlargement"] }
+      },
+      "prerequisites": [
+        { "target_guid": "core.math.alg.cartesian_plane_distance_midpoint", "strength": "hard", "encompassing_weight": 0.35, "rationale": { "zh-Hans": "变换规则以四象限点坐标变化表达", "en-US": "Coordinate rules operate on ordered pairs across quadrants." } }
+      ],
+      "misconceptions": [
+        {
+          "misconception_id": "M-MATH-RIGID-01",
+          "i18n_label": {
+            "zh-Hans": "关于 x 轴反射时错把 x 坐标变号（实际应保持 x 不变、y 变相反数）",
+            "zh-Hant-HK": "沿 x 軸反射時錯把 x 坐標變號而非把 y 坐標變號",
+            "en-US": "Negating x instead of y when reflecting across the x-axis",
+            "en-HK": "Changing the sign of x instead of y for reflection in the x-axis"
+          },
+          "wrong_example": "Reflect (3, 5) across x-axis => (-3, 5)",
+          "right_example": "Crossing the horizontal x-axis flips UP to DOWN => (3, -5)",
+          "root_prereq_guid": "core.math.alg.cartesian_plane_distance_midpoint",
+          "socratic_probe": {
+            "zh-Hans": "点 (3, 5) 在 x 轴上方，照镜子翻到 x 轴下方后，左右位置 x 变了吗？上下位置 y 怎么变？",
+            "en-US": "Point (3, 5) is ABOVE the x-axis. When it flips across the x-axis to the bottom, does left-right x change or up-down y?"
+          }
+        },
+        {
+          "misconception_id": "M-MATH-RIGID-02",
+          "i18n_label": {
+            "zh-Hans": "误认为绕原点顺时针/逆时针旋转 90° 只需变号不需互换 x 和 y 坐标",
+            "zh-Hant-HK": "繞原點旋轉 90° 時忘記把 x 與 y 坐標數值互換",
+            "en-US": "Forgetting to swap x and y coordinates in a 90° rotation about the origin",
+            "en-HK": "Negating coordinates without swapping x and y for a 90° rotation"
+          },
+          "wrong_example": "Rotate (4, 1) 90° CCW about origin => (-4, 1)",
+          "right_example": "90° CCW sends (x, y) -> (-y, x) => (-1, 4)",
+          "root_prereq_guid": null,
+          "socratic_probe": {
+            "zh-Hans": "把一根指向正东 (4, 0) 的指针逆时针转 90°，它指向哪里？(0, 4) 说明 x 和 y 位置互换了吗？",
+            "en-US": "Rotate the point (4, 0) on the x-axis 90° counterclockwise: it lands at (0, 4) — notice how x and y swapped?"
+          }
+        }
+      ],
+      "standard_refs": [
+        { "region": "US", "framework": "US-CCSS-M", "code": "8.G.A.3" },
+        { "region": "CN", "framework": "CN-MOE-2022", "code": "CN-G9-ROT-1" },
+        { "region": "HK", "framework": "HK-EDB-KS3", "code": "HK-KS3-MS11" }
+      ],
+      "symbolic_grading": { "engine": "cortexjs", "equivalence_mode": "coordinate_graph" }
+    }
+  ]
+}
