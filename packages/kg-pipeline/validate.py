@@ -170,6 +170,14 @@ def validate_with_jsonschema_if_available(
         return
 
     schema_dir = repo_root / "packages" / "kg-schema" / "schemas"
+    if not schema_dir.exists():
+        fallback_dir = Path(__file__).resolve().parents[2] / "packages" / "kg-schema" / "schemas"
+        if fallback_dir.exists():
+            schema_dir = fallback_dir
+        else:
+            if strict_schema:
+                report.errors.append(f"Schema directory not found: {schema_dir}")
+            return
     resources = []
     loaded_schemas: dict[str, Any] = {}
     for sp in sorted(schema_dir.glob("*.schema.json")):
