@@ -1,13 +1,9 @@
 /**
- * Grounded Gemini API Socratic Math Tutor (LearnLM Pedagogical Guardrails).
+ * Grounded Gemini API Socratic Math Coach (Student-Friendly, LearnLM-Aligned).
  *
- * Uses GEMINI_API_KEY when set to call Gemini (`gemini-2.5-flash` default) with a
- * strict KG-grounded system prompt that:
- *  - Grounds every hint in the CanonicalConcept, triggered Misconception, and prerequisite DAG.
- *  - NEVER reveals the final numerical/algebraic answer on scaffold levels 1-2.
- *  - Uses authentic regional terminology (`zh-Hant-HK` uses 畢氏定理 / 線性函數 / 三角比).
- *  - Gracefully falls back to a deterministic KG-grounded Socratic coach when GEMINI_API_KEY
- *    is not configured, transparently reporting `provider: "socratic_fallback"`.
+ * Internal KG metadata (concept GUID, misconception ID, scaffold level) is kept
+ * strictly in the backend prompt and audit logs — NEVER exposed as raw codes or
+ * engineering jargon in visible replies to students or parents.
  */
 
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
@@ -15,20 +11,20 @@ const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 function localeLabel(locale) {
   switch (locale) {
     case 'zh-Hans':
-      return 'Simplified Chinese (Mainland China math terminology, e.g., 勾股定理, 一次函数)';
+      return 'Simplified Chinese (Mainland China school textbook terminology, e.g., 勾股定理, 一次函数)';
     case 'zh-Hant-HK':
-      return 'Hong Kong Traditional Chinese (AUTHENTIC HK terminology ONLY: 畢氏定理, 線性函數, 聯立二元一次方程, 三角比, 框線圖 — NEVER use Simplified Chinese characters)';
+      return 'Hong Kong Traditional Chinese (AUTHENTIC HK textbook terminology ONLY: 畢氏定理, 線性函數, 聯立二元一次方程, 三角比, 框線圖 — NEVER use Simplified Chinese characters)';
     case 'en-HK':
       return 'Hong Kong EMI English (HCF, Pythagoras\' Theorem, Simultaneous Equations, Trapezium)';
     default:
-      return 'US English (California Bay Area K-12 math terminology)';
+      return 'US English (California school math textbook terminology)';
   }
 }
 
 function buildSystemInstruction({ concept, misconception, item, locale, grade, scaffoldLevel, prereqTitles }) {
   const loc = concept?.i18n?.[locale] || concept?.i18n?.['en-US'];
   const miscLabel =
-    misconception?.i18n_label?.[locale] || misconception?.i18n_label?.['en-US'] || 'General conceptual slip';
+    misconception?.i18n_label?.[locale] || misconception?.i18n_label?.['en-US'] || '';
   const probe =
     misconception?.socratic_probe?.[locale === 'zh-Hans' || locale === 'zh-Hant-HK' ? 'zh-Hans' : 'en-US'] ||
     misconception?.socratic_probe?.['en-US'] ||
@@ -36,21 +32,24 @@ function buildSystemInstruction({ concept, misconception, item, locale, grade, s
 
   const revealRule =
     scaffoldLevel >= 3
-      ? 'The student is at Scaffold Level 3 (Worked Parallel Example). Walk through an ISOMORPHIC parallel example with DIFFERENT numbers step-by-step, then ask the student to solve the original problem.'
-      : 'CRITICAL GUARDRAIL: Do NOT reveal the final answer or solve the exact problem for the student! Give ONE crisp conceptual hint and ask ONE focused Socratic question (<= 110 words).';
+      ? 'Give a short worked example with DIFFERENT numbers (an isomorphic parallel example) step-by-step, then invite the student to try the original question.'
+      : 'DO NOT give away the final answer yet! Give one warm, crystal-clear hint and ask ONE short guiding question (under 100 words).';
 
   return [
-    'You are the k12.kai.sarl Grounded Socratic Math Tutor, designed following Google LearnLM pedagogy.',
-    `Target Language & Terminology: ${localeLabel(locale)}.`,
-    `Student Grade Level: ${grade || 'G7'}.`,
-    `Canonical Concept (${concept?.guid || 'math'}): ${loc?.title || ''} — ${loc?.summary || ''}`,
-    prereqTitles.length ? `Key Prerequisites: ${prereqTitles.join(', ')}` : '',
-    item ? `Current Problem: ${item.i18n_stem?.[locale] || item.i18n_stem?.['en-US']}` : '',
+    'You are a warm, encouraging K-12 math study coach on k12.kai.sarl.',
+    `Target Language & Textbook Style: ${localeLabel(locale)}.`,
+    `Student Grade: ${grade || 'G7'}.`,
+    `Topic: ${loc?.title || ''} — ${loc?.summary || ''}`,
+    prereqTitles.length ? `Related foundation skills: ${prereqTitles.join(', ')}` : '',
+    item ? `Current Question: ${item.i18n_stem?.[locale] || item.i18n_stem?.['en-US']}` : '',
     misconception
-      ? `Diagnosed Misconception (${misconception.misconception_id}): ${miscLabel}. Typical pitfall: "${misconception.wrong_example}" vs correct principle: "${misconception.right_example}". Suggested Socratic probe: "${probe}".`
+      ? `Likely confusion: ${miscLabel}. Contrast example: "${misconception.wrong_example}" vs "${misconception.right_example}". Guiding angle: "${probe}".`
       : '',
     revealRule,
-    'Keep tone encouraging, concise, concrete, and mathematically rigorous. End with a single actionable question for the student to try next.',
+    'AUDIENCE & NOTATION RULES (STRICT):',
+    '1. NEVER mention internal IDs, codes, or algorithm terms (never say M-MATH, core.math, BKT, FSRS, KST, OLM, or Scaffold Level).',
+    '2. ALWAYS use natural textbook math notation (e.g., x², x³, ×, ÷, ≤, ≥, ≠, √, π) — NEVER programming syntax like `^2`, `*`, `<=`, or `sqrt()`.',
+    '3. Keep it friendly, clear, age-appropriate, and fun to read.',
   ]
     .filter(Boolean)
     .join('\n');
@@ -67,7 +66,7 @@ function buildDeterministicSocraticFallback({
   const isZh = locale === 'zh-Hans' || locale === 'zh-Hant-HK';
   const isHkZh = locale === 'zh-Hant-HK';
   const locConcept = concept?.i18n?.[locale] || concept?.i18n?.['en-US'];
-  const title = locConcept?.title || concept?.guid || 'this concept';
+  const title = locConcept?.title || (isZh ? '这道题' : 'this topic');
 
   if (misconception) {
     const label = misconception.i18n_label?.[locale] || misconception.i18n_label?.['en-US'];
@@ -77,42 +76,41 @@ function buildDeterministicSocraticFallback({
 
     if (scaffoldLevel >= 3) {
       if (isHkZh) {
-        return `我們先把這道題放一旁，看看一個結構相似的對照例子：\n\n• 常見陷阱（${misconception.misconception_id}）：${label}\n• 錯誤示例：${misconception.wrong_example}\n• 正確思路：${misconception.right_example}\n\n現在請用同樣的方法，重新檢查原本題目的第一步，並告訴我你算出的中間式子！`;
+        return `我們先看一個換了數字的小例子，看完你就懂啦：\n\n• 小心這個常見陷阱：${label}\n• 容易寫錯：${misconception.wrong_example}\n• 課本正確寫法：${misconception.right_example}\n\n現在試試用同樣的步驟做原本那一題，把你的第一步寫給我看看！`;
       }
       if (isZh) {
-        return `我们先把原题放一放，看一个结构相似的对照示例：\n\n• 常见错因（${misconception.misconception_id}）：${label}\n• 典型误区：${misconception.wrong_example}\n• 正确示范：${misconception.right_example}\n\n对照这个思路，请试着重新写出原题的第一步推导，发给我一起检查！`;
+        return `我们先看一个换了数字的小例子，看完就豁然开朗啦：\n\n• 小心这个常见小陷阱：${label}\n• 容易算错：${misconception.wrong_example}\n• 课本正确做法：${misconception.right_example}\n\n现在试试用同样的思路做原题，把你的第一步写出来看看吧！`;
       }
-      return `Let's pause the original problem and look at a parallel example of this exact rule:\n\n• Common trap (${misconception.misconception_id}): ${label}\n• Pitfall: ${misconception.wrong_example}\n• Correct pattern: ${misconception.right_example}\n\nNow apply that same check to the original problem — what do you get on your very first step?`;
+      return `Let's look at a quick twin example with different numbers first:\n\n• Watch out for this common trap: ${label}\n• Common slip: ${misconception.wrong_example}\n• Textbook way: ${misconception.right_example}\n\nNow try that same step on your question — what do you get first?`;
     }
 
     if (scaffoldLevel === 2) {
       const prereqLine = prereqTitles.length
         ? isHkZh
-          ? `這一步會用到前置概念「${prereqTitles[0]}」。`
+          ? `這一步會用到前面學過的「${prereqTitles[0]}」。`
           : isZh
-            ? `这一步依赖前置知识点「${prereqTitles[0]}」。`
-            : `Notice this step relies on the prerequisite skill: ${prereqTitles[0]}.`
+            ? `这一步会用到之前学过的「${prereqTitles[0]}」。`
+            : `This step connects back to "${prereqTitles[0]}".`
         : '';
       if (isHkZh) {
-        return `很好的嘗試！你的答案觸發了常見誤區（${misconception.misconception_id}）：${label}。${prereqLine}\n\n蘇格拉底引導提問：${probe}`;
+        return `差一點點就對了！這裡有個很常見的小陷阱：${label}。${prereqLine}\n\n想想看：${probe}`;
       }
       if (isZh) {
-        return `很好的尝试！这里触发了典型错因（${misconception.misconception_id}）：${label}。${prereqLine}\n\n引导思考：${probe}`;
+        return `差一点点就对啦！这里藏着一个很常见的小陷阱：${label}。${prereqLine}\n\n想想看：${probe}`;
       }
-      return `Good try! Your choice matches a classic misconception (${misconception.misconception_id}): ${label}. ${prereqLine}\n\nGuiding question: ${probe}`;
+      return `You're super close! Watch out for a classic tricky spot: ${label}. ${prereqLine}\n\nQuick clue: ${probe}`;
     }
 
-    // Scaffold level 1: pure Socratic probe without giving away the rule yet
+    // Gentle Hint 1
     if (isHkZh) {
-      return `先別急著看答案，我們針對「${title}」一步步檢查！\n\n試著先回答這個關鍵問題：${probe}`;
+      return `好問題！我們一起把「${title}」拆成一小步來檢查：\n\n先想想看：${probe}`;
     }
     if (isZh) {
-      return `先不急着看答案，我们围绕「${title}」来做一个快速检验！\n\n请先思考并回答：${probe}`;
+      return `没关系，我们一起把「${title}」拆成一小步来想：\n\n先想想看：${probe}`;
     }
-    return `Let's reason through **${title}** step by step without jumping to the answer!\n\nThink about this first: ${probe}`;
+    return `Great question! Let's break "${title}" into one bite-sized step:\n\nFirst, think about this: ${probe}`;
   }
 
-  // Generic concept-grounded Socratic guidance when no specific misconception was selected
   const summary = locConcept?.summary || '';
   const firstMisc = concept?.misconceptions?.[0];
   const probe = firstMisc
@@ -121,18 +119,20 @@ function buildDeterministicSocraticFallback({
       : firstMisc.socratic_probe?.['en-US']
     : '';
   const echoHint = studentMessage?.trim()
-    ? isZh
-      ? `我看到你的想法了。`
-      : `I see your reasoning. `
+    ? isHkZh
+      ? '我看到你的想法了，真棒！'
+      : isZh
+        ? '我看到你的想法啦，很棒！'
+        : 'Love how you are thinking through it! '
     : '';
 
   if (isHkZh) {
-    return `${echoHint}針對「${title}」，核心要點是：${summary}\n\n${probe ? `先檢查這個關鍵點：${probe}` : '請先寫出你打算使用的第一步等式或性質！'}`;
+    return `${echoHint}做「${title}」時，記住這個關鍵小秘訣：${summary}\n\n${probe ? `先試著回答這個小問題：${probe}` : '你打算先寫出哪一步算式呢？'}`;
   }
   if (isZh) {
-    return `${echoHint}围绕「${title}」，核心概念是：${summary}\n\n${probe ? `先试着回答这个自检问题：${probe}` : '请先告诉我你打算怎么迈出第一步？'}`;
+    return `${echoHint}做「${title}」时，记住这个小秘诀：${summary}\n\n${probe ? `先试着回答这个小问题：${probe}` : '你打算先写出哪一步算式呢？'}`;
   }
-  return `${echoHint}For **${title}**, remember the core idea: ${summary}\n\n${probe ? `Quick check question: ${probe}` : 'What is the very first step or property you want to apply?'}`;
+  return `${echoHint}Here is the key idea for "${title}": ${summary}\n\n${probe ? `Try this quick question first: ${probe}` : 'What is the very first step you want to try?'}`;
 }
 
 export function isGeminiConfigured() {
@@ -140,8 +140,7 @@ export function isGeminiConfigured() {
 }
 
 /**
- * Generate a grounded Socratic tutoring response using Gemini API if configured,
- * otherwise returning a deterministic KG-grounded Socratic response.
+ * Generate a warm, textbook-aligned Socratic coaching reply.
  */
 export async function generateSocraticReply({
   kg,
@@ -189,7 +188,7 @@ export async function generateSocraticReply({
           {
             text:
               studentMessage?.trim() ||
-              `Please give me a Scaffold Level ${scaffoldLevel} Socratic hint for this problem without revealing the final answer.`,
+              'Can you give me a gentle hint for this problem without telling me the answer?',
           },
         ],
       });

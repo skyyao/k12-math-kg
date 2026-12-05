@@ -429,12 +429,12 @@
       "version": "0.1.0",
       "estimated_mastery_minutes": 30,
       "bloom_level": "create",
-      "typical_grade_span": { "CN": "G7-G9 (拔高)", "HK": "S3-S4 (竞赛)", "US_STD": "Enrichment", "US_ACC": "G7-G8 (AoPS/AMC 8-10)" },
+      "typical_grade_span": { "CN": "G7-G9 (拔高)", "HK": "S3-S4 (Competition)", "US_STD": "Enrichment", "US_ACC": "G7-G8 (AoPS/AMC 8-10)" },
       "i18n": {
         "zh-Hans": { "title": "整数不定方程（Simon's Favorite Factoring Trick 等）与竞赛策略", "summary": "综合运用同余缩小范围、配凑因式分解 xy + ax + by = c ⇒ (x+b)(y+a) = c + ab 及极端原理求解整数解问题。", "key_terms": ["不定方程", "因式配凑 SFFT", "整数约束"] },
         "zh-Hant-HK": { "title": "整數不定方程與競賽綜合策略", "summary": "運用同餘限制與配湊因式分解 (x + b)(y + a) = k 求解正整數不定方程及 AMC 綜合題。", "key_terms": ["不定方程", "配湊因式", "整數解"] },
         "en-US": { "title": "Diophantine Equations (SFFT) & AMC Problem-Solving Strategies", "summary": "Solve integer equations using modular bounds and Simon's Favorite Factoring Trick (xy + ax + by + ab = (x + b)(y + a)) plus systematic casework.", "key_terms": ["Diophantine equation", "Simon's Favorite Factoring Trick", "integer solutions"] },
-        "en-HK": { "title": "Integer Diophantine Equations & Competition Strategies", "summary": "Solve integer equations via factoring tricks, parity/modular constraints, and divisor enumeration.", "key_terms": ["Diophantine equation", "factorization trick", "integer solutions"] }
+        "en-HK": { "title": "Integer Diophantine Equations & Competition Strategies", "summary": "Solve integer equations via factorization tricks, parity/modular constraints, and divisor enumeration.", "key_terms": ["Diophantine equation", "factorization trick", "integer solutions"] }
       },
       "prerequisites": [
         { "target_guid": "core.math.alg.factoring_by_grouping", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "SFFT 配凑因式分解直接基于四项分组分解", "en-US": "Simon's Favorite Factoring Trick adds ab to enable 2+2 grouping." } },

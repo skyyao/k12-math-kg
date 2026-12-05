@@ -2,7 +2,7 @@
   "$schema": "../kg-schema/schemas/manifest.schema.json",
   "schema_version": "0.1.0",
   "kg_version": "0.2.0",
-  "generated_at": "2026-12-01T00:50:12Z",
+  "generated_at": "2026-12-05T03:13:36Z",
   "summary": {
     "total_concepts": 154,
     "total_edges": 244,
@@ -26,8 +26,8 @@
     },
     {
       "path": "core/M01_linear_equations_inequalities.json",
-      "sha256": "4f01ad754905fce60dcd5469adb48ff202d2c26a74d6f9ca09973d208f41e55c",
-      "bytes": 42074
+      "sha256": "0ed33f792e0f652e94d94c46af95bac18a941e73e8ea4551f2f5786f0dbb408c",
+      "bytes": 42073
     },
     {
       "path": "core/M02_linear_functions_systems.json",
@@ -41,8 +41,8 @@
     },
     {
       "path": "core/M04_polynomials_factoring.json",
-      "sha256": "0a5bddad01979b985a714f591788e9678c11a91377d190ee2bca8f9f34e1f55e",
-      "bytes": 41739
+      "sha256": "ab5cbeadfac2ab3e9bab85907174f900c62992fefc6e373e1583df5e18bcaa4f",
+      "bytes": 41741
     },
     {
       "path": "core/M05_quadratics.json",
@@ -56,18 +56,18 @@
     },
     {
       "path": "core/M07_algebra2_bridge.json",
-      "sha256": "7da436b071a4f847ff1b59d5cb8305fcfe794295626e0a6bd899b7a6f1234d01",
-      "bytes": 63686
+      "sha256": "5ee7dbdb4e7bfbe2777a0a1e803779a086b7b54a60b5ccceaec39d7c33f51062",
+      "bytes": 63689
     },
     {
       "path": "core/M08_stats_prob_amc_bridge.json",
-      "sha256": "a275b8c7345d4ee23b067b0a63bd2ff4dcedf2907e8c2dd519b58393ab9c3fda",
-      "bytes": 36695
+      "sha256": "7eab4d5bf9f4608a25077e9c71b402c106ead669859dae8f29ee1b96988b9ea3",
+      "bytes": 36704
     },
     {
       "path": "core/M09_elementary_k5_number_ops.json",
-      "sha256": "011d82929d56efc4ee86386d8da547288d62fd57c6bbb3f0796e04a39f579d85",
-      "bytes": 49436
+      "sha256": "3effab33e397f5ac896e4679d6e22e5b93a46cc4c8be886609f3ec4c3633473f",
+      "bytes": 49438
     },
     {
       "path": "core/M10_elementary_k5_geometry_measurement.json",
@@ -76,8 +76,8 @@
     },
     {
       "path": "core/M11_trigonometry_precalculus.json",
-      "sha256": "d850731ba176d0f97ebbddf6585ac4f0301164e564e288043d769674067bca7b",
-      "bytes": 65621
+      "sha256": "b6b6fee0b903eb6cb4ec054ca650524744253634929fe8c3dd29b3326f12d67d",
+      "bytes": 65628
     },
     {
       "path": "core/M12_calculus_ab_bc_m1m2.json",
@@ -116,8 +116,8 @@
     },
     {
       "path": "diagnostic_items/probes_m12_m13_calc_apstats.json",
-      "sha256": "2eeb457eb5f56f863a3bbb180f17299e4aa92d78a2b29d84564380f553f1c11f",
-      "bytes": 83760
+      "sha256": "b94fb0762fd84f554e550c9b70d59a54d617189976f686636725911d30a0178c",
+      "bytes": 83752
     },
     {
       "path": "diagnostic_items/wave0_diagnostic_probes.json",

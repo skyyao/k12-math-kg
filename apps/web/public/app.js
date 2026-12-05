@@ -1,4 +1,5 @@
 import { t, UI_STRINGS } from './i18n.js';
+import { escapeHtml as esc, formatMathText as mathHtml } from './math_render.js';
 
 const state = {
   locale: localStorage.getItem('k12_locale') || 'en-US',
@@ -9,18 +10,18 @@ const state = {
   authTab: 'register',
   authError: null,
   activeView: 'practice',
-  // Practice state
+  // Practice Quest state
   plan: null,
   practiceIdx: 0,
+  sessionStars: 0,
   selectedKey: null,
   confidence: 'unsure',
   scaffoldLevel: 0,
   questionStartedAt: Date.now(),
   lastSubmission: null,
-  tutorOpen: false,
   tutorMessages: [],
   tutorLoading: false,
-  // Diagnostic state
+  // Quick Check-Up state
   diagSessionId: null,
   diagProbe: null,
   diagLastResult: null,
@@ -28,7 +29,7 @@ const state = {
   diagBacktrackTrace: [],
   diagSelectedKey: null,
   diagConfidence: 'unsure',
-  // OLM & Parent Digest
+  // Skill Map & Parent Report
   olm: null,
   olmFilter: 'track',
   olmSearch: '',
@@ -36,15 +37,6 @@ const state = {
   glossaryQuery: '',
   evidenceDrawer: null,
 };
-
-function esc(val) {
-  return String(val ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
 
 function activeLearner() {
   return state.learners.find((l) => l.id === state.activeLearnerId) || state.learners[0] || null;
@@ -62,6 +54,28 @@ function bilingualText(obj) {
   return (isZh ? obj['zh-Hans'] : obj['en-US']) || obj['en-US'] || obj['zh-Hans'] || '';
 }
 
+function conceptTitleByGuid(guid) {
+  const found = (state.olm?.concepts || []).find((c) => c.guid === guid);
+  if (found?.i18n) {
+    return found.i18n[state.locale]?.title || found.i18n['en-US']?.title || guid;
+  }
+  return guid;
+}
+
+function memoryFreshnessLabel(retrievability, attempts) {
+  const labels = UI_STRINGS[state.locale]?.freshnessLabels || UI_STRINGS['en-US'].freshnessLabels;
+  if (!attempts || retrievability == null) return labels.new;
+  if (retrievability >= 0.85) return labels.fresh;
+  if (retrievability >= 0.65) return labels.refresh;
+  return labels.rusty;
+}
+
+function formatRefreshInterval(days) {
+  if (!days || days < 1) return t(state.locale, 'todayShort');
+  const rounded = Math.max(1, Math.round(days));
+  return `${rounded} ${t(state.locale, 'daysShort')}`;
+}
+
 async function api(path, opts = {}) {
   const res = await fetch(path, {
     credentials: 'same-origin',
@@ -76,9 +90,21 @@ async function api(path, opts = {}) {
   return data;
 }
 
+function formatPublisher(raw) {
+  const map = UI_STRINGS[state.locale]?.publisherNames || UI_STRINGS['en-US'].publisherNames || {};
+  return map[raw] || raw || '';
+}
+
+function formatStepLabel(n, max) {
+  const tpl = t(state.locale, 'stepFormat') || 'Question {n} of {max}';
+  return tpl.replace('{n}', String(n)).replace('{max}', String(max));
+}
+
 function setLocale(loc) {
   state.locale = loc;
   localStorage.setItem('k12_locale', loc);
+  document.documentElement.lang = loc;
+  document.title = t(loc, 'pageTitle');
   document.querySelectorAll('.locale-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.locale === loc);
   });
@@ -87,6 +113,8 @@ function setLocale(loc) {
 }
 
 async function bootstrap() {
+  document.documentElement.lang = state.locale;
+  document.title = t(state.locale, 'pageTitle');
   document.querySelectorAll('.locale-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.locale === state.locale);
     btn.addEventListener('click', () => setLocale(btn.dataset.locale));
@@ -123,6 +151,7 @@ async function refreshLearnerData() {
   ]);
   state.plan = planRes.plan;
   state.practiceIdx = 0;
+  state.sessionStars = 0;
   resetPracticeQuestionState();
   state.olm = olmRes;
   state.parentDigest = digestRes.digest;
@@ -184,23 +213,23 @@ function renderTopbarState() {
     sel.innerHTML = state.learners
       .map(
         (l) =>
-          `<option value="${esc(l.id)}" ${l.id === state.activeLearnerId ? 'selected' : ''}>${esc(l.nickname)} (${esc(l.region)} · ${esc(l.grade)})</option>`
+          `<option value="${esc(l.id)}" ${l.id === state.activeLearnerId ? 'selected' : ''}>${esc(l.nickname)} (${esc(l.grade)})</option>`
       )
       .join('');
     nav.classList.remove('hidden');
     const activeMiscs = state.olm?.kpis?.activeMisconceptions || 0;
     const tabs = [
-      { id: 'practice', label: t(state.locale, 'navPractice'), badge: state.plan?.totalItems || '' },
-      { id: 'diagnostic', label: t(state.locale, 'navDiagnostic'), badge: '' },
-      { id: 'vault', label: t(state.locale, 'navVault'), badge: activeMiscs > 0 ? activeMiscs : '' },
-      { id: 'olm', label: t(state.locale, 'navOlm'), badge: `${state.olm?.kpis?.examReadinessScore ?? 0}%` },
-      { id: 'parent', label: t(state.locale, 'navParent'), badge: '' },
-      { id: 'profile', label: t(state.locale, 'navSettings'), badge: '' },
+      { id: 'practice', icon: '🎯', label: t(state.locale, 'navPractice'), badge: state.plan?.totalItems || '' },
+      { id: 'diagnostic', icon: '🧭', label: t(state.locale, 'navDiagnostic'), badge: '' },
+      { id: 'vault', icon: '📓', label: t(state.locale, 'navVault'), badge: activeMiscs > 0 ? activeMiscs : '' },
+      { id: 'olm', icon: '🌳', label: t(state.locale, 'navOlm'), badge: `${state.olm?.kpis?.examReadinessScore ?? 0}%` },
+      { id: 'parent', icon: '👨‍👩‍👧', label: t(state.locale, 'navParent'), badge: '' },
+      { id: 'profile', icon: '⚙️', label: t(state.locale, 'navSettings'), badge: '' },
     ];
     nav.innerHTML = tabs
       .map(
         (tb) =>
-          `<button class="nav-tab ${state.activeView === tb.id ? 'active' : ''}" data-view="${tb.id}">${esc(tb.label)}${
+          `<button class="nav-tab ${state.activeView === tb.id ? 'active' : ''}" data-view="${tb.id}">${tb.icon} ${esc(tb.label)}${
             tb.badge !== '' ? ` <span class="badge badge-blue">${esc(tb.badge)}</span>` : ''
           }</button>`
       )
@@ -218,25 +247,22 @@ function renderTopbarState() {
 }
 
 function renderAuthView() {
-  const stats = state.catalog?.stats || {};
+  const features = UI_STRINGS[state.locale]?.heroFeatures || UI_STRINGS['en-US'].heroFeatures;
+  const ph = UI_STRINGS[state.locale]?.placeholders || UI_STRINGS['en-US'].placeholders;
   return `
     <div class="auth-layout">
       <div class="hero-panel">
-        <span class="badge" style="background:rgba(255,255,255,0.18); color:#fff;">MIT Open KG · COPPA-Ready · 4 Locales</span>
+        <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">${esc(t(state.locale, 'heroBadge'))}</span>
         <h1>${esc(t(state.locale, 'heroTitle'))}</h1>
         <p>${esc(t(state.locale, 'heroDesc'))}</p>
-        <div class="stat-pills">
-          <span class="stat-pill">${esc(stats.concepts || 154)} K-12 Math Concepts</span>
-          <span class="stat-pill">${esc(stats.misconceptions || 308)} Eedi Misconceptions</span>
-          <span class="stat-pill">${esc(stats.tracks || 10)} CN / HK / US Tracks</span>
-          <span class="stat-pill">${esc(stats.diagnosticCoveragePct || 100)}% Probe Coverage</span>
-          <span class="stat-pill">${stats.geminiConfigured ? 'Gemini Socratic API Live' : 'Grounded Socratic Engine'}</span>
-        </div>
-        <div style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.18);">
-          <button id="demo-pilot-btn" class="btn" style="background:#fff; color:#1b2559; font-weight:700; width:100%;">
+        <ul class="feature-list">
+          ${features.map((f) => `<li>${esc(f)}</li>`).join('')}
+        </ul>
+        <div style="margin-top:24px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.22);">
+          <button id="demo-pilot-btn" class="btn" style="background:#fff; color:#2740a8; font-weight:800; width:100%;">
             🚀 ${esc(t(state.locale, 'btnBisvDemo'))}
           </button>
-          <p style="font-size:12.5px; opacity:0.84; margin:8px 0 0;">${esc(t(state.locale, 'demoNote'))}</p>
+          <p style="font-size:13px; opacity:0.88; margin:8px 0 0;">${esc(t(state.locale, 'demoNote'))}</p>
         </div>
       </div>
 
@@ -251,7 +277,7 @@ function renderAuthView() {
             state.authTab === 'register'
               ? `<div class="form-group">
                    <label class="field-label">${esc(t(state.locale, 'parentNameLabel'))}</label>
-                   <input type="text" id="auth-parent-name" placeholder="e.g., Alex's Parent" required />
+                   <input type="text" id="auth-parent-name" placeholder="${esc(ph.parentName)}" required />
                  </div>`
               : ''
           }
@@ -276,31 +302,47 @@ function renderLearnerProfileForm(existing = null) {
   const tracks = state.catalog?.tracks || [];
   const selectedTracks = new Set(existing?.trackIds || ['us-ca-bisv-g7-alg1-to-alg2']);
   const scoreBands = UI_STRINGS[state.locale]?.scoreBands || UI_STRINGS['en-US'].scoreBands;
+  const regions = UI_STRINGS[state.locale]?.regionOptions || UI_STRINGS['en-US'].regionOptions;
+  const gradeGroups = UI_STRINGS[state.locale]?.gradeGroups || UI_STRINGS['en-US'].gradeGroups;
+  const ph = UI_STRINGS[state.locale]?.placeholders || UI_STRINGS['en-US'].placeholders;
+  const curGrade = existing?.grade || 'G7';
 
   return `
     <div class="card" style="max-width:860px; margin:0 auto;">
-      <h2 style="margin-top:0;">${esc(t(state.locale, 'onboardingTitle'))}</h2>
+      <h2 style="margin-top:0;">✨ ${esc(t(state.locale, 'onboardingTitle'))}</h2>
       <p class="muted">${esc(t(state.locale, 'onboardingDesc'))}</p>
       <form id="learner-form">
         <div class="grid-2">
           <div class="form-group">
             <label class="field-label">${esc(t(state.locale, 'nicknameLabel'))}</label>
-            <input type="text" id="lf-nickname" value="${esc(existing?.nickname || '')}" placeholder="e.g., Kai (BISV G7)" required />
+            <input type="text" id="lf-nickname" value="${esc(existing?.nickname || '')}" placeholder="${esc(ph.nickname)}" required />
           </div>
           <div class="form-group">
             <label class="field-label">${esc(t(state.locale, 'regionLabel'))}</label>
             <select id="lf-region">
-              <option value="US" ${(existing?.region || 'US') === 'US' ? 'selected' : ''}>United States — California Bay Area (US)</option>
-              <option value="CN" ${existing?.region === 'CN' ? 'selected' : ''}>Mainland China (CN — 人教版/北师大)</option>
-              <option value="HK" ${existing?.region === 'HK' ? 'selected' : ''}>Hong Kong (HK — EDB / HKDSE M1·M2)</option>
+              <option value="US" ${(existing?.region || 'US') === 'US' ? 'selected' : ''}>${esc(regions.US)}</option>
+              <option value="CN" ${existing?.region === 'CN' ? 'selected' : ''}>${esc(regions.CN)}</option>
+              <option value="HK" ${existing?.region === 'HK' ? 'selected' : ''}>${esc(regions.HK)}</option>
             </select>
           </div>
           <div class="form-group">
             <label class="field-label">${esc(t(state.locale, 'gradeLabel'))}</label>
             <select id="lf-grade">
-              ${['K', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'G11', 'G12', 'P1', 'P4', 'P6', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6']
-                .map((g) => `<option value="${g}" ${(existing?.grade || 'G7') === g ? 'selected' : ''}>${g}</option>`)
-                .join('')}
+              <optgroup label="${esc(gradeGroups.usCn)}">
+                ${['K', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10', 'G11', 'G12']
+                  .map((g) => `<option value="${g}" ${curGrade === g ? 'selected' : ''}>${g}</option>`)
+                  .join('')}
+              </optgroup>
+              <optgroup label="${esc(gradeGroups.hkPrimary)}">
+                ${['P1', 'P2', 'P3', 'P4', 'P5', 'P6']
+                  .map((g) => `<option value="${g}" ${curGrade === g ? 'selected' : ''}>${g}</option>`)
+                  .join('')}
+              </optgroup>
+              <optgroup label="${esc(gradeGroups.hkSecondary)}">
+                ${['S1', 'S2', 'S3', 'S4', 'S5', 'S6']
+                  .map((g) => `<option value="${g}" ${curGrade === g ? 'selected' : ''}>${g}</option>`)
+                  .join('')}
+              </optgroup>
             </select>
           </div>
           <div class="form-group">
@@ -317,7 +359,7 @@ function renderLearnerProfileForm(existing = null) {
           </div>
           <div class="form-group">
             <label class="field-label">${esc(t(state.locale, 'examLabel'))}</label>
-            <input type="text" id="lf-exam-label" value="${esc(existing?.examLabel || '')}" placeholder="e.g., BISV Pre-Comp / HKDSE / AP Calc BC" />
+            <input type="text" id="lf-exam-label" value="${esc(existing?.examLabel || '')}" placeholder="${esc(ph.examLabel)}" />
           </div>
           <div class="form-group">
             <label class="field-label">${esc(t(state.locale, 'examDateLabel'))}</label>
@@ -326,10 +368,8 @@ function renderLearnerProfileForm(existing = null) {
           <div class="form-group">
             <label class="field-label">${esc(t(state.locale, 'subjectsLabel'))}</label>
             <div class="flex-gap" style="padding-top:6px;">
-              <span class="badge badge-green">✓ Mathematics (Active — 154 Concepts)</span>
-              <span class="badge badge-gray">Physics (Wave 2)</span>
-              <span class="badge badge-gray">CS (Wave 2)</span>
-              <span class="badge badge-gray">ELA/Chinese (Wave 3)</span>
+              <span class="badge badge-green">${esc(t(state.locale, 'subjectMathActive'))}</span>
+              <span class="badge badge-gray">${esc(t(state.locale, 'subjectSoon'))}</span>
             </div>
           </div>
         </div>
@@ -343,8 +383,8 @@ function renderLearnerProfileForm(existing = null) {
               <label class="track-option">
                 <input type="checkbox" name="trackId" value="${esc(tr.track_id)}" ${selectedTracks.has(tr.track_id) ? 'checked' : ''} />
                 <div>
-                  <div style="font-weight:700;">[${esc(tr.region)}] ${esc(locText(tr.i18n_name))}</div>
-                  <div class="muted" style="font-size:11.5px;">${esc(tr.publisher)} · ${tr.conceptCount} concepts</div>
+                  <div style="font-weight:700;">${esc(locText(tr.i18n_name))}</div>
+                  <div class="muted" style="font-size:11.5px;">${esc(formatPublisher(tr.publisher))}</div>
                 </div>
               </label>`
               )
@@ -352,7 +392,7 @@ function renderLearnerProfileForm(existing = null) {
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">${esc(t(state.locale, 'btnSaveLearner'))}</button>
+        <button type="submit" class="btn btn-accent">${esc(t(state.locale, 'btnSaveLearner'))}</button>
       </form>
     </div>
   `;
@@ -361,27 +401,29 @@ function renderLearnerProfileForm(existing = null) {
 function renderKpiStrip() {
   const kpis = state.olm?.kpis || {};
   const learner = activeLearner();
+  const pending = kpis.pendingClearanceMisconceptions ?? 0;
+  const cleared = kpis.clearedMisconceptions ?? 0;
   return `
     <div class="grid-4">
       <div class="kpi-card">
-        <div class="kpi-label">Exam Readiness</div>
+        <div class="kpi-label">🌟 ${esc(t(state.locale, 'kpiReadiness'))}</div>
         <div class="kpi-val" style="color:var(--primary);">${kpis.examReadinessScore ?? 0}%</div>
-        <div class="kpi-sub">${esc(learner?.examLabel || 'Track Mastery')} ${learner?.examDate ? `· ${esc(learner.examDate)}` : ''}</div>
+        <div class="kpi-sub">${esc(learner?.examLabel || '')} ${learner?.examDate ? `· ${esc(learner.examDate)}` : ''}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Track Mastery</div>
-        <div class="kpi-val">${kpis.trackMasteredCount ?? 0} / ${kpis.trackTotalConcepts ?? 0}</div>
-        <div class="kpi-sub">Avg BKT P(L) = ${kpis.avgTrackMasteryPct ?? 0}%</div>
+        <div class="kpi-label">🏆 ${esc(t(state.locale, 'kpiMastered'))}</div>
+        <div class="kpi-val" style="color:var(--teal);">${kpis.trackMasteredCount ?? 0} / ${kpis.trackTotalConcepts ?? 0}</div>
+        <div class="kpi-sub">${esc(t(state.locale, 'kpiMasteredSub'))}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Misconception Vault</div>
-        <div class="kpi-val" style="color:${(kpis.activeMisconceptions || 0) > 0 ? 'var(--danger)' : 'var(--success)'};">${kpis.activeMisconceptions ?? 0} active</div>
-        <div class="kpi-sub">${kpis.pendingClearanceMisconceptions ?? 0} pending 7d · ${kpis.clearedMisconceptions ?? 0} cleared</div>
+        <div class="kpi-label">📓 ${esc(t(state.locale, 'kpiTraps'))}</div>
+        <div class="kpi-val" style="color:${(kpis.activeMisconceptions || 0) > 0 ? 'var(--warning)' : 'var(--success)'};">${kpis.activeMisconceptions ?? 0} ${esc(t(state.locale, 'kpiTrapsActive'))}</div>
+        <div class="kpi-sub">${pending} ${esc(t(state.locale, 'waitingCheckShort'))} · ${cleared} ${esc(t(state.locale, 'clearedShort'))}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Confidence Calibration</div>
+        <div class="kpi-label">🧭 ${esc(t(state.locale, 'kpiFocus'))}</div>
         <div class="kpi-val">${kpis.calibrationAccuracyPct != null ? `${kpis.calibrationAccuracyPct}%` : '—'}</div>
-        <div class="kpi-sub">${state.olm?.totalEvents ?? 0} auditable learning events</div>
+        <div class="kpi-sub">${state.olm?.totalEvents ?? 0} ${esc(t(state.locale, 'kpiFocusSub'))}</div>
       </div>
     </div>
   `;
@@ -392,20 +434,25 @@ function renderPracticeView() {
   const queue = plan?.queue || [];
   const task = queue[state.practiceIdx];
   const reasonLabels = UI_STRINGS[state.locale]?.reasonLabels || UI_STRINGS['en-US'].reasonLabels;
+  const clueStages = UI_STRINGS[state.locale]?.clueStages || UI_STRINGS['en-US'].clueStages;
 
   if (!task) {
     return `
       ${renderKpiStrip()}
-      <div class="card" style="text-align:center; padding:42px;">
-        <h2>🎉 Session Complete!</h2>
-        <p class="muted">You completed all interleaved items in today's plan. Your FSRS memory stability and Open Learner Model have been updated.</p>
-        <button id="refresh-plan-btn" class="btn btn-primary">Generate Next Interleaved Set</button>
+      <div class="card" style="text-align:center; padding:48px;">
+        <div style="font-size:48px;">🎉</div>
+        <h2 style="margin:8px 0;">${esc(t(state.locale, 'questDoneTitle'))}</h2>
+        <p class="muted" style="max-width:480px; margin:0 auto 20px;">${esc(t(state.locale, 'questDoneDesc'))}</p>
+        <button id="refresh-plan-btn" class="btn btn-accent">✨ ${esc(t(state.locale, 'questMoreBtn'))}</button>
       </div>
     `;
   }
 
   const sub = state.lastSubmission;
-  const conceptTitle = locText(task.concept?.i18n?.[state.locale] ? { [state.locale]: task.concept.i18n[state.locale].title } : null) || task.concept?.i18n?.['en-US']?.title;
+  const conceptTitle =
+    task.concept?.i18n?.[state.locale]?.title || task.concept?.i18n?.['en-US']?.title || '';
+  const progressPct = Math.round(((state.practiceIdx + (sub ? 1 : 0)) / Math.max(1, queue.length)) * 100);
+  const currentClueBadge = clueStages[Math.min(3, Math.max(1, state.scaffoldLevel || 1))];
 
   return `
     ${renderKpiStrip()}
@@ -414,18 +461,21 @@ function renderPracticeView() {
         <div class="flex-between">
           <div class="flex-gap">
             <span class="badge badge-purple">${esc(reasonLabels[task.reason] || task.reason)}</span>
-            ${plan.examSprintActive ? `<span class="badge badge-amber">⚡ Exam Horizon R=94%</span>` : ''}
-            ${task.isDelayedVariant ? `<span class="badge badge-green">7-Day Clearance Variant</span>` : ''}
+            ${plan.examSprintActive ? `<span class="badge badge-amber">${esc(t(state.locale, 'examWarmupPill'))}</span>` : ''}
+            ${task.isDelayedVariant ? `<span class="badge badge-green">${esc(t(state.locale, 'sevenDayPill'))}</span>` : ''}
           </div>
-          <span class="muted">Item ${state.practiceIdx + 1} / ${queue.length} · ~${plan.estimatedMinutes} min</span>
+          <span class="badge badge-teal">⭐ ${state.sessionStars} · ${state.practiceIdx + 1} / ${queue.length}</span>
         </div>
 
-        <div style="margin-top:10px; font-size:13px; color:var(--muted);">
-          <strong>${esc(conceptTitle)}</strong> · <code>${esc(task.concept_guid)}</code>
-          <div style="font-size:12px; margin-top:2px;">Why scheduled: ${esc(task.explanation)}</div>
+        <div class="quest-bar-wrap">
+          <div class="quest-bar"><div class="quest-bar-fill" style="width:${progressPct}%;"></div></div>
         </div>
 
-        <div class="stem-box">${esc(locText(task.item.i18n_stem))}</div>
+        <div style="font-size:14px; font-weight:700; color:var(--primary);">
+          📖 ${mathHtml(conceptTitle)}
+        </div>
+
+        <div class="stem-box">${mathHtml(locText(task.item.i18n_stem))}</div>
 
         <div class="options-list">
           ${task.item.options
@@ -440,7 +490,7 @@ function renderPracticeView() {
               return `
                 <button class="option-btn ${cls}" data-opt="${esc(opt.key)}" ${sub ? 'disabled' : ''}>
                   <span class="option-key">${esc(opt.key)}</span>
-                  <span>${esc(opt.content)}</span>
+                  <span>${mathHtml(opt.content)}</span>
                 </button>
               `;
             })
@@ -466,35 +516,38 @@ function renderPracticeView() {
             </div>
           </div>
           <div class="flex-between" style="margin-top:18px;">
-            <button id="open-tutor-btn" class="btn">💡 ${esc(t(state.locale, 'btnAskTutor'))} ${state.scaffoldLevel > 0 ? `(L${state.scaffoldLevel})` : ''}</button>
+            <button id="open-tutor-btn" class="btn">💡 ${esc(t(state.locale, 'btnAskTutor'))}</button>
             <button id="submit-practice-btn" class="btn btn-primary" ${!state.selectedKey ? 'disabled' : ''}>${esc(t(state.locale, 'btnSubmitAnswer'))}</button>
           </div>
         `
             : `
           <div class="feedback-banner ${sub.correct ? 'ok' : 'err'}">
-            <div style="font-weight:700; margin-bottom:4px;">
-              ${sub.correct ? '✅ Correct!' : `❌ Triggered Misconception: ${esc(sub.misconceptionId || 'Slip')}`}
+            <div style="font-weight:800; font-size:15.5px; margin-bottom:6px;">
+              ${esc(sub.correct ? t(state.locale, 'correctHeadline') : t(state.locale, 'wrongHeadline'))}
             </div>
-            <div>${esc(bilingualText(sub.targetedFeedback))}</div>
-            <div class="flex-gap" style="margin-top:10px; font-size:12px;">
-              <span class="badge badge-blue">BKT Mastery: ${Math.round(sub.bkt.masteryBefore * 100)}% → ${Math.round(sub.bkt.masteryAfter * 100)}%</span>
-              <span class="badge badge-purple">FSRS Next Review: ${sub.fsrs.intervalDays}d (S=${sub.fsrs.stabilityDays}d)</span>
-              ${sub.bkt.scaffoldingPenaltyApplied ? `<span class="badge badge-amber">Scaffolding Penalty Applied</span>` : ''}
+            <div>${mathHtml(bilingualText(sub.targetedFeedback))}</div>
+            <div class="flex-gap" style="margin-top:12px;">
               ${
-                sub.implicitCredits?.length
-                  ? `<span class="badge badge-green">+${sub.implicitCredits.length} Implicit Prerequisite Credit(s)</span>`
+                sub.correct && sub.bkt.masteryAfter > sub.bkt.masteryBefore
+                  ? `<span class="badge badge-green">📈 ${esc(t(state.locale, 'masteryStepUp'))} +${Math.max(1, Math.round((sub.bkt.masteryAfter - sub.bkt.masteryBefore) * 100))}%</span>`
                   : ''
               }
+              <span class="badge badge-blue">🗓️ ${esc(t(state.locale, 'nextRefreshLabel'))}: ${esc(formatRefreshInterval(sub.fsrs.intervalDays))}</span>
             </div>
             ${
+              sub.implicitCredits?.length
+                ? `<div class="muted" style="margin-top:8px; color:var(--teal); font-weight:600;">🌱 ${esc(t(state.locale, 'bonusFoundationCredit'))}</div>`
+                : ''
+            }
+            ${
               sub.bkt.hypercorrectionAlert
-                ? `<div class="hyper-banner"><strong>⚡ ${esc(t(state.locale, 'hypercorrectionTitle'))}</strong><br/>${esc(t(state.locale, 'hypercorrectionDesc'))}</div>`
+                ? `<div class="cheer-banner"><strong>✨ ${esc(t(state.locale, 'superMemoryTitle'))}</strong><br/>${esc(t(state.locale, 'superMemoryDesc'))}</div>`
                 : ''
             }
           </div>
           ${
             !sub.correct
-              ? `<div class="form-group" style="margin-top:12px;">
+              ? `<div class="form-group" style="margin-top:14px;">
                    <label class="field-label">${esc(t(state.locale, 'selfExplainLabel'))}</label>
                    <input type="text" id="self-explain-input" placeholder="${esc(t(state.locale, 'selfExplainPlaceholder'))}" />
                  </div>`
@@ -502,56 +555,50 @@ function renderPracticeView() {
           }
           <div class="flex-between" style="margin-top:16px;">
             <button id="open-tutor-btn" class="btn">🤖 ${esc(t(state.locale, 'btnAskTutor'))}</button>
-            <button id="next-practice-btn" class="btn btn-primary">${esc(t(state.locale, 'btnNextQuestion'))}</button>
+            <button id="next-practice-btn" class="btn btn-accent">${esc(t(state.locale, 'btnNextQuestion'))}</button>
           </div>
         `
         }
       </div>
 
-      <!-- Right Column: Grounded Gemini Socratic Tutor + Queue Preview -->
+      <!-- Right Column: Friendly Study Coach + Today's Quest List -->
       <div>
         <div class="card tutor-box">
           <div class="flex-between">
             <div>
-              <div style="font-weight:700;">🎓 ${esc(t(state.locale, 'tutorTitle'))}</div>
-              <div class="muted" style="font-size:12px;">${esc(t(state.locale, 'tutorSubtitle'))}</div>
+              <div style="font-weight:800; font-size:15px;">🤖 ${esc(t(state.locale, 'coachTitle'))}</div>
+              <div class="muted" style="font-size:12px;">${esc(t(state.locale, 'coachSubtitle'))}</div>
             </div>
-            <span class="badge badge-purple">${esc(t(state.locale, 'scaffoldNotice'))}: L${Math.max(1, state.scaffoldLevel)}</span>
+            ${state.scaffoldLevel > 0 ? `<span class="badge badge-purple">${esc(currentClueBadge)}</span>` : ''}
           </div>
           <div class="tutor-messages" id="tutor-messages">
             ${
               state.tutorMessages.length
                 ? state.tutorMessages
-                    .map(
-                      (m) =>
-                        `<div class="chat-msg ${m.role}">${esc(m.content)}${
-                          m.provider === 'gemini'
-                            ? `<div style="font-size:10.5px; opacity:0.65; margin-top:4px;">✦ Gemini API (Grounded)</div>`
-                            : m.provider === 'socratic_fallback'
-                              ? `<div style="font-size:10.5px; opacity:0.65; margin-top:4px;">✦ KG-Grounded Socratic Engine</div>`
-                              : ''
-                        }</div>`
-                    )
+                    .map((m) => `<div class="chat-msg ${m.role}">${mathHtml(m.content)}</div>`)
                     .join('')
-                : `<div class="muted" style="text-align:center; padding:18px 8px;">Need a nudge without spoiling the answer? Click <strong>Ask Gemini Socratic Tutor</strong> or type your step below.</div>`
+                : `<div class="muted" style="text-align:center; padding:20px 10px;">${esc(t(state.locale, 'coachEmpty'))}</div>`
             }
           </div>
           <form id="tutor-form" class="flex-gap">
-            <input type="text" id="tutor-input" placeholder="${esc(t(state.locale, 'tutorPlaceholder'))}" style="flex:1;" />
-            <button type="submit" class="btn btn-accent btn-sm" ${state.tutorLoading ? 'disabled' : ''}>${esc(t(state.locale, 'tutorSend'))}</button>
+            <input type="text" id="tutor-input" placeholder="${esc(t(state.locale, 'coachPlaceholder'))}" style="flex:1;" />
+            <button type="submit" class="btn btn-accent btn-sm" ${state.tutorLoading ? 'disabled' : ''}>${esc(t(state.locale, 'coachSend'))}</button>
           </form>
         </div>
 
         <div class="card" style="margin-top:14px;">
-          <div style="font-weight:700; font-size:13.5px; margin-bottom:8px;">Today's Rohrer-Interleaved Sequence</div>
+          <div style="font-weight:800; font-size:14px; margin-bottom:10px;">🗺️ ${esc(t(state.locale, 'upNextListTitle'))}</div>
           ${queue
-            .map(
-              (q, i) => `
-            <div class="flex-between" style="padding:6px 0; border-bottom:1px solid var(--border); font-size:12.5px; ${i === state.practiceIdx ? 'font-weight:700; color:var(--primary);' : ''}">
-              <span>${i + 1}. ${esc(q.concept?.i18n?.[state.locale]?.title || q.concept_guid)}</span>
-              <span class="badge badge-gray" style="font-size:11px;">${esc(reasonLabels[q.reason] || q.reason)}</span>
-            </div>`
-            )
+            .map((q, i) => {
+              const title = q.concept?.i18n?.[state.locale]?.title || q.concept?.i18n?.['en-US']?.title || '';
+              const done = i < state.practiceIdx;
+              const current = i === state.practiceIdx;
+              return `
+                <div class="flex-between" style="padding:7px 0; border-bottom:1px solid var(--border); font-size:13px; ${current ? 'font-weight:800; color:var(--primary);' : done ? 'opacity:0.55;' : ''}">
+                  <span>${done ? '✅' : current ? '👉' : `${i + 1}.`} ${mathHtml(title)}</span>
+                  <span class="badge badge-gray" style="font-size:11px;">${esc(reasonLabels[q.reason] || q.reason)}</span>
+                </div>`;
+            })
             .join('')}
         </div>
       </div>
@@ -562,12 +609,13 @@ function renderPracticeView() {
 function renderDiagnosticView() {
   const probe = state.diagProbe;
   const summary = state.diagSummary;
+  const stepPct = probe ? Math.round(((probe.step - 1) / Math.max(1, probe.maxSteps)) * 100) : 0;
 
   return `
     <div class="card">
       <div class="flex-between">
         <div>
-          <h2 style="margin:0 0 4px;">📡 ${esc(t(state.locale, 'navDiagnostic'))}</h2>
+          <h2 style="margin:0 0 4px;">🧭 ${esc(t(state.locale, 'diagTitle'))}</h2>
           <p class="muted" style="margin:0;">${esc(t(state.locale, 'diagDesc'))}</p>
         </div>
         <button id="start-diag-btn" class="btn btn-accent">
@@ -582,26 +630,26 @@ function renderDiagnosticView() {
       <div class="practice-layout" style="margin-top:16px;">
         <div class="card">
           <div class="flex-between">
-            <div class="flex-gap">
-              <span class="badge badge-blue">Probe ${probe.step} / ${probe.maxSteps}</span>
-              ${probe.isBacktrack ? `<span class="badge badge-amber">↩ KST Prerequisite Backtrack</span>` : ''}
-            </div>
-            <span class="muted"><code>${esc(probe.concept_guid)}</code></span>
+            <span class="badge badge-blue">${esc(formatStepLabel(probe.step, probe.maxSteps))}</span>
+            <span style="font-weight:700; font-size:13.5px; color:var(--primary);">📖 ${mathHtml(probe.concept?.i18n?.[state.locale]?.title || probe.concept?.i18n?.['en-US']?.title || '')}</span>
           </div>
-          ${probe.backtrackReason ? `<div class="hyper-banner" style="margin-top:10px;">↩ Backtrack reason: ${esc(probe.backtrackReason)}</div>` : ''}
-          <div class="stem-box">${esc(locText(probe.item.i18n_stem))}</div>
+          <div class="quest-bar-wrap">
+            <div class="quest-bar"><div class="quest-bar-fill" style="width:${stepPct}%;"></div></div>
+          </div>
+          ${probe.isBacktrack ? `<div class="cheer-banner" style="margin-top:0; margin-bottom:10px;">🔎 ${esc(t(state.locale, 'diagStepCheckNote'))}</div>` : ''}
+          <div class="stem-box">${mathHtml(locText(probe.item.i18n_stem))}</div>
           <div class="options-list">
             ${probe.item.options
               .map(
                 (o) => `
               <button class="option-btn ${state.diagSelectedKey === o.key ? 'selected' : ''}" data-dopt="${esc(o.key)}">
                 <span class="option-key">${esc(o.key)}</span>
-                <span>${esc(o.content)}</span>
+                <span>${mathHtml(o.content)}</span>
               </button>`
               )
               .join('')}
           </div>
-          <div style="margin-top:14px;">
+          <div style="margin-top:16px;">
             <div class="field-label">${esc(t(state.locale, 'confidencePrompt'))}</div>
             <div class="conf-row">
               ${[
@@ -617,17 +665,17 @@ function renderDiagnosticView() {
             </div>
           </div>
           <div style="margin-top:16px; text-align:right;">
-            <button id="submit-diag-btn" class="btn btn-primary" ${!state.diagSelectedKey ? 'disabled' : ''}>Submit Diagnostic Probe →</button>
+            <button id="submit-diag-btn" class="btn btn-primary" ${!state.diagSelectedKey ? 'disabled' : ''}>${esc(t(state.locale, 'diagSubmitBtn'))}</button>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin-top:0;">Live KST Backtrack Trace</h3>
+          <h3 style="margin-top:0;">✨ ${esc(t(state.locale, 'diagTrailTitle'))}</h3>
           ${
             state.diagLastResult
               ? `<div class="feedback-banner ${state.diagLastResult.correct ? 'ok' : 'err'}" style="margin-top:0; margin-bottom:12px;">
-                  <strong>Last Probe:</strong> ${state.diagLastResult.correct ? '✅ Mastered' : `❌ Gap (${esc(state.diagLastResult.misconception_id || 'Error')})`}<br/>
-                  <span style="font-size:12.5px;">${esc(bilingualText(state.diagLastResult.targeted_feedback))}</span>
+                  <strong>${esc(state.diagLastResult.correct ? t(state.locale, 'correctHeadline') : t(state.locale, 'wrongHeadline'))}</strong><br/>
+                  <span style="font-size:13.5px;">${mathHtml(bilingualText(state.diagLastResult.targeted_feedback))}</span>
                 </div>`
               : ''
           }
@@ -636,13 +684,12 @@ function renderDiagnosticView() {
               ? state.diagBacktrackTrace
                   .map(
                     (b) => `
-                  <div style="padding:8px 10px; border-left:3px solid var(--warning); background:var(--surface-alt); border-radius:6px; margin-bottom:8px; font-size:12.5px;">
-                    <strong>${esc(b.from_concept)}</strong> → <strong>${esc(b.backtracked_to)}</strong>
-                    <div class="muted">${esc(b.reason)}</div>
+                  <div style="padding:10px 12px; border-left:3px solid var(--teal); background:var(--surface-alt); border-radius:8px; margin-bottom:8px; font-size:13px;">
+                    <strong>${mathHtml(conceptTitleByGuid(b.from_concept))}</strong> → <strong>${mathHtml(conceptTitleByGuid(b.backtracked_to))}</strong>
                   </div>`
                   )
                   .join('')
-              : `<p class="muted">No prerequisite backtrack triggered yet. Any error automatically traces down hard prerequisite edges.</p>`
+              : `<p class="muted">${esc(t(state.locale, 'diagTrailEmpty'))}</p>`
           }
         </div>
       </div>`
@@ -653,17 +700,17 @@ function renderDiagnosticView() {
       summary
         ? `
       <div class="card" style="margin-top:16px;">
-        <h3 style="margin-top:0;">🎯 Day-0 Baseline Diagnostic Report</h3>
+        <h3 style="margin-top:0;">${esc(t(state.locale, 'diagReportTitle'))}</h3>
         <div class="grid-4">
-          <div class="kpi-card"><div class="kpi-label">Accuracy</div><div class="kpi-val">${summary.accuracyPct}%</div><div class="kpi-sub">${summary.correctCount}/${summary.totalQuestions} probed</div></div>
-          <div class="kpi-card"><div class="kpi-label">Inferred Ready</div><div class="kpi-val" style="color:var(--success);">${summary.inferredReadyConcepts.length}</div><div class="kpi-sub">Pruned via KST mastery</div></div>
-          <div class="kpi-card"><div class="kpi-label">Root Gaps Found</div><div class="kpi-val" style="color:var(--danger);">${summary.rootGaps.length}</div><div class="kpi-sub">Queued for repair</div></div>
-          <div class="kpi-card"><div class="kpi-label">Misconceptions</div><div class="kpi-val" style="color:var(--warning);">${summary.detectedMisconceptions.length}</div><div class="kpi-sub">Added to Vault</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'diagAccuracy'))}</div><div class="kpi-val">${summary.accuracyPct}%</div><div class="kpi-sub">${summary.correctCount} / ${summary.totalQuestions}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'diagSkippedEasy'))}</div><div class="kpi-val" style="color:var(--success);">${summary.inferredReadyConcepts.length}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'diagToPractice'))}</div><div class="kpi-val" style="color:var(--warning);">${summary.rootGaps.length}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'diagTrapsFound'))}</div><div class="kpi-val" style="color:var(--primary);">${summary.detectedMisconceptions.length}</div></div>
         </div>
         ${
           summary.rootGaps.length
-            ? `<h4>Root Prerequisite Gaps to Repair First</h4><ul>${summary.rootGaps.map((g) => `<li><code>${esc(g)}</code></li>`).join('')}</ul>`
-            : `<p class="badge badge-green">No deep foundation gaps detected!</p>`
+            ? `<h4>${esc(t(state.locale, 'diagToPractice'))}</h4><ul>${summary.rootGaps.map((g) => `<li style="margin-bottom:6px;"><strong>${mathHtml(conceptTitleByGuid(g))}</strong></li>`).join('')}</ul>`
+            : `<p class="badge badge-green">🎉 ${esc(t(state.locale, 'diagAllGood'))}</p>`
         }
       </div>`
         : ''
@@ -675,13 +722,13 @@ function renderVaultView() {
   const vault = state.olm?.misconceptionVault || [];
   return `
     <div class="card">
-      <h2 style="margin:0 0 6px;">🛡️ ${esc(t(state.locale, 'vaultTitle'))}</h2>
+      <h2 style="margin:0 0 6px;">📓 ${esc(t(state.locale, 'vaultTitle'))}</h2>
       <p class="muted" style="margin:0;">${esc(t(state.locale, 'vaultDesc'))}</p>
     </div>
 
     ${
       !vault.length
-        ? `<div class="card" style="text-align:center; padding:40px;"><p class="muted">No misconceptions logged yet! Complete a Diagnostic Radar or Today's Plan to start tracking traps.</p></div>`
+        ? `<div class="card" style="text-align:center; padding:42px;"><div style="font-size:38px;">🌟</div><p class="muted">${esc(t(state.locale, 'vaultEmpty'))}</p></div>`
         : `<div class="grid-2" style="margin-top:16px;">
             ${vault
               .map((v) => {
@@ -692,33 +739,34 @@ function renderVaultView() {
                       ? `<span class="badge badge-amber">${esc(t(state.locale, 'statusPending'))}</span>`
                       : `<span class="badge badge-red">${esc(t(state.locale, 'statusActive'))}</span>`;
                 const m = v.misconception;
+                const topicTitle = v.concept_i18n?.[state.locale]?.title || v.concept_i18n?.['en-US']?.title || '';
                 return `
                   <div class="card" style="margin:0;">
                     <div class="flex-between">
-                      <code>${esc(v.misconception_id)}</code>
+                      <span style="font-weight:700; font-size:13px; color:var(--primary);">📖 ${mathHtml(topicTitle)}</span>
                       ${statusBadge}
                     </div>
-                    <h4 style="margin:8px 0 4px;">${esc(locText(m?.i18n_label) || v.misconception_id)}</h4>
+                    <h4 style="margin:8px 0 6px; line-height:1.5;">${mathHtml(locText(m?.i18n_label) || '')}</h4>
                     <div class="muted" style="margin-bottom:10px;">
-                      Concept: <strong>${esc(v.concept_i18n?.[state.locale]?.title || v.concept_guid)}</strong> · Triggered ${v.trigger_count}x
+                      ${esc(t(state.locale, 'timesSeen'))} ${v.trigger_count} ${esc(t(state.locale, 'timesUnit'))}
                     </div>
                     ${
                       m
-                        ? `<div style="background:var(--danger-soft); padding:8px 10px; border-radius:8px; font-size:12.5px; margin-bottom:6px;">
-                             <strong>Trap:</strong> ${esc(m.wrong_example)}
+                        ? `<div style="background:var(--danger-soft); padding:9px 12px; border-radius:10px; font-size:13.5px; margin-bottom:7px; line-height:1.65;">
+                             <strong>✗ ${esc(t(state.locale, 'trapLabel'))}:</strong> ${mathHtml(m.wrong_example)}
                            </div>
-                           <div style="background:var(--success-soft); padding:8px 10px; border-radius:8px; font-size:12.5px; margin-bottom:8px;">
-                             <strong>Correct:</strong> ${esc(m.right_example)}
+                           <div style="background:var(--success-soft); padding:9px 12px; border-radius:10px; font-size:13.5px; margin-bottom:9px; line-height:1.65;">
+                             <strong>✓ ${esc(t(state.locale, 'fixLabel'))}:</strong> ${mathHtml(m.right_example)}
                            </div>`
                         : ''
                     }
                     ${
                       v.clearance_eligible_at_iso && v.status === 'pending_clearance'
-                        ? `<div class="muted" style="font-size:12px;">Eligible for delayed clearance: ${esc(v.clearance_eligible_at_iso.slice(0, 10))}</div>`
+                        ? `<div class="muted" style="font-size:12.5px;">🗓️ ${esc(t(state.locale, 'readyOn'))}: ${esc(v.clearance_eligible_at_iso.slice(0, 10))}</div>`
                         : ''
                     }
                     <div style="margin-top:10px;">
-                      <button class="btn btn-sm" data-audit-concept="${esc(v.concept_guid)}">🔍 Audit Evidence Chain (${v.evidence_event_ids.length})</button>
+                      <button class="btn btn-sm" data-audit-concept="${esc(v.concept_guid)}">🌱 ${esc(t(state.locale, 'viewHistoryBtn'))}</button>
                     </div>
                   </div>
                 `;
@@ -733,6 +781,8 @@ function renderOlmView() {
   const olm = state.olm;
   if (!olm) return '';
   const cal = olm.calibration || {};
+  const statusLabels = UI_STRINGS[state.locale]?.statusLabels || UI_STRINGS['en-US'].statusLabels;
+  const domainNames = UI_STRINGS[state.locale]?.domainNames || UI_STRINGS['en-US'].domainNames;
 
   let concepts = olm.concepts || [];
   if (state.olmFilter === 'track') concepts = concepts.filter((c) => c.inTrack || c.attempts > 0);
@@ -742,25 +792,21 @@ function renderOlmView() {
 
   if (state.olmSearch.trim()) {
     const q = state.olmSearch.trim().toLowerCase();
-    concepts = concepts.filter(
-      (c) =>
-        c.guid.toLowerCase().includes(q) ||
-        JSON.stringify(c.i18n).toLowerCase().includes(q)
-    );
+    concepts = concepts.filter((c) => JSON.stringify(c.i18n).toLowerCase().includes(q));
   }
 
   return `
     ${renderKpiStrip()}
     <div class="grid-2" style="margin-bottom:16px;">
       <div class="card" style="margin:0;">
-        <h3 style="margin-top:0;">Domain Mastery Overview</h3>
+        <h3 style="margin-top:0;">📊 ${esc(t(state.locale, 'domainOverviewTitle'))}</h3>
         ${(olm.domains || [])
           .map(
             (d) => `
-          <div style="margin-bottom:10px;">
-            <div class="flex-between" style="font-size:13px;">
-              <strong>${esc(d.domain)}</strong>
-              <span>${d.avgMasteryPct}% avg (${d.mastered}/${d.count} mastered)</span>
+          <div style="margin-bottom:11px;">
+            <div class="flex-between" style="font-size:13.5px;">
+              <strong>${esc(domainNames[d.domain] || d.domain)}</strong>
+              <span>${d.avgMasteryPct}% · ${d.mastered}/${d.count} ★</span>
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${d.avgMasteryPct}%;"></div></div>
           </div>`
@@ -769,23 +815,23 @@ function renderOlmView() {
       </div>
 
       <div class="card" style="margin:0;">
-        <h3 style="margin-top:0;">Confidence Calibration Quadrant (2×2)</h3>
+        <h3 style="margin-top:0;">🎯 ${esc(t(state.locale, 'habitsTitle'))}</h3>
         <div class="grid-2" style="gap:10px;">
-          <div style="background:var(--success-soft); padding:10px; border-radius:10px;">
-            <div class="muted">Confident & Right (True Mastery)</div>
-            <div style="font-size:22px; font-weight:800; color:var(--success);">${cal.confident_right || 0}</div>
+          <div style="background:var(--success-soft); padding:11px; border-radius:12px;">
+            <div class="muted">${esc(t(state.locale, 'habitSureRight'))}</div>
+            <div style="font-size:23px; font-weight:800; color:var(--success);">${cal.confident_right || 0}</div>
           </div>
-          <div style="background:var(--danger-soft); padding:10px; border-radius:10px;">
-            <div class="muted">Confident & Wrong (Hypercorrection)</div>
-            <div style="font-size:22px; font-weight:800; color:var(--danger);">${cal.confident_wrong || 0}</div>
+          <div style="background:var(--purple-soft); padding:11px; border-radius:12px;">
+            <div class="muted">${esc(t(state.locale, 'habitSureWrong'))}</div>
+            <div style="font-size:23px; font-weight:800; color:var(--purple);">${cal.confident_wrong || 0}</div>
           </div>
-          <div style="background:var(--warning-soft); padding:10px; border-radius:10px;">
-            <div class="muted">Unsure/Guessed & Right (Fragile)</div>
-            <div style="font-size:22px; font-weight:800; color:var(--warning);">${cal.unsure_right || 0}</div>
+          <div style="background:var(--warning-soft); padding:11px; border-radius:12px;">
+            <div class="muted">${esc(t(state.locale, 'habitUnsureRight'))}</div>
+            <div style="font-size:23px; font-weight:800; color:var(--warning);">${cal.unsure_right || 0}</div>
           </div>
-          <div style="background:var(--surface-alt); padding:10px; border-radius:10px;">
-            <div class="muted">Unsure & Wrong (Calibrated)</div>
-            <div style="font-size:22px; font-weight:800;">${cal.unsure_wrong || 0}</div>
+          <div style="background:var(--surface-alt); padding:11px; border-radius:12px;">
+            <div class="muted">${esc(t(state.locale, 'habitUnsureWrong'))}</div>
+            <div style="font-size:23px; font-weight:800;">${cal.unsure_wrong || 0}</div>
           </div>
         </div>
       </div>
@@ -793,8 +839,8 @@ function renderOlmView() {
 
     <div class="card">
       <div class="flex-between">
-        <h3 style="margin:0;">🗺️ ${esc(t(state.locale, 'olmTitle'))}</h3>
-        <input type="text" id="olm-search" value="${esc(state.olmSearch)}" placeholder="Filter concepts..." style="width:240px;" />
+        <h3 style="margin:0;">🌳 ${esc(t(state.locale, 'olmTitle'))}</h3>
+        <input type="text" id="olm-search" value="${esc(state.olmSearch)}" placeholder="${esc(t(state.locale, 'searchTopicsPlaceholder'))}" style="width:240px;" />
       </div>
       <div class="flex-gap" style="margin-top:12px;">
         ${[
@@ -814,8 +860,7 @@ function renderOlmView() {
       <div class="concept-grid">
         ${concepts
           .map((c) => {
-            const pct = Math.round(c.mastery * 100);
-            const rPct = c.retrievabilityNow != null ? `${Math.round(c.retrievabilityNow * 100)}%` : '—';
+            const pct = c.attempts > 0 ? Math.round(c.mastery * 100) : 0;
             const badgeCls =
               c.status === 'mastered'
                 ? 'badge-green'
@@ -823,20 +868,22 @@ function renderOlmView() {
                   ? 'badge-red'
                   : c.status === 'needs_review'
                     ? 'badge-amber'
-                    : 'badge-gray';
+                    : c.status === 'in_progress'
+                      ? 'badge-blue'
+                      : 'badge-gray';
+            const freshness = memoryFreshnessLabel(c.retrievabilityNow, c.attempts);
+            const title = c.i18n?.[state.locale]?.title || c.i18n?.['en-US']?.title || '';
             return `
               <div class="concept-tile" data-audit-concept="${esc(c.guid)}">
                 <div class="flex-between">
-                  <span class="badge ${badgeCls}">${esc(c.status)}</span>
-                  <span class="muted" style="font-size:11.5px;">${esc(c.domain)} · D${c.depth}</span>
+                  <span class="badge ${badgeCls}">${esc(statusLabels[c.status] || c.status)}</span>
+                  <span class="muted" style="font-size:11.5px;">${esc(domainNames[c.domain] || c.domain)}</span>
                 </div>
-                <div style="font-weight:700; font-size:14px; margin-top:7px;">${esc(c.i18n?.[state.locale]?.title || c.i18n?.['en-US']?.title)}</div>
+                <div style="font-weight:700; font-size:14.5px; margin-top:8px; line-height:1.45;">${mathHtml(title)}</div>
                 <div class="progress-track"><div class="progress-fill ${esc(c.status)}" style="width:${pct}%;"></div></div>
-                <div class="flex-between muted" style="font-size:11.5px; margin-top:6px;">
-                  <span>P(L)=${pct}%</span>
-                  <span>R(t)=${rPct}</span>
-                  <span>S=${c.stabilityDays || 0}d</span>
-                  <span>${c.evidenceCount} ev${c.implicitCreditCount ? ` (+${c.implicitCreditCount}⚡)` : ''}</span>
+                <div class="flex-between muted" style="font-size:12px; margin-top:7px;">
+                  <span>${c.attempts > 0 ? `${pct}%` : '—'}</span>
+                  <span>${esc(freshness)}</span>
                 </div>
               </div>
             `;
@@ -850,6 +897,7 @@ function renderOlmView() {
 function renderParentAndGlossaryView() {
   const digest = state.parentDigest;
   const glossary = state.catalog?.glossary || [];
+  const cols = UI_STRINGS[state.locale]?.glossaryCols || UI_STRINGS['en-US'].glossaryCols;
   const q = state.glossaryQuery.trim().toLowerCase();
   const filteredGlossary = q
     ? glossary.filter((g) => JSON.stringify(g).toLowerCase().includes(q))
@@ -857,33 +905,41 @@ function renderParentAndGlossaryView() {
 
   return `
     <div class="card">
-      <h2 style="margin-top:0;">📊 ${esc(t(state.locale, 'parentDigestTitle'))}</h2>
+      <h2 style="margin-top:0;">👨‍👩‍👧 ${esc(t(state.locale, 'parentDigestTitle'))}</h2>
       ${
         digest
           ? `
         <div class="grid-4">
-          <div class="kpi-card"><div class="kpi-label">Active Days (7d)</div><div class="kpi-val">${digest.weeklyStats.activeDays} / 7</div></div>
-          <div class="kpi-card"><div class="kpi-label">Attempts (7d)</div><div class="kpi-val">${digest.weeklyStats.totalAttempts}</div><div class="kpi-sub">~${digest.weeklyStats.estimatedMinutes} min focused</div></div>
-          <div class="kpi-card"><div class="kpi-label">Weekly Accuracy</div><div class="kpi-val">${digest.weeklyStats.accuracyPct != null ? `${digest.weeklyStats.accuracyPct}%` : '—'}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Hypercorrections</div><div class="kpi-val" style="color:var(--warning);">${digest.weeklyStats.hypercorrectionMoments}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'parentActiveDays'))}</div><div class="kpi-val">${digest.weeklyStats.activeDays} / 7</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'parentQuestions'))}</div><div class="kpi-val">${digest.weeklyStats.totalAttempts}</div><div class="kpi-sub">~${digest.weeklyStats.estimatedMinutes} ${esc(t(state.locale, 'parentMinutes'))}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'parentAccuracy'))}</div><div class="kpi-val">${digest.weeklyStats.accuracyPct != null ? `${digest.weeklyStats.accuracyPct}%` : '—'}</div></div>
+          <div class="kpi-card"><div class="kpi-label">${esc(t(state.locale, 'parentCleared'))}</div><div class="kpi-val" style="color:var(--success);">${digest.kpis?.clearedMisconceptions ?? 0}</div></div>
         </div>
-        <h4>Top Active Misconceptions Requiring Parent Awareness</h4>
+        <h4>${esc(t(state.locale, 'parentFocusTitle'))}</h4>
         ${
           digest.topActiveMisconceptions.length
             ? digest.topActiveMisconceptions
                 .map(
                   (m) => `
-                <div style="padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px;">
+                <div style="padding:14px; border:1px solid var(--border); border-radius:12px; margin-bottom:10px; line-height:1.65;">
                   <div class="flex-between">
-                    <strong>${esc(locText(m.label))}</strong>
-                    <span class="badge badge-red">${esc(m.misconception_id)} · ${m.trigger_count}x</span>
+                    <strong>${mathHtml(locText(m.label))}</strong>
+                    <span class="badge badge-amber">${esc(t(state.locale, 'timesSeen'))} ${m.trigger_count} ${esc(t(state.locale, 'timesUnit'))}</span>
                   </div>
-                  <div class="muted" style="margin-top:4px;">Trap: ${esc(m.wrong_example)} → Fix: ${esc(m.right_example)}</div>
-                  <div style="font-size:12px; margin-top:4px;">Auditable Evidence IDs: <code>${esc(m.evidence_event_ids.join(', '))}</code></div>
+                  <div style="margin-top:6px; font-size:13.5px;">
+                    <span style="color:var(--danger);">✗ ${mathHtml(m.wrong_example)}</span>
+                    &nbsp;&nbsp;→&nbsp;&nbsp;
+                    <span style="color:var(--success);">✓ ${mathHtml(m.right_example)}</span>
+                  </div>
+                  ${
+                    m.socratic_probe
+                      ? `<div class="muted" style="margin-top:6px;">💬 <strong>${esc(t(state.locale, 'parentTipPrefix'))}</strong> ${mathHtml(bilingualText(m.socratic_probe))}</div>`
+                      : ''
+                  }
                 </div>`
                 )
                 .join('')
-            : `<p class="badge badge-green">No active misconceptions — great progress!</p>`
+            : `<p class="badge badge-green">🌟 ${esc(t(state.locale, 'parentNoTraps'))}</p>`
         }
       `
           : ''
@@ -899,10 +955,10 @@ function renderParentAndGlossaryView() {
         <table class="clean-table">
           <thead>
             <tr>
-              <th>Mainland China (zh-Hans)</th>
-              <th>Hong Kong (zh-Hant-HK)</th>
-              <th>US California (en-US)</th>
-              <th>Hong Kong EMI (en-HK)</th>
+              <th>${esc(cols.zhHans)}</th>
+              <th>${esc(cols.zhHantHk)}</th>
+              <th>${esc(cols.enUs)}</th>
+              <th>${esc(cols.enHk)}</th>
             </tr>
           </thead>
           <tbody>
@@ -910,10 +966,10 @@ function renderParentAndGlossaryView() {
               .map(
                 (g) => `
               <tr>
-                <td>${esc(g['zh-Hans'])}</td>
-                <td><strong>${esc(g['zh-Hant-HK'])}</strong></td>
-                <td>${esc(g['en-US'])}</td>
-                <td>${esc(g['en-HK'])}</td>
+                <td>${mathHtml(g['zh-Hans'])}</td>
+                <td><strong>${mathHtml(g['zh-Hant-HK'])}</strong></td>
+                <td>${mathHtml(g['en-US'])}</td>
+                <td>${mathHtml(g['en-HK'])}</td>
               </tr>`
               )
               .join('')}
@@ -933,49 +989,58 @@ function renderEvidenceModal() {
   const ev = state.evidenceDrawer;
   const c = ev.concept;
   const st = ev.state;
+  const title = c.i18n?.[state.locale]?.title || c.i18n?.['en-US']?.title || '';
+  const summary = c.i18n?.[state.locale]?.summary || c.i18n?.['en-US']?.summary || '';
+  const masteryPct = st.attempts > 0 ? Math.round(st.mastery * 100) : 0;
+  const freshness = memoryFreshnessLabel(st.retrievabilityNow, st.attempts);
+
   root.innerHTML = `
     <div class="modal-backdrop" id="modal-backdrop">
       <div class="drawer">
         <div class="flex-between">
-          <h3 style="margin:0;">🔍 ${esc(t(state.locale, 'evidenceTitle'))}</h3>
-          <button id="close-drawer-btn" class="btn btn-sm">✕ Close</button>
+          <h3 style="margin:0;">🌱 ${esc(t(state.locale, 'drawerTitle'))}</h3>
+          <button id="close-drawer-btn" class="btn btn-sm">✕ ${esc(t(state.locale, 'drawerClose'))}</button>
         </div>
-        <h2 style="margin:10px 0 4px;">${esc(c.i18n?.[state.locale]?.title || c.i18n?.['en-US']?.title)}</h2>
-        <div class="muted"><code>${esc(c.guid)}</code> · ${esc(c.domain)} / ${esc(c.subdomain)}</div>
-        <p style="font-size:14px;">${esc(c.i18n?.[state.locale]?.summary || c.i18n?.['en-US']?.summary)}</p>
+        <h2 style="margin:12px 0 6px; line-height:1.4;">${mathHtml(title)}</h2>
+        <p style="font-size:14.5px; color:var(--muted); line-height:1.65;">${mathHtml(summary)}</p>
 
-        <div class="grid-2" style="gap:10px; margin-bottom:14px;">
-          <div class="kpi-card"><div class="kpi-label">BKT Mastery</div><div class="kpi-val">${Math.round(st.mastery * 100)}%</div></div>
-          <div class="kpi-card"><div class="kpi-label">FSRS Stability / R(t)</div><div class="kpi-val">${st.fsrs.stabilityDays}d</div><div class="kpi-sub">R(t) = ${st.retrievabilityNow != null ? `${Math.round(st.retrievabilityNow * 100)}%` : 'unseen'}</div></div>
+        <div class="grid-2" style="gap:10px; margin-bottom:16px;">
+          <div class="kpi-card">
+            <div class="kpi-label">${esc(t(state.locale, 'drawerMastery'))}</div>
+            <div class="kpi-val" style="color:var(--primary);">${st.attempts > 0 ? `${masteryPct}%` : '—'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">${esc(t(state.locale, 'drawerFreshness'))}</div>
+            <div style="font-size:16px; font-weight:700; margin-top:8px;">${esc(freshness)}</div>
+          </div>
         </div>
 
-        <h4>Prerequisite Edges</h4>
+        <h4>🧱 ${esc(t(state.locale, 'drawerFoundations'))}</h4>
         ${
           ev.prerequisites.length
-            ? `<ul>${ev.prerequisites
+            ? `<div class="flex-gap" style="margin-bottom:14px;">${ev.prerequisites
                 .map(
                   (p) =>
-                    `<li><strong>${esc(p.title?.[state.locale]?.title || p.target_guid)}</strong> (${esc(p.strength)}, w=${p.encompassing_weight}) — Mastery: ${Math.round((p.mastery || 0) * 100)}%</li>`
+                    `<button class="btn btn-sm" data-drawer-jump="${esc(p.target_guid)}">← ${mathHtml(p.title?.[state.locale]?.title || p.title?.['en-US']?.title || '')}</button>`
                 )
-                .join('')}</ul>`
-            : `<p class="muted">Foundational root concept (no prerequisites).</p>`
+                .join('')}</div>`
+            : `<p class="muted">${esc(t(state.locale, 'drawerFoundationsNone'))}</p>`
         }
 
-        <h4>Graph-Aware Implicit Review Credits (${ev.implicitCreditLog.length})</h4>
         ${
-          ev.implicitCreditLog.length
-            ? ev.implicitCreditLog
-                .map(
-                  (ic) =>
-                    `<div style="background:var(--success-soft); padding:8px 10px; border-radius:8px; font-size:12.5px; margin-bottom:6px;">
-                      ⚡ Earned <strong>+${ic.delta}d</strong> stability via downstream mastery of <code>${esc(ic.source_concept_guid)}</code> (w=${ic.encompassing_weight})
-                    </div>`
-                )
-                .join('')
-            : `<p class="muted">No implicit credits recorded yet.</p>`
+          ev.dependents?.length
+            ? `<h4>🚀 ${esc(t(state.locale, 'drawerUnlocks'))}</h4>
+               <div class="flex-gap" style="margin-bottom:14px;">${ev.dependents
+                 .slice(0, 6)
+                 .map(
+                   (d) =>
+                     `<button class="btn btn-sm" data-drawer-jump="${esc(d.guid)}">→ ${mathHtml(d.title?.[state.locale]?.title || d.title?.['en-US']?.title || '')}</button>`
+                 )
+                 .join('')}</div>`
+            : ''
         }
 
-        <h4>Immutable Learning Event Log (${ev.evidenceEvents.length})</h4>
+        <h4>🗓️ ${esc(t(state.locale, 'drawerHistory'))}</h4>
         ${
           ev.evidenceEvents.length
             ? ev.evidenceEvents
@@ -983,20 +1048,16 @@ function renderEvidenceModal() {
                 .reverse()
                 .map(
                   (e) => `
-                <div style="border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px; font-size:12.5px;">
+                <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px; margin-bottom:9px; font-size:13.5px;">
                   <div class="flex-between">
-                    <strong>${e.correct ? '✅ Correct' : `❌ Wrong (${esc(e.misconceptionId || 'Slip')})`}</strong>
-                    <span class="muted">${esc(e.timestampIso.slice(0, 19).replace('T', ' '))}</span>
+                    <strong>${e.correct ? '✅ ' + esc(t(state.locale, 'historyCorrect')) : '💡 ' + esc(t(state.locale, 'historyTricky'))}</strong>
+                    <span class="muted">${esc(e.timestampIso.slice(0, 10))}</span>
                   </div>
-                  <div class="muted">
-                    Confidence: ${esc(e.confidence)} · Scaffold L${e.scaffoldLevel} · FSRS Rating ${e.fsrsRating}
-                  </div>
-                  <div>BKT: ${Math.round(e.masteryBefore * 100)}% → ${Math.round(e.masteryAfter * 100)}% | Stability: ${e.stabilityBefore}d → ${e.stabilityAfter}d</div>
-                  ${e.selfExplanation ? `<div style="margin-top:4px; font-style:italic;">Reflection: "${esc(e.selfExplanation)}"</div>` : ''}
+                  ${e.selfExplanation ? `<div style="margin-top:6px; font-style:italic; color:var(--primary);">${esc(t(state.locale, 'drawerNotePrefix'))} "${mathHtml(e.selfExplanation)}"</div>` : ''}
                 </div>`
                 )
                 .join('')
-            : `<p class="muted">No direct practice attempts recorded on this node yet.</p>`
+            : `<p class="muted">${esc(t(state.locale, 'drawerHistoryEmpty'))}</p>`
         }
       </div>
     </div>
@@ -1010,6 +1071,16 @@ function renderEvidenceModal() {
       state.evidenceDrawer = null;
       renderEvidenceModal();
     }
+  });
+  root.querySelectorAll('[data-drawer-jump]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const learner = activeLearner();
+      const guid = btn.dataset.drawerJump;
+      state.evidenceDrawer = await api(
+        `/api/learners/${learner.id}/concepts/${encodeURIComponent(guid)}/evidence`
+      );
+      renderEvidenceModal();
+    });
   });
 }
 
@@ -1168,6 +1239,7 @@ function bindPracticeEvents() {
       },
     });
     state.lastSubmission = res;
+    if (res.correct) state.sessionStars += 1;
     const [olmRes, digestRes] = await Promise.all([
       api(`/api/learners/${learner.id}/olm`),
       api(`/api/learners/${learner.id}/parent-digest`),
@@ -1214,11 +1286,7 @@ function bindPracticeEvents() {
           message,
         },
       });
-      state.tutorMessages.push({
-        role: 'tutor',
-        content: res.reply,
-        provider: res.provider,
-      });
+      state.tutorMessages.push({ role: 'tutor', content: res.reply });
     } finally {
       state.tutorLoading = false;
       render();

@@ -226,7 +226,7 @@
             "zh-Hans": "只提出部分公因式（未提最大公因式）或提负号后括号内忘变号",
             "zh-Hant-HK": "未提取最大公因式，或提取負公因式後括號內忘變號",
             "en-US": "Factoring out a partial factor instead of the GCF, or forgetting sign flips when factoring out a negative",
-            "en-HK": "Incomplete HCF extraction or sign error after factoring out -1"
+            "en-HK": "Incomplete HCF extraction or sign error after factorizing out -1"
           },
           "wrong_example": "-6x^2 + 9x = -3x(2x + 3)",
           "right_example": "-6x^2 + 9x = -3x(2x - 3)",

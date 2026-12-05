@@ -319,7 +319,7 @@
         "zh-Hans": { "title": "三角方程求解（区间全解、多倍角与二次型换元）", "summary": "在 [0, 2π) 或通解域内找出全部象限解，熟练处理多倍角 sin(2x) = k 周期缩窄与二次型三角方程。", "key_terms": ["三角方程", "区间全解", "多倍角解集", "二次型换元"] },
         "zh-Hant-HK": { "title": "三角方程求解（0°–360° 全解與通解）", "summary": "運用因式分解、恆等式化同名及象限分析求 [0, 2π) 內全部解及多倍角解集。", "key_terms": ["三角方程", "多倍角", "通解"] },
         "en-US": { "title": "Solving Trigonometric Equations (Interval & General Solutions)", "summary": "Solve linear, quadratic-type, identity-transformed, and multiple-angle trig equations on [0, 2π) and over all reals (+ 2πk).", "key_terms": ["trig equations", "multiple angle", "general solution"] },
-        "en-HK": { "title": "Solving Trigonometric Equations", "summary": "Find all solutions in [0°, 360°) or [0, 2π) using factoring, identities, and multiple-angle range expansion.", "key_terms": ["trigonometric equations", "multiple angles"] }
+        "en-HK": { "title": "Solving Trigonometric Equations", "summary": "Find all solutions in [0°, 360°) or [0, 2π) using factorization, identities, and multiple-angle range expansion.", "key_terms": ["trigonometric equations", "multiple angles"] }
       },
       "prerequisites": [
         { "target_guid": "core.math.alg.sum_diff_double_angle_identities", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "常需用二倍角或平方关系化为同名三角函数", "en-US": "Often requires converting mixed trig functions to a single function." } },
@@ -348,7 +348,7 @@
             "zh-Hans": "方程两边同除以 sin x 或 cos x 导致丢失 sin x = 0 的全部根",
             "zh-Hant-HK": "方程兩邊同除以 sin x 或 cos x 引致漏根",
             "en-US": "Dividing both sides of sin x · cos x = sin x by sin x and losing roots where sin x = 0",
-            "en-HK": "Canceling a trig factor instead of factoring it out"
+            "en-HK": "Cancelling a trig factor instead of factorizing it out"
           },
           "wrong_example": "2 sin x cos x = sin x => 2 cos x = 1",
           "right_example": "Move to one side & factor: sin x (2 cos x - 1) = 0 => sin x = 0 OR cos x = 1/2",

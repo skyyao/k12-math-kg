@@ -7,7 +7,7 @@
     "zh-Hans": "小学 K–5 数感、四则运算、新加坡条形图与分数小数基础",
     "zh-Hant-HK": "小學 K–5 數感、四則運算、線段圖建模與分數小數基礎",
     "en-US": "Elementary K–5 Number Sense, Operations, Bar Modeling, Fractions & Decimals",
-    "en-HK": "Primary P1–P6 Number Sense, Operations, Bar Modeling, Fractions & Decimals"
+    "en-HK": "Primary P1–P6 Number Sense, Operations, Bar Modelling, Fractions & Decimals"
   },
   "concepts": [
     {
@@ -252,7 +252,7 @@
         "zh-Hans": { "title": "线段图与新加坡条形图建模（和差倍与多步应用题）", "summary": "用等长单元条形图可视化部分-整体与倍数比较关系，在引入代数方程前攻克和倍、差倍、移多补少等经典难题。", "key_terms": ["线段图", "条形图建模", "和差倍问题", "单一量"] },
         "zh-Hant-HK": { "title": "線段圖與新加坡條形圖建模（和差倍應用題）", "summary": "以條形圖將文字中的倍數、和差與部分整體關係視覺化，找出 1 份單位量解多步應用題。", "key_terms": ["線段圖", "條形圖模型", "和差倍"] },
         "en-US": { "title": "Singapore Bar Modeling & Tape Diagrams for Multi-Step Problems", "summary": "Represent part-whole and comparison relationships with bar models (tape diagrams) to solve unitary-method multi-step word problems.", "key_terms": ["bar model", "tape diagram", "unitary method", "comparison model"] },
-        "en-HK": { "title": "Bar Modeling & Unitary Method for Word Problems", "summary": "Use bar diagrams to model multi-step comparison and part-whole word problems via unit values.", "key_terms": ["bar model", "unitary method", "comparison"] }
+        "en-HK": { "title": "Bar Modelling & Unitary Method for Word Problems", "summary": "Use bar diagrams to model multi-step comparison and part-whole word problems via unit values.", "key_terms": ["bar model", "unitary method", "comparison"] }
       },
       "prerequisites": [
         { "target_guid": "core.math.num.division_remainders_long_div", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "求出总份数后需用除法求 1 份单位量", "en-US": "Finding the value of 1 unit relies on division and multiplication." } }

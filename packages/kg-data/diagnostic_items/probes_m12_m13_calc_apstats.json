@@ -808,10 +808,10 @@
       "estimated_seconds": 75,
       "item_type": "mcq_diagnostic",
       "i18n_stem": {
-        "zh-Hans": "判断下列级数与反常积分的敛散性：(I) ∑_{n=1}^∞ (1 / √n)  与  (II) ∫_{-1}^1 (1 / x^2) dx。",
-        "zh-Hant-HK": "判斷以下無窮級數與瑕積分的收斂或發散性：(I) ∑_{n=1}^∞ (1 / √n)  及  (II) ∫_{-1}^1 (1 / x^2) dx。",
-        "en-US": "Determine the convergence or divergence of: (I) ∑_{n=1}^∞ (1 / √n)  and  (II) ∫_{-1}^1 (1 / x^2) dx.",
-        "en-HK": "Determine whether each of the following converges or diverges: (I) ∑_{n=1}^∞ (1 / √n)  and  (II) ∫_{-1}^1 (1 / x^2) dx."
+        "zh-Hans": "判断下列级数与反常积分的敛散性：(I) ∑_{n=1}^∞ (1 / √n) 与 (II) ∫_{-1}^1 (1 / x^2) dx。",
+        "zh-Hant-HK": "判斷以下無窮級數與瑕積分的收斂或發散性：(I) ∑_{n=1}^∞ (1 / √n) 及 (II) ∫_{-1}^1 (1 / x^2) dx。",
+        "en-US": "Determine the convergence or divergence of: (I) ∑_{n=1}^∞ (1 / √n) and (II) ∫_{-1}^1 (1 / x^2) dx.",
+        "en-HK": "Determine whether each of the following converges or diverges: (I) ∑_{n=1}^∞ (1 / √n) and (II) ∫_{-1}^1 (1 / x^2) dx."
       },
       "options": [
         {

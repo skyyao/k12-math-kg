@@ -199,7 +199,7 @@
         "zh-Hans": { "title": "高次多项式零点、重根穿轴行为与端点趋势", "summary": "由首项次数奇偶与系数正负判断 x→±∞ 端点趋势，区分奇重根（穿过 x 轴）与偶重根（相切反弹）。", "key_terms": ["多项式零点", "重根", "穿轴与相切", "端点趋势"] },
         "zh-Hant-HK": { "title": "高次多項式零點、重數與圖像趨勢", "summary": "由首項次數及係數正負判斷兩端趨勢，並按因式重數（奇穿偶切）繪畫高次多項式草圖。", "key_terms": ["多項式零點", "重數", "兩端趨勢"] },
         "en-US": { "title": "Polynomial Zeros, Multiplicity & End Behavior", "summary": "Sketch higher-degree polynomials from leading-term end behavior and root multiplicities (odd crosses x-axis, even bounces tangent).", "key_terms": ["multiplicity", "end behavior", "turning points", "real zeros"] },
-        "en-HK": { "title": "Zeros, Multiplicity & Sketching Polynomial Graphs", "summary": "Determine end behavior from leading terms and graph behavior at odd vs. even multiplicity zeros.", "key_terms": ["multiplicity", "end behavior", "polynomial graph"] }
+        "en-HK": { "title": "Zeros, Multiplicity & Sketching Polynomial Graphs", "summary": "Determine end behaviour from leading terms and graph behaviour at odd vs. even multiplicity zeros.", "key_terms": ["multiplicity", "end behaviour", "polynomial graph"] }
       },
       "prerequisites": [
         { "target_guid": "core.math.alg.remainder_factor_theorems", "strength": "hard", "encompassing_weight": 0.4, "rationale": { "zh-Hans": "先将高次多项式分解为因式乘积以定位全部实零点", "en-US": "Requires factoring higher-degree polynomials to expose zeros and multiplicities." } },

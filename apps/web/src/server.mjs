@@ -158,8 +158,20 @@ function serializeOlmForClient(kg, learner, olm) {
   };
 }
 
-function seedBisvDemoEvents(db, kg, learnerId) {
+function seedBisvDemoEvents(db, kg, learnerId, locale = 'en-US') {
   const now = Date.now();
+  const isZhHans = locale === 'zh-Hans';
+  const isZhHk = locale === 'zh-Hant-HK';
+  const noteIneq = isZhHk
+    ? '除以負數 -3 時忘記把 > 反轉成 <。'
+    : isZhHans
+      ? '除以负数 -3 时忘记把 > 反转为 <。'
+      : 'Remember to flip > to < when dividing both sides by -3.';
+  const noteSquare = isZhHk
+    ? '展開 (2x - 5)^2 時漏了中間交叉項 -2ab。'
+    : isZhHans
+      ? '展开 (2x - 5)^2 时漏掉了中间交叉项 -2ab。'
+      : 'Remember not to drop the middle -2ab term when expanding (2x - 5)^2.';
   const demoPlan = [
     // 9 days ago: strong mastery on prerequisite integer_operations
     {
@@ -181,7 +193,7 @@ function seedBisvDemoEvents(db, kg, learnerId) {
       confidence: 'confident',
       scaffoldLevel: 0,
       source: 'diagnostic',
-      selfExplanation: 'Forgot to flip > to < when dividing by -3.',
+      selfExplanation: noteIneq,
     },
     // 8 days ago (+15m): repaired same day -> pending 7-day clearance (now ELIGIBLE today!)
     {
@@ -215,7 +227,7 @@ function seedBisvDemoEvents(db, kg, learnerId) {
       confidence: 'confident',
       scaffoldLevel: 0,
       source: 'daily_plan',
-      selfExplanation: 'Dropped the middle -2ab cross term when squaring (2x - 5)^2.',
+      selfExplanation: noteSquare,
     },
     // 2 days ago: Algebra II bridge error on log equations extraneous root
     {
@@ -409,10 +421,10 @@ export function createAppServer({ dbPath, kgDataDir } = {}) {
         const family = db.createFamily({
           email: `pilot_bisv_${suffix}@demo.k12.kai.sarl`,
           password: `demo_${suffix}_2026`,
-          parentName: 'BISV Pilot Parent',
+          parentName: "Alex's Parent",
           preferredLocale: locale,
         });
-        // Set an exam horizon 18 days from now to showcase Exam Horizon Mode
+        // Set an exam horizon 18 days from now to showcase Exam Warm-Up Mode
         const examDate = new Date(Date.now() + 18 * MS_PER_DAY).toISOString().slice(0, 10);
         const learner = db.createLearner(family.id, {
           nickname: 'Alex (BISV G7)',
@@ -426,7 +438,7 @@ export function createAppServer({ dbPath, kgDataDir } = {}) {
           examLabel: 'BISV Pre-Comp Exam',
           examDate,
         });
-        seedBisvDemoEvents(db, kg, learner.id);
+        seedBisvDemoEvents(db, kg, learner.id, locale);
         const { token } = db.createSession(family.id);
         return sendJson(
           res,

@@ -96,8 +96,8 @@
             "en-US": "Forgetting to multiply non-fraction constant terms when clearing denominators",
             "en-HK": "Omitting integer terms when multiplying both sides by the LCM"
           },
-          "wrong_example": "(x/2) + 3 = x/3  (×6) => 3x + 3 = 2x",
-          "right_example": "(x/2) + 3 = x/3  (×6) => 3x + 18 = 2x => x = -18",
+          "wrong_example": "(x/2) + 3 = x/3 (×6) => 3x + 3 = 2x",
+          "right_example": "(x/2) + 3 = x/3 (×6) => 3x + 18 = 2x => x = -18",
           "root_prereq_guid": "core.math.alg.distributive_property",
           "socratic_probe": {
             "zh-Hans": "等式左边是一个整体 (x/2 + 3)，整体乘 6 时，3 也要乘 6 吗？",
@@ -257,7 +257,7 @@
         "zh-Hans": { "title": "一元一次方程应用建模（行程/工程/年龄/混合）", "summary": "从文字情境中抽象未知数、寻找核心等量关系并列方程求解，最后检验解的实际意义。", "key_terms": ["设未知数", "等量关系", "方程建模"] },
         "zh-Hant-HK": { "title": "一元一次方程應用題建模", "summary": "從文字情境設立未知數、找出等量關係並建立方程求解，同時驗證解的合理性。", "key_terms": ["設未知數", "等量關係", "應用題"] },
         "en-US": { "title": "Linear Equation Word Problem Modeling", "summary": "Translate verbal contexts (rate-time-distance, age, mixture, cost) into linear equations and interpret solutions in context.", "key_terms": ["mathematical modeling", "rate-time-distance", "defining variables"] },
-        "en-HK": { "title": "Applications of Linear Equations", "summary": "Formulate and solve linear equations from word problems and verify reasonableness of results.", "key_terms": ["word problems", "formulating equations", "modeling"] }
+        "en-HK": { "title": "Applications of Linear Equations", "summary": "Formulate and solve linear equations from word problems and verify reasonableness of results.", "key_terms": ["word problems", "formulating equations", "modelling"] }
       },
       "prerequisites": [
         { "target_guid": "core.math.alg.multistep_linear_eq", "strength": "hard", "encompassing_weight": 0.45, "rationale": { "zh-Hans": "列出方程后需要多步求解能力", "en-US": "Solving modeled equations requires multi-step solving fluency." } },
